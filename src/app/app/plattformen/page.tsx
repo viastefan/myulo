@@ -1,4 +1,110 @@
-import { demoPlatforms } from "@/lib/data";
+import platformsData from "@/data/platforms.json";
+
+type Platform = {
+  id: string;
+  name: string;
+  group: string;
+  category: string;
+  description: string;
+  volume: string;
+  priority: string;
+  alert: boolean;
+  api: boolean;
+  logo?: string;
+};
+
+const groups: { key: string; title: string; hint: string }[] = [
+  {
+    key: "dach",
+    title: "DACH",
+    hint: "Die Projektbörsen und Marktplätze aus Deutschland, Österreich und der Schweiz.",
+  },
+  {
+    key: "international",
+    title: "International",
+    hint: "Weltweite Plattformen – von Myulo auf DACH-Kunden und Remote-Projekte gefiltert.",
+  },
+  {
+    key: "nische",
+    title: "Nischen",
+    hint: "Spezialisierte Plattformen für bestimmte Skills, Branchen oder Arbeitsmodelle.",
+  },
+];
+
+const platforms = platformsData.platforms as Platform[];
+
+function PlatformCard({ platform }: { platform: Platform }) {
+  const isPriorityA = platform.priority === "A";
+  return (
+    <article className="flex flex-col rounded-2xl bg-panel p-6 ring-1 ring-white/8">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          {platform.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={platform.logo}
+              alt=""
+              className="h-6 w-auto max-w-28 shrink-0 object-contain brightness-0 invert opacity-80"
+            />
+          ) : null}
+          <h3 className="font-display truncate text-xl font-extrabold text-white">
+            {platform.name}
+          </h3>
+        </div>
+        {isPriorityA ? (
+          <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-bold text-night">
+            Alert-Anbindung
+          </span>
+        ) : (
+          <span className="shrink-0 rounded-full bg-white/8 px-3 py-1 text-xs font-semibold text-mist ring-1 ring-white/10">
+            folgt
+          </span>
+        )}
+      </div>
+
+      <p className="mt-1.5 text-xs font-semibold tracking-wider text-fog uppercase">
+        {platform.category}
+      </p>
+      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-mist">
+        {platform.description}
+      </p>
+      <p className="mt-3 text-sm text-fog">{platform.volume}</p>
+
+      {isPriorityA ? (
+        <>
+          <button
+            type="button"
+            className="mt-5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-white/85"
+          >
+            Per Alert verbinden
+          </button>
+          <p className="mt-3 text-xs leading-relaxed text-fog">
+            Du richtest bei {platform.name} einen Projekt-Alert ein und
+            leitest ihn an deine persönliche Myulo-Adresse weiter. Den Rest
+            macht Myulo.
+            {platform.api
+              ? " Eine offizielle API ist vorhanden und wird als Nächstes angebunden."
+              : ""}
+          </p>
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            disabled
+            className="mt-5 cursor-not-allowed rounded-xl bg-white/8 px-4 py-2.5 text-sm font-semibold text-fog ring-1 ring-white/10"
+          >
+            Anbindung folgt
+          </button>
+          <p className="mt-3 text-xs leading-relaxed text-fog">
+            Diese Plattform steht auf der Liste, ist aber noch nicht
+            angebunden. Wir melden uns, sobald sie verfügbar ist.
+          </p>
+        </>
+      )}
+    </article>
+  );
+}
 
 export default function PlattformenPage() {
   return (
@@ -13,34 +119,31 @@ export default function PlattformenPage() {
         Projekt-Alerts.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {demoPlatforms.map((p) => (
-          <article
-            key={p.name}
-            className="flex flex-col rounded-2xl bg-panel p-6 ring-1 ring-white/8"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-xl font-extrabold text-white">
-                {p.name}
+      {groups.map((group) => {
+        const items = platforms.filter((p) => p.group === group.key);
+        if (items.length === 0) return null;
+        return (
+          <section key={group.key} className="mt-12">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-display text-2xl font-black tracking-tight text-white">
+                {group.title}
               </h2>
-              <span className="rounded-full bg-white/8 px-3 py-1 text-xs font-semibold text-mist">
-                Nicht verbunden
+              <span className="text-sm text-fog">
+                {items.length}{" "}
+                {items.length === 1 ? "Plattform" : "Plattformen"}
               </span>
             </div>
-            <p className="mt-2 text-sm text-fog">{p.projectsPerDay}</p>
-            <button
-              type="button"
-              className="mt-5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-white/85"
-            >
-              {p.status}
-            </button>
-            <p className="mt-3 text-xs leading-relaxed text-fog">
-              Du richtest bei {p.name} einen Projekt-Alert ein und leitest ihn
-              an deine persönliche Myulo-Adresse weiter. Den Rest macht Myulo.
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-fog">
+              {group.hint}
             </p>
-          </article>
-        ))}
-      </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {items.map((platform) => (
+                <PlatformCard key={platform.id} platform={platform} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 }
