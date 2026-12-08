@@ -1,7 +1,16 @@
 import WaitlistForm from "@/components/WaitlistForm";
 import DashboardPreview from "@/components/DashboardPreview";
 
-const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork"];
+const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
+
+const partners = [
+  { name: "GULP", src: "/logos/gulp.svg", className: "h-16 w-auto" },
+  { name: "freelancermap", src: "/logos/freelancermap.svg", className: "h-7 w-auto" },
+  { name: "Malt", src: "/logos/malt.svg", className: "h-8 w-auto" },
+  { name: "freelance.de", src: "/logos/freelance-de.svg", className: "h-9 w-auto" },
+  { name: "Upwork", src: "/logos/upwork.svg", className: "h-8 w-auto" },
+  { name: "Fiverr", src: "/logos/fiverr.svg", className: "h-[30px] w-auto" },
+];
 
 const steps = [
   {
@@ -75,6 +84,21 @@ export default function Home() {
         </p>
         <div className="mt-16 sm:mt-20">
           <DashboardPreview />
+        </div>
+      </section>
+
+      {/* Partner-Plattformen */}
+      <section className="border-y border-petrol/10">
+        <div className="mx-auto w-full max-w-6xl px-6 py-14">
+          <h2 className="font-display text-center text-2xl font-extrabold tracking-tight text-petrol sm:text-3xl">
+            Alle großen Freelancer-Plattformen. Ein Profil.
+          </h2>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+            {partners.map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.name} src={p.src} alt={p.name} className={p.className} />
+            ))}
+          </div>
         </div>
       </section>
 
