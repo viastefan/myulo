@@ -49,7 +49,7 @@ export default function FaqPage() {
       <SiteHeader />
 
       <section className="mx-auto w-full max-w-6xl px-6 pt-12 pb-24">
-        <h1 className="font-display max-w-3xl text-5xl leading-[1.05] font-black tracking-tight text-white sm:text-6xl">
+        <h1 className="font-display max-w-3xl text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl">
           Fragen, ehrlich beantwortet.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
@@ -60,7 +60,7 @@ export default function FaqPage() {
         <div className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h2 className="font-display text-xl font-extrabold text-white">
+              <h2 className="font-display text-xl font-medium text-white">
                 {f.q}
               </h2>
               <p className="mt-3 leading-relaxed text-mist">{f.a}</p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SupportChat from "@/components/SupportChat";
 
 const columns = [
   {
@@ -21,10 +22,11 @@ const columns = [
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-white/8">
+    <>
+      <footer className="border-t border-white/8">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-12 sm:grid-cols-[1fr_auto_auto] sm:gap-20">
         <div>
-          <p className="font-display text-xl font-black tracking-tight text-white">
+          <p className="font-display text-xl font-semibold tracking-tight text-white">
             Myulo
           </p>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-fog">
@@ -65,6 +67,8 @@ export default function SiteFooter() {
           </nav>
         ))}
       </div>
-    </footer>
+      </footer>
+      <SupportChat />
+    </>
   );
 }

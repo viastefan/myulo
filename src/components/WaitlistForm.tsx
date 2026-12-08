@@ -4,7 +4,15 @@ import { useState } from "react";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-export default function WaitlistForm() {
+type WaitlistFormProps = {
+  /**
+   * "hero" = maximal reduziert: ein einziges E-Mail-Feld + Button in einer Zeile.
+   * "full" = Name + E-Mail (Standard).
+   */
+  variant?: "hero" | "full";
+};
+
+export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -14,10 +22,21 @@ export default function WaitlistForm() {
     if (status === "sending") return;
     setStatus("sending");
     try {
+      const trimmedEmail = email.trim();
+      // Die API erwartet einen Namen – im Hero leiten wir ihn aus der E-Mail ab.
+      const effectiveName =
+        variant === "hero"
+          ? name.trim() ||
+            trimmedEmail
+              .split("@")[0]
+              .replace(/[._-]+/g, " ")
+              .trim() ||
+            "Interessent"
+          : name.trim();
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, email }),
+        body: JSON.stringify({ name: effectiveName, email: trimmedEmail }),
       });
       if (!res.ok) throw new Error("request failed");
       setStatus("done");
@@ -28,10 +47,41 @@ export default function WaitlistForm() {
 
   if (status === "done") {
     return (
-      <div className="max-w-xl rounded-2xl bg-white/8 px-6 py-5 text-base font-medium text-white ring-1 ring-white/10">
+      <div className="max-w-xl rounded-2xl bg-white/8 px-6 py-5 text-base font-normal text-white ring-1 ring-white/10">
         Du bist dabei! Wir melden uns per E-Mail, sobald dein Beta-Platz frei
         wird.
       </div>
+    );
+  }
+
+  if (variant === "hero") {
+    return (
+      <form onSubmit={submit} className="w-full max-w-xl">
+        <div className="flex items-center gap-2 rounded-full bg-white/6 p-1.5 ring-1 ring-white/15 transition focus-within:ring-sand/60">
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Deine E-Mail-Adresse"
+            autoComplete="email"
+            aria-label="E-Mail-Adresse für die Warteliste"
+            className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-white placeholder:text-white/35 focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="shrink-0 rounded-full bg-white px-5 py-2.5 text-base font-medium whitespace-nowrap text-night transition hover:bg-sand disabled:opacity-60"
+          >
+            {status === "sending" ? "Einen Moment …" : "Platz sichern"}
+          </button>
+        </div>
+        {status === "error" && (
+          <p className="mt-3 text-sm text-red-300">
+            Das hat nicht geklappt. Bitte versuch es noch einmal.
+          </p>
+        )}
+      </form>
     );
   }
 
@@ -63,9 +113,11 @@ export default function WaitlistForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-xl bg-white px-6 py-3 text-base font-semibold text-night transition hover:bg-white/85 disabled:opacity-60"
+        className="rounded-xl bg-white px-6 py-3 text-base font-medium text-night transition hover:bg-sand disabled:opacity-60"
       >
-        {status === "sending" ? "Wird eingetragen …" : "Platz auf der Warteliste sichern"}
+        {status === "sending"
+          ? "Wird eingetragen …"
+          : "Platz auf der Warteliste sichern"}
       </button>
       {status === "error" && (
         <p className="text-sm text-red-300">

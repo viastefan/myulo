@@ -17,7 +17,7 @@ function Section({
 }) {
   return (
     <div>
-      <h2 className="font-display text-xl font-extrabold text-white">{title}</h2>
+      <h2 className="font-display text-xl font-medium text-white">{title}</h2>
       <div className="mt-3 flex flex-col gap-3">{children}</div>
     </div>
   );
@@ -29,7 +29,7 @@ export default function DatenschutzPage() {
       <SiteHeader />
 
       <section className="mx-auto w-full max-w-3xl px-6 pt-12 pb-24">
-        <h1 className="font-display text-5xl font-black tracking-tight text-white">
+        <h1 className="font-display text-5xl font-semibold tracking-tight text-white">
           Datenschutz
         </h1>
         <p className="mt-5 leading-relaxed text-mist">

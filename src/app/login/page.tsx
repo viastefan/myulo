@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import SupportChat from "@/components/SupportChat";
 
 type Mode = "login" | "register";
 type Status = "idle" | "sending" | "error";
@@ -54,7 +55,7 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-        <Link href="/" className="font-display text-2xl font-black tracking-tight text-white">
+        <Link href="/" className="font-display text-2xl font-semibold tracking-tight text-white">
           Myulo
         </Link>
         <Link href="/" className="text-sm font-medium text-mist transition hover:text-white">
@@ -63,7 +64,7 @@ export default function LoginPage() {
       </header>
 
       <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-24">
-        <h1 className="font-display text-4xl font-black tracking-tight text-white">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-white">
           {mode === "login" ? "Willkommen zurück." : "Konto erstellen."}
         </h1>
         <p className="mt-3 leading-relaxed text-mist">
@@ -133,7 +134,7 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-8 rounded-2xl bg-panel p-5 ring-1 ring-white/8">
-          <p className="font-display text-sm font-bold tracking-wide text-white uppercase">
+          <p className="font-display text-sm font-medium tracking-wide text-white uppercase">
             Demo-Zugang
           </p>
           <p className="mt-2 text-sm leading-relaxed text-mist">
@@ -150,6 +151,7 @@ export default function LoginPage() {
           </button>
         </div>
       </section>
+      <SupportChat />
     </main>
   );
 }
