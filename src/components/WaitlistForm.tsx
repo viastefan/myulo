@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-export default function WaitlistForm({ variant = "light" }: { variant?: "light" | "dark" }) {
+export default function WaitlistForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -28,13 +28,7 @@ export default function WaitlistForm({ variant = "light" }: { variant?: "light" 
 
   if (status === "done") {
     return (
-      <div
-        className={
-          variant === "dark"
-            ? "rounded-2xl bg-white/10 px-6 py-5 text-base font-medium text-white"
-            : "rounded-2xl bg-petrol/10 px-6 py-5 text-base font-medium text-petrol"
-        }
-      >
+      <div className="max-w-xl rounded-2xl bg-white/8 px-6 py-5 text-base font-medium text-white ring-1 ring-white/10">
         Du bist dabei! Wir melden uns per E-Mail, sobald dein Beta-Platz frei
         wird.
       </div>
@@ -42,9 +36,7 @@ export default function WaitlistForm({ variant = "light" }: { variant?: "light" 
   }
 
   const inputClass =
-    variant === "dark"
-      ? "w-full rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-mint focus:outline-none"
-      : "w-full rounded-xl border border-petrol/25 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-petrol focus:outline-none";
+    "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-white/45 focus:outline-none";
 
   return (
     <form onSubmit={submit} className="flex w-full max-w-xl flex-col gap-3">
@@ -71,12 +63,12 @@ export default function WaitlistForm({ variant = "light" }: { variant?: "light" 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-xl bg-petrol px-6 py-3 text-base font-semibold text-white transition hover:bg-petrol-dark disabled:opacity-60"
+        className="rounded-xl bg-white px-6 py-3 text-base font-semibold text-night transition hover:bg-white/85 disabled:opacity-60"
       >
         {status === "sending" ? "Wird eingetragen …" : "Platz auf der Warteliste sichern"}
       </button>
       {status === "error" && (
-        <p className={variant === "dark" ? "text-sm text-mint" : "text-sm text-red-800"}>
+        <p className="text-sm text-red-300">
           Das hat nicht geklappt. Bitte versuch es noch einmal.
         </p>
       )}

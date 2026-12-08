@@ -1,0 +1,152 @@
+import { createHmac, createHash, randomBytes, scrypt, timingSafeEqual } from "crypto";
+import { promisify } from "util";
+
+const scryptAsync = promisify(scrypt);
+
+export const SESSION_COOKIE = "myulo_session";
+const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 Tage
+
+const SECRET =
+  process.env.AUTH_SECRET || "myulo-mvp-secret-in-vercel-ersetzen";
+
+export type SessionUser = { email: string; name: string };
+
+export type StoredUser = {
+  name: string;
+  email: string;
+  passwordHash: string;
+  createdAt: string;
+};
+
+/** Demo-Konto – wird auf der Login-Seite offen ausgewiesen. */
+export const DEMO_USER: StoredUser = {
+  name: "Demo-Freelancer",
+  email: "demo@myulo.de",
+  // Passwort: myulo-demo (nur gehasht hinterlegt, Hash wird zur Laufzeit geprüft)
+  passwordHash: "",
+  createdAt: "2026-12-08T00:00:00.000Z",
+};
+export const DEMO_PASSWORD = "myulo-demo";
+
+/* ---------- Passwort-Hashing (scrypt, Salz pro Nutzer) ---------- */
+
+export async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16).toString("hex");
+  const derived = (await scryptAsync(password, salt, 64)) as Buffer;
+  return `${salt}:${derived.toString("hex")}`;
+}
+
+export async function verifyPassword(
+  password: string,
+  stored: string,
+): Promise<boolean> {
+  const [salt, hash] = stored.split(":");
+  if (!salt || !hash) return false;
+  const derived = (await scryptAsync(password, salt, 64)) as Buffer;
+  const expected = Buffer.from(hash, "hex");
+  return (
+    derived.length === expected.length && timingSafeEqual(derived, expected)
+  );
+}
+
+/* ---------- Session-Token (HMAC-signiert, kein Fremd-Paket nötig) ---------- */
+
+function sign(payload: string): string {
+  return createHmac("sha256", SECRET).update(payload).digest("base64url");
+}
+
+export function createSessionToken(user: SessionUser): string {
+  const payload = Buffer.from(
+    JSON.stringify({
+      email: user.email,
+      name: user.name,
+      exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+    }),
+  ).toString("base64url");
+  return `${payload}.${sign(payload)}`;
+}
+
+export function verifySessionToken(
+  token: string | undefined,
+): SessionUser | null {
+  if (!token) return null;
+  const [payload, signature] = token.split(".");
+  if (!payload || !signature) return null;
+  const expected = sign(payload);
+  const a = Buffer.from(signature);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString());
+    if (!data.email || !data.exp || data.exp < Date.now() / 1000) return null;
+    return { email: data.email, name: data.name || data.email };
+  } catch {
+    return null;
+  }
+}
+
+export function sessionCookieOptions() {
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: SESSION_TTL_SECONDS,
+    secure: process.env.NODE_ENV === "production",
+  };
+}
+
+/* ---------- Nutzer-Speicher: privater Vercel Blob ---------- */
+
+function userKey(email: string): string {
+  const digest = createHash("sha256")
+    .update(email.trim().toLowerCase())
+    .digest("hex");
+  return `users/${digest}.json`;
+}
+
+function blobAvailable(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+}
+
+export async function findUser(email: string): Promise<StoredUser | null> {
+  const normalized = email.trim().toLowerCase();
+  if (normalized === DEMO_USER.email) {
+    if (!DEMO_USER.passwordHash) {
+      DEMO_USER.passwordHash = await hashPassword(DEMO_PASSWORD);
+    }
+    return DEMO_USER;
+  }
+  if (!blobAvailable()) return null;
+  try {
+    const { get } = await import("@vercel/blob");
+    const result = await get(userKey(normalized), { access: "private" });
+    if (!result || result.statusCode !== 200 || !result.stream) return null;
+    const text = await new Response(result.stream).text();
+    return JSON.parse(text) as StoredUser;
+  } catch {
+    return null;
+  }
+}
+
+export async function createUser(
+  name: string,
+  email: string,
+  password: string,
+): Promise<StoredUser> {
+  const user: StoredUser = {
+    name,
+    email: email.trim().toLowerCase(),
+    passwordHash: await hashPassword(password),
+    createdAt: new Date().toISOString(),
+  };
+  if (!blobAvailable()) {
+    throw new Error("blob-unavailable");
+  }
+  const { put } = await import("@vercel/blob");
+  await put(userKey(user.email), JSON.stringify(user, null, 2), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+  });
+  return user;
+}

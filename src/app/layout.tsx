@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Myulo – Bewirb dich nicht mehr selbst.",
+  title: "Myulo – Alle Plattformen. Eine Ansicht.",
   description:
     "Myulo findet die Projekte, die wirklich zu dir passen – und schreibt die Bewerbung gleich mit. Du gibst nur noch frei.",
 };

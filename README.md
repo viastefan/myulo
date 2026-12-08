@@ -4,7 +4,25 @@
 
 Myulo ist ein Projekt-Matching für Freelancer in IT und Design (DACH): Es sammelt neue Projekte aus den Projekt-Alerts der Plattformen, bewertet sie gegen das Profil des Freelancers (Score mit Begründung), erstellt ein Master-Profil per KI und generiert personalisierte Bewerbungsentwürfe. Der Freelancer prüft und gibt mit einem Klick frei – keine Massenbewerbungen, maximal 5 am Tag, nur Projekte über der persönlichen Pass-Schwelle.
 
-Dieses Repo enthält aktuell die **Landingpage mit Warteliste** (Next.js, App Router, TypeScript, Tailwind CSS).
+Dieses Repo enthält die **Website und die erste Webapp** (Next.js, App Router, TypeScript, Tailwind CSS) im dunklen Design (fast Schwarz #101012, Weiß, Graustufen).
+
+## Öffentliche Seiten
+
+| Route | Inhalt |
+|---|---|
+| `/` | Startseite: Hero mit Foto und Dashboard-Vorschau, Plattform-Logos, Kunden-Typen, Profil in 60 Sekunden, Preise, FAQ, Warteliste |
+| `/plattformen` | Alle 6 Plattformen mit Logo, Beschreibung und Verbindungs-Status |
+| `/preise` | Free / Basis 29 € / Pro 59 € mit Feature-Vergleich |
+| `/faq` | Ehrliche Antworten (Spam-Frage, Alert-Modell, Freigabe) |
+| `/impressum` / `/datenschutz` | Rechtliches (MVP-Fassung) |
+| `/login` | Login + Registrierung für die Webapp |
+
+## Webapp (erster MVP-Stand)
+
+- **Login** unter `/login`: E-Mail + Passwort, Session-Cookie (HMAC-signiert, httpOnly, 7 Tage).
+- **Demo-Zugang** (auf der Login-Seite offen ausgewiesen): `demo@myulo.de` / `myulo-demo`.
+- **Registrierung:** Konto wird als Datensatz im privaten Vercel Blob gespeichert, Passwort nur als scrypt-Hash mit individuellem Salz. Ohne gesetztes `BLOB_READ_WRITE_TOKEN` ist nur der Demo-Login möglich.
+- **Dashboard** unter `/app` (ohne Login Redirect auf `/login`): Matches mit Score + Begründung, `/app/bewerbungen` mit Statusliste und aufklappbarem Beispiel-Entwurf, `/app/plattformen` mit Verbindungskarten („Per Alert verbinden"), `/app/profil` mit dem 60-Sekunden-Profil (Skills, Tagessatz, Start, Remote, Ausschlüsse) und CV-Upload-Feld. Alle Inhalte sind als Demo-Daten gekennzeichnet; das Profil wird aktuell nur lokal im Browser gespeichert (localStorage), die CV-Extraktion folgt mit dem Alert-Parser.
 
 ## Start
 
@@ -27,7 +45,8 @@ Die API-Route `src/app/api/waitlist/route.ts` speichert Anmeldungen in dieser Re
 | Variable | Zweck |
 |---|---|
 | `RESEND_API_KEY` | Optional. Aktiviert Audience + Bestätigungsmail über Resend. |
-| `BLOB_READ_WRITE_TOKEN` | Wird von Vercel automatisch gesetzt, wenn ein Blob Store mit dem Projekt verbunden ist. |
+| `BLOB_READ_WRITE_TOKEN` | Wird von Vercel automatisch gesetzt, wenn ein Blob Store mit dem Projekt verbunden ist. Nötig für Wartelisten-Speicherung und Registrierungen. |
+| `AUTH_SECRET` | Optional. Signiert die Session-Cookies der Webapp. In Produktion unbedingt setzen (sonst gilt ein Platzhalter im Code). |
 
 ## Bau-Roadmap
 

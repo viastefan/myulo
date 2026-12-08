@@ -1,15 +1,45 @@
+import Link from "next/link";
 import WaitlistForm from "@/components/WaitlistForm";
 import DashboardPreview from "@/components/DashboardPreview";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
 
 const partners = [
-  { name: "GULP", src: "/logos/gulp.svg", className: "h-16 w-auto" },
-  { name: "freelancermap", src: "/logos/freelancermap.svg", className: "h-7 w-auto" },
-  { name: "Malt", src: "/logos/malt.svg", className: "h-8 w-auto" },
-  { name: "freelance.de", src: "/logos/freelance-de.svg", className: "h-9 w-auto" },
-  { name: "Upwork", src: "/logos/upwork.svg", className: "h-8 w-auto" },
-  { name: "Fiverr", src: "/logos/fiverr.svg", className: "h-[30px] w-auto" },
+  { name: "GULP", src: "/logos/gulp.svg", className: "h-14 w-auto" },
+  { name: "freelancermap", src: "/logos/freelancermap.svg", className: "h-6 w-auto" },
+  { name: "Malt", src: "/logos/malt.svg", className: "h-7 w-auto" },
+  { name: "freelance.de", src: "/logos/freelance-de.svg", className: "h-8 w-auto" },
+  { name: "Upwork", src: "/logos/upwork.svg", className: "h-7 w-auto" },
+  { name: "Fiverr", src: "/logos/fiverr.svg", className: "h-[26px] w-auto" },
+];
+
+const heroPhoto =
+  "https://images.pexels.com/photos/5749152/pexels-photo-5749152.jpeg?auto=compress&cs=tinysrgb&w=750";
+
+const people = [
+  {
+    photo:
+      "https://images.pexels.com/photos/16542148/pexels-photo-16542148/free-photo-of-smiling-woman-with-black-hair.jpeg?w=600",
+    alt: "Porträt einer Frontend-Entwicklerin",
+    role: "Frontend-Entwicklerin, München",
+    focus: "Sucht React- und Next.js-Projekte, nur remote, Start ab Januar.",
+  },
+  {
+    photo:
+      "https://images.pexels.com/photos/3115024/pexels-photo-3115024.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    alt: "Porträt eines UX-Designers",
+    role: "UX-Designer, Berlin",
+    focus: "Sucht Produkt-Design-Projekte in FinTech und SaaS, 3–6 Monate Laufzeit.",
+  },
+  {
+    photo:
+      "https://images.pexels.com/photos/6144059/pexels-photo-6144059.jpeg?auto=compress&cs=tinysrgb&w=600&loading=lazy",
+    alt: "Porträt eines Backend-Entwicklers",
+    role: "Backend-Entwickler, Hamburg",
+    focus: "Sucht Node.js- und API-Projekte, Tagessatz ab 800 €, keine Festanstellung.",
+  },
 ];
 
 const steps = [
@@ -52,96 +82,145 @@ const faqs = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      {/* Header */}
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-        <span className="font-display text-2xl font-black tracking-tight text-petrol">
-          Myulo
-        </span>
-        <a
-          href="#warteliste"
-          className="rounded-full bg-petrol px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-petrol-dark"
-        >
-          Auf die Warteliste
-        </a>
-      </header>
+    <main className="min-h-screen bg-night">
+      <SiteHeader />
 
       {/* Hero */}
-      <section className="mx-auto w-full max-w-6xl px-6 pt-16 pb-24 sm:pt-24">
-        <h1 className="font-display max-w-3xl text-5xl leading-[1.02] font-black tracking-tight text-petrol sm:text-7xl">
-          Alle Plattformen. Eine Ansicht.
-        </h1>
-        <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink/80">
-          freelancermap, GULP, Malt &amp; Co. sind voll und unübersichtlich.
-          Myulo ist der eine ruhige Bildschirm für alles: deine Matches,
-          deine Bewerbungen, dein Profil.
-        </p>
-        <div className="mt-10">
-          <WaitlistForm />
+      <section className="mx-auto w-full max-w-6xl px-6 pt-14 pb-20 sm:pt-20">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h1 className="font-display text-5xl leading-[1.02] font-black tracking-tight text-white sm:text-6xl">
+              Alle Plattformen. Eine Ansicht.
+            </h1>
+            <p className="mt-7 text-xl leading-relaxed text-mist">
+              freelancermap, GULP, Malt &amp; Co. sind voll und
+              unübersichtlich. Myulo ist der eine ruhige Bildschirm für alles:
+              deine Matches, deine Bewerbungen, dein Profil.
+            </p>
+            <div className="mt-9">
+              <WaitlistForm />
+            </div>
+            <p className="mt-4 text-sm text-fog">
+              Geschlossene Beta. Keine Massenbewerbungen – versprochen.
+            </p>
+          </div>
+          <div className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={heroPhoto}
+              alt="Freelancer an seinem Schreibtisch mit Laptop"
+              className="aspect-[4/3] w-full rounded-3xl object-cover ring-1 ring-white/10"
+              loading="eager"
+            />
+            <div className="absolute bottom-4 left-4 rounded-2xl bg-night/85 px-4 py-3 ring-1 ring-white/10 backdrop-blur">
+              <p className="text-sm font-semibold text-white">
+                3 neue Matches heute
+              </p>
+              <p className="text-xs text-mist">
+                Bestes Projekt: 94 % – React, remote, Start Januar
+              </p>
+            </div>
+          </div>
         </div>
-        <p className="mt-4 text-sm text-ink/50">
-          Geschlossene Beta. Keine Massenbewerbungen – versprochen.
-        </p>
         <div className="mt-16 sm:mt-20">
           <DashboardPreview />
         </div>
       </section>
 
-      {/* Partner-Plattformen */}
-      <section className="border-y border-petrol/10">
+      {/* Plattform-Logos */}
+      <section className="border-y border-white/8">
         <div className="mx-auto w-full max-w-6xl px-6 py-14">
-          <h2 className="font-display text-center text-2xl font-extrabold tracking-tight text-petrol sm:text-3xl">
+          <h2 className="font-display text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             Alle großen Freelancer-Plattformen. Ein Profil.
           </h2>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
             {partners.map((p) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.name} src={p.src} alt={p.name} className={p.className} />
+              <img
+                key={p.name}
+                src={p.src}
+                alt={p.name}
+                className={`${p.className} brightness-0 invert opacity-60`}
+              />
             ))}
           </div>
         </div>
       </section>
 
+      {/* Für wen */}
+      <section className="mx-auto w-full max-w-6xl px-6 py-24">
+        <h2 className="font-display max-w-2xl text-4xl font-black tracking-tight text-white sm:text-5xl">
+          Gebaut für Freelancer wie diese.
+        </h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
+          Erfahrene Spezialisten, die ihre Zeit nicht in fünf Plattform-Tabs
+          verlieren wollen – sondern in einer Ansicht sehen, was wirklich zu
+          ihnen passt.
+        </p>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {people.map((person) => (
+            <article
+              key={person.role}
+              className="overflow-hidden rounded-3xl bg-panel ring-1 ring-white/8"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={person.photo}
+                alt={person.alt}
+                className="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+              <div className="p-6">
+                <h3 className="font-display text-lg font-extrabold text-white">
+                  {person.role}
+                </h3>
+                <p className="mt-2 leading-relaxed text-mist">{person.focus}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Profil in 60 Sekunden */}
-      <section className="bg-cream">
+      <section className="border-y border-white/8 bg-panel">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className="font-display text-4xl font-black tracking-tight text-petrol sm:text-5xl">
+            <h2 className="font-display text-4xl font-black tracking-tight text-white sm:text-5xl">
               Dein Profil in 60 Sekunden.
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink/80">
-              Profil anlegen nervt – deshalb macht es die KI. CV hochladen oder
-              Profil-Link einfügen: Myulo liest Skills, Sätze und Erfahrung
-              heraus und baut dein Profil. Du bestätigst nur noch.
+            <p className="mt-6 text-lg leading-relaxed text-mist">
+              Profil anlegen nervt – deshalb macht es die KI. CV hochladen
+              oder Profil-Link einfügen: Myulo liest Skills, Sätze und
+              Erfahrung heraus und baut dein Profil. Du bestätigst nur noch.
             </p>
-            <a
-              href="#warteliste"
-              className="mt-8 inline-block rounded-full bg-petrol px-6 py-3 font-semibold text-white transition hover:bg-petrol-dark"
+            <Link
+              href="/login"
+              className="mt-8 inline-block rounded-full bg-white px-6 py-3 font-semibold text-night transition hover:bg-white/85"
             >
               Profil per KI erstellen
-            </a>
+            </Link>
           </div>
-          <div className="rounded-3xl border-2 border-dashed border-petrol/30 bg-beige p-8">
-            <div className="flex h-40 flex-col items-center justify-center rounded-2xl bg-white/70 px-6 text-center">
-              <p className="font-display text-lg font-bold text-petrol">
+          <div className="rounded-3xl border-2 border-dashed border-white/15 bg-night p-8">
+            <div className="flex h-40 flex-col items-center justify-center rounded-2xl bg-white/4 px-6 text-center ring-1 ring-white/8">
+              <p className="font-display text-lg font-bold text-white">
                 CV hier ablegen
               </p>
-              <p className="mt-1 text-sm text-ink/60">
+              <p className="mt-1 text-sm text-fog">
                 PDF oder Word – die KI liest den Rest.
               </p>
             </div>
             <div className="mt-4 flex gap-3">
-              <span className="w-full rounded-xl border border-petrol/25 bg-white px-4 py-3 text-base text-ink/40">
+              <span className="w-full rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-base text-white/35">
                 Oder Profil-Link einfügen …
               </span>
-              <a
-                href="#warteliste"
-                className="shrink-0 rounded-xl bg-mint px-5 py-3 font-semibold text-petrol-dark transition hover:brightness-95"
+              <Link
+                href="/login"
+                className="shrink-0 rounded-xl bg-white px-5 py-3 font-semibold text-night transition hover:bg-white/85"
               >
                 Los
-              </a>
+              </Link>
             </div>
-            <p className="mt-4 text-sm text-ink/50">
+            <p className="mt-4 text-sm text-fog">
               Kein Formular mit 40 Feldern. Ein Upload genügt.
             </p>
           </div>
@@ -150,10 +229,10 @@ export default function Home() {
 
       {/* Ein Profil. Alle Plattformen. */}
       <section className="mx-auto w-full max-w-6xl px-6 py-24">
-        <h2 className="font-display max-w-2xl text-4xl font-black tracking-tight text-petrol sm:text-5xl">
+        <h2 className="font-display max-w-2xl text-4xl font-black tracking-tight text-white sm:text-5xl">
           Einmal pflegen. Überall synchron.
         </h2>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80">
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
           Die KI erstellt aus deinem CV oder Profil-Link ein Master-Profil
           und spielt es in alle deine Accounts ein – jeweils angepasst an
           Felder, Formate und Ton der Plattform. Du pflegst dein Profil nur
@@ -164,13 +243,13 @@ export default function Home() {
           {platforms.map((p) => (
             <span
               key={p}
-              className="rounded-full bg-petrol px-5 py-2.5 font-display text-base font-bold text-white"
+              className="font-display rounded-full bg-panel-2 px-5 py-2.5 text-base font-bold text-white ring-1 ring-white/10"
             >
               {p}
             </span>
           ))}
         </div>
-        <p className="mt-10 max-w-3xl rounded-2xl bg-petrol/10 px-6 py-5 text-base leading-relaxed text-petrol">
+        <p className="mt-10 max-w-3xl rounded-2xl bg-panel px-6 py-5 text-base leading-relaxed text-mist ring-1 ring-white/8">
           Ehrlich gesagt: Wo eine Plattform keinen direkten Zugang erlaubt,
           bereitet Myulo alles vor und du bestätigst mit einem Klick. Kein
           Scraping, keine Tricks – deine Accounts bleiben sicher.
@@ -178,21 +257,21 @@ export default function Home() {
       </section>
 
       {/* So funktioniert's */}
-      <section className="bg-petrol text-white">
+      <section className="border-y border-white/8 bg-panel">
         <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
+          <h2 className="font-display text-4xl font-black tracking-tight text-white sm:text-5xl">
             So funktioniert&rsquo;s
           </h2>
           <div className="mt-14 grid gap-10 md:grid-cols-3">
             {steps.map((step, i) => (
               <div key={step.title}>
-                <span className="font-display text-6xl font-black text-mint">
+                <span className="font-display text-6xl font-black text-white/25">
                   {i + 1}
                 </span>
-                <h3 className="font-display mt-4 text-2xl font-extrabold">
+                <h3 className="font-display mt-4 text-2xl font-extrabold text-white">
                   {step.title}
                 </h3>
-                <p className="mt-3 leading-relaxed text-white/80">{step.text}</p>
+                <p className="mt-3 leading-relaxed text-mist">{step.text}</p>
               </div>
             ))}
           </div>
@@ -201,10 +280,10 @@ export default function Home() {
 
       {/* Qualität */}
       <section className="mx-auto w-full max-w-6xl px-6 py-24">
-        <h2 className="font-display max-w-2xl text-4xl font-black tracking-tight text-petrol sm:text-5xl">
+        <h2 className="font-display max-w-2xl text-4xl font-black tracking-tight text-white sm:text-5xl">
           Weniger bewerben. Mehr gewinnen.
         </h2>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80">
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
           Keine Massenbewerbungen. Maximal 5 am Tag, nur Projekte über deiner
           Pass-Schwelle – mit echten Details aus der Ausschreibung statt
           Textbausteinen. Denn wenn alle mit generischen KI-Texten auf alles
@@ -213,41 +292,39 @@ export default function Home() {
       </section>
 
       {/* Preise */}
-      <section className="bg-cream">
+      <section className="border-y border-white/8 bg-panel">
         <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <h2 className="font-display text-4xl font-black tracking-tight text-petrol sm:text-5xl">
+          <h2 className="font-display text-4xl font-black tracking-tight text-white sm:text-5xl">
             Preise
           </h2>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <div className="rounded-3xl bg-white p-8">
-              <h3 className="font-display text-xl font-extrabold text-petrol">Free</h3>
-              <p className="font-display mt-4 text-5xl font-black text-ink">
+            <div className="rounded-3xl bg-panel-2 p-8 ring-1 ring-white/8">
+              <h3 className="font-display text-xl font-extrabold text-white">Free</h3>
+              <p className="font-display mt-4 text-5xl font-black text-white">
                 0&nbsp;€
               </p>
-              <p className="mt-1 text-sm text-ink/50">für immer kostenlos</p>
-              <p className="mt-5 leading-relaxed text-ink/80">
+              <p className="mt-1 text-sm text-fog">für immer kostenlos</p>
+              <p className="mt-5 leading-relaxed text-mist">
                 Projekt-Alerts von 1 Plattform, Matching-Score inklusive.
               </p>
             </div>
-            <div className="rounded-3xl bg-petrol p-8 text-white">
-              <h3 className="font-display text-xl font-extrabold text-mint">Basis</h3>
-              <p className="font-display mt-4 text-5xl font-black">
-                29&nbsp;€
-              </p>
-              <p className="mt-1 text-sm text-white/60">pro Monat</p>
-              <p className="mt-5 leading-relaxed text-white/85">
+            <div className="rounded-3xl bg-white p-8 text-night">
+              <h3 className="font-display text-xl font-extrabold">Basis</h3>
+              <p className="font-display mt-4 text-5xl font-black">29&nbsp;€</p>
+              <p className="mt-1 text-sm text-night/50">pro Monat</p>
+              <p className="mt-5 leading-relaxed text-night/75">
                 Alle Plattformen, Matching mit Begründung und
                 Bewerbungsentwürfe. Ein gewonnener Projekttag zahlt den Monat
                 mehrfach.
               </p>
             </div>
-            <div className="rounded-3xl bg-white p-8">
-              <h3 className="font-display text-xl font-extrabold text-petrol">Pro</h3>
-              <p className="font-display mt-4 text-5xl font-black text-ink">
+            <div className="rounded-3xl bg-panel-2 p-8 ring-1 ring-white/8">
+              <h3 className="font-display text-xl font-extrabold text-white">Pro</h3>
+              <p className="font-display mt-4 text-5xl font-black text-white">
                 59&nbsp;€
               </p>
-              <p className="mt-1 text-sm text-ink/50">pro Monat</p>
-              <p className="mt-5 leading-relaxed text-ink/80">
+              <p className="mt-1 text-sm text-fog">pro Monat</p>
+              <p className="mt-5 leading-relaxed text-mist">
                 Alles aus Basis, dazu priorisierte Matches, mehr Volumen und
                 Follow-up-Automatisierung.
               </p>
@@ -258,50 +335,36 @@ export default function Home() {
 
       {/* FAQ */}
       <section className="mx-auto w-full max-w-6xl px-6 py-24">
-        <h2 className="font-display text-4xl font-black tracking-tight text-petrol sm:text-5xl">
+        <h2 className="font-display text-4xl font-black tracking-tight text-white sm:text-5xl">
           Fragen, ehrlich beantwortet
         </h2>
         <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h3 className="font-display text-xl font-extrabold text-ink">{f.q}</h3>
-              <p className="mt-3 leading-relaxed text-ink/80">{f.a}</p>
+              <h3 className="font-display text-xl font-extrabold text-white">{f.q}</h3>
+              <p className="mt-3 leading-relaxed text-mist">{f.a}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Warteliste */}
-      <section id="warteliste" className="bg-petrol text-white">
+      <section id="warteliste" className="border-t border-white/8 bg-panel">
         <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <h2 className="font-display max-w-2xl text-4xl font-black tracking-tight sm:text-5xl">
+          <h2 className="font-display max-w-2xl text-4xl font-black tracking-tight text-white sm:text-5xl">
             Auf die Warteliste.
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
             Myulo startet als geschlossene Beta mit wenigen Plätzen. Trag
             dich ein – wir melden uns per E-Mail, sobald deiner frei wird.
           </p>
           <div className="mt-10">
-            <WaitlistForm variant="dark" />
+            <WaitlistForm />
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-ink/60 sm:flex-row sm:items-center sm:justify-between">
-        <p>Myulo – ein Projekt von forma.si</p>
-        <div className="flex gap-6">
-          <a href="https://forma-si.de" className="font-medium text-petrol hover:underline">
-            forma-si.de
-          </a>
-          <a
-            href="https://www.instagram.com/howclaudeai/"
-            className="font-medium text-petrol hover:underline"
-          >
-            Instagram @howclaudeai
-          </a>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
