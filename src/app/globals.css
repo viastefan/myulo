@@ -320,6 +320,24 @@ body {
     0 10px 24px -14px rgba(0, 0, 0, 0.35);
 }
 
+/* ---------- Hero-Bühne: iPhones in Liquid Glass hinter der Demo-Ansicht ---------- */
+.glass-phone {
+  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -14px 28px -14px rgba(255, 255, 255, 0.07),
+    0 32px 64px -24px rgba(0, 0, 0, 0.55);
+}
+[data-theme="light"] .glass-phone {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -14px 28px -14px rgba(0, 0, 0, 0.05),
+    0 32px 64px -28px rgba(0, 0, 0, 0.28);
+}
+
 /* ---------- Weniger Bewegung, wenn das System es vorgibt ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

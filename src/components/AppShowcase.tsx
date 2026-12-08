@@ -43,7 +43,7 @@ export default function AppShowcase() {
               </h2>
               <p className="lead mt-4 text-mist">
                 One profile, every platform, scored matches with a
-                reason — you approve, on your phone as on your desktop.
+                reason. You approve.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>

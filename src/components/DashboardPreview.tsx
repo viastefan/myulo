@@ -85,9 +85,9 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
 /**
  * Editorial container (replaces the classic dashboard card): a calm,
  * magazine-style front page of today's matches — big quiet type, numbered
- * editorial entries, real photography, no window chrome, no sidebar.
- * Same content as before: matches, avatars, scores, the “application ready”
- * note and the demo marking. Works in both themes via the token system.
+ * editorial entries, no window chrome, no sidebar. Less text, clearer
+ * staging: masthead, the scored matches, the “application ready” note
+ * and the demo marking. Works in both themes via the token system.
  */
 export default function DashboardPreview() {
   return (
@@ -106,46 +106,8 @@ export default function DashboardPreview() {
           </p>
         </div>
 
-        {/* Byline: whose selection this is, and where it comes from */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={avatar("photo-1472099645785-5658abf4ff4e")}
-            alt=""
-            width={36}
-            height={36}
-            loading="lazy"
-            className="h-9 w-9 shrink-0 rounded-full bg-panel-3 object-cover"
-          />
-          <p className="text-sm text-ink">
-            <span className="font-semibold">Jonas Berger</span>
-            <span className="text-fog"> — Senior Frontend Developer</span>
-          </p>
-          <p className="text-sm text-fog sm:ml-auto">
-            Synced: GULP · freelancermap · Malt
-          </p>
-        </div>
-
-        {/* Editorial photo break: two real images, one quiet line */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=900&auto=format&fit=crop"
-            alt=""
-            loading="lazy"
-            className="h-28 w-full rounded-xl bg-panel-3 object-cover sm:h-40"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=900&auto=format&fit=crop"
-            alt=""
-            loading="lazy"
-            className="h-28 w-full rounded-xl bg-panel-3 object-cover sm:h-40"
-          />
-        </div>
-
         {/* The matches, set like an editorial index — numbered, unhurried, full titles */}
-        <div className="mt-4 flex flex-col">
+        <div className="mt-2 flex flex-col">
           {matches.map((m, i) => (
             <article
               key={m.title}
@@ -191,8 +153,7 @@ export default function DashboardPreview() {
           <p className="min-w-0 text-[15px] leading-relaxed text-ink">
             <span className="font-display font-semibold">
               Application ready.
-            </span>{" "}
-            Senior React Developer — the draft is written from the job post.
+            </span>
           </p>
           <span className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
             Review &amp; approve

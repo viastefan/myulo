@@ -15,40 +15,40 @@ const people = [
   {
     img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "Frontend developer, Munich",
-    focus: "React and Next.js projects, remote only, starting in January.",
+    focus: "React and Next.js, remote, from January.",
   },
   {
     img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "UX designer, Berlin",
-    focus: "Product design projects in fintech and SaaS.",
+    focus: "Product design for fintech and SaaS.",
   },
   {
     img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "Backend developer, Hamburg",
-    focus: "Node.js and API projects, day rate from €800.",
+    focus: "Node.js and APIs, from €800/day.",
   },
 ];
 
 const faqs = [
   {
     q: "Is this spam?",
-    a: "No. Myulo only applies you to concrete job posts above your score threshold — at most 5 a day, each one approved by you.",
+    a: "No. At most 5 applications a day, only above your score — and you approve each one.",
   },
   {
     q: "Where do the projects come from?",
-    a: "From the project alerts you've subscribed to on the platforms anyway. You forward your alert emails to Myulo — we never scrape platform websites.",
+    a: "From the alert emails you already get from your platforms. We never scrape.",
   },
   {
     q: "Do I have to approve every application?",
-    a: "Yes. Myulo drafts, you review and send — nothing goes out without your approval.",
+    a: "Yes. Myulo drafts — you review and send.",
   },
   {
     q: "How does my profile get onto the platforms?",
-    a: "The AI creates a master profile from your CV and adapts it to each platform's fields. Where no direct access is allowed, you confirm the transfer yourself.",
+    a: "AI builds a master profile from your CV and adapts it per platform. You confirm each transfer.",
   },
   {
     q: "Who is Myulo for?",
-    a: "Experienced IT and design freelancers in the DACH region who are active on several platforms.",
+    a: "Experienced IT and design freelancers in DACH, active on several platforms.",
   },
 ];
 
@@ -73,7 +73,7 @@ function CheckIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/* Platform logos as small rounded chips, embedded directly in the statement's text flow (forma.si pattern) */
+/* Platform logos embedded directly in the statement's text flow — no chip background, the monochrome logos stand free in the sentence (forma.si pattern) */
 const statementPlatforms = [
   { name: "freelancermap", logo: "/logos/freelancermap.svg" },
   { name: "GULP", logo: "/logos/gulp.svg" },
@@ -83,9 +83,9 @@ const statementPlatforms = [
   { name: "Fiverr", logo: "/logos/fiverr.svg" },
 ];
 
-function PlatformChip({ name, logo }: { name: string; logo: string }) {
+function PlatformLogo({ name, logo }: { name: string; logo: string }) {
   return (
-    <span className="mx-[0.14em] inline-flex items-center rounded-[0.42em] bg-ink/8 px-[0.5em] py-[0.24em] ring-1 ring-ink/10 [vertical-align:0.05em]">
+    <span className="mx-[0.1em] inline-flex items-center [vertical-align:-0.06em]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={logo}
@@ -97,33 +97,62 @@ function PlatformChip({ name, logo }: { name: string; logo: string }) {
   );
 }
 
+/* Pricing tiers — same plans and features as the /preise page, condensed for the homepage */
+const pricingTiers = [
+  {
+    name: "Free",
+    price: "€0",
+    note: "free forever",
+    cta: "Reserve Free",
+    highlighted: false,
+    features: [
+      "1 platform in one view",
+      "Score with a reason",
+      "Daily project overview",
+      "1 application per day",
+    ],
+  },
+  {
+    name: "Basic",
+    price: "€29",
+    note: "per month",
+    cta: "Reserve Basic",
+    highlighted: true,
+    features: [
+      "All platforms in one view",
+      "Score with a reason",
+      "Drafts written from the job post",
+      "Master profile with sync",
+      "Up to 5 applications per day",
+    ],
+  },
+  {
+    name: "Pro",
+    price: "€59",
+    note: "per month",
+    cta: "Reserve Pro",
+    highlighted: false,
+    features: [
+      "Everything in Basic",
+      "New matches first",
+      "Follow-up automation",
+      "Reply-rate analytics",
+      "Priority support",
+    ],
+  },
+];
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      {/* ---------- Hero: rotating headline, one button row, the product view below ---------- */}
+      {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below ---------- */}
       <section className="relative overflow-hidden">
         <div className="shell relative pt-24 sm:pt-36">
           <Reveal>
             <div className="max-w-3xl">
               <RotatingHeadline />
-              {/* Statement in the forma.si pattern: big flowing type, the platform logos sit as chips inside the sentence */}
-              <p className="mt-8 text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
-                Myulo reads every project on{" "}
-                {statementPlatforms.map((p, i) => (
-                  <span key={p.name}>
-                    <PlatformChip name={p.name} logo={p.logo} />
-                    {i === statementPlatforms.length - 2
-                      ? " and "
-                      : i < statementPlatforms.length - 1
-                        ? " "
-                        : ""}
-                  </span>
-                ))}{" "}
-                — scores each one against your profile, and brings the ones
-                that fit into one view.
-              </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
@@ -143,8 +172,42 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Product view: staged wide, clickable into the demo */}
-          <Reveal delay={150} className="relative mt-16 pb-16 sm:mt-20 sm:pb-24 lg:-mx-3 xl:-mx-4">
+          {/* Product view: staged wide with a clear breakout, liquid-glass iPhones behind it */}
+          <Reveal delay={150} className="relative mt-16 pb-12 sm:mt-20 sm:pb-16 lg:-mx-8 xl:-mx-16">
+            {/* Liquid-glass iPhones as the stage behind the demo view (decorative) */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
+              <div className="glass-phone animate-float-slow absolute -top-12 left-2 h-72 w-36 -rotate-12 rounded-[2.4rem] lg:-left-6">
+                <div className="absolute top-3 left-1/2 h-4 w-14 -translate-x-1/2 rounded-full bg-ink/15" />
+                <div className="absolute inset-x-4 top-12 space-y-2.5">
+                  <div className="h-2 w-3/4 rounded-full bg-ink/20" />
+                  <div className="h-2 w-full rounded-full bg-ink/12" />
+                  <div className="h-2 w-5/6 rounded-full bg-ink/12" />
+                </div>
+                <div className="absolute right-4 bottom-5 left-4 flex items-center justify-between">
+                  <div className="space-y-2">
+                    <div className="h-2 w-16 rounded-full bg-ink/18" />
+                    <div className="h-2 w-10 rounded-full bg-ink/12" />
+                  </div>
+                  <div className="h-11 w-11 rounded-full ring-2 ring-ink/25" />
+                </div>
+              </div>
+              <div
+                className="glass-phone animate-float-slow absolute -right-2 -bottom-8 h-80 w-40 rotate-12 rounded-[2.6rem] lg:-right-6"
+                style={{ animationDelay: "-3.5s" }}
+              >
+                <div className="absolute top-3 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-ink/15" />
+                <div className="absolute inset-x-4 top-12 space-y-2.5">
+                  <div className="h-2 w-2/3 rounded-full bg-ink/20" />
+                  <div className="h-2 w-full rounded-full bg-ink/12" />
+                  <div className="h-2 w-4/6 rounded-full bg-ink/12" />
+                </div>
+                <div className="absolute right-4 bottom-5 left-4">
+                  <div className="flex items-center justify-center rounded-full bg-ink/12 py-2">
+                    <div className="h-2 w-14 rounded-full bg-ink/25" />
+                  </div>
+                </div>
+              </div>
+            </div>
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
@@ -156,28 +219,109 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Thesis: building is becoming a commodity ---------- */}
-      <section className="shell py-16 sm:py-20">
+      {/* ---------- Statement: its own section right under the hero, tight spacing — platform logos free in the text flow, no chip backgrounds ---------- */}
+      <section className="shell pb-14 sm:pb-16">
         <Reveal>
-          <h2 className={headingClass}>Building is becoming a commodity.</h2>
-          <p className="lead mt-4 max-w-2xl text-mist">
-            AI makes building cheap and available to everyone — what gets
-            scarce is not the building, it&apos;s the overview.
-          </p>
+          <div className="max-w-3xl">
+            <p className="text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
+              Myulo reads every project on{" "}
+              {statementPlatforms.map((p, i) => (
+                <span key={p.name}>
+                  <PlatformLogo name={p.name} logo={p.logo} />
+                  {i === statementPlatforms.length - 2
+                    ? " and "
+                    : i < statementPlatforms.length - 1
+                      ? " "
+                      : ""}
+                </span>
+              ))}{" "}
+              — scores each one against your profile, and brings the ones
+              that fit into one view.
+            </p>
+          </div>
         </Reveal>
       </section>
 
-      {/* ---------- Problem: overview and trust get scarce ---------- */}
-      <section className="border-y border-ink/[0.06] bg-panel">
-        <div className="shell py-16 sm:py-20">
-          <Reveal>
-            <h2 className={headingClass}>The bottleneck isn&apos;t building.</h2>
-            <p className="lead mt-4 max-w-2xl text-mist">
-              Projects and providers keep multiplying — what decides is who
-              finds the right ones fast, and who can be trusted.
-            </p>
-          </Reveal>
+      {/* ---------- Pricing: section 3 — three quiet cards, Basic in liquid glass ---------- */}
+      <section className="shell py-14 sm:py-16">
+        <Reveal>
+          <h2 className={headingClass}>Pricing</h2>
+          <p className="lead mt-4 max-w-2xl text-mist">
+            Cancel monthly. No setup fee.
+          </p>
+        </Reveal>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {pricingTiers.map((tier, i) => (
+            <Reveal key={tier.name} delay={i * 100} className="h-full">
+              {tier.highlighted ? (
+                <div className="glass card-lift relative h-full overflow-hidden rounded-[24px] p-7 sm:p-8">
+                  {/* Sheen: one soft light reflex across the top of the glass */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_70%_100%_at_30%_0%,rgba(255,255,255,0.16),transparent_70%)]"
+                  />
+                  <h3 className="font-display relative text-[15px] font-semibold text-ink">
+                    {tier.name}
+                  </h3>
+                  <p className="font-display relative mt-4 text-4xl font-bold tracking-tight text-ink">
+                    {tier.price}
+                  </p>
+                  <p className="relative mt-1.5 text-sm text-fog">{tier.note}</p>
+                  <ul className="relative mt-6 flex flex-col gap-2.5 leading-relaxed text-mist">
+                    {tier.features.map((f) => (
+                      <li key={f} className="flex gap-2.5">
+                        <CheckIcon className="mt-1 w-4 shrink-0 text-ink" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/#warteliste"
+                    className="glass-btn font-display relative mt-8 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold"
+                  >
+                    {tier.cta}
+                  </Link>
+                </div>
+              ) : (
+                <div className="card-shadow card-lift h-full rounded-[24px] bg-panel p-7 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-8">
+                  <h3 className="font-display text-[15px] font-semibold text-ink">
+                    {tier.name}
+                  </h3>
+                  <p className="font-display mt-4 text-4xl font-bold tracking-tight text-ink">
+                    {tier.price}
+                  </p>
+                  <p className="mt-1.5 text-sm text-fog">{tier.note}</p>
+                  <ul className="mt-6 flex flex-col gap-2.5 leading-relaxed text-mist">
+                    {tier.features.map((f) => (
+                      <li key={f} className="flex gap-2.5">
+                        <CheckIcon className="mt-1 w-4 shrink-0 text-ink" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/#warteliste"
+                    className="font-display mt-8 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
+                  >
+                    {tier.cta}
+                  </Link>
+                </div>
+              )}
+            </Reveal>
+          ))}
         </div>
+      </section>
+
+      {/* ---------- Thesis: building is cheap — what gets scarce is overview, finding and trust ---------- */}
+      <section className="shell py-10 sm:py-12">
+        <Reveal>
+          <h2 className={headingClass}>The bottleneck isn&apos;t building.</h2>
+          <p className="lead mt-4 max-w-2xl text-mist">
+            AI makes building cheap and available to everyone — what gets
+            scarce is the overview: finding the right project fast, and
+            knowing who to trust.
+          </p>
+        </Reveal>
       </section>
 
       {/* ---------- What the app does: collect → score → draft, shown visually ---------- */}
@@ -207,8 +351,7 @@ export default function Home() {
               </div>
               <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Collect</h3>
               <p className="mt-2 leading-relaxed text-mist">
-                Every platform&apos;s projects flow into one view — no more
-                six inboxes.
+                Every platform&apos;s projects, in one view.
               </p>
             </div>
           </Reveal>
@@ -232,8 +375,7 @@ export default function Home() {
               </div>
               <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Score</h3>
               <p className="mt-2 leading-relaxed text-mist">
-                Each project gets a score and a reason against your
-                profile — hard exclusions cap it.
+                A score and a reason for every project.
               </p>
             </div>
           </Reveal>
@@ -254,8 +396,7 @@ export default function Home() {
               </div>
               <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Draft</h3>
               <p className="mt-2 leading-relaxed text-mist">
-                The application is written from the job post — you review
-                and approve it.
+                Drafted from the job post — ready for your approval.
               </p>
             </div>
           </Reveal>
@@ -268,7 +409,7 @@ export default function Home() {
       </Reveal>
 
       {/* ---------- Who it's for (sits flush under the demo surface) ---------- */}
-      <section className="border-b border-ink/[0.06] bg-panel">
+      <section className="bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Be found, don&apos;t search.</h2>
@@ -304,8 +445,7 @@ export default function Home() {
         <Reveal>
           <h2 className={headingClass}>Profile from a CV or link.</h2>
           <p className="lead mt-4 max-w-xl text-mist">
-            Paste a CV or a profile link — the AI builds your profile from
-            it.
+            Paste a CV or a link — the AI builds your profile.
           </p>
           <Link
             href="/login"
@@ -368,13 +508,12 @@ export default function Home() {
       </section>
 
       {/* ---------- One profile. Every platform. ---------- */}
-      <section className="border-y border-ink/[0.06] bg-panel">
+      <section className="bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>One profile. Every platform.</h2>
             <p className="lead mt-4 max-w-3xl text-mist">
-              You maintain your master profile in one place — changes flow
-              into your platform profiles.
+              One master profile — changes flow to every platform.
             </p>
             <div className="mt-10 flex flex-wrap gap-2.5">
               {platforms.map((p) => (
@@ -485,71 +624,22 @@ export default function Home() {
       </section>
 
       {/* ---------- Quality ---------- */}
-      <section className="border-y border-ink/[0.06] bg-panel">
+      <section className="bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Trust over volume.</h2>
             <p className="lead mt-4 max-w-3xl text-mist">
               At most <strong className="font-semibold text-ink">5</strong>{" "}
-              applications a day, only above your score threshold — every
-              draft written from the actual job post.
+              applications a day, only above your score — every draft from
+              the real job post.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------- Pricing ---------- */}
-      <section className="shell py-16 sm:py-20">
-        <Reveal>
-          <h2 className={headingClass}>Pricing</h2>
-        </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          <Reveal className="h-full">
-            <div className={cardClass}>
-              <h3 className="font-display text-[15px] font-semibold text-ink">Free</h3>
-              <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
-                €0
-              </p>
-              {/* Placeholder at the same height as the “per month” line of the other cards — keeps the text edge flush */}
-              <p aria-hidden="true" className="mt-1.5 text-sm opacity-0 select-none">
-                per month
-              </p>
-              <p className="mt-5 leading-relaxed text-mist">
-                Project alerts from 1 platform, matching score included.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={100} className="h-full">
-            <div className="card-shadow card-lift h-full rounded-2xl bg-ink p-6 text-night sm:p-7">
-              <h3 className="font-display text-[15px] font-semibold">Basic</h3>
-              <p className="font-display mt-4 text-3xl font-bold tracking-tight">
-                €29
-              </p>
-              <p className="mt-1.5 text-sm text-night">per month</p>
-              <p className="mt-5 leading-relaxed text-night">
-                Every platform, matching with reasons, and application
-                drafts written from the job post.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={200} className="h-full">
-            <div className={cardClass}>
-              <h3 className="font-display text-[15px] font-semibold text-ink">Pro</h3>
-              <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
-                €59
-              </p>
-              <p className="mt-1.5 text-sm text-fog">per month</p>
-              <p className="mt-5 leading-relaxed text-mist">
-                Everything in Basic, plus follow-up automation and
-                analytics on your applications.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       {/* ---------- FAQ ---------- */}
-      <section className="border-y border-ink/[0.06] bg-panel">
+      <section>
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Questions, honestly answered</h2>
@@ -573,8 +663,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <h2 className={headingClass}>Join the waitlist.</h2>
             <p className="lead mt-4 text-mist">
-              The waitlist is open — we&apos;ll email you as soon as the
-              beta starts.
+              Open now — we email you when the beta starts.
             </p>
             <div className="mt-9">
               <WaitlistForm variant="hero" />
