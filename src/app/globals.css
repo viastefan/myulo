@@ -58,7 +58,7 @@ body {
 /* ---------- Layout: ein Container-System für alle Seiten ---------- */
 .shell {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1024px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }

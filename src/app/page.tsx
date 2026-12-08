@@ -144,7 +144,7 @@ export default function Home() {
           </Reveal>
 
           {/* Product view: staged wide, clickable into the demo */}
-          <Reveal delay={150} className="relative mt-16 pb-16 sm:mt-20 sm:pb-24 lg:-mx-6 xl:-mx-10">
+          <Reveal delay={150} className="relative mt-16 pb-16 sm:mt-20 sm:pb-24 lg:-mx-3 xl:-mx-4">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"

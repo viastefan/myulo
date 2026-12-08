@@ -53,7 +53,7 @@ export default async function AppLayout({
           </div>
           <AppMobileNav admin={admin} />
         </header>
-        <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 sm:py-10">
+        <main className="mx-auto w-full max-w-[60rem] px-5 py-8 sm:px-8 sm:py-10">
           {children}
         </main>
       </div>
