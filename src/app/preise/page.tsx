@@ -11,6 +11,23 @@ export const metadata: Metadata = pageMeta({
   path: "/preise",
 });
 
+function CheckIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M4.5 12.5 L 10 18 L 19.5 6.5" />
+    </svg>
+  );
+}
+
 type Tier = {
   name: string;
   price: string;
@@ -77,7 +94,7 @@ export default function PreisePage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="shell pt-14 pb-20">
+      <section className="shell pt-14 pb-20 sm:pb-24">
         <h1 className="font-display t-page max-w-3xl text-ink">
           Pricing. The launch prices — you pay nothing before launch,
           cancel monthly, no setup fee.
@@ -88,7 +105,7 @@ export default function PreisePage() {
             tier.highlighted ? (
               <div
                 key={tier.name}
-                className="glass card-shadow relative flex flex-col overflow-hidden rounded-[24px] p-6"
+                className="glass card-shadow relative flex flex-col overflow-hidden rounded-[20px] p-6"
               >
                 {/* Sheen: one soft light reflex across the top of the glass */}
                 <div
@@ -105,7 +122,7 @@ export default function PreisePage() {
                 <ul className="relative mt-5 flex flex-1 flex-col gap-2 text-sm leading-relaxed text-mist">
                   {tier.features.map((f) => (
                     <li key={f} className="flex gap-2.5">
-                      <span aria-hidden="true">✓</span>
+                      <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -120,7 +137,7 @@ export default function PreisePage() {
             ) : (
               <div
                 key={tier.name}
-                className="card-shadow flex flex-col rounded-[24px] bg-panel p-6 ring-1 ring-ink/10"
+                className="card-shadow flex flex-col rounded-[20px] bg-panel p-6 ring-1 ring-ink/10"
               >
                 <h2 className="font-display text-sm font-medium text-ink">
                   {tier.name}
@@ -132,7 +149,7 @@ export default function PreisePage() {
                 <ul className="mt-5 flex flex-1 flex-col gap-2 text-sm leading-relaxed text-mist">
                   {tier.features.map((f) => (
                     <li key={f} className="flex gap-2.5">
-                      <span aria-hidden="true">✓</span>
+                      <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -151,7 +168,7 @@ export default function PreisePage() {
         <h2 className="font-display t-h2 mt-16 text-ink">
           Side by side
         </h2>
-        <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-ink/10">
+        <div className="mt-8 overflow-x-auto rounded-[20px] bg-panel ring-1 ring-ink/10">
           <table className="w-full min-w-[560px] text-left">
             <thead>
               <tr className="border-b border-ink/8 text-sm">

@@ -199,7 +199,7 @@ export default function MatchDemo() {
             )}
 
             {!loading && result && (
-              <div className="rounded-2xl bg-panel p-6 ring-1 ring-ink/8 sm:p-7">
+              <div className="rounded-[20px] bg-panel p-6 ring-1 ring-ink/8 sm:p-7">
                 <div className="flex flex-wrap items-center gap-6">
                   <ScoreRing score={result.score} />
                   <p className="min-w-48 flex-1 text-[15px] leading-relaxed text-ink">

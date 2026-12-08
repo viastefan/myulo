@@ -96,34 +96,6 @@ body {
 /* (Früher: .lead-Einleitungsabsätze unter Headlines — per Text-Regel
    abgeschafft; Aussagen stehen jetzt als Sätze in den H2s selbst.) */
 
-/* ---------- Licht-Stimmung: sehr dezenter Verlauf oben ---------- */
-.hero-glow {
-  background:
-    radial-gradient(
-      ellipse 55% 42% at 50% -4%,
-      rgba(255, 244, 230, 0.04),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 38% 30% at 82% 0%,
-      rgba(255, 244, 230, 0.02),
-      transparent 70%
-    );
-}
-[data-theme="light"] .hero-glow {
-  background:
-    radial-gradient(
-      ellipse 55% 42% at 50% -4%,
-      rgba(0, 0, 0, 0.028),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 38% 30% at 82% 0%,
-      rgba(0, 0, 0, 0.018),
-      transparent 70%
-    );
-}
-
 /* Score-Ring-Spur: je Modus passend */
 .ring-track {
   stroke: rgba(255, 255, 255, 0.09);

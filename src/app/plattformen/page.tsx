@@ -231,7 +231,7 @@ export default function PlattformenPage() {
                   <div key={g.key}>
                     <h3 className="font-display text-[15px] font-medium text-ink">
                       {g.title}
-                      <span className="ml-2 text-sm font-normal text-fog">
+                      <span className="ml-2 text-sm text-fog">
                         {entries.length} platforms — {g.note}
                       </span>
                     </h3>

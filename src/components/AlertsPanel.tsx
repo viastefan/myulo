@@ -102,10 +102,10 @@ export default function AlertsPanel({
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {steps.map((step) => (
           <article key={step.n} className="rounded-2xl bg-panel p-5 ring-1 ring-ink/8">
-            <span className="font-display text-2xl font-bold text-ink">
+            <span className="font-display text-2xl font-medium text-ink">
               {step.n}
             </span>
-            <h2 className="font-display mt-3 text-base font-semibold text-ink">
+            <h2 className="font-display mt-3 text-base font-medium text-ink">
               {step.title}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-mist">{step.text}</p>
@@ -115,7 +115,7 @@ export default function AlertsPanel({
 
       {/* Einwilligung */}
       <section className="mt-6 rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
-        <h2 className="font-display text-lg font-semibold text-ink">
+        <h2 className="font-display text-lg font-medium text-ink">
           Your consent
         </h2>
         {consent.active ? (
@@ -132,7 +132,7 @@ export default function AlertsPanel({
               type="button"
               onClick={() => saveConsent(false)}
               disabled={consentBusy}
-              className="mt-4 inline-flex min-h-9 items-center rounded-full bg-ink/8 px-4 py-2 text-sm font-semibold text-ink transition hover:bg-ink/12 disabled:opacity-50"
+              className="mt-4 inline-flex min-h-9 items-center rounded-full bg-ink/8 px-4 py-2 text-sm font-medium text-ink transition hover:bg-ink/12 disabled:opacity-50"
             >
               {consentBusy ? "Saving …" : "Revoke consent"}
             </button>
@@ -152,7 +152,7 @@ export default function AlertsPanel({
               type="button"
               onClick={() => saveConsent(true)}
               disabled={!checked || consentBusy}
-              className="glass-btn mt-4 inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+              className="glass-btn mt-4 inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40"
             >
               {consentBusy ? "Saving …" : "Save & activate consent"}
             </button>
@@ -171,7 +171,7 @@ export default function AlertsPanel({
 
       {/* Alert einfügen */}
       <section className="mt-6 rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
-        <h2 className="font-display text-lg font-semibold text-ink">
+        <h2 className="font-display text-lg font-medium text-ink">
           Paste an alert email
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-mist">
@@ -196,7 +196,7 @@ export default function AlertsPanel({
             type="button"
             onClick={parseAlert}
             disabled={!consent.active || parsing || text.trim().length < 40}
-            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40"
           >
             {parsing ? "Evaluating …" : "Evaluate alert"}
           </button>
@@ -219,7 +219,7 @@ export default function AlertsPanel({
       {/* Eigene Alert-Matches */}
       {matches.length > 0 && (
         <>
-          <h2 className="font-display mt-10 text-xl font-semibold tracking-tight text-ink">
+          <h2 className="font-display mt-10 text-xl font-medium tracking-tight text-ink">
             From your alerts
           </h2>
           <MatchList matches={matches} />

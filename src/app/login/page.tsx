@@ -190,7 +190,7 @@ export default function LoginPage() {
       {/* Breites Stimmungs-Band unter dem Formular: glückliche Kunden unter
           einem gelb-blauen Himmel (generiertes Foto, Route /login-hero). */}
       <section className="px-3 pb-14 sm:px-5 sm:pb-20">
-        <div className="mx-auto w-full max-w-[1240px] overflow-hidden rounded-[24px]">
+        <div className="mx-auto w-full max-w-[1240px] overflow-hidden rounded-[20px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/login-hero"

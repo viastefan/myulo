@@ -10,10 +10,11 @@ import {
 import "./globals.css";
 
 /* Eine Schrift für alles: Inter Tight – wie in den Instagram-Posts.
-   Headlines laufen über die Gewichte 700/800, Fließtext über 500/600. */
+   Ein Weight-System: Headlines und Betonungen 500, dazu 700 nur für die
+   Wortmarke im Logo. Keine weiteren Stärken. */
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "700"],
   variable: "--font-inter-tight",
   display: "swap",
 });

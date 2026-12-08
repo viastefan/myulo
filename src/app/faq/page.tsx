@@ -17,7 +17,7 @@ export default function FaqPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="shell pt-14 pb-20">
+      <section className="shell pt-14 pb-20 sm:pb-24">
         <h1 className="font-display t-page max-w-3xl text-ink">
           Questions, honestly answered — how Myulo works, what it costs,
           and what it deliberately does not do.

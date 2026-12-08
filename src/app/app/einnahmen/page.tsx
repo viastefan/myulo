@@ -24,7 +24,7 @@ export default function EinnahmenPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display t-h2 font-semibold text-ink">
+        <h1 className="font-display t-h2 font-medium text-ink">
           Earnings
         </h1>
         <DemoBadge />
@@ -37,19 +37,19 @@ export default function EinnahmenPage() {
       {/* Kennzahlen */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <div className={cardClass}>
-          <p className="text-xs font-semibold tracking-wider text-fog uppercase">
+          <p className="text-xs font-medium tracking-wider text-fog uppercase">
             {demoEarnings.currentMonthLabel}
           </p>
-          <p className="font-display mt-3 text-3xl font-bold tracking-tight text-ink">
+          <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
             {eur.format(demoEarnings.currentMonth)}
           </p>
           <p className="mt-1.5 text-sm text-fog">Current month</p>
         </div>
         <div className={cardClass}>
-          <p className="text-xs font-semibold tracking-wider text-fog uppercase">
+          <p className="text-xs font-medium tracking-wider text-fog uppercase">
             Outstanding
           </p>
-          <p className="font-display mt-3 text-3xl font-bold tracking-tight text-ink">
+          <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
             {eur.format(demoEarnings.outstanding)}
           </p>
           <p className="mt-1.5 text-sm text-fog">
@@ -57,10 +57,10 @@ export default function EinnahmenPage() {
           </p>
         </div>
         <div className={cardClass}>
-          <p className="text-xs font-semibold tracking-wider text-fog uppercase">
+          <p className="text-xs font-medium tracking-wider text-fog uppercase">
             Jul – Dec 2026
           </p>
-          <p className="font-display mt-3 text-3xl font-bold tracking-tight text-ink">
+          <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
             {eur.format(total)}
           </p>
           <p className="mt-1.5 text-sm text-fog">Last 6 months</p>
@@ -70,7 +70,7 @@ export default function EinnahmenPage() {
       {/* Verlauf */}
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="font-display text-lg font-medium text-ink">
             Trend
           </h2>
           <span className="text-sm text-fog">
@@ -95,7 +95,7 @@ export default function EinnahmenPage() {
                   <span
                     className={`text-xs whitespace-nowrap ${
                       isCurrent
-                        ? "font-bold text-ink"
+                        ? "font-medium text-ink"
                         : "font-medium text-fog"
                     }`}
                   >
@@ -113,7 +113,7 @@ export default function EinnahmenPage() {
                   <span
                     className={`text-xs ${
                       isCurrent
-                        ? "font-bold text-ink"
+                        ? "font-medium text-ink"
                         : "font-medium text-fog"
                     }`}
                   >
@@ -129,7 +129,7 @@ export default function EinnahmenPage() {
       {/* Monatsübersicht mit Veränderung zum Vormonat */}
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="font-display text-lg font-medium text-ink">
             Month by month
           </h2>
           <span className="text-sm text-fog">Change vs. previous month</span>
@@ -152,7 +152,7 @@ export default function EinnahmenPage() {
                       ? "—"
                       : `${delta >= 0 ? "+" : "−"}${eur.format(Math.abs(delta))}`}
                   </span>
-                  <span className="font-display text-[15px] font-semibold text-ink">
+                  <span className="font-display text-[15px] font-medium text-ink">
                     {eur.format(m.amount)}
                   </span>
                 </span>
@@ -164,7 +164,7 @@ export default function EinnahmenPage() {
 
       {/* Rechnungen & Posten */}
       <div className={`${cardClass} mt-4`}>
-        <h2 className="font-display text-lg font-semibold text-ink">
+        <h2 className="font-display text-lg font-medium text-ink">
           Invoices & items
         </h2>
         <ul className="mt-4 flex flex-col divide-y divide-ink/[0.06]">
@@ -174,18 +174,18 @@ export default function EinnahmenPage() {
               className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4 first:pt-1 last:pb-0"
             >
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-semibold text-ink">
+                <span className="block truncate text-[15px] font-medium text-ink">
                   {inv.label}
                 </span>
                 <span className="mt-0.5 block truncate text-sm text-fog">
                   {inv.project} · {inv.due}
                 </span>
               </span>
-              <span className="font-display text-base font-bold text-ink">
+              <span className="font-display text-base font-medium text-ink">
                 {eur.format(inv.amount)}
               </span>
               <span
-                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${statusClass[inv.status]}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ${statusClass[inv.status]}`}
               >
                 {inv.status}
               </span>

@@ -51,22 +51,22 @@ function PlatformCard({ platform }: { platform: Platform }) {
               className="h-6 w-auto max-w-28 shrink-0 object-contain partner-logo-strong"
             />
           ) : null}
-          <h3 className="font-display truncate text-xl font-semibold text-ink">
+          <h3 className="font-display truncate text-xl font-medium text-ink">
             {platform.name}
           </h3>
         </div>
         {isActive ? (
-          <span className="shrink-0 rounded-full bg-ink text-night px-3 py-1 text-xs font-bold">
+          <span className="shrink-0 rounded-full bg-ink text-night px-3 py-1 text-xs font-medium">
             {isApiPlatform ? "API connection" : "Alert connection"}
           </span>
         ) : (
-          <span className="shrink-0 rounded-full bg-ink/8 px-3 py-1 text-xs font-semibold text-mist">
+          <span className="shrink-0 rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-mist">
             coming soon
           </span>
         )}
       </div>
 
-      <p className="mt-1.5 text-xs font-semibold tracking-wider text-fog uppercase">
+      <p className="mt-1.5 text-xs font-medium tracking-wider text-fog uppercase">
         {platform.category}
       </p>
       <p className="mt-2.5 flex-1 text-sm leading-relaxed text-mist">
@@ -79,14 +79,14 @@ function PlatformCard({ platform }: { platform: Platform }) {
           {isApiPlatform ? (
             <button
               type="button"
-              className="glass-btn mt-5 inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold"
+              className="glass-btn mt-5 inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
             >
               Connect via API
             </button>
           ) : (
             <Link
               href="/app/alerts"
-              className="glass-btn mt-5 inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold"
+              className="glass-btn mt-5 inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
             >
               Connect via alert
             </Link>
@@ -115,7 +115,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
           <button
             type="button"
             disabled
-            className="mt-5 inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-full bg-ink/8 px-4 py-2 text-sm font-semibold text-fog"
+            className="mt-5 inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-full bg-ink/8 px-4 py-2 text-sm font-medium text-fog"
           >
             Connection coming soon
           </button>
@@ -135,7 +135,7 @@ export default function PlattformenPage() {
   ).length;
   return (
     <>
-      <h1 className="font-display t-h2 font-semibold text-ink">
+      <h1 className="font-display t-h2 font-medium text-ink">
         Your platforms
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
@@ -144,7 +144,7 @@ export default function PlattformenPage() {
         No scraping, no sharing passwords. Everything on this page is
         demo data.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-night">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
         <span className="h-2 w-2 rounded-full bg-ink" />
         {activeCount} of {platforms.length} platforms actively connected
       </p>
@@ -155,7 +155,7 @@ export default function PlattformenPage() {
         return (
           <section key={group.key} className="mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
+              <h2 className="font-display text-xl font-medium tracking-tight text-ink">
                 {group.title}
               </h2>
               <span className="text-sm text-fog">

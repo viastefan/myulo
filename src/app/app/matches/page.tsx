@@ -16,7 +16,7 @@ export default async function MatchesPage() {
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="font-display t-h2 font-semibold text-ink">
+        <h1 className="font-display t-h2 font-medium text-ink">
           Your matches today
         </h1>
         <p className="text-sm text-fog">
@@ -39,7 +39,7 @@ export default async function MatchesPage() {
             scored and with a reason.{" "}
             <a
               href="/app/alerts"
-              className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+              className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
             >
               Connect alerts now
             </a>

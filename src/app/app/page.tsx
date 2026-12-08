@@ -32,10 +32,10 @@ function KpiCard({
 }) {
   return (
     <div className={cardClass}>
-      <p className="text-xs font-semibold tracking-wider text-fog uppercase">
+      <p className="text-xs font-medium tracking-wider text-fog uppercase">
         {label}
       </p>
-      <p className="font-display mt-3 text-3xl font-bold tracking-tight text-ink">
+      <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
         {value}
       </p>
       <p className="mt-1.5 text-sm text-fog">{sub}</p>
@@ -57,7 +57,7 @@ function PipelineStat({
       href={href}
       className="group rounded-xl px-4 py-3 transition hover:bg-ink/5"
     >
-      <p className="font-display t-h2 font-semibold text-ink">
+      <p className="font-display t-h2 font-medium text-ink">
         {value}
       </p>
       <p className="mt-1 text-sm text-fog transition group-hover:text-ink">
@@ -75,7 +75,7 @@ function MatchRow({ match }: { match: Match }) {
         className="flex items-center gap-4 rounded-xl px-3 py-3 transition hover:bg-ink/5"
       >
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-semibold text-ink">
+          <span className="block truncate text-[15px] font-medium text-ink">
             {match.title}
           </span>
           <span className="mt-0.5 block truncate text-sm text-fog">
@@ -83,7 +83,7 @@ function MatchRow({ match }: { match: Match }) {
             {match.origin === "alert" ? " · From your alert" : ""}
           </span>
         </span>
-        <span className="shrink-0 rounded-full bg-ink/10 px-2.5 py-1 text-xs font-bold text-ink">
+        <span className="shrink-0 rounded-full bg-ink/10 px-2.5 py-1 text-xs font-medium text-ink">
           {match.score}&nbsp;%
         </span>
       </Link>
@@ -123,7 +123,7 @@ export default async function OverviewPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display t-h2 font-semibold text-ink">
+        <h1 className="font-display t-h2 font-medium text-ink">
           Overview
         </h1>
         <DemoBadge />
@@ -147,10 +147,10 @@ export default async function OverviewPage() {
           sub={`${demoEarnings.outstandingCount} open items · Demo data`}
         />
         <div className={cardClass}>
-          <p className="text-xs font-semibold tracking-wider text-fog uppercase">
+          <p className="text-xs font-medium tracking-wider text-fog uppercase">
             Latest project
           </p>
-          <p className="font-display mt-3 text-lg leading-snug font-semibold text-ink">
+          <p className="font-display mt-3 text-lg leading-snug font-medium text-ink">
             {demoEarnings.lastProject.title}
           </p>
           <p className="mt-1.5 text-sm text-fog">
@@ -163,7 +163,7 @@ export default async function OverviewPage() {
       {/* Pipeline */}
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="font-display text-lg font-medium text-ink">
             Your pipeline
           </h2>
           <span className="text-sm text-fog">As of today · Demo data</span>
@@ -191,10 +191,10 @@ export default async function OverviewPage() {
         {/* Profile strength */}
         <div className={cardClass}>
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-lg font-semibold text-ink">
+            <h2 className="font-display text-lg font-medium text-ink">
               Profile strength
             </h2>
-            <span className="font-display text-lg font-bold text-ink">
+            <span className="font-display text-lg font-medium text-ink">
               {demoProfileStrength.percent}&nbsp;%
             </span>
           </div>
@@ -211,9 +211,18 @@ export default async function OverviewPage() {
           <ul className="mt-5 flex flex-col gap-2.5 text-sm">
             {demoProfileStrength.done.map((item) => (
               <li key={item} className="flex items-center gap-2.5 text-mist">
-                <span className="font-semibold text-ink" aria-hidden="true">
-                  ✓
-                </span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="w-4 shrink-0 text-accent"
+                >
+                  <path d="M4.5 12.5 L 10 18 L 19.5 6.5" />
+                </svg>
                 {item}
               </li>
             ))}
@@ -238,7 +247,7 @@ export default async function OverviewPage() {
         {/* Plattformen */}
         <div className={cardClass}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-lg font-semibold text-ink">
+            <h2 className="font-display text-lg font-medium text-ink">
               Platforms
             </h2>
             <span className="text-sm text-fog">
@@ -263,7 +272,7 @@ export default async function OverviewPage() {
                   )}
                 </span>
                 <span
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
                     store.consent.active
                       ? "bg-ink text-night"
                       : "bg-ink/8 text-mist"
@@ -276,7 +285,7 @@ export default async function OverviewPage() {
           </ul>
           <Link
             href="/app/plattformen"
-            className="mt-4 inline-block text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+            className="mt-4 inline-block text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
           >
             Manage all platforms
           </Link>
@@ -286,7 +295,7 @@ export default async function OverviewPage() {
       {/* Score-Verteilung über alle Matches */}
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="font-display text-lg font-medium text-ink">
             Score distribution
           </h2>
           <span className="text-sm text-fog">
@@ -309,7 +318,7 @@ export default async function OverviewPage() {
                   style={{ width: `${Math.round((band.count / maxBand) * 100)}%` }}
                 />
               </span>
-              <span className="w-8 shrink-0 text-right font-display text-sm font-semibold text-ink">
+              <span className="w-8 shrink-0 text-right font-display text-sm font-medium text-ink">
                 {band.count}
               </span>
             </li>
@@ -320,12 +329,12 @@ export default async function OverviewPage() {
       {/* Latest matches */}
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="font-display text-lg font-medium text-ink">
             Latest matches
           </h2>
           <Link
             href="/app/matches"
-            className="text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+            className="text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
           >
             View all matches
           </Link>

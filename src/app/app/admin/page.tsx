@@ -34,23 +34,23 @@ export default async function AdminPage() {
 
   return (
     <div>
-      <h1 className="font-display t-h2 font-semibold text-ink">Admin</h1>
+      <h1 className="font-display t-h2 font-medium text-ink">Admin</h1>
       <p className="mt-2 text-mist">
         Waitlist, users and alert activity — one data basis, no islands.
       </p>
 
       {!data.storageConnected && (
         <div className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-ink/8">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="font-display text-lg font-medium text-ink">
             Storage not connected yet
           </h2>
           <p className="mt-2 leading-relaxed text-mist">
             The Blob store is not connected to this project yet, so signups
             and registrations cannot be stored or listed. Connect the
             existing Blob store to the Vercel project{" "}
-            <span className="font-semibold text-ink">myulo-r48e</span>{" "}
+            <span className="font-medium text-ink">myulo-r48e</span>{" "}
             (Storage → Connect) — that sets{" "}
-            <span className="font-semibold text-ink">
+            <span className="font-medium text-ink">
               BLOB_READ_WRITE_TOKEN
             </span>{" "}
             automatically. The built-in accounts (demo + your test account)
@@ -66,7 +66,7 @@ export default async function AdminPage() {
           { label: "Alert matches", value: totalAlertMatches },
         ].map((kpi) => (
           <div key={kpi.label} className={cardClass}>
-            <p className="font-display text-3xl font-bold text-ink">
+            <p className="font-display text-3xl font-medium text-ink">
               {kpi.value}
             </p>
             <p className="mt-1 text-sm text-fog">{kpi.label}</p>
@@ -75,7 +75,7 @@ export default async function AdminPage() {
       </div>
 
       <section className={`mt-6 ${cardClass}`}>
-        <h2 className="font-display text-lg font-semibold text-ink">
+        <h2 className="font-display text-lg font-medium text-ink">
           Waitlist
         </h2>
         {data.waitlist.length === 0 ? (
@@ -99,7 +99,7 @@ export default async function AdminPage() {
       </section>
 
       <section className={`mt-6 ${cardClass}`}>
-        <h2 className="font-display text-lg font-semibold text-ink">
+        <h2 className="font-display text-lg font-medium text-ink">
           Registered users
         </h2>
         <p className="mt-2 text-sm text-mist">
@@ -129,7 +129,7 @@ export default async function AdminPage() {
       </section>
 
       <section className={`mt-6 ${cardClass}`}>
-        <h2 className="font-display text-lg font-semibold text-ink">
+        <h2 className="font-display text-lg font-medium text-ink">
           Alerts &amp; inquiries
         </h2>
         {data.alerts.length === 0 ? (

@@ -36,7 +36,7 @@ const people = [
 
 const headingClass = "font-display t-h2 max-w-2xl text-ink";
 const cardClass =
-  "card-shadow card-lift h-full rounded-2xl bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
+  "card-shadow card-lift h-full rounded-[20px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
 function CheckIcon({ className = "" }: { className?: string }) {
   return (
@@ -183,10 +183,7 @@ export default function Home() {
                   <div className="h-11 w-11 rounded-full ring-2 ring-ink/25" />
                 </div>
               </div>
-              <div
-                className="glass-phone absolute -right-2 -bottom-8 h-80 w-40 rotate-12 rounded-[2.6rem] lg:-right-6"
-                style={{ animationDelay: "-3.5s" }}
-              >
+              <div className="glass-phone absolute -right-2 -bottom-8 h-80 w-40 rotate-12 rounded-[2.6rem] lg:-right-6">
                 <div className="absolute top-3 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-ink/15" />
                 <div className="absolute right-4 bottom-5 left-4">
                   <div className="flex items-center justify-center rounded-full bg-ink/12 py-2">
@@ -249,7 +246,7 @@ export default function Home() {
           {pricingTiers.map((tier, i) => (
             <Reveal key={tier.name} delay={i * 100} className="h-full">
               {tier.highlighted ? (
-                <div className="glass card-lift relative h-full overflow-hidden rounded-[24px] p-5 sm:p-6">
+                <div className="glass card-lift relative h-full overflow-hidden rounded-[20px] p-5 sm:p-6">
                   {/* Sheen: one soft light reflex across the top of the glass */}
                   <div
                     aria-hidden="true"
@@ -278,7 +275,7 @@ export default function Home() {
                   </Link>
                 </div>
               ) : (
-                <div className="card-shadow card-lift h-full rounded-[24px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-6">
+                <div className="card-shadow card-lift h-full rounded-[20px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-6">
                   <h3 className="font-display text-sm font-medium text-ink">
                     {tier.name}
                   </h3>

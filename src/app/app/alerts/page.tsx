@@ -12,7 +12,7 @@ export default async function AlertsPage() {
 
   return (
     <>
-      <h1 className="font-display t-h2 font-semibold text-ink">
+      <h1 className="font-display t-h2 font-medium text-ink">
         Connect alerts
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">

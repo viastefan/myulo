@@ -116,11 +116,11 @@ export default function ProfilPage() {
   const inputClass =
     "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
   const labelClass =
-    "font-display text-sm font-bold tracking-wide text-ink uppercase";
+    "font-display text-sm font-medium tracking-wide text-ink uppercase";
 
   return (
     <>
-      <h1 className="font-display t-h2 font-semibold text-ink">
+      <h1 className="font-display t-h2 font-medium text-ink">
         Your profile in 60 seconds
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
@@ -131,7 +131,7 @@ export default function ProfilPage() {
 
       {/* CV-Upload */}
       <section className="mt-8 rounded-2xl border-2 border-dashed border-ink/15 bg-panel p-6 sm:p-8">
-        <p className="font-display text-[15px] font-semibold text-ink">
+        <p className="font-display text-[15px] font-medium text-ink">
           Upload your CV — the AI builds your profile
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
@@ -139,7 +139,7 @@ export default function ProfilPage() {
           you can already paste the text of your CV or profile below;
           the AI fills in all the fields from it.
         </p>
-        <label className="glass-btn mt-5 inline-flex min-h-9 cursor-pointer items-center rounded-full px-4 py-2 text-sm font-semibold">
+        <label className="glass-btn mt-5 inline-flex min-h-9 cursor-pointer items-center rounded-full px-4 py-2 text-sm font-medium">
           Choose file
           <input
             type="file"
@@ -150,14 +150,14 @@ export default function ProfilPage() {
         </label>
         {cvName && (
           <p className="mt-3 text-sm text-mist">
-            Selected: <span className="font-semibold text-ink">{cvName}</span>
+            Selected: <span className="font-medium text-ink">{cvName}</span>
           </p>
         )}
       </section>
 
       {/* Fill in with AI */}
       <section className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-ink/8 sm:p-8">
-        <p className="font-display text-[15px] font-semibold text-ink">
+        <p className="font-display text-[15px] font-medium text-ink">
           Fill in with AI
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
@@ -177,7 +177,7 @@ export default function ProfilPage() {
             type="button"
             onClick={fillWithAi}
             disabled={aiLoading || aiText.trim().length < 40}
-            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40"
           >
             {aiLoading ? "Claude is reading …" : "Fill fields with AI"}
           </button>
@@ -287,7 +287,7 @@ export default function ProfilPage() {
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold"
+            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium"
           >
             Save profile
           </button>
