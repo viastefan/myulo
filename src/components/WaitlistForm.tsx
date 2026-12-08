@@ -57,7 +57,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
   if (variant === "hero") {
     return (
       <form onSubmit={submit} className="w-full max-w-xl">
-        <div className="flex items-center gap-2 rounded-full bg-white/6 p-1.5 ring-1 ring-white/15 transition focus-within:ring-white/40">
+        <div className="flex flex-col gap-2 rounded-3xl bg-white/6 p-1.5 ring-1 ring-white/15 transition focus-within:ring-white/40 sm:flex-row sm:items-center sm:rounded-full">
           <input
             type="email"
             required
@@ -66,12 +66,12 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
             placeholder="Deine E-Mail-Adresse"
             autoComplete="email"
             aria-label="E-Mail-Adresse für die Warteliste"
-            className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-white placeholder:text-white/35 focus:outline-none"
+            className="min-h-12 min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-white placeholder:text-white/35 focus:outline-none"
           />
           <button
             type="submit"
             disabled={status === "sending"}
-            className="shrink-0 rounded-full bg-marine text-white hover:bg-marine-2 px-5 py-2.5 text-base font-medium whitespace-nowrap transition disabled:opacity-60"
+            className="min-h-12 shrink-0 rounded-full bg-marine px-5 py-2.5 text-base font-medium whitespace-nowrap text-white transition hover:bg-marine-2 disabled:opacity-60"
           >
             {status === "sending" ? "Einen Moment …" : "Platz sichern"}
           </button>

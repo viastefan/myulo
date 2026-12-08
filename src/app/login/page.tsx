@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
+import LogoMark from "@/components/LogoMark";
 
 type Mode = "login" | "register";
 type Status = "idle" | "sending" | "error";
@@ -55,8 +56,11 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen flex-col">
       <header className="shell flex items-center justify-between py-6">
-        <Link href="/" className="font-display text-2xl font-semibold tracking-tight text-white">
-          Myulo
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Myulo – zur Startseite">
+          <LogoMark className="h-7 w-7" />
+          <span className="font-display text-[17px] font-semibold tracking-tight text-white">
+            Myulo
+          </span>
         </Link>
         <Link href="/" className="text-sm font-medium text-mist transition hover:text-white">
           ← Zur Startseite
