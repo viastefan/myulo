@@ -8,6 +8,7 @@ type Platform = {
   description: string;
   volume: string;
   priority: string;
+  wave?: number;
   alert: boolean;
   api: boolean;
   logo?: string;
@@ -34,7 +35,9 @@ const groups: { key: string; title: string; hint: string }[] = [
 const platforms = platformsData.platforms as Platform[];
 
 function PlatformCard({ platform }: { platform: Platform }) {
-  const isPriorityA = platform.priority === "A";
+  const isActive = platform.wave === 1 || platform.wave === 2;
+  const isApiPlatform =
+    platform.id === "freelancer-com" || platform.id === "remoteok";
   return (
     <article className="flex flex-col rounded-2xl bg-panel p-6 ring-1 ring-white/8">
       <div className="flex items-center justify-between gap-3">
@@ -51,9 +54,9 @@ function PlatformCard({ platform }: { platform: Platform }) {
             {platform.name}
           </h3>
         </div>
-        {isPriorityA ? (
+        {isActive ? (
           <span className="shrink-0 rounded-full bg-marine px-3 py-1 text-xs font-bold text-white">
-            Alert-Anbindung
+            {isApiPlatform ? "API-Anbindung" : "Alert-Anbindung"}
           </span>
         ) : (
           <span className="shrink-0 rounded-full bg-white/8 px-3 py-1 text-xs font-semibold text-mist ring-1 ring-white/10">
@@ -70,21 +73,31 @@ function PlatformCard({ platform }: { platform: Platform }) {
       </p>
       <p className="mt-3 text-sm text-fog">{platform.volume}</p>
 
-      {isPriorityA ? (
+      {isActive ? (
         <>
           <button
             type="button"
             className="mt-5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-white/85"
           >
-            Per Alert verbinden
+            {isApiPlatform ? "Per API verbinden" : "Per Alert verbinden"}
           </button>
           <p className="mt-3 text-xs leading-relaxed text-fog">
-            Du richtest bei {platform.name} einen Projekt-Alert ein und
-            leitest ihn an deine persönliche Myulo-Adresse weiter. Den Rest
-            macht Myulo.
-            {platform.api
-              ? " Eine offizielle API ist vorhanden und wird als Nächstes angebunden."
-              : ""}
+            {isApiPlatform ? (
+              <>
+                Die Verbindung läuft über die offizielle API von{" "}
+                {platform.name} – neue Projekte landen automatisch in deiner
+                Match-Liste, ganz ohne Alert-Weiterleitung.
+              </>
+            ) : (
+              <>
+                Du richtest bei {platform.name} einen Projekt-Alert ein und
+                leitest ihn an deine persönliche Myulo-Adresse weiter. Den
+                Rest macht Myulo.
+                {platform.api
+                  ? " Eine offizielle API ist vorhanden und wird als Nächstes angebunden."
+                  : ""}
+              </>
+            )}
           </p>
         </>
       ) : (
@@ -107,6 +120,9 @@ function PlatformCard({ platform }: { platform: Platform }) {
 }
 
 export default function PlattformenPage() {
+  const activeCount = platforms.filter(
+    (p) => p.wave === 1 || p.wave === 2,
+  ).length;
   return (
     <>
       <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -117,6 +133,10 @@ export default function PlattformenPage() {
         synchron und liest neue Projekte aus deinen Alerts. Kein Scraping,
         keine Passwort-Weitergabe: Die Verbindung läuft über deine eigenen
         Projekt-Alerts.
+      </p>
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-marine/25 px-4 py-2 text-sm font-semibold text-white ring-1 ring-marine">
+        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+        {activeCount} von {platforms.length} Plattformen aktiv angebunden
       </p>
 
       {groups.map((group) => {
