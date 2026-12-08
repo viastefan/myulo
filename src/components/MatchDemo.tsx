@@ -24,7 +24,7 @@ function ScoreRing({ score }: { score: number }) {
   const offset = c - (shown / 100) * c;
 
   return (
-    <div className="relative h-28 w-28 shrink-0">
+    <div className="relative h-24 w-24 shrink-0 sm:h-28 sm:w-28">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
         <circle
           cx="60"
@@ -43,7 +43,7 @@ function ScoreRing({ score }: { score: number }) {
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={offset}
-          style={{ stroke: "var(--color-ink)" }}
+          style={{ stroke: "var(--color-accent)" }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -96,14 +96,14 @@ export default function MatchDemo() {
     "w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-[15px] leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
 
   return (
-    <section className="border-y border-ink/[0.06] bg-panel">
-      <div className="shell py-14 sm:py-16">
+    <section className="bg-panel">
+      <div className="shell py-20 sm:py-24">
         <h2 className="font-display t-h2 max-w-2xl font-semibold text-ink">
           Scored, not just listed.
         </h2>
         <p className="lead mt-4 max-w-2xl text-mist">
-          Claude reads a real job post and explains the score against a
-          sample profile.
+          Claude scores a real job post against a sample profile — and
+          shows its reasoning.
         </p>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:gap-12">
@@ -159,7 +159,7 @@ export default function MatchDemo() {
                     Jonas Berger
                   </span>
                   <span className="block truncate text-sm text-ink">
-                    Sample profile (demo) — the score is checked against this
+                    Sample profile — the score runs against this
                   </span>
                 </p>
               </div>

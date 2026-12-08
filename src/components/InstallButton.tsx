@@ -28,7 +28,7 @@ export function AppleGlyph({ className = "" }: { className?: string }) {
  * every other button): triggers the browser's PWA install when offered.
  * Otherwise it quietly leads into the web app (demo) — e.g. on iOS, where
  * there is no install prompt. Quiet treatment: light tint, no border,
- * the Apple glyph on the right of the label, optically centred with the text.
+ * the Apple glyph small on the left of the label, in the text's own colour.
  */
 export default function InstallButton({ className = "" }: { className?: string }) {
   const promptRef = useRef<InstallPromptEvent | null>(null);
@@ -59,8 +59,8 @@ export default function InstallButton({ className = "" }: { className?: string }
       onClick={onClick}
       className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-ink/5 px-4 py-2 text-sm font-medium text-ink/65 transition hover:bg-ink/10 hover:text-ink ${className}`}
     >
+      <AppleGlyph className="h-[14px] w-[14px] shrink-0" />
       Install web app
-      <AppleGlyph className="h-[17px] w-[17px] shrink-0 -translate-y-px" />
     </button>
   );
 }

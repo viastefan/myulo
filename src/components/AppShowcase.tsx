@@ -31,7 +31,7 @@ const storeButtonClass =
 export default function AppShowcase() {
   return (
     <section>
-      <div className="shell py-16 sm:py-20">
+      <div className="shell py-20 sm:py-24">
         <Reveal>
           <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-14">
             <div className="shrink-0 pt-2 lg:pl-4">

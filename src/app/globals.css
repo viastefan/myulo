@@ -3,9 +3,11 @@
 @theme {
   /* Monochrom: Darkmode = warmes Fast-Schwarz (Cursor-Sprache), Lightmode = Weiss. Kein Blau. */
   --color-night: #0f0e0d;
-  --color-panel: #161514;
+  --color-panel: #1a1918;
   --color-panel-2: #1b1a18;
   --color-panel-3: #232120;
+  /* Sparsamer Farb-Akzent: nur Grün für Scores, positive Status und Haken. Kein Lila, kein Braun. */
+  --color-accent: #45b76a;
   /* "ink" = Vordergrund-Farbe: Weiß im Darkmode, fast Schwarz im Lightmode.
      Alle Haarlinien/Overlays/Text laufen über ink und kippen sauber mit. */
   --color-ink: #ffffff;
@@ -20,9 +22,10 @@
 /* ---------- Lightmode: Vercel-Light, kein bloßes Invertieren ---------- */
 [data-theme="light"] {
   --color-night: #ffffff;
-  --color-panel: #fafafa;
-  --color-panel-2: #f4f4f5;
+  --color-panel: #f4f4f5;
+  --color-panel-2: #eaeaeb;
   --color-panel-3: #ebebec;
+  --color-accent: #1e8e3e;
   --color-ink: #0a0a0a;
   --color-mist: #0a0a0a;
   --color-fog: #0a0a0a;
@@ -139,9 +142,11 @@ body {
   filter: brightness(0);
 }
 
-/* Lightmode ultra clean: Karten tragen KEINEN Schatten – sie stehen nur über Fläche und feinem Ring */
+/* Lightmode: Karten tragen einen sehr weichen Schatten plus feinen Ring – so setzen sie sich ruhig, aber klar von der Fläche ab */
 [data-theme="light"] .card-shadow {
-  box-shadow: none;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 16px 36px -20px rgba(0, 0, 0, 0.14);
 }
 
 /* ---------- Motion: ruhiges Einblenden beim Scrollen ---------- */
@@ -320,6 +325,40 @@ body {
     0 10px 24px -14px rgba(0, 0, 0, 0.35);
 }
 
+/* ---------- Frosted-Glass-CTA (Eiskristall): halbtransparent, Blur, feine helle Kante – die primäre Wartelisten-Taste ---------- */
+.glass-cta {
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 24%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -10px 18px -10px rgba(255, 255, 255, 0.14),
+    0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  color: var(--color-ink);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.glass-cta:hover {
+  background: color-mix(in srgb, var(--color-ink) 17%, transparent);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -10px 18px -10px rgba(255, 255, 255, 0.18),
+    0 16px 32px -12px rgba(0, 0, 0, 0.5);
+}
+.glass-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+[data-theme="light"] .glass-cta {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -10px 18px -10px rgba(255, 255, 255, 0.35),
+    0 12px 28px -14px rgba(0, 0, 0, 0.22);
+}
+
 /* ---------- Hero-Bühne: iPhones in Liquid Glass hinter der Demo-Ansicht ---------- */
 .glass-phone {
   background: color-mix(in srgb, var(--color-ink) 6%, transparent);
@@ -350,7 +389,8 @@ body {
     transition: none;
   }
   .card-lift,
-  .preview-card {
+  .preview-card,
+  .glass-cta {
     transition: none;
   }
   .card-lift:hover,

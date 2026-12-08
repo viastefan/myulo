@@ -40,19 +40,20 @@ const matches = [
   },
 ];
 
-/* Platform connector logos (monochrome, same files as the statement) — shown under each score ring */
-const platformLogos: Record<string, string> = {
-  freelancermap: "/logos/freelancermap.svg",
-  GULP: "/logos/gulp.svg",
-  Malt: "/logos/malt.svg",
+/* Platform connector logos (monochrome, same files as the statement) — shown under each score ring,
+   heights normalised per logo so they share one optical height (GULP's file includes its tagline) */
+const platformLogos: Record<string, { src: string; h: string }> = {
+  freelancermap: { src: "/logos/freelancermap.svg", h: "h-[13px]" },
+  GULP: { src: "/logos/gulp.svg", h: "h-[25px]" },
+  Malt: { src: "/logos/malt.svg", h: "h-[15px]" },
 };
 
 function ScoreRing({ score, platform }: { score: number; platform: string }) {
   const target = RING_C * (1 - score / 100);
   return (
     <span className="flex shrink-0 flex-col items-center gap-1.5">
-      <span className="relative block h-16 w-16">
-        <svg viewBox="0 0 64 64" className="h-16 w-16 -rotate-90">
+      <span className="relative block h-14 w-14 sm:h-16 sm:w-16">
+        <svg viewBox="0 0 64 64" className="h-14 w-14 -rotate-90 sm:h-16 sm:w-16">
           <circle
             cx="32"
             cy="32"
@@ -73,21 +74,21 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             style={
               {
                 "--ring-target": target,
-                stroke: "var(--color-ink)",
+                stroke: "var(--color-accent)",
               } as React.CSSProperties
             }
           />
         </svg>
-        <span className="font-display absolute inset-0 flex items-center justify-center text-base font-semibold text-ink">
+        <span className="font-display absolute inset-0 flex items-center justify-center text-sm font-semibold text-ink sm:text-base">
           {score}&nbsp;%
         </span>
       </span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={platformLogos[platform]}
+        src={platformLogos[platform].src}
         alt={platform}
         loading="lazy"
-        className="partner-logo-strong h-[15px] w-auto"
+        className={`partner-logo-strong w-auto ${platformLogos[platform].h}`}
       />
     </span>
   );
@@ -138,7 +139,7 @@ export default function DashboardPreview() {
                 width={44}
                 height={44}
                 loading="lazy"
-                className="mt-0.5 h-11 w-11 shrink-0 rounded-full bg-panel-3 object-cover"
+                className="mt-0.5 h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover sm:h-11 sm:w-11"
               />
               <div className="min-w-0 flex-1">
                 <h4 className="font-display text-lg leading-snug font-semibold text-ink sm:text-xl">
@@ -150,7 +151,7 @@ export default function DashboardPreview() {
                 <p className="mt-0.5 text-sm text-fog">
                   {m.meta} · {m.rate}
                 </p>
-                <p className="mt-2 text-[11px] font-semibold tracking-wider text-ink uppercase">
+                <p className="mt-2 text-[11px] font-semibold tracking-wider text-accent uppercase">
                   {m.status}
                 </p>
               </div>
@@ -160,7 +161,7 @@ export default function DashboardPreview() {
         </div>
 
         {/* Editorial callout: the application is already drafted */}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl bg-ink/5 px-5 py-4 sm:px-6">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl bg-ink/[0.03] px-5 py-4 sm:px-6">
           <p className="min-w-0 text-[15px] leading-relaxed text-ink">
             <span className="font-display font-semibold">
               Application ready.

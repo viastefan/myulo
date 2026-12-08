@@ -55,7 +55,7 @@ const faqs = [
 
 const headingClass = "font-display t-h2 max-w-2xl font-semibold text-ink";
 const cardClass =
-  "card-shadow card-lift h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
+  "card-shadow card-lift h-full rounded-2xl bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
 function CheckIcon({ className = "" }: { className?: string }) {
   return (
@@ -74,17 +74,27 @@ function CheckIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/* Platform logos embedded directly in the statement's text flow — no chip background, the monochrome logos stand free in the sentence (forma.si pattern) */
+/* Platform logos embedded directly in the statement's text flow — no chip background, the monochrome logos stand free in the sentence (forma.si pattern).
+   Each logo carries its own height so all wordmarks share one optical height in the sentence:
+   GULP's file includes the “experts united” tagline (needs more height), freelancermap reads heavier (slightly less). */
 const statementPlatforms = [
-  { name: "freelancermap", logo: "/logos/freelancermap.svg" },
-  { name: "GULP", logo: "/logos/gulp.svg" },
-  { name: "Malt", logo: "/logos/malt.svg" },
-  { name: "freelance.de", logo: "/logos/freelance-de.svg" },
-  { name: "Upwork", logo: "/logos/upwork.svg" },
-  { name: "Fiverr", logo: "/logos/fiverr.svg" },
+  { name: "freelancermap", logo: "/logos/freelancermap.svg", h: "h-[0.6em]" },
+  { name: "GULP", logo: "/logos/gulp.svg", h: "h-[1.15em]" },
+  { name: "Malt", logo: "/logos/malt.svg", h: "h-[0.68em]" },
+  { name: "freelance.de", logo: "/logos/freelance-de.svg", h: "h-[0.64em]" },
+  { name: "Upwork", logo: "/logos/upwork.svg", h: "h-[0.66em]" },
+  { name: "Fiverr", logo: "/logos/fiverr.svg", h: "h-[0.7em]" },
 ];
 
-function PlatformLogo({ name, logo }: { name: string; logo: string }) {
+function PlatformLogo({
+  name,
+  logo,
+  h,
+}: {
+  name: string;
+  logo: string;
+  h: string;
+}) {
   return (
     <span className="mx-[0.1em] inline-flex items-center [vertical-align:-0.06em]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -92,7 +102,7 @@ function PlatformLogo({ name, logo }: { name: string; logo: string }) {
         src={logo}
         alt={name}
         loading="lazy"
-        className="partner-logo-strong h-[0.72em] w-auto"
+        className={`partner-logo-strong w-auto ${h}`}
       />
     </span>
   );
@@ -157,7 +167,7 @@ export default function Home() {
               <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
-                  className="inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
+                  className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
                 >
                   Join the waitlist
                   <span aria-hidden="true">→</span>
@@ -179,16 +189,7 @@ export default function Home() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
               <div className="glass-phone animate-float-slow absolute -top-12 left-2 h-72 w-36 -rotate-12 rounded-[2.4rem] lg:-left-6">
                 <div className="absolute top-3 left-1/2 h-4 w-14 -translate-x-1/2 rounded-full bg-ink/15" />
-                <div className="absolute inset-x-4 top-12 space-y-2.5">
-                  <div className="h-2 w-3/4 rounded-full bg-ink/20" />
-                  <div className="h-2 w-full rounded-full bg-ink/12" />
-                  <div className="h-2 w-5/6 rounded-full bg-ink/12" />
-                </div>
-                <div className="absolute right-4 bottom-5 left-4 flex items-center justify-between">
-                  <div className="space-y-2">
-                    <div className="h-2 w-16 rounded-full bg-ink/18" />
-                    <div className="h-2 w-10 rounded-full bg-ink/12" />
-                  </div>
+                <div className="absolute right-4 bottom-5 left-4 flex items-center justify-end">
                   <div className="h-11 w-11 rounded-full ring-2 ring-ink/25" />
                 </div>
               </div>
@@ -197,11 +198,6 @@ export default function Home() {
                 style={{ animationDelay: "-3.5s" }}
               >
                 <div className="absolute top-3 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-ink/15" />
-                <div className="absolute inset-x-4 top-12 space-y-2.5">
-                  <div className="h-2 w-2/3 rounded-full bg-ink/20" />
-                  <div className="h-2 w-full rounded-full bg-ink/12" />
-                  <div className="h-2 w-4/6 rounded-full bg-ink/12" />
-                </div>
                 <div className="absolute right-4 bottom-5 left-4">
                   <div className="flex items-center justify-center rounded-full bg-ink/12 py-2">
                     <div className="h-2 w-14 rounded-full bg-ink/25" />
@@ -221,7 +217,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Statement: its own section right under the hero, tight spacing — platform logos free in the text flow, no chip backgrounds ---------- */}
-      <section className="shell pb-14 sm:pb-16">
+      <section className="shell pb-20 sm:pb-24">
         <Reveal>
           <div className="max-w-3xl">
             <p className="text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
@@ -232,7 +228,7 @@ export default function Home() {
               Myulo reads every project on{" "}
               {statementPlatforms.map((p, i) => (
                 <span key={p.name}>
-                  <PlatformLogo name={p.name} logo={p.logo} />
+                  <PlatformLogo name={p.name} logo={p.logo} h={p.h} />
                   {i === statementPlatforms.length - 2
                     ? " and "
                     : i < statementPlatforms.length - 1
@@ -241,25 +237,27 @@ export default function Home() {
                 </span>
               ))}{" "}
               — scores each one against your profile, and brings the ones
-              that fit into one view.
+              that fit into one view. You approve every application —
+              nothing is sent without you.
             </p>
           </div>
         </Reveal>
       </section>
 
       {/* ---------- Pricing: section 3 — three quiet cards, Basic in liquid glass ---------- */}
-      <section className="shell py-14 sm:py-16">
+      <section className="shell pb-20 sm:pb-24">
         <Reveal>
           <h2 className={headingClass}>Pricing</h2>
           <p className="lead mt-4 max-w-2xl text-mist">
-            Cancel monthly. No setup fee.
+            Reserve your plan on the waitlist — these are the launch
+            prices. Cancel monthly, no setup fee.
           </p>
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {pricingTiers.map((tier, i) => (
             <Reveal key={tier.name} delay={i * 100} className="h-full">
               {tier.highlighted ? (
-                <div className="glass card-lift relative h-full overflow-hidden rounded-[24px] p-7 sm:p-8">
+                <div className="glass card-lift relative h-full overflow-hidden rounded-[24px] p-6 sm:p-8">
                   {/* Sheen: one soft light reflex across the top of the glass */}
                   <div
                     aria-hidden="true"
@@ -275,7 +273,7 @@ export default function Home() {
                   <ul className="relative mt-6 flex flex-col gap-2.5 leading-relaxed text-mist">
                     {tier.features.map((f) => (
                       <li key={f} className="flex gap-2.5">
-                        <CheckIcon className="mt-1 w-4 shrink-0 text-ink" />
+                        <CheckIcon className="mt-1 w-4 shrink-0 text-accent" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -288,7 +286,7 @@ export default function Home() {
                   </Link>
                 </div>
               ) : (
-                <div className="card-shadow card-lift h-full rounded-[24px] bg-panel p-7 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-8">
+                <div className="card-shadow card-lift h-full rounded-[24px] bg-panel p-6 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-8">
                   <h3 className="font-display text-[15px] font-semibold text-ink">
                     {tier.name}
                   </h3>
@@ -299,7 +297,7 @@ export default function Home() {
                   <ul className="mt-6 flex flex-col gap-2.5 leading-relaxed text-mist">
                     {tier.features.map((f) => (
                       <li key={f} className="flex gap-2.5">
-                        <CheckIcon className="mt-1 w-4 shrink-0 text-ink" />
+                        <CheckIcon className="mt-1 w-4 shrink-0 text-accent" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -318,7 +316,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Thesis: building is cheap — what gets scarce is overview, finding and trust ---------- */}
-      <section className="shell py-10 sm:py-12">
+      <section className="shell py-12 sm:py-14">
         <Reveal>
           <h2 className={headingClass}>The bottleneck isn&apos;t building.</h2>
           <p className="lead mt-4 max-w-2xl text-mist">
@@ -330,15 +328,15 @@ export default function Home() {
       </section>
 
       {/* ---------- What the app does: collect → score → draft, shown visually ---------- */}
-      <section className="shell py-16 sm:py-20">
+      <section className="shell py-20 sm:py-24">
         <Reveal>
           <h2 className={headingClass}>What our app does.</h2>
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-3">
           {/* Collect */}
           <Reveal className="h-full">
             <div className={cardClass}>
-              <div className="flex h-40 flex-col items-center justify-center gap-2" aria-hidden="true">
+              <div className="flex h-32 flex-col items-center justify-center gap-2 sm:h-40" aria-hidden="true">
                 <div className="flex gap-2">
                   {statementPlatforms.slice(0, 3).map((p) => (
                     <span key={p.name} className="inline-flex items-center rounded-lg bg-ink/6 px-2.5 py-1.5 ring-1 ring-ink/10">
@@ -363,14 +361,14 @@ export default function Home() {
           {/* Score */}
           <Reveal delay={100} className="h-full">
             <div className={cardClass}>
-              <div className="flex h-40 items-center justify-center" aria-hidden="true">
-                <span className="relative block h-24 w-24">
-                  <svg viewBox="0 0 64 64" className="h-24 w-24 -rotate-90">
+              <div className="flex h-32 items-center justify-center sm:h-40" aria-hidden="true">
+                <span className="relative block h-20 w-20 sm:h-24 sm:w-24">
+                  <svg viewBox="0 0 64 64" className="h-20 w-20 -rotate-90 sm:h-24 sm:w-24">
                     <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
                     <circle
                       cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round"
                       strokeDasharray={169.6} strokeDashoffset={169.6 * 0.06}
-                      style={{ stroke: "var(--color-ink)" }}
+                      style={{ stroke: "var(--color-accent)" }}
                     />
                   </svg>
                   <span className="font-display absolute inset-0 flex items-center justify-center text-xl font-semibold text-ink">
@@ -387,7 +385,7 @@ export default function Home() {
           {/* Draft */}
           <Reveal delay={200} className="h-full">
             <div className={cardClass}>
-              <div className="flex h-40 items-center justify-center" aria-hidden="true">
+              <div className="flex h-32 items-center justify-center sm:h-40" aria-hidden="true">
                 <div className="w-40 rounded-xl bg-ink/[0.04] p-4 ring-1 ring-ink/10">
                   <div className="h-1.5 w-3/4 rounded-full bg-ink/25" />
                   <div className="mt-2.5 h-1.5 w-full rounded-full bg-ink/15" />
@@ -415,11 +413,11 @@ export default function Home() {
 
       {/* ---------- Who it's for (sits flush under the demo surface) ---------- */}
       <section className="bg-panel">
-        <div className="shell py-16 sm:py-20">
+        <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Be found, don&apos;t search.</h2>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-3">
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
@@ -446,7 +444,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Profile creation with AI ---------- */}
-      <section className="shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+      <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className={headingClass}>Profile from a CV or link.</h2>
           <p className="lead mt-4 max-w-xl text-mist">
@@ -514,7 +512,7 @@ export default function Home() {
 
       {/* ---------- One profile. Every platform. ---------- */}
       <section className="bg-panel">
-        <div className="shell py-16 sm:py-20">
+        <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>One profile. Every platform.</h2>
             <p className="lead mt-4 max-w-3xl text-mist">
@@ -535,15 +533,15 @@ export default function Home() {
       </section>
 
       {/* ---------- How it works: 4 steps ---------- */}
-      <section id="how-it-works" className="shell scroll-mt-20 py-16 sm:py-20">
+      <section id="how-it-works" className="shell scroll-mt-20 py-20 sm:py-24">
         <Reveal>
           <h2 className={headingClass}>How it works</h2>
         </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Step 1: profile */}
           <Reveal className="h-full">
             <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center" aria-hidden="true">
+              <div className="flex h-28 items-center justify-center sm:h-32" aria-hidden="true">
                 <div className="w-full max-w-44 rounded-xl bg-ink/[0.04] p-3.5 ring-1 ring-ink/10">
                   <div className="flex items-center gap-2.5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -570,7 +568,7 @@ export default function Home() {
           {/* Step 2: connect */}
           <Reveal delay={80} className="h-full">
             <div className={cardClass}>
-              <div className="flex h-32 flex-col items-center justify-center gap-2" aria-hidden="true">
+              <div className="flex h-28 flex-col items-center justify-center gap-2 sm:h-32" aria-hidden="true">
                 <div className="flex gap-1.5">
                   {statementPlatforms.slice(0, 4).map((p) => (
                     <span key={p.name} className="inline-flex items-center rounded-lg bg-ink/6 px-2 py-1.5 ring-1 ring-ink/10">
@@ -592,11 +590,11 @@ export default function Home() {
           {/* Step 3: scored matches */}
           <Reveal delay={160} className="h-full">
             <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center" aria-hidden="true">
-                <span className="relative block h-20 w-20">
-                  <svg viewBox="0 0 64 64" className="h-20 w-20 -rotate-90">
+              <div className="flex h-28 items-center justify-center sm:h-32" aria-hidden="true">
+                <span className="relative block h-16 w-16 sm:h-20 sm:w-20">
+                  <svg viewBox="0 0 64 64" className="h-16 w-16 -rotate-90 sm:h-20 sm:w-20">
                     <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
-                    <circle cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={169.6} strokeDashoffset={169.6 * 0.11} style={{ stroke: "var(--color-ink)" }} />
+                    <circle cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={169.6} strokeDashoffset={169.6 * 0.11} style={{ stroke: "var(--color-accent)" }} />
                   </svg>
                   <span className="font-display absolute inset-0 flex items-center justify-center text-base font-semibold text-ink">89&nbsp;%</span>
                 </span>
@@ -609,7 +607,7 @@ export default function Home() {
           {/* Step 4: approve */}
           <Reveal delay={240} className="h-full">
             <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center" aria-hidden="true">
+              <div className="flex h-28 items-center justify-center sm:h-32" aria-hidden="true">
                 <div className="w-full max-w-44 rounded-xl bg-ink/[0.04] p-3.5 ring-1 ring-ink/10">
                   <div className="h-1.5 w-3/4 rounded-full bg-ink/25" />
                   <div className="mt-2 h-1.5 w-full rounded-full bg-ink/15" />
@@ -630,7 +628,7 @@ export default function Home() {
 
       {/* ---------- Quality ---------- */}
       <section className="bg-panel">
-        <div className="shell py-16 sm:py-20">
+        <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Trust over volume.</h2>
             <p className="lead mt-4 max-w-3xl text-mist">
@@ -645,11 +643,11 @@ export default function Home() {
 
       {/* ---------- FAQ ---------- */}
       <section>
-        <div className="shell py-16 sm:py-20">
+        <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Questions, honestly answered</h2>
           </Reveal>
-          <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
+          <div className="mt-10 grid gap-x-14 gap-y-10 sm:mt-12 md:grid-cols-2">
             {faqs.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 80}>
                 <h3 className="font-display text-[15px] font-semibold text-ink">
@@ -663,7 +661,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Waitlist at the bottom ---------- */}
-      <section id="warteliste" className="shell scroll-mt-24 py-16 sm:py-20">
+      <section id="warteliste" className="shell scroll-mt-24 py-20 sm:py-24">
         <Reveal>
           <div className="max-w-2xl">
             <h2 className={headingClass}>Join the waitlist.</h2>
@@ -691,7 +689,7 @@ export default function Home() {
           <div className="mt-9 flex justify-center">
             <Link
               href="/#warteliste"
-              className="inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
+              className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
             >
               Join the waitlist
               <span aria-hidden="true">→</span>

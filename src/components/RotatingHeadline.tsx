@@ -35,7 +35,7 @@ export default function RotatingHeadline() {
 
   return (
     <h1
-      className="font-display t-hero font-medium text-ink"
+      className="font-display text-[clamp(2rem,1.35rem+3.8vw,3.6rem)] leading-[1.06] font-medium tracking-[-0.025em] text-ink"
       aria-label="Clients & developers. Matched. Properly organized."
     >
       <span className="grid" aria-hidden="true">
