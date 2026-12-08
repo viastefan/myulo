@@ -15,7 +15,7 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/[0.06] bg-night/75 backdrop-blur-md">
-      <div className="flex h-[52px] w-full items-center justify-between px-5 sm:px-8">
+      <div className="flex h-11 w-full items-center justify-between px-5 sm:px-8">
         {/* Logo ganz links am Rand */}
         <Link
           href="/"
@@ -30,7 +30,7 @@ export default function SiteHeader() {
         <div className="flex shrink-0 items-center gap-1">
           <Link
             href="/login"
-            className="px-2 py-1.5 text-[13px] font-medium text-ink transition hover:opacity-60"
+            className="px-2 py-1.5 text-xs font-medium text-ink transition hover:opacity-60"
           >
             Anmelden
           </Link>
@@ -38,12 +38,12 @@ export default function SiteHeader() {
           {/* Burger: feine, dünne Striche, kleines Ziel */}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
             aria-expanded={open}
             aria-label={open ? "Menü schließen" : "Menü öffnen"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="relative block h-[9px] w-[18px]" aria-hidden="true">
+            <span className="relative block h-[8px] w-4" aria-hidden="true">
               <span
                 className={`absolute left-0 block h-px w-full rounded bg-current transition-all duration-300 ease-out ${
                   open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"

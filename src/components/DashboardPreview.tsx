@@ -96,15 +96,15 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
 
 export default function DashboardPreview() {
   return (
-    <div className="overflow-hidden rounded-2xl bg-panel text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-ink/10 transition duration-300 group-hover:ring-ink/25">
+    <div className="preview-card overflow-hidden rounded-[20px] bg-panel text-left ring-1 ring-ink/10">
       {/* Fensterleiste */}
-      <div className="flex items-center gap-3 border-b border-ink/8 bg-panel-2 px-5 py-3">
+      <div className="flex items-center gap-3 border-b border-ink/8 bg-panel-2 px-5 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2 w-2 rounded-full bg-ink/15" />
+          <span className="h-2 w-2 rounded-full bg-ink/15" />
+          <span className="h-2 w-2 rounded-full bg-ink/15" />
         </span>
-        <span className="rounded-md bg-ink/5 px-3 py-1 text-xs font-medium text-ink ring-1 ring-ink/8">
+        <span className="rounded-md bg-ink/5 px-3 py-1 text-[11px] font-medium text-ink ring-1 ring-ink/8">
           myulo.de/app
         </span>
         <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink uppercase ring-1 ring-ink/20">
@@ -114,7 +114,7 @@ export default function DashboardPreview() {
 
       <div className="flex">
         {/* Sidebar */}
-        <aside className="hidden w-52 shrink-0 flex-col border-r border-ink/8 bg-night/60 px-4 py-6 sm:flex">
+        <aside className="hidden w-48 shrink-0 flex-col border-r border-ink/8 bg-night/60 px-4 py-6 sm:flex">
           <span className="font-display px-2 text-lg font-semibold tracking-tight text-ink">
             Myulo
           </span>
@@ -172,7 +172,7 @@ export default function DashboardPreview() {
         </aside>
 
         {/* Hauptbereich */}
-        <div className="min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-7">
+        <div className="min-w-0 flex-1 px-5 py-6 sm:px-9 sm:py-8">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-display text-lg font-semibold text-ink sm:text-xl">
               Deine Matches heute
@@ -182,11 +182,11 @@ export default function DashboardPreview() {
             </span>
           </div>
 
-          <div className="mt-5 flex flex-col divide-y divide-ink/7">
+          <div className="mt-6 flex flex-col divide-y divide-ink/7">
             {matches.map((m, i) => (
               <div
                 key={m.title}
-                className="match-row flex items-center gap-4 py-4 first:pt-1 last:pb-1 sm:gap-5"
+                className="match-row flex items-center gap-4 py-[18px] first:pt-1 last:pb-1 sm:gap-5"
                 style={{ "--i": i } as React.CSSProperties}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -219,7 +219,7 @@ export default function DashboardPreview() {
             ))}
           </div>
 
-          <div className="mt-5 flex items-center justify-between rounded-2xl bg-ink/5 px-4 py-3 ring-1 ring-ink/8 sm:px-5">
+          <div className="mt-6 flex items-center justify-between rounded-2xl bg-ink/5 px-4 py-3.5 ring-1 ring-ink/8 sm:px-5">
             <p className="text-sm text-ink">
               <span className="font-medium text-ink">Bewerbung bereit:</span>{" "}
               Senior React Developer – Entwurf aus der Ausschreibung erstellt.

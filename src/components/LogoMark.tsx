@@ -46,11 +46,11 @@ export default function LogoMark({ className = "h-7 w-7" }: { className?: string
 export function LogoLockup({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-[7px] text-ink ${className}`}
+      className={`inline-flex items-center gap-[6px] text-ink ${className}`}
       aria-hidden="true"
     >
-      <LogoGlyph tone="current" className="h-[26px] w-auto shrink-0" />
-      <span className="font-display text-[21px] leading-none font-bold tracking-[-0.015em]">
+      <LogoGlyph tone="current" className="h-[20px] w-auto shrink-0" />
+      <span className="font-display text-[16px] leading-none font-bold tracking-[-0.015em]">
         Myulo
       </span>
     </span>

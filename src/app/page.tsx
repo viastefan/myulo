@@ -18,34 +18,34 @@ const people = [
   {
     img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "UX-Designer, Berlin",
-    focus: "Sucht Produkt-Design-Projekte in FinTech und SaaS, 3–6 Monate Laufzeit.",
+    focus: "Sucht Produkt-Design-Projekte in FinTech und SaaS.",
   },
   {
     img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "Backend-Entwickler, Hamburg",
-    focus: "Sucht Node.js- und API-Projekte, Tagessatz ab 800 €, keine Festanstellung.",
+    focus: "Sucht Node.js- und API-Projekte, Tagessatz ab 800 €.",
   },
 ];
 
 const steps = [
   {
     title: "Profil erstellen",
-    text: "Du fügst deinen CV oder Profil-Link ein. Die KI liest Skills, Sätze und Erfahrung heraus und erstellt daraus dein Master-Profil.",
+    text: "CV oder Profil-Link einfügen – die KI erstellt dein Master-Profil.",
   },
   {
     title: "Projekte mit Score sehen",
-    text: "Myulo sammelt die Projekte deiner Plattformen in einer Ansicht und bewertet jedes gegen dein Profil – mit Score und Begründung.",
+    text: "Alle Projekte in einer Ansicht, jedes mit Score und Begründung.",
   },
   {
     title: "Bewerbung freigeben",
-    text: "Myulo schreibt den Entwurf aus den Details der Ausschreibung. Du prüfst ihn und gibst ihn frei – ohne deine Freigabe geht nichts raus.",
+    text: "Myulo schreibt den Entwurf – du prüfst und gibst ihn frei.",
   },
 ];
 
 const faqs = [
   {
     q: "Ist das Spam?",
-    a: "Nein. Myulo bewirbt dich nur auf konkrete, öffentlich ausgeschriebene Projekte – und nur, wenn der Score über deiner Schwelle liegt. Maximal 5 Bewerbungen am Tag, jede von dir freigegeben. Massenversand ohne Ausschreibungsbezug gibt es bei uns nicht.",
+    a: "Nein. Myulo bewirbt dich nur auf konkrete Ausschreibungen über deiner Score-Schwelle – maximal 5 am Tag, jede von dir freigegeben.",
   },
   {
     q: "Woher kommen die Projekte?",
@@ -53,22 +53,21 @@ const faqs = [
   },
   {
     q: "Muss ich jede Bewerbung freigeben?",
-    a: "Ja. Standard ist: Myulo entwirft, du prüfst und sendest. Ohne deine Freigabe geht nichts raus – und das Tool erfindet keine Referenzen dazu, es nutzt nur dein hinterlegtes Profil.",
+    a: "Ja. Myulo entwirft, du prüfst und sendest – ohne deine Freigabe geht nichts raus.",
   },
   {
     q: "Wie kommt mein Profil auf die Plattformen?",
-    a: "Aus deinem CV oder Profil-Link erstellt die KI ein Master-Profil. Ziel ist, dass es in deine Plattform-Accounts übernommen wird – angepasst an Felder und Formate der jeweiligen Plattform. Wo eine Plattform keinen direkten Zugang erlaubt, bereitet Myulo die Übertragung vor und du bestätigst sie selbst.",
+    a: "Die KI erstellt aus deinem CV ein Master-Profil und passt es an die Felder jeder Plattform an. Wo kein direkter Zugang erlaubt ist, bestätigst du die Übertragung selbst.",
   },
   {
     q: "Für wen ist Myulo gemacht?",
-    a: "Für erfahrene Freelancer in IT und Design im DACH-Raum, die auf mehreren Plattformen aktiv sind und ihre begrenzten Bewerbungen für die richtigen Projekte einsetzen wollen – statt für alle.",
+    a: "Für erfahrene IT- und Design-Freelancer im DACH-Raum, die auf mehreren Plattformen aktiv sind.",
   },
 ];
 
 const headingClass = "font-display t-h2 max-w-2xl font-bold text-ink";
-const leadClass = "lead mt-4 max-w-2xl text-mist";
 const cardClass =
-  "h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 transition duration-300 hover:ring-ink/15 sm:p-7";
+  "card-lift h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
 function CheckIcon({ className = "" }: { className?: string }) {
   return (
@@ -115,10 +114,14 @@ export default function Home() {
           </Reveal>
 
           {/* Produkt-Vorschau: groß, klickbar in die Demo */}
-          <Reveal delay={150} className="mt-14 pb-16 sm:mt-16 sm:pb-20">
+          <Reveal delay={150} className="relative mt-16 pb-16 sm:mt-20 sm:pb-24">
+            <div
+              aria-hidden="true"
+              className="preview-glow pointer-events-none absolute inset-x-8 top-6 -bottom-4 rounded-[32px]"
+            />
             <Link
               href="/app"
-              className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
+              className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
               aria-label="Demo ansehen: Myulo-Dashboard öffnen"
             >
               <DashboardPreview />
@@ -140,13 +143,8 @@ export default function Home() {
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Gebaut für Freelancer wie diese.</h2>
-            <p className={leadClass}>
-              Erfahrene Spezialisten, die ihre Zeit nicht in fünf
-              Plattform-Tabs verlieren wollen – sondern in einer Ansicht
-              sehen, was wirklich zu ihnen passt.
-            </p>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
@@ -177,9 +175,8 @@ export default function Home() {
         <Reveal>
           <h2 className={headingClass}>Profil aus CV oder Link.</h2>
           <p className="lead mt-5 max-w-xl text-mist">
-            Statt Formulare auszufüllen, fügst du deinen CV oder einen
-            Profil-Link ein. Die KI liest Skills, Sätze und Erfahrung heraus
-            und erstellt daraus dein Profil. Du prüfst es und passt es an.
+            CV oder Profil-Link einfügen – die KI erstellt daraus dein
+            Profil.
           </p>
           <Link
             href="/login"
@@ -211,9 +208,6 @@ export default function Home() {
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium text-ink">
                       Lebenslauf.pdf
-                    </span>
-                    <span className="block text-xs text-fog">
-                      Skills, Sätze und Erfahrung erkannt
                     </span>
                   </span>
                 </span>
@@ -250,10 +244,8 @@ export default function Home() {
           <Reveal>
             <h2 className={headingClass}>Ein Profil für alle Plattformen.</h2>
             <p className="lead mt-5 max-w-3xl text-mist">
-              Dein Master-Profil pflegst du an einer Stelle. Ziel ist, dass
-              Änderungen an Satz, Skills oder Verfügbarkeit in deine
-              verbundenen Plattform-Profile übernommen werden – angepasst an
-              die Felder und Formate der jeweiligen Plattform.
+              Du pflegst dein Master-Profil an einer Stelle – Änderungen
+              gehen in deine Plattform-Profile.
             </p>
             <div className="mt-10 flex flex-wrap gap-2.5">
               {platforms.map((p) => (
@@ -265,11 +257,6 @@ export default function Home() {
                 </span>
               ))}
             </div>
-            <p className="mt-10 max-w-3xl text-base leading-relaxed text-fog">
-              Ehrlich gesagt: Wo eine Plattform keinen direkten Zugang
-              erlaubt, bereitet Myulo die Übertragung vor und du bestätigst
-              sie selbst. Kein Scraping, keine Passwort-Weitergabe.
-            </p>
           </Reveal>
         </div>
       </section>
@@ -300,11 +287,9 @@ export default function Home() {
           <Reveal>
             <h2 className={headingClass}>Qualität statt Masse.</h2>
             <p className="lead mt-5 max-w-3xl text-mist">
-              Keine Massenbewerbungen: maximal{" "}
-              <strong className="font-semibold text-ink">5</strong> am Tag,
-              nur Projekte über deiner Score-Schwelle, und jeder Entwurf
-              entsteht aus den Details der konkreten Ausschreibung – nicht
-              aus Textbausteinen.
+              Maximal <strong className="font-semibold text-ink">5</strong>{" "}
+              Bewerbungen am Tag, nur über deiner Score-Schwelle – jeder
+              Entwurf aus der konkreten Ausschreibung.
             </p>
           </Reveal>
         </div>
@@ -322,14 +307,13 @@ export default function Home() {
               <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
                 0&nbsp;€
               </p>
-              <p className="mt-1.5 text-sm text-fog">für immer kostenlos</p>
               <p className="mt-5 leading-relaxed text-mist">
                 Projekt-Alerts von 1 Plattform, Matching-Score inklusive.
               </p>
             </div>
           </Reveal>
           <Reveal delay={100} className="h-full">
-            <div className="card-shadow h-full rounded-2xl bg-ink p-6 text-night sm:p-7 transition duration-300">
+            <div className="card-shadow card-lift h-full rounded-2xl bg-ink p-6 text-night sm:p-7">
               <h3 className="font-display text-[15px] font-semibold">Basis</h3>
               <p className="font-display mt-4 text-3xl font-bold tracking-tight">
                 29&nbsp;€
@@ -382,8 +366,8 @@ export default function Home() {
           <div className="max-w-2xl">
             <h2 className={headingClass}>Auf die Warteliste.</h2>
             <p className="lead mt-4 text-mist">
-              Myulo ist noch nicht gestartet. Die Warteliste ist offen – wir
-              melden uns per E-Mail, sobald die Beta startet.
+              Die Warteliste ist offen – wir melden uns, sobald die Beta
+              startet.
             </p>
             <div className="mt-9">
               <WaitlistForm variant="hero" />

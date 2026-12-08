@@ -102,9 +102,8 @@ export default function MatchDemo() {
           Teste den Match-Score. Live.
         </h2>
         <p className="lead mt-4 max-w-2xl text-mist">
-          Diese Demo läuft wirklich: Claude liest die Ausschreibung, prüft
-          sie gegen ein Beispiel-Profil und begründet den Score –
-          inklusive harter Ausschlüsse, die alles deckeln.
+          Claude liest eine echte Ausschreibung und begründet den Score
+          gegen ein Beispiel-Profil.
         </p>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
@@ -193,10 +192,6 @@ export default function MatchDemo() {
                 <p className="font-display text-[15px] font-semibold text-ink">
                   Claude liest die Ausschreibung …
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-fog">
-                  Skills, Satz, Start und Arbeitsmodell werden gegen das
-                  Profil geprüft.
-                </p>
               </div>
             )}
 
@@ -215,10 +210,6 @@ export default function MatchDemo() {
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/12 p-8 text-center">
                 <p className="font-display text-[15px] font-semibold text-ink">
                   Hier erscheint dein Score
-                </p>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-fog">
-                  Mit Begründung, Stärken und ehrlichen Lücken – so, wie es in der
-                  Web-App aussehen wird.
                 </p>
               </div>
             )}
@@ -265,8 +256,7 @@ export default function MatchDemo() {
                 </div>
 
                 <p className="mt-7 text-sm text-fog">
-                  Gefällt dir das Ergebnis? In der Beta schreibt Myulo dazu
-                  gleich den Bewerbungsentwurf.{" "}
+                  In der Beta schreibt Myulo dazu gleich den Entwurf.{" "}
                   <a href="#warteliste" className="font-medium text-mist underline underline-offset-4">
                     Auf die Warteliste
                   </a>

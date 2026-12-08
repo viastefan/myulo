@@ -49,9 +49,8 @@ export default function AppShowcase() {
                 Myulo gibt es als App.
               </h2>
               <p className="lead mt-4 text-mist">
-                Matches prüfen, Entwurf freigeben, Profil pflegen – am Handy
-                genauso wie am Desktop. Die Web-App zeigt den aktuellen
-                Stand mit Demo-Daten, eine iOS-App ist geplant.
+                Die Web-App läuft am Handy wie am Desktop – eine iOS-App
+                ist geplant.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>
