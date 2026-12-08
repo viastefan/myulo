@@ -3,9 +3,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Datenschutz – Myulo",
+  title: "Privacy Policy – Myulo",
   description:
-    "Datenschutzerklärung von Myulo: Warteliste, Login, Speicherung und deine Rechte – ehrlich und kurz.",
+    "Privacy policy of Myulo: waitlist, login, storage and your rights — honest and short. The legal text itself is in German, as required.",
 };
 
 function Section({
@@ -30,7 +30,7 @@ export default function DatenschutzPage() {
 
       <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
         <h1 className="font-display t-page font-bold text-ink">
-          Datenschutz
+          Privacy Policy
         </h1>
         <p className="mt-5 leading-relaxed text-mist">
           Stand: Dezember 2026. Diese Erklärung beschreibt den aktuellen
@@ -38,7 +38,7 @@ export default function DatenschutzPage() {
         </p>
 
         <div className="mt-10 flex flex-col gap-10 leading-relaxed text-mist">
-          <Section title="Verantwortlicher">
+          <Section title="Controller">
             <p>
               Stefan Dirnberger, Lindenstr. 15, 84036 Kumhausen, E-Mail:{" "}
               <a
@@ -59,7 +59,7 @@ export default function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="Warteliste">
+          <Section title="Waitlist">
             <p>
               Wenn du dich in die Warteliste einträgst, speichern wir deinen
               Namen und deine E-Mail-Adresse, um dich zu informieren, sobald
@@ -73,7 +73,7 @@ export default function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="Konto und Login">
+          <Section title="Account and login">
             <p>
               Bei der Registrierung speichern wir deinen Namen, deine
               E-Mail-Adresse und dein Passwort – das Passwort ausschließlich
@@ -85,7 +85,7 @@ export default function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="Profil und Demo-Daten">
+          <Section title="Profile and demo data">
             <p>
               Die Profil-Angaben in der Webapp (Skills, Tagessatz,
               Verfügbarkeit, Ausschlüsse) werden im aktuellen MVP-Stand nur
@@ -95,7 +95,7 @@ export default function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="Bilder und externe Inhalte">
+          <Section title="Images and external content">
             <p>
               Die Startseite kommt ohne extern eingebundene Fotos aus –
               alle Darstellungen werden direkt im Browser erzeugt. Es
@@ -104,7 +104,7 @@ export default function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="Keine Weitergabe">
+          <Section title="No sharing">
             <p>
               Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken
               an Dritte weiter. Eine Weitergabe erfolgt nur, wenn wir
@@ -112,7 +112,7 @@ export default function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="Deine Rechte">
+          <Section title="Your rights">
             <p>
               Du hast jederzeit das Recht auf Auskunft, Berichtigung und
               Löschung deiner gespeicherten Daten sowie auf Einschränkung

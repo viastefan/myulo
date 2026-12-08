@@ -68,21 +68,13 @@ body {
   }
 }
 
-/* ---------- Typo-Skala (flüssig, kompakt wie Vercel/Cursor, ruhiges Leading) ---------- */
-.t-hero {
-  font-size: clamp(2rem, 1.15rem + 3.4vw, 2.9rem);
-  line-height: 1.08;
-  letter-spacing: -0.028em;
-}
-.t-page {
-  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.4rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-}
+/* ---------- Typo-Skala: EINE Headline-Größe für H1 und H2 (Nutzer-Vorgabe) ---------- */
+.t-hero,
+.t-page,
 .t-h2 {
-  font-size: clamp(1.15rem, 0.95rem + 1vw, 1.4rem);
-  line-height: 1.22;
-  letter-spacing: -0.018em;
+  font-size: clamp(1.3rem, 1.05rem + 1.3vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
 }
 
 /* Einleitungs-Absatz unter Headlines: kompakt, ruhige Zeilenhöhe */
@@ -278,6 +270,55 @@ body {
 }
 
 /* Menü-Panel: Ein-/Ausfahren läuft über Transitions in der Komponente (kein Keyframe nötig) */
+
+/* ---------- Liquid Glass (Web-App): Glas-Flächen, weiche Reflexe, nur Schwarz-Weiß ---------- */
+.glass {
+  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    0 10px 28px -14px rgba(0, 0, 0, 0.45);
+}
+[data-theme="light"] .glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    0 10px 28px -16px rgba(0, 0, 0, 0.22);
+}
+/* Primär-Buttons der Web-App im Glas-Stil: gefüllte Glas-Pille mit Reflexkante */
+.glass-btn {
+  background: var(--color-ink);
+  color: var(--color-night);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -8px 16px -8px rgba(255, 255, 255, 0.18),
+    0 10px 24px -12px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    opacity 0.2s ease;
+}
+.glass-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -8px 16px -8px rgba(255, 255, 255, 0.22),
+    0 14px 28px -12px rgba(0, 0, 0, 0.55);
+}
+.glass-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+[data-theme="light"] .glass-btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -8px 16px -8px rgba(255, 255, 255, 0.12),
+    0 10px 24px -14px rgba(0, 0, 0, 0.35);
+}
 
 /* ---------- Weniger Bewegung, wenn das System es vorgibt ---------- */
 @media (prefers-reduced-motion: reduce) {

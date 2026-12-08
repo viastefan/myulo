@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { LogoGlyph } from "@/components/LogoMark";
+import { AppleGlyph } from "@/components/InstallButton";
 
 
 function AppIcon3D() {
@@ -24,16 +25,8 @@ function AppIcon3D() {
   );
 }
 
-function AppleGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.02-3.04-1.17-3.07-4.6ZM14.17 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.73-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63Z" />
-    </svg>
-  );
-}
-
 const storeButtonClass =
-  "card-shadow flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-ink/[0.05] px-5 py-3 ring-1 ring-ink/15 transition hover:bg-ink/[0.09] hover:ring-ink/25 sm:justify-start";
+  "inline-flex min-h-9 items-center justify-center gap-2 rounded-full bg-ink/[0.05] px-4 py-2 text-sm font-medium text-ink ring-1 ring-ink/15 transition hover:bg-ink/[0.09] hover:ring-ink/25 sm:justify-start";
 
 export default function AppShowcase() {
   return (
@@ -46,26 +39,20 @@ export default function AppShowcase() {
             </div>
             <div className="max-w-2xl">
               <h2 className="font-display t-h2 font-semibold text-ink">
-                Nicht Vermittlung. Infrastruktur.
+                Not placement. Infrastructure.
               </h2>
               <p className="lead mt-4 text-mist">
-                Ein Profil, alle Plattformen, bewertete Matches mit
-                Begründung – du gibst frei, am Handy wie am Desktop.
+                One profile, every platform, scored matches with a
+                reason — you approve, on your phone as on your desktop.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-night ring-1 ring-ink/20">
-                    <LogoGlyph tone="current" className="w-5" />
-                  </span>
-                  <span className="text-base font-semibold text-ink">
-                    Web-App ansehen
-                  </span>
+                  <LogoGlyph tone="current" className="h-[16px] w-auto" />
+                  <span>View the web app</span>
                 </Link>
                 <Link href="/#warteliste" className={storeButtonClass}>
-                  <AppleGlyph className="h-7 w-7 text-ink" />
-                  <span className="text-base font-semibold text-ink">
-                    App Store
-                  </span>
+                  <AppleGlyph className="h-[17px] w-[17px] -translate-y-px text-ink" />
+                  <span>App Store</span>
                 </Link>
               </div>
             </div>

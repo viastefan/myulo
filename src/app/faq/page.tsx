@@ -5,45 +5,45 @@ import SiteFooter from "@/components/SiteFooter";
 export const metadata: Metadata = {
   title: "FAQ – Myulo",
   description:
-    "Ehrliche Antworten: Ist Myulo Spam? Woher kommen die Projekte? Muss ich jede Bewerbung freigeben?",
+    "Honest answers: Is Myulo spam? Where do the projects come from? Do I have to approve every application?",
 };
 
 const faqs = [
   {
-    q: "Ist das Spam?",
-    a: "Nein. Myulo bewirbt dich nur auf konkrete, öffentlich ausgeschriebene Projekte – und nur, wenn der Score über deiner Schwelle liegt. Maximal 5 Bewerbungen am Tag, jede von dir freigegeben. Massenversand ohne Ausschreibungsbezug gibt es bei uns nicht. Genau deshalb funktioniert Myulo auch dann noch, wenn generische KI-Bewerbungen längst aussortiert werden.",
+    q: "Is this spam?",
+    a: "No. Myulo only applies you to concrete, publicly posted projects — and only when the score is above your threshold. At most 5 applications a day, each one approved by you. We never send mass applications unrelated to a job post. That is exactly why Myulo still works when generic AI applications are long filtered out.",
   },
   {
-    q: "Woher kommen die Projekte?",
-    a: "Aus den Projekt-Alerts, die du bei den Plattformen ohnehin abonniert hast. Du richtest bei GULP, freelancermap, Malt, freelance.de, Upwork oder Fiverr deinen normalen Alert ein und leitest die Mails an deine persönliche Myulo-Adresse weiter. Wir lesen keine Plattform-Websites aus und scrapen nicht.",
+    q: "Where do the projects come from?",
+    a: "From the project alerts you have subscribed to on the platforms anyway. You set up your normal alert on GULP, freelancermap, Malt, freelance.de, Upwork or Fiverr and forward the emails to your personal Myulo address. We do not read platform websites and we do not scrape.",
   },
   {
-    q: "Ist das erlaubt?",
-    a: "Ja – weil Myulo nur durch die Vordertür arbeitet: Wir werten ausschließlich die Projekt-Alerts aus deinem eigenen Postfach aus, und nur mit deiner ausdrücklichen Einwilligung, die du jederzeit widerrufen kannst. Wo es offizielle Schnittstellen gibt, nutzen wir die. Dein Profil gleichen wir nicht heimlich ab: Myulo bereitet alles vor, du bestätigst jeden Abgleich selbst mit einem Klick. Wir scrapen keine Plattformen und umgehen keine Zugänge – und ohne deine Freigabe geht keine Bewerbung raus.",
+    q: "Is this allowed?",
+    a: "Yes — because Myulo only works through the front door: we only evaluate the project alerts from your own inbox, and only with your explicit consent, which you can revoke at any time. Where official interfaces exist, we use them. We never sync your profile in secret: Myulo prepares everything, you confirm each sync yourself with one click. We do not scrape platforms or bypass access — and no application goes out without your approval.",
   },
   {
-    q: "Muss ich jede Bewerbung freigeben?",
-    a: "Ja. Standard ist: Myulo entwirft, du prüfst und sendest. Ohne deine Freigabe geht nichts raus – und das Tool erfindet keine Referenzen dazu, es nutzt nur dein hinterlegtes Profil.",
+    q: "Do I have to approve every application?",
+    a: "Yes. The standard is: Myulo drafts, you review and send. Nothing goes out without your approval — and the tool never invents references, it only uses the profile you stored.",
   },
   {
-    q: "Wie kommt mein Profil auf die Plattformen?",
-    a: "Aus deinem CV oder Profil-Link erstellt die KI ein Master-Profil. Ziel ist, dass es in deine Plattform-Accounts übernommen wird – angepasst an Felder und Formate der jeweiligen Plattform. Wo eine Plattform keinen direkten Zugang erlaubt, bereitet Myulo die Übertragung vor und du bestätigst sie selbst.",
+    q: "How does my profile get onto the platforms?",
+    a: "The AI creates a master profile from your CV or profile link. The goal is for it to be carried into your platform accounts — adapted to each platform's fields and formats. Where a platform does not allow direct access, Myulo prepares the transfer and you confirm it yourself.",
   },
   {
-    q: "Was passiert, wenn alle Freelancer Myulo nutzen?",
-    a: "Dann gewinnt nicht der Lauteste, sondern der Passendste. Myulo ist bewusst als Qualitätsfilter gebaut: harte Ausschlüsse, Mindest-Score und ein Tagesdeckel sorgen dafür, dass Auftraggeber wenige, dafür wirklich passende Bewerbungen bekommen. Das ist unser Verkaufsargument – auf beiden Seiten des Marktes.",
+    q: "What happens when every freelancer uses Myulo?",
+    a: "Then it is not the loudest who wins, but the best fit. Myulo is deliberately built as a quality filter: hard exclusions, a minimum score and a daily cap make sure clients receive few but genuinely matching applications. That is our selling point — on both sides of the market.",
   },
   {
-    q: "Für wen ist Myulo gemacht?",
-    a: "Für erfahrene Freelancer in IT und Design im DACH-Raum, die auf mehreren Plattformen aktiv sind und ihre begrenzten Bewerbungen für die richtigen Projekte einsetzen wollen – statt für alle.",
+    q: "Who is Myulo for?",
+    a: "Experienced freelancers in IT and design in the DACH region who are active on several platforms and want to spend their limited applications on the right projects — instead of all of them.",
   },
   {
-    q: "Was kostet Myulo?",
-    a: "Free ist für immer kostenlos (1 Plattform). Basis kostet 29 € im Monat für alle Plattformen inklusive Bewerbungsentwürfen, Pro 59 € mit priorisierten Matches und Follow-up-Automatisierung. Monatlich kündbar.",
+    q: "What does Myulo cost?",
+    a: "Free is free forever (1 platform). Basic is €29 a month for all platforms including application drafts, Pro €59 with prioritised matches and follow-up automation. Cancel monthly.",
   },
   {
-    q: "Sind meine Daten bei Myulo sicher?",
-    a: "Dein Passwort wird nur gehasht gespeichert, deine Profildaten liegen in einem privaten, nicht öffentlichen Speicher. Wir verkaufen keine Daten und geben nichts an Dritte weiter. Details stehen in der Datenschutzerklärung.",
+    q: "Is my data safe with Myulo?",
+    a: "Your password is only stored hashed, your profile data lives in a private, non-public store. We do not sell data and do not pass anything to third parties. Details are in the privacy policy.",
   },
 ];
 
@@ -54,11 +54,11 @@ export default function FaqPage() {
 
       <section className="shell pt-14 pb-20">
         <h1 className="font-display t-page max-w-3xl font-bold text-ink">
-          Fragen, ehrlich beantwortet.
+          Questions, honestly answered.
         </h1>
         <p className="lead mt-5 max-w-2xl text-mist">
-          Kein Marketing-Sprech. Hier steht auch, was Myulo bewusst nicht
-          tut.
+          No marketing speak. This page also says what Myulo deliberately
+          does not do.
         </p>
 
         <div className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">

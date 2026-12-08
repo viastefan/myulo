@@ -62,12 +62,12 @@ export async function callClaude(opts: {
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") {
       throw new ClaudeError(
-        "Claude hat nicht rechtzeitig geantwortet. Bitte versuch es noch einmal.",
+        "Claude did not respond in time. Please try again.",
         504,
       );
     }
     throw new ClaudeError(
-      "Claude ist gerade nicht erreichbar. Bitte versuch es gleich noch einmal.",
+      "Claude is not reachable right now. Please try again in a moment.",
     );
   } finally {
     clearTimeout(timeout);
@@ -76,18 +76,18 @@ export async function callClaude(opts: {
   if (!res.ok) {
     if (res.status === 401 || res.status === 403) {
       throw new ClaudeError(
-        "Der hinterlegte Anthropic-API-Key wurde abgelehnt. Bitte Key auf dem Server prüfen.",
+        "The stored Anthropic API key was rejected. Please check the key on the server.",
         502,
       );
     }
     if (res.status === 429) {
       throw new ClaudeError(
-        "Zu viele Anfragen an Claude. Bitte warte einen Moment.",
+        "Too many requests to Claude. Please wait a moment.",
         429,
       );
     }
     throw new ClaudeError(
-      `Claude-Anfrage fehlgeschlagen (Status ${res.status}). Bitte später erneut versuchen.`,
+      `Claude request failed (status ${res.status}). Please try again later.`,
     );
   }
 

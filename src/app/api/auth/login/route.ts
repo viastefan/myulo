@@ -14,14 +14,14 @@ export async function POST(req: Request) {
   try {
     payload = await req.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "Ungültige Anfrage." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
   const email = (payload.email ?? "").trim().toLowerCase();
   const password = payload.password ?? "";
   if (!email || !password) {
     return NextResponse.json(
-      { ok: false, error: "Bitte E-Mail und Passwort eingeben." },
+      { ok: false, error: "Please enter your email and password." },
       { status: 400 },
     );
   }
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const user = await findUser(email);
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
     return NextResponse.json(
-      { ok: false, error: "E-Mail oder Passwort stimmt nicht." },
+      { ok: false, error: "Email or password is incorrect." },
       { status: 401 },
     );
   }

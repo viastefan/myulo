@@ -20,7 +20,7 @@ export async function GET() {
   const user = await currentUser();
   if (!user) {
     return NextResponse.json(
-      { ok: false, error: "Nicht angemeldet." },
+      { ok: false, error: "Not signed in." },
       { status: 401 },
     );
   }
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   const user = await currentUser();
   if (!user) {
     return NextResponse.json(
-      { ok: false, error: "Nicht angemeldet." },
+      { ok: false, error: "Not signed in." },
       { status: 401 },
     );
   }
@@ -45,13 +45,13 @@ export async function POST(req: Request) {
     payload = await req.json();
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Ungültige Anfrage." },
+      { ok: false, error: "Invalid request." },
       { status: 400 },
     );
   }
   if (typeof payload.consent !== "boolean") {
     return NextResponse.json(
-      { ok: false, error: "Es fehlt die Angabe zur Einwilligung." },
+      { ok: false, error: "The consent value is missing." },
       { status: 400 },
     );
   }

@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
   if (!user) {
     return NextResponse.json(
-      { ok: false, error: "Nicht angemeldet." },
+      { ok: false, error: "Not signed in." },
       { status: 401 },
     );
   }
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Bitte aktiviere zuerst das Alert-Modell mit deiner Einwilligung – ohne sie werten wir keine Mails aus.",
+          "Please activate the alert model with your consent first — without it we do not evaluate any emails.",
       },
       { status: 403 },
     );
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
     payload = await req.json();
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Ungültige Anfrage." },
+      { ok: false, error: "Invalid request." },
       { status: 400 },
     );
   }
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Bitte füge den vollständigen Text einer Alert-Mail ein (mind. 40 Zeichen).",
+          "Please paste the full text of an alert email (min. 40 characters).",
       },
       { status: 400 },
     );
@@ -69,7 +69,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Der eingefügte Text ist zu lang (max. 12.000 Zeichen).",
+        error: "The pasted text is too long (max. 12,000 characters).",
       },
       { status: 400 },
     );
@@ -104,19 +104,19 @@ export async function POST(req: Request) {
   }
 
   const title =
-    parsed.title || "Projekt aus deinem Alert (Details prüfen)";
+    parsed.title || "Project from your alert (check the details)";
   const matchInput: Omit<Match, "id"> = {
     title,
     company:
       parsed.company ||
       (parsed.platform
-        ? `Anbieter über ${parsed.platform}`
+        ? `Provider via ${parsed.platform}`
         : "Anbieter aus deinem Alert"),
     meta: buildMeta(parsed) || "Details in der Ausschreibung",
     platform: parsed.platform || "Alert",
     score: scored.score,
     reason: scored.reason,
-    status: "Neu",
+    status: "New",
     jobText: text.slice(0, 8_000),
     origin: "alert",
     link: parsed.link || undefined,
@@ -131,7 +131,7 @@ export async function POST(req: Request) {
     parsed,
     scoreSource: scored.source,
     note: parsed.needsReview
-      ? "Wir konnten nicht alles sicher erkennen. Bitte prüfe Titel und Details in deiner Match-Liste."
+      ? "We could not detect everything with certainty. Please check the title and details in your match list."
       : null,
   });
 }

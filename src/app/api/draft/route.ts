@@ -11,26 +11,26 @@ import type { AiProfile } from "@/lib/ai";
 export const runtime = "nodejs";
 export const maxDuration = 45;
 
-const SYSTEM = `Du schreibst die Bewerbung eines Freelancers auf eine konkrete Projektausschreibung (deutsch).
+const SYSTEM = `You write a freelancer's application to a concrete job post (in English, unless the job post is clearly in German — then write in German).
 
-Ton und Stil:
-- Persönlich, selbstbewusst, konkret. Verknüpfe echte Details aus dem Profil mit echten Anforderungen aus der Ausschreibung (genannte Technologien, Aufgabe, Branche).
-- KEIN Baustein-Deutsch: verboten sind u. a. "Hiermit bewerbe ich mich", "mit großem Interesse habe ich gelesen", "Ihre spannende Herausforderung", "ich würde mich freuen, von Ihnen zu hören".
-- Erfinde nichts dazu: nur Fakten aus dem Profil verwenden (Skills, Jahre, Satz, Verfügbarkeit, Arbeitsmodell, Links).
+Tone and style:
+- Personal, confident, concrete. Connect real details from the profile with real requirements from the job post (named technologies, task, industry).
+- NO boilerplate: forbidden phrases include "I hereby apply", "I read with great interest", "your exciting challenge", "I would be delighted to hear from you".
+- Invent nothing: only use facts from the profile (skills, years, rate, availability, working model, links).
 
-Struktur (120–180 Wörter):
-1. Kurze Anrede ("Guten Tag,").
-2. Absatz 1: fachliche Passung – mit einem konkreten Beleg aus dem Profil (Stack, Erfahrung, ähnliches Projekt), bezogen auf die Aufgabe in der Ausschreibung.
-3. Absatz 2: Rahmenbedingungen aus dem Profil – Verfügbarkeit, Arbeitsmodell/Standort, Tagessatz.
-4. Einladung zu einem kurzen Gespräch in einem Satz.
-5. Grußformel mit dem Namen aus dem Profil; darunter Kontakt/GitHub/Referenzen, nur wenn im Profil vorhanden.
+Structure (120–180 words):
+1. Short greeting ("Dear Sir or Madam,").
+2. Paragraph 1: professional fit — with one concrete piece of evidence from the profile (stack, experience, similar project), tied to the task in the job post.
+3. Paragraph 2: frame conditions from the profile — availability, working model/location, day rate.
+4. An invitation to a short call in one sentence.
+5. Sign-off with the name from the profile; below it contact/GitHub/references, only if present in the profile.
 
-Antworte nur mit dem Bewerbungstext selbst – ohne Betreff, ohne Erklärung, ohne Anführungszeichen um den Text.`;
+Reply with the application text only — no subject line, no explanation, no quotation marks around the text.`;
 
 export async function POST(req: Request) {
   if (!rateLimit(clientIp(req), 15, 10 * 60_000)) {
     return NextResponse.json(
-      { ok: false, error: "Zu viele Anfragen. Bitte warte kurz." },
+      { ok: false, error: "Too many requests. Please wait a moment." },
       { status: 429 },
     );
   }
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     payload = await req.json();
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Ungültige Anfrage." },
+      { ok: false, error: "Invalid request." },
       { status: 400 },
     );
   }
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
   const profile = payload.profile;
   if (!profile || !Array.isArray(profile.skills)) {
     return NextResponse.json(
-      { ok: false, error: "Es fehlt ein gültiges Profil." },
+      { ok: false, error: "A valid profile is missing." },
       { status: 400 },
     );
   }
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Bitte übergib eine vollständige Ausschreibung (60–8.000 Zeichen).",
+          "Please provide a complete job post (60–8,000 characters).",
       },
       { status: 400 },
     );
@@ -84,7 +84,7 @@ export async function POST(req: Request) {
     }
     console.error("[draft]", err);
     return NextResponse.json(
-      { ok: false, error: "Unerwarteter Fehler beim Erstellen des Entwurfs." },
+      { ok: false, error: "Unexpected error while creating the draft." },
       { status: 500 },
     );
   }

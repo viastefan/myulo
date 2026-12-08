@@ -3,9 +3,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Plattformen – Myulo",
+  title: "Platforms – Myulo",
   description:
-    "Myulo verbindet GULP, freelancermap, Malt, freelance.de, Upwork und Fiverr in einer Ansicht.",
+    "Myulo brings GULP, freelancermap, Malt, freelance.de, Upwork and Fiverr together in one view.",
 };
 
 const platformDetails = [
@@ -14,48 +14,48 @@ const platformDetails = [
     src: "/logos/gulp.svg",
     logoClass: "h-10 w-auto",
     description:
-      "IT-Projekte großer Unternehmen, vermittelt über Randstad Professional. Oft lange Laufzeiten von 6 bis 12 Monaten und viele Starts zum Quartalsbeginn.",
-    volume: "ca. 40 neue Projekte pro Tag",
+      "IT projects from large companies, brokered by Randstad Professional. Often long runtimes of 6 to 12 months and many starts at the beginning of a quarter.",
+    volume: "~40 new projects per day",
   },
   {
     name: "freelancermap",
     src: "/logos/freelancermap.svg",
     logoClass: "h-6 w-auto",
     description:
-      "Die größte Projektbörse im DACH-Raum. Sehr viele Ausschreibungen – umso wichtiger ist ein Score, der die wenigen passenden herausfiltert.",
-    volume: "ca. 120 neue Projekte pro Tag",
+      "The largest project board in the DACH region. A huge number of postings — all the more reason for a score that filters out the few that fit.",
+    volume: "~120 new projects per day",
   },
   {
     name: "Malt",
     src: "/logos/malt.svg",
     logoClass: "h-7 w-auto",
     description:
-      "Europäische Plattform mit direktem Kundenkontakt. Stark bei Design, Entwicklung und Marketing – Aufträge kommen oft als direkte Anfrage.",
-    volume: "ca. 25 neue Anfragen pro Tag",
+      "European platform with direct client contact. Strong in design, development and marketing — work often arrives as a direct request.",
+    volume: "~25 new requests per day",
   },
   {
     name: "freelance.de",
     src: "/logos/freelance-de.svg",
     logoClass: "h-8 w-auto",
     description:
-      "Deutsche Projektbörse mit vielen Mittelstands-Projekten. Dein Profil wird hier aus deinem Master-Profil gespeist – inklusive aller Änderungen.",
-    volume: "ca. 60 neue Projekte pro Tag",
+      "German project board with many mid-market projects. Your profile here is fed from your master profile — including every change.",
+    volume: "~60 new projects per day",
   },
   {
     name: "Upwork",
     src: "/logos/upwork.svg",
     logoClass: "h-7 w-auto",
     description:
-      "Die internationale Plattform. Myulo filtert den weltweiten Strom auf DACH-Kunden, Remote-Projekte und deine Skills herunter.",
-    volume: "international, auf DACH gefiltert",
+      "The international platform. Myulo filters the worldwide stream down to DACH clients, remote projects and your skills.",
+    volume: "international, filtered to DACH",
   },
   {
     name: "Fiverr",
     src: "/logos/fiverr.svg",
     logoClass: "h-[24px] w-auto",
     description:
-      "Hier fragen Kunden gezielt Leistungen an statt Projekte auszuschreiben. Myulo zeigt dir passende Briefings in derselben Ansicht.",
-    volume: "Briefings statt Ausschreibungen",
+      "Here, clients request specific services instead of posting projects. Myulo shows you matching briefs in the same view.",
+    volume: "Briefs instead of postings",
   },
 ];
 
@@ -66,12 +66,12 @@ export default function PlattformenPage() {
 
       <section className="shell pt-14 pb-20">
         <h1 className="font-display t-page max-w-3xl font-bold text-ink">
-          Sechs Plattformen. Eine Ansicht.
+          Six platforms. One view.
         </h1>
         <p className="lead mt-5 max-w-2xl text-mist">
-          Statt in sechs Postfächern zu suchen: Myulo wird die Projekte
-          dieser Plattformen in einer Ansicht sammeln und gegen dein Profil
-          bewerten. Aktuell ist die Warteliste offen.
+          Instead of searching six inboxes: Myulo will collect the
+          projects of these platforms in one view and score them against
+          your profile. The waitlist is currently open.
         </p>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -89,7 +89,7 @@ export default function PlattformenPage() {
                 />
                 <span className="flex shrink-0 items-center gap-2 text-xs font-medium whitespace-nowrap text-mist">
                   <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-                  Anbindung über Projekt-Alerts
+                  Connected via project alerts
                 </span>
               </div>
               <p className="mt-5 flex-1 leading-relaxed text-mist">
@@ -104,16 +104,15 @@ export default function PlattformenPage() {
 
         <div className="mt-14 rounded-2xl bg-panel p-7 ring-1 ring-ink/10 sm:p-8">
           <h2 className="font-display t-h2 font-semibold text-ink">
-            Wie die Verbindung funktioniert
+            How the connection works
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-mist">
-            Ehrlich und ohne Tricks: Zum Start richtest du bei jeder
-            Plattform deinen normalen Projekt-Alert ein und leitest die
-            Alert-Mails an deine persönliche Myulo-Adresse weiter. Daraus
-            liest Myulo die Projekte – kein Scraping, keine
-            Passwort-Weitergabe, keine Umgehung von Plattform-Regeln. Wenn
-            Plattformen offizielle API-Schnittstellen öffnen, stellen wir
-            die Verbindung darauf um.
+            Honestly and without tricks: to start, you set up your normal
+            project alert on each platform and forward the alert emails to
+            your personal Myulo address. Myulo reads the projects from
+            them — no scraping, no sharing passwords, no working around
+            platform rules. When platforms open official APIs, we switch
+            the connection over to them.
           </p>
         </div>
       </section>

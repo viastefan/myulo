@@ -12,7 +12,7 @@ import {
 } from "@/lib/data";
 import DemoBadge from "@/components/DemoBadge";
 
-const eur = new Intl.NumberFormat("de-DE", {
+const eur = new Intl.NumberFormat("en-GB", {
   style: "currency",
   currency: "EUR",
   maximumFractionDigits: 0,
@@ -57,7 +57,7 @@ function PipelineStat({
       href={href}
       className="group rounded-xl px-4 py-3 transition hover:bg-ink/5"
     >
-      <p className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+      <p className="font-display t-h2 font-semibold text-ink">
         {value}
       </p>
       <p className="mt-1 text-sm text-fog transition group-hover:text-ink">
@@ -80,7 +80,7 @@ function MatchRow({ match }: { match: Match }) {
           </span>
           <span className="mt-0.5 block truncate text-sm text-fog">
             {match.company} · {match.platform}
-            {match.origin === "alert" ? " · Aus deinem Alert" : ""}
+            {match.origin === "alert" ? " · From your alert" : ""}
           </span>
         </span>
         <span className="shrink-0 rounded-full bg-ink/10 px-2.5 py-1 text-xs font-bold text-ink">
@@ -99,41 +99,41 @@ export default async function OverviewPage() {
     : { consent: { active: false, at: null }, matches: [] };
   const allMatches = [...store.matches, ...demoMatches];
   const openApplications = demoApplications.filter(
-    (a) => a.status !== "Abgelehnt",
+    (a) => a.status !== "Rejected",
   ).length;
   const replies = demoApplications.filter(
-    (a) => a.status === "Antwort erhalten",
+    (a) => a.status === "Reply received",
   ).length;
 
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Übersicht
+        <h1 className="font-display t-h2 font-semibold text-ink">
+          Overview
         </h1>
         <DemoBadge />
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Alles an einem Ort: deine Einnahmen, deine Pipeline und deine
-        Plattformen. Die Zahlen unten sind Demo-Daten – sie zeigen, wie
-        deine Plattform mit echten Projekten aussieht.
+        Everything in one place: your earnings, your pipeline and your
+        platforms. The numbers below are demo data — they show what
+        your platform looks like with real projects.
       </p>
 
       {/* Kennzahlen */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <KpiCard
-          label={`Einnahmen · ${demoEarnings.currentMonthLabel.split(" ")[0]}`}
+          label={`Earnings · ${demoEarnings.currentMonthLabel.split(" ")[0]}`}
           value={eur.format(demoEarnings.currentMonth)}
-          sub="Laufender Monat · Demo-Daten"
+          sub="Current month · Demo data"
         />
         <KpiCard
-          label="Ausstehend"
+          label="Outstanding"
           value={eur.format(demoEarnings.outstanding)}
-          sub={`${demoEarnings.outstandingCount} offene Posten · Demo-Daten`}
+          sub={`${demoEarnings.outstandingCount} open items · Demo data`}
         />
         <div className={cardClass}>
           <p className="text-xs font-semibold tracking-wider text-fog uppercase">
-            Letztes Projekt
+            Latest project
           </p>
           <p className="font-display mt-3 text-lg leading-snug font-semibold text-ink">
             {demoEarnings.lastProject.title}
@@ -149,35 +149,35 @@ export default async function OverviewPage() {
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-semibold text-ink">
-            Deine Pipeline
+            Your pipeline
           </h2>
-          <span className="text-sm text-fog">Stand heute · Demo-Daten</span>
+          <span className="text-sm text-fog">As of today · Demo data</span>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 max-sm:grid-cols-1">
           <PipelineStat
             href="/app/matches"
             value={allMatches.length}
-            label="Aktive Matches"
+            label="Active matches"
           />
           <PipelineStat
             href="/app/bewerbungen"
             value={openApplications}
-            label="Offene Bewerbungen"
+            label="Open applications"
           />
           <PipelineStat
             href="/app/bewerbungen"
             value={replies}
-            label="Antworten erhalten"
+            label="Replies received"
           />
         </div>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        {/* Profil-Stärke */}
+        {/* Profile strength */}
         <div className={cardClass}>
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-display text-lg font-semibold text-ink">
-              Profil-Stärke
+              Profile strength
             </h2>
             <span className="font-display text-lg font-bold text-ink">
               {demoProfileStrength.percent}&nbsp;%
@@ -186,7 +186,7 @@ export default async function OverviewPage() {
           <div
             className="mt-4 h-2 overflow-hidden rounded-full bg-ink/10"
             role="img"
-            aria-label={`Profil-Stärke ${demoProfileStrength.percent} Prozent (Demo-Daten)`}
+            aria-label={`Profile strength ${demoProfileStrength.percent} percent (demo data)`}
           >
             <div
               className="h-full rounded-full bg-ink"
@@ -224,12 +224,12 @@ export default async function OverviewPage() {
         <div className={cardClass}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-display text-lg font-semibold text-ink">
-              Plattformen
+              Platforms
             </h2>
             <span className="text-sm text-fog">
               {store.consent.active
-                ? "Deine Alerts sind verbunden"
-                : "19 von 48 aktiv angebunden"}
+                ? "Your alerts are connected"
+                : "19 of 48 actively connected"}
             </span>
           </div>
           <ul className="mt-4 flex flex-col divide-y divide-ink/[0.06]">
@@ -246,7 +246,7 @@ export default async function OverviewPage() {
                       : "bg-ink/8 text-mist ring-1 ring-ink/10"
                   }`}
                 >
-                  {store.consent.active ? "Alert aktiv" : p.status}
+                  {store.consent.active ? "Alert active" : p.status}
                 </span>
               </li>
             ))}
@@ -255,22 +255,22 @@ export default async function OverviewPage() {
             href="/app/plattformen"
             className="mt-4 inline-block text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
           >
-            Alle Plattformen verwalten
+            Manage all platforms
           </Link>
         </div>
       </div>
 
-      {/* Neueste Matches */}
+      {/* Latest matches */}
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-semibold text-ink">
-            Neueste Matches
+            Latest matches
           </h2>
           <Link
             href="/app/matches"
             className="text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
           >
-            Alle Matches ansehen
+            View all matches
           </Link>
         </div>
         <ul className="mt-3 flex flex-col">

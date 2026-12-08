@@ -19,17 +19,17 @@ const groups: { key: string; title: string; hint: string }[] = [
   {
     key: "dach",
     title: "DACH",
-    hint: "Die Projektbörsen und Marktplätze aus Deutschland, Österreich und der Schweiz.",
+    hint: "The project boards and marketplaces from Germany, Austria and Switzerland.",
   },
   {
     key: "international",
     title: "International",
-    hint: "Weltweite Plattformen – von Myulo auf DACH-Kunden und Remote-Projekte gefiltert.",
+    hint: "Worldwide platforms — filtered by Myulo to DACH clients and remote projects.",
   },
   {
     key: "nische",
-    title: "Nischen",
-    hint: "Spezialisierte Plattformen für bestimmte Skills, Branchen oder Arbeitsmodelle.",
+    title: "Niches",
+    hint: "Specialised platforms for specific skills, industries or working models.",
   },
 ];
 
@@ -57,11 +57,11 @@ function PlatformCard({ platform }: { platform: Platform }) {
         </div>
         {isActive ? (
           <span className="shrink-0 rounded-full bg-ink text-night px-3 py-1 text-xs font-bold">
-            {isApiPlatform ? "API-Anbindung" : "Alert-Anbindung"}
+            {isApiPlatform ? "API connection" : "Alert connection"}
           </span>
         ) : (
           <span className="shrink-0 rounded-full bg-ink/8 px-3 py-1 text-xs font-semibold text-mist ring-1 ring-ink/10">
-            folgt
+            coming soon
           </span>
         )}
       </div>
@@ -79,32 +79,32 @@ function PlatformCard({ platform }: { platform: Platform }) {
           {isApiPlatform ? (
             <button
               type="button"
-              className="mt-5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
+              className="glass-btn mt-5 inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold"
             >
-              Per API verbinden
+              Connect via API
             </button>
           ) : (
             <Link
               href="/app/alerts"
-              className="mt-5 rounded-xl bg-ink px-4 py-2.5 text-center text-sm font-semibold text-night transition hover:bg-ink/85"
+              className="glass-btn mt-5 inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-semibold"
             >
-              Per Alert verbinden
+              Connect via alert
             </Link>
           )}
           <p className="mt-3 text-xs leading-relaxed text-fog">
             {isApiPlatform ? (
               <>
-                Die Verbindung ist über die offizielle API von{" "}
-                {platform.name} vorgesehen – neue Projekte erscheinen dann
-                in deiner Match-Liste, ganz ohne Alert-Weiterleitung.
+                The connection is planned via the official API of{" "}
+                {platform.name} — new projects will then appear
+                in your match list, with no alert forwarding at all.
               </>
             ) : (
               <>
-                Du richtest bei {platform.name} einen Projekt-Alert ein und
-                leitest ihn an deine persönliche Myulo-Adresse weiter. Den
-                Rest macht Myulo.
+                You set up a project alert on {platform.name} and
+                forward it to your personal Myulo address. Myulo does
+                the rest.
                 {platform.api
-                  ? " Eine offizielle API ist vorhanden und wird als Nächstes angebunden."
+                  ? " An official API exists and will be connected next."
                   : ""}
               </>
             )}
@@ -115,13 +115,13 @@ function PlatformCard({ platform }: { platform: Platform }) {
           <button
             type="button"
             disabled
-            className="mt-5 cursor-not-allowed rounded-xl bg-ink/8 px-4 py-2.5 text-sm font-semibold text-fog ring-1 ring-ink/10"
+            className="mt-5 inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-full bg-ink/8 px-4 py-2 text-sm font-semibold text-fog ring-1 ring-ink/10"
           >
-            Anbindung folgt
+            Connection coming soon
           </button>
           <p className="mt-3 text-xs leading-relaxed text-fog">
-            Diese Plattform steht auf der Liste, ist aber noch nicht
-            angebunden. Wir melden uns, sobald sie verfügbar ist.
+            This platform is on the list but not connected yet.
+            We will let you know as soon as it is available.
           </p>
         </>
       )}
@@ -135,18 +135,18 @@ export default function PlattformenPage() {
   ).length;
   return (
     <>
-      <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        Deine Plattformen
+      <h1 className="font-display t-h2 font-semibold text-ink">
+        Your platforms
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        So ist die Anbindung gedacht: Du verbindest deine Plattformen
-        einmal, neue Projekte kommen aus deinen eigenen Projekt-Alerts.
-        Kein Scraping, keine Passwort-Weitergabe. Alle Angaben auf dieser
-        Seite sind Demo-Daten.
+        This is how the connection is meant to work: you connect your platforms
+        once, new projects come from your own project alerts.
+        No scraping, no sharing passwords. Everything on this page is
+        demo data.
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink text-night px-4 py-2 text-sm font-semibold ring-1 ring-ink/40">
         <span className="h-2 w-2 rounded-full bg-ink" />
-        {activeCount} von {platforms.length} Plattformen aktiv angebunden
+        {activeCount} of {platforms.length} platforms actively connected
       </p>
 
       {groups.map((group) => {
@@ -160,7 +160,7 @@ export default function PlattformenPage() {
               </h2>
               <span className="text-sm text-fog">
                 {items.length}{" "}
-                {items.length === 1 ? "Plattform" : "Plattformen"}
+                {items.length === 1 ? "platform" : "platforms"}
               </span>
             </div>
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-fog">

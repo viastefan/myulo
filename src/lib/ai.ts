@@ -1,21 +1,21 @@
 /**
- * Gemeinsame Typen + Beispieldaten für die KI-Funktionen
- * (Profil-Parsing, Matching, Bewerbungsentwurf, Live-Demo).
+ * Shared types + sample data for the AI features
+ * (profile parsing, matching, application draft, live demo).
  */
 
 export type AiProfile = {
   name?: string;
   skills: Array<{ name: string; years: number | null }>;
-  /** Tagessatz in EUR – beim Matching zugleich die Untergrenze, wenn minRateDay fehlt. */
+  /** Day rate in EUR — for matching also the floor, if minRateDay is missing. */
   rateDay: number | null;
   minRateDay?: number | null;
   location: string;
   /** "remote" | "hybrid" | "onsite" | "" */
   remote: string;
-  /** Umkreis in km für gelegentliche Termine vor Ort (optional). */
+  /** Radius in km for occasional on-site meetings (optional). */
   radiusKm?: number | null;
   industries: string[];
-  /** Freitext, z. B. "sofort" oder "ab 1. Februar 2027" */
+  /** Free text, e.g. "now" or "from February 1, 2027" */
   availability: string;
   exclusions?: string[];
   contact?: string;
@@ -29,7 +29,7 @@ export type MatchResult = {
   caps: string[];
 };
 
-/** Beispiel-Profil für Demo und Dashboard (echtes Profil des Gründers). */
+/** Sample profile for demo and dashboard (the founder's real profile). */
 export const sampleProfile: AiProfile = {
   name: "Stefan Dirnberger",
   skills: [
@@ -37,35 +37,35 @@ export const sampleProfile: AiProfile = {
     { name: "TypeScript", years: 6 },
     { name: "Next.js", years: 4 },
     { name: "Node.js", years: 6 },
-    { name: "UI-/Webdesign", years: 7 },
+    { name: "UI/Web design", years: 7 },
   ],
   rateDay: 160,
   minRateDay: 160,
-  location: "Kumhausen bei Landshut, Bayern",
+  location: "Kumhausen near Landshut, Bavaria",
   remote: "remote",
   radiusKm: 0,
   industries: ["FinTech", "E-Commerce", "SaaS"],
-  availability: "ab Januar 2027",
-  exclusions: ["keine Festanstellung", "keine Projekte unter 3 Monaten"],
+  availability: "from January 2027",
+  exclusions: ["no permanent employment", "no projects under 3 months"],
   contact: "github.com/viastefan · forma-si.de/projekte",
 };
 
-/** Beispiel-Ausschreibung für die Live-Demo und Tests. */
-export const sampleJobText = `Senior React Developer (m/w/d) – Kundenplattform FinTech
+/** Sample job post for the live demo and tests. */
+export const sampleJobText = `Senior React Developer — Client Platform, FinTech
 
-Für die Weiterentwicklung unserer Kundenplattform suchen wir ab Januar 2027 einen erfahrenen React-Entwickler (m/w/d) für 6 Monate mit Option auf Verlängerung.
+For the further development of our client platform we are looking, from January 2027, for an experienced React developer for 6 months with an option to extend.
 
-Aufgaben:
-- Migration der bestehenden Plattform auf React 19 / Next.js (App Router)
-- Aufbau und Pflege eines komponentenbasierten Design-Systems
-- Anbindung von Zahlungs- und KYC-Dienstleistern per REST
+Tasks:
+- Migrating the existing platform to React 19 / Next.js (App Router)
+- Building and maintaining a component-based design system
+- Integrating payment and KYC providers via REST
 
-Anforderungen:
-- Mind. 5 Jahre Erfahrung mit React und TypeScript
-- Sehr gute Kenntnisse in Next.js und serverseitigem Rendering
-- Erfahrung im FinTech- oder Payment-Umfeld von Vorteil
+Requirements:
+- At least 5 years of experience with React and TypeScript
+- Very good knowledge of Next.js and server-side rendering
+- Experience in FinTech or payments is a plus
 
-Rahmen:
-- 100 % Remote (EU)
-- Start: Januar 2027, Laufzeit 6 Monate
-- Tagessatz bis 850 € (all-in)`;
+Frame:
+- 100% remote (EU)
+- Start: January 2027, runtime 6 months
+- Day rate up to €850 (all-in)`;

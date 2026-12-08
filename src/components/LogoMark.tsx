@@ -49,8 +49,8 @@ export function LogoLockup({ className = "" }: { className?: string }) {
       className={`inline-flex items-center gap-[6px] text-ink ${className}`}
       aria-hidden="true"
     >
-      <LogoGlyph tone="current" className="h-[20px] w-auto shrink-0" />
-      <span className="font-display text-[17px] leading-none font-bold tracking-[-0.015em]">
+      <LogoGlyph tone="current" className="h-[14px] w-auto shrink-0" />
+      <span className="font-display text-[15px] leading-none font-bold tracking-[-0.015em]">
         Myulo
       </span>
     </span>

@@ -1,7 +1,7 @@
 import { demoEarnings } from "@/lib/data";
 import DemoBadge from "@/components/DemoBadge";
 
-const eur = new Intl.NumberFormat("de-DE", {
+const eur = new Intl.NumberFormat("en-GB", {
   style: "currency",
   currency: "EUR",
   maximumFractionDigits: 0,
@@ -11,8 +11,8 @@ const cardClass =
   "card-shadow rounded-2xl bg-panel p-6 ring-1 ring-ink/10 sm:p-7";
 
 const statusClass: Record<string, string> = {
-  Offen: "bg-transparent text-ink ring-1 ring-ink/25",
-  Bezahlt: "bg-ink/10 text-ink",
+  Open: "bg-transparent text-ink ring-1 ring-ink/25",
+  Paid: "bg-ink/10 text-ink",
 };
 
 export default function EinnahmenPage() {
@@ -24,14 +24,14 @@ export default function EinnahmenPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Einnahmen
+        <h1 className="font-display t-h2 font-semibold text-ink">
+          Earnings
         </h1>
         <DemoBadge />
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Deine Umsätze aus allen Projekten – egal, von welcher Plattform sie
-        kamen. Alle Zahlen auf dieser Seite sind Demo-Daten.
+        Your revenue from all projects — no matter which platform they
+        came from. All numbers on this page are demo data.
       </p>
 
       {/* Kennzahlen */}
@@ -43,27 +43,27 @@ export default function EinnahmenPage() {
           <p className="font-display mt-3 text-3xl font-bold tracking-tight text-ink">
             {eur.format(demoEarnings.currentMonth)}
           </p>
-          <p className="mt-1.5 text-sm text-fog">Laufender Monat</p>
+          <p className="mt-1.5 text-sm text-fog">Current month</p>
         </div>
         <div className={cardClass}>
           <p className="text-xs font-semibold tracking-wider text-fog uppercase">
-            Ausstehend
+            Outstanding
           </p>
           <p className="font-display mt-3 text-3xl font-bold tracking-tight text-ink">
             {eur.format(demoEarnings.outstanding)}
           </p>
           <p className="mt-1.5 text-sm text-fog">
-            {demoEarnings.outstandingCount} offene Posten
+            {demoEarnings.outstandingCount} open items
           </p>
         </div>
         <div className={cardClass}>
           <p className="text-xs font-semibold tracking-wider text-fog uppercase">
-            Jul – Dez 2026
+            Jul – Dec 2026
           </p>
           <p className="font-display mt-3 text-3xl font-bold tracking-tight text-ink">
             {eur.format(total)}
           </p>
-          <p className="mt-1.5 text-sm text-fog">Letzte 6 Monate</p>
+          <p className="mt-1.5 text-sm text-fog">Last 6 months</p>
         </div>
       </div>
 
@@ -71,16 +71,16 @@ export default function EinnahmenPage() {
       <div className={`${cardClass} mt-4`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-semibold text-ink">
-            Verlauf
+            Trend
           </h2>
           <span className="text-sm text-fog">
-            Monatliche Einnahmen · Demo-Daten
+            Monthly earnings · Demo data
           </span>
         </div>
         <figure
           className="mt-8"
           role="img"
-          aria-label={`Balkendiagramm der monatlichen Demo-Einnahmen: ${demoEarnings.monthly
+          aria-label={`Bar chart of monthly demo earnings: ${demoEarnings.monthly
             .map((m) => `${m.label} ${eur.format(m.amount)}`)
             .join(", ")}`}
         >
@@ -129,7 +129,7 @@ export default function EinnahmenPage() {
       {/* Rechnungen & Posten */}
       <div className={`${cardClass} mt-4`}>
         <h2 className="font-display text-lg font-semibold text-ink">
-          Rechnungen &amp; Posten
+          Invoices & items
         </h2>
         <ul className="mt-4 flex flex-col divide-y divide-ink/[0.06]">
           {demoEarnings.invoices.map((inv) => (
@@ -159,9 +159,9 @@ export default function EinnahmenPage() {
       </div>
 
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-fog">
-        Demo-Daten: In der Beta fließen hier deine echten Projekt-Umsätze
-        ein, sobald Projekte über Myulo laufen – inklusive offener Posten
-        und Fälligkeiten.
+        Demo data: in the beta, your real project revenue will flow in
+        here as soon as projects run through Myulo — including open items
+        and due dates.
       </p>
     </>
   );

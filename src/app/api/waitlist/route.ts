@@ -49,7 +49,7 @@ async function storeInResend(signup: Signup): Promise<void> {
   await resend("/emails", "POST", {
     from: FROM,
     to: [signup.email],
-    subject: "Du bist auf der Myulo-Warteliste",
+    subject: "You are on the Myulo waitlist",
     html: mail.html,
     text: mail.text,
   });

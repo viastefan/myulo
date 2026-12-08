@@ -34,13 +34,13 @@ export default function LoginPage() {
       );
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Das hat nicht geklappt.");
+        throw new Error(data.error || "That didn't work.");
       }
       router.push("/app");
       router.refresh();
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Das hat nicht geklappt.");
+      setError(err instanceof Error ? err.message : "That didn't work.");
     }
   }
 
@@ -56,22 +56,22 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen flex-col">
       <header className="shell flex h-[52px] items-center justify-between">
-        <Link href="/" className="flex items-center" aria-label="Myulo – zur Startseite">
+        <Link href="/" className="flex items-center" aria-label="Myulo – back to the homepage">
           <LogoLockup />
         </Link>
         <Link href="/" className="px-2 text-sm text-mist transition hover:text-ink">
-          Zur Startseite
+          Back to the homepage
         </Link>
       </header>
 
       <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-24">
-        <h1 className="font-display text-[1.625rem] leading-tight font-bold tracking-tight text-ink">
-          {mode === "login" ? "Willkommen zurück." : "Konto erstellen."}
+        <h1 className="font-display t-page font-bold text-ink">
+          {mode === "login" ? "Welcome back." : "Create your account."}
         </h1>
         <p className="mt-3 leading-relaxed text-mist">
           {mode === "login"
-            ? "Melde dich an. Die Web-App zeigt dir den aktuellen Stand von Myulo – mit Demo-Daten."
-            : "Konto erstellen und den aktuellen Stand der Web-App ansehen – mit Demo-Daten."}
+            ? "Sign in. The web app shows you the current state of Myulo — with demo data."
+            : "Create an account and look around the current state of the web app — with demo data."}
         </p>
 
         <div className="mt-8 grid grid-cols-2 rounded-xl bg-panel p-1 ring-1 ring-ink/8">
@@ -80,11 +80,11 @@ export default function LoginPage() {
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
+              className={`min-h-9 rounded-lg px-4 py-2 text-sm font-semibold transition ${
                 mode === m ? "bg-ink text-night" : "text-mist hover:text-ink"
               }`}
             >
-              {m === "login" ? "Einloggen" : "Registrieren"}
+              {m === "login" ? "Sign in" : "Register"}
             </button>
           ))}
         </div>
@@ -96,7 +96,7 @@ export default function LoginPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Dein Name"
+              placeholder="Your name"
               autoComplete="name"
               className={inputClass}
             />
@@ -106,7 +106,7 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="E-Mail-Adresse"
+            placeholder="Email address"
             autoComplete="email"
             className={inputClass}
           />
@@ -116,39 +116,39 @@ export default function LoginPage() {
             minLength={mode === "register" ? 8 : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Passwort"
+            placeholder="Password"
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             className={inputClass}
           />
           <button
             type="submit"
             disabled={status === "sending"}
-            className="mt-1 rounded-xl bg-ink text-night hover:bg-ink/85 px-6 py-3 text-base font-semibold transition disabled:opacity-60"
+            className="mt-1 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:opacity-60"
           >
             {status === "sending"
-              ? "Einen Moment …"
+              ? "One moment …"
               : mode === "login"
-                ? "Einloggen"
-                : "Konto erstellen"}
+                ? "Sign in"
+                : "Create account"}
           </button>
           {status === "error" && <p className="text-sm text-error">{error}</p>}
         </form>
 
         <div className="mt-8 rounded-2xl bg-panel p-5 ring-1 ring-ink/8">
           <p className="font-display text-sm font-medium tracking-wide text-ink uppercase">
-            Demo-Zugang
+            Demo access
           </p>
           <p className="mt-2 text-sm leading-relaxed text-mist">
-            Erster Webapp-Stand: Schau dich mit dem Demo-Konto um – E-Mail{" "}
+            First web app state: look around with the demo account — email{" "}
             <span className="font-semibold text-ink">demo@myulo.de</span>,
-            Passwort <span className="font-semibold text-ink">myulo-demo</span>.
+            password <span className="font-semibold text-ink">myulo-demo</span>.
           </p>
           <button
             type="button"
             onClick={fillDemo}
-            className="mt-4 rounded-lg bg-ink/10 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/15 transition hover:bg-ink/15"
+            className="mt-4 inline-flex min-h-9 items-center rounded-full bg-ink/10 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/15 transition hover:bg-ink/15"
           >
-            Demo-Zugang übernehmen
+            Use the demo access
           </button>
         </div>
       </section>

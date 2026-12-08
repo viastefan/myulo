@@ -41,7 +41,7 @@ export type ParsedAlert = {
 export type ScoredAlert = {
   score: number;
   reason: string;
-  source: "regelbasiert" | "ki";
+  source: "rule-based" | "ki";
 };
 
 /* ---------------- Plattform-Erkennung ---------------- */
@@ -165,10 +165,10 @@ function detectRate(text: string): { rateDay: number | null; rateLabel: string }
         if (unit === "hour") {
           return {
             rateDay: Math.round(value * 8),
-            rateLabel: `${m[1].trim()} €/Std.`,
+            rateLabel: `${m[1].trim()} €/hr`,
           };
         }
-        return { rateDay: Math.round(value), rateLabel: `${m[1].trim()} €/Tag` };
+        return { rateDay: Math.round(value), rateLabel: `${m[1].trim()} €/day` };
       }
     }
   }
@@ -220,11 +220,11 @@ function detectStart(
     startLabel = `${dateMatch[1]}.${dateMatch[2]}.${dateMatch[3]}`;
   } else if (monthMatch) {
     startDate = new Date(Number(monthMatch[2]), MONTHS[monthMatch[1]] - 1, 1);
-    const pretty = monthMatch[1][0].toUpperCase() + monthMatch[1].slice(1);
-    startLabel = `${pretty} ${monthMatch[2]}`;
+    const EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    startLabel = `${EN_MONTHS[MONTHS[monthMatch[1]] - 1]} ${monthMatch[2]}`;
   } else if (/ab sofort|start:\s*sofort|sofortiger start|asap/.test(lower)) {
     startDate = new Date();
-    startLabel = "sofort";
+    startLabel = "now";
   }
 
   const availability = parseAvailability(profile);
@@ -476,17 +476,17 @@ export function scoreAlertRuleBased(
   const caps: string[] = [];
   if (profile.remote === "remote" && parsed.remoteMode === "onsite") {
     caps.push(
-      "Präsenz vor Ort verlangt – du hast „nur remote“ hinterlegt.",
+      "On-site presence required — you stored “remote only”.",
     );
   }
   if (parsed.startBeforeAvailability) {
     caps.push(
-      `Projektstart liegt vor deiner Verfügbarkeit (${profile.availability}).`,
+      `The project starts before your availability (${profile.availability}).`,
     );
   }
   if (rateCapped) {
     caps.push(
-      `Der angebotene Satz liegt unter deinem Mindest-Tagessatz von ${minRate} €.`,
+      `The offered rate is below your minimum day rate of €${minRate}.`,
     );
   }
   if (caps.length > 0) score = Math.min(score, 30);
@@ -495,35 +495,35 @@ export function scoreAlertRuleBased(
   const strengths: string[] = [];
   if (matchedSkills.length > 0) {
     strengths.push(
-      `Skills passen (${matchedSkills.slice(0, 4).join(", ")})`,
+      `Skills match (${matchedSkills.slice(0, 4).join(", ")})`,
     );
   } else if (parsed.skills.length > 0) {
-    strengths.push("Skill-Überschneidung ist gering");
+    strengths.push("Skill overlap is low");
   }
-  if (parsed.remoteMode === "remote") strengths.push("100 % Remote");
+  if (parsed.remoteMode === "remote") strengths.push("100% remote");
   if (parsed.remoteMode === "hybrid") {
-    strengths.push("Hybrid-Modell – du hast „nur remote“ hinterlegt");
+    strengths.push("Hybrid model — you stored “remote only”");
   }
   if (parsed.rateDay !== null && !rateCapped) {
     strengths.push(
-      `Satz von ${parsed.rateLabel} liegt über deinem Tagessatz`,
+      `Rate of ${parsed.rateLabel} is above your day rate`,
     );
   }
   if (parsed.startLabel && !parsed.startBeforeAvailability) {
-    strengths.push(`Start ${parsed.startLabel} passt zu deiner Verfügbarkeit`);
+    strengths.push(`Start ${parsed.startLabel} fits your availability`);
   }
 
   let reason: string;
   if (caps.length > 0) {
-    reason = `Harter Ausschluss: ${caps[0]} Score deshalb auf höchstens 30 gedeckelt.`;
+    reason = `Hard exclusion: ${caps[0]} Score therefore capped at 30.`;
   } else if (strengths.length > 0) {
     reason = `${strengths.slice(0, 3).join(". ")}.`;
   } else {
     reason =
-      "Wenig konkrete Signale in der Alert-Mail – Score basiert auf Teilinformationen, bitte Ausschreibung prüfen.";
+      "Few concrete signals in the alert email — the score is based on partial information, please check the job post.";
   }
 
-  return { score: Math.max(0, Math.min(100, score)), reason, source: "regelbasiert" };
+  return { score: Math.max(0, Math.min(100, score)), reason, source: "rule-based" };
 }
 
 /** Baut die Meta-Zeile einer Match-Karte aus den Parser-Feldern. */
@@ -533,9 +533,9 @@ export function buildMeta(parsed: ParsedAlert): string {
   else if (parsed.remoteMode === "hybrid") {
     parts.push(parsed.location ? `Hybrid ${parsed.location}` : "Hybrid");
   } else if (parsed.remoteMode === "onsite") {
-    parts.push(parsed.location ? `Vor Ort ${parsed.location}` : "Vor Ort");
+    parts.push(parsed.location ? `On-site ${parsed.location}` : "On-site");
   } else if (parsed.location) parts.push(parsed.location);
-  if (parsed.startLabel) parts.push(`Start ${parsed.startLabel}`);
+  if (parsed.startLabel) parts.push(`Starts ${parsed.startLabel}`);
   if (parsed.durationLabel) parts.push(parsed.durationLabel);
   return parts.join(" · ");
 }

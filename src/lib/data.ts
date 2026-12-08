@@ -1,7 +1,7 @@
 /**
- * Demo-Daten für die Webapp (erster MVP-Stand).
- * Realistische Beispiel-Projekte – im Dashboard als Demo-Daten gekennzeichnet.
- * Wird später durch echte Alert-Auswertung ersetzt.
+ * Demo data for the web app (first MVP state).
+ * Realistic sample projects — marked as demo data in the dashboard.
+ * Will later be replaced by real alert evaluation.
  */
 
 export type Match = {
@@ -12,69 +12,69 @@ export type Match = {
   platform: string;
   score: number;
   reason: string;
-  status: "Entwurf bereit" | "Gesendet" | "Antwort erhalten" | "Neu";
-  /** Ausschreibungstext (Kurzfassung) – Eingabe für die KI-Entwurfserstellung. */
+  status: "Draft ready" | "Sent" | "Reply received" | "New";
+  /** Job post text (short version) — input for the AI draft generation. */
   jobText: string;
-  /** Herkunft: aus dem eigenen Plattform-Alert des Nutzers ausgewertet. */
+  /** Origin: evaluated from the user's own platform alert. */
   origin?: "alert";
-  /** Link zur Original-Ausschreibung (aus der Alert-Mail). */
+  /** Link to the original job post (from the alert email). */
   link?: string;
-  /** Parser konnte nicht alles erkennen – Nutzer soll die Details prüfen. */
+  /** The parser could not detect everything — the user should check the details. */
   needsReview?: boolean;
 };
 
 export const demoMatches: Match[] = [
   {
     id: "m1",
-    title: "Senior React Developer (m/w/d)",
+    title: "Senior React Developer",
     company: "FinTech, Frankfurt",
-    meta: "Remote · Start Januar · 6 Monate",
+    meta: "Remote · Starts January · 6 months",
     platform: "freelancermap",
     score: 94,
     reason:
-      "Stack deckt sich zu 100 % mit deinem Profil (React, TypeScript, Next.js), Remote, Start passt zu deiner Verfügbarkeit.",
-    status: "Entwurf bereit",
+      "The stack matches your profile 100% (React, TypeScript, Next.js), remote, the start fits your availability.",
+    status: "Draft ready",
     jobText:
-      "Senior React Developer (m/w/d) für ein FinTech in Frankfurt: Migration der Kundenplattform auf React/Next.js, Design-System, Anbindung von Zahlungs- und KYC-Dienstleistern. 100 % Remote, Start Januar 2027, Laufzeit 6 Monate mit Verlängerungsoption.",
+      "Senior React Developer for a FinTech in Frankfurt: migrating the client platform to React/Next.js, design system, integrating payment and KYC providers. 100% remote, starts January 2027, 6 months with an option to extend.",
   },
   {
     id: "m2",
-    title: "Next.js Frontend für E-Commerce-Plattform",
-    company: "Handelsgruppe, Köln",
-    meta: "Remote · 6 Monate · Verlängerung möglich",
+    title: "Next.js Frontend for E-Commerce Platform",
+    company: "Retail group, Cologne",
+    meta: "Remote · 6 months · Extension possible",
     platform: "GULP",
     score: 89,
     reason:
-      "Next.js und E-Commerce-Erfahrung aus deinem Profil. Ein Punkt Abzug: gelegentliche Termine vor Ort in Köln.",
-    status: "Gesendet",
+      "Next.js and e-commerce experience from your profile. One point off: occasional on-site meetings in Cologne.",
+    status: "Sent",
     jobText:
-      "Next.js Frontend-Entwickler für die E-Commerce-Plattform einer Handelsgruppe in Köln: Weiterentwicklung des Shop-Frontends mit Next.js und TypeScript, Performance-Optimierung. Remote mit gelegentlichen Terminen vor Ort in Köln, Laufzeit 6 Monate, Verlängerung möglich.",
+      "Next.js frontend developer for the e-commerce platform of a retail group in Cologne: developing the shop frontend with Next.js and TypeScript, performance optimisation. Remote with occasional on-site meetings in Cologne, 6 months, extension possible.",
   },
   {
     id: "m3",
-    title: "TypeScript Fullstack – Plattform-Team",
-    company: "SaaS-Anbieter, München",
-    meta: "Hybrid München · Start sofort · 12 Monate",
+    title: "TypeScript Fullstack — Platform Team",
+    company: "SaaS provider, Munich",
+    meta: "Hybrid Munich · Starts now · 12 months",
     platform: "Malt",
     score: 86,
     reason:
-      "Fullstack-Stack passt, Laufzeit attraktiv. Abzug für Hybrid-Modell – du hast „nur remote“ hinterlegt.",
-    status: "Antwort erhalten",
+      "The fullstack stack fits, the runtime is attractive. Points off for the hybrid model — you stored “remote only”.",
+    status: "Reply received",
     jobText:
-      "TypeScript Fullstack-Entwickler für das Plattform-Team eines SaaS-Anbieters in München: Node.js-Services und React-Frontend, API-Design. Hybrid-Modell in München, Start sofort, Laufzeit 12 Monate.",
+      "TypeScript fullstack developer for the platform team of a SaaS provider in Munich: Node.js services and React frontend, API design. Hybrid model in Munich, starts now, 12 months.",
   },
   {
     id: "m4",
-    title: "Frontend-Entwicklerin für Design-System",
-    company: "Versicherung, Hamburg",
-    meta: "Remote · Start Februar · 4 Monate",
+    title: "Frontend Developer for Design System",
+    company: "Insurance, Hamburg",
+    meta: "Remote · Starts February · 4 months",
     platform: "freelance.de",
     score: 82,
     reason:
-      "Design-System- und UI-Erfahrung vorhanden. Abzug: gesuchter Tagessatz liegt unter deiner hinterlegten Spanne.",
-    status: "Neu",
+      "Design system and UI experience on record. Points off: the offered day rate is below your stored range.",
+    status: "New",
     jobText:
-      "Frontend-Entwicklerin für ein Design-System bei einer Versicherung in Hamburg: Aufbau und Dokumentation einer Komponentenbibliothek mit React und TypeScript, enge Zusammenarbeit mit UX-Design. 100 % Remote, Start Februar 2027, Laufzeit 4 Monate.",
+      "Frontend developer for a design system at an insurance company in Hamburg: building and documenting a component library with React and TypeScript, close collaboration with UX design. 100% remote, starts February 2027, 4 months.",
   },
 ];
 
@@ -83,7 +83,7 @@ export type Application = {
   project: string;
   platform: string;
   sentAt: string;
-  status: "Entwurf bereit" | "Gesendet" | "Antwort erhalten" | "Abgelehnt";
+  status: "Draft ready" | "Sent" | "Reply received" | "Rejected";
   note: string;
   draft?: string;
 };
@@ -91,47 +91,47 @@ export type Application = {
 export const demoApplications: Application[] = [
   {
     id: "a1",
-    project: "Senior React Developer (m/w/d)",
+    project: "Senior React Developer",
     platform: "freelancermap",
     sentAt: "–",
-    status: "Entwurf bereit",
-    note: "Entwurf aus der Ausschreibung erstellt – wartet auf deine Freigabe.",
-    draft: `Guten Tag,
+    status: "Draft ready",
+    note: "Draft created from the job post — waiting for your approval.",
+    draft: `Dear Sir or Madam,
 
-für Ihr Projekt „Senior React Developer (m/w/d)" bringe ich genau die Erfahrung mit, die in Ihrer Ausschreibung gefragt ist: Seit sieben Jahren entwickle ich Webanwendungen mit React und TypeScript, seit 2023 als selbstständiger Entwickler für Kunden im DACH-Raum.
+for your “Senior React Developer” project I bring exactly the experience your job post asks for: for seven years I have been building web applications with React and TypeScript, since 2023 as a freelance developer for clients in the DACH region.
 
-Zuletzt habe ich für ein FinTech eine Next.js-Plattform mit aufgebaut – inklusive serverseitigem Rendering, Anbindung mehrerer Zahlungs- und KYC-Dienstleister und einem komponentenbasierten Design-System. Das passt zu Ihrem Vorhaben, die bestehende Kundenplattform auf React zu migrieren: Die dort eingesetzte Architektur (App Router, React Query, strikte TypeScript-Typisierung) entspricht Ihrem beschriebenen Stack.
+Most recently I helped build a Next.js platform for a FinTech — including server-side rendering, integrating several payment and KYC providers and a component-based design system. That fits your plan to migrate your existing client platform to React: the architecture used there (App Router, React Query, strict TypeScript typing) matches the stack you describe.
 
-Ich arbeite ausschließlich remote von Bayern aus, bin ab Januar verfügbar und für eine Laufzeit von sechs Monaten mit Verlängerungsoption offen. Meinen Tagessatz von 160 € entnehmen Sie meinem Profil; Referenzen und meinen GitHub-Account finden Sie unter forma-si.de/projekte bzw. github.com/viastefan.
+I work fully remote from Bavaria, I am available from January and open to a runtime of six months with an option to extend. You will find my day rate of €160 in my profile; references and my GitHub account are at forma-si.de/projekte and github.com/viastefan.
 
-Gerne stelle ich mich in einem kurzen Gespräch vor und zeige Ihnen relevante Arbeitsproben.
+I would be glad to introduce myself in a short call and show you relevant samples of my work.
 
-Mit freundlichen Grüßen
+Kind regards
 Stefan Dirnberger`,
   },
   {
     id: "a2",
-    project: "Next.js Frontend für E-Commerce-Plattform",
+    project: "Next.js Frontend for E-Commerce Platform",
     platform: "GULP",
-    sentAt: "Heute, 09:12 Uhr",
-    status: "Gesendet",
-    note: "Von dir freigegeben und über GULP versendet.",
+    sentAt: "Today, 9:12 am",
+    status: "Sent",
+    note: "Approved by you and sent via GULP.",
   },
   {
     id: "a3",
-    project: "TypeScript Fullstack – Plattform-Team",
+    project: "TypeScript Fullstack — Platform Team",
     platform: "Malt",
-    sentAt: "Gestern, 16:40 Uhr",
-    status: "Antwort erhalten",
-    note: "Der Anbieter möchte ein kurzes Kennenlern-Gespräch vorschlagen.",
+    sentAt: "Yesterday, 4:40 pm",
+    status: "Reply received",
+    note: "The provider would like to suggest a short introductory call.",
   },
   {
     id: "a4",
-    project: "Vue.js Migration auf Nuxt 3",
+    project: "Vue.js Migration to Nuxt 3",
     platform: "Upwork",
-    sentAt: "Vor 3 Tagen",
-    status: "Abgelehnt",
-    note: "Projekt wurde anderweitig besetzt. Score lag bei 71 % – unter deiner Schwelle, manuell gesendet.",
+    sentAt: "3 days ago",
+    status: "Rejected",
+    note: "The project was filled otherwise. The score was 71% — below your threshold, sent manually.",
   },
 ];
 
@@ -142,19 +142,19 @@ export type PlatformConnection = {
 };
 
 export const demoPlatforms: PlatformConnection[] = [
-  { name: "GULP", projectsPerDay: "ca. 40 neue Projekte/Tag", status: "Per Alert verbinden" },
-  { name: "freelancermap", projectsPerDay: "ca. 120 neue Projekte/Tag", status: "Per Alert verbinden" },
-  { name: "Malt", projectsPerDay: "ca. 25 neue Projekte/Tag", status: "Per Alert verbinden" },
-  { name: "freelance.de", projectsPerDay: "ca. 60 neue Projekte/Tag", status: "Per Alert verbinden" },
-  { name: "Upwork", projectsPerDay: "international, gefiltert auf DACH", status: "Per Alert verbinden" },
-  { name: "Fiverr", projectsPerDay: "Briefings statt Ausschreibungen", status: "Per Alert verbinden" },
+  { name: "GULP", projectsPerDay: "~40 new projects per day", status: "Connect via alert" },
+  { name: "freelancermap", projectsPerDay: "~120 new projects per day", status: "Connect via alert" },
+  { name: "Malt", projectsPerDay: "~25 new projects per day", status: "Connect via alert" },
+  { name: "freelance.de", projectsPerDay: "~60 new projects per day", status: "Connect via alert" },
+  { name: "Upwork", projectsPerDay: "international, filtered to DACH", status: "Connect via alert" },
+  { name: "Fiverr", projectsPerDay: "Briefs instead of postings", status: "Connect via alert" },
 ];
 
 /**
- * Demo-Einnahmen für Übersicht und Einnahmen-Bereich.
- * AUSDRÜCKLICH Demo-Daten (in der App überall als solche gekennzeichnet) –
- * sie zeigen nur, wie der Bereich mit echten Projekten aussehen wird.
- * Beträge in Euro, abgestimmt auf die Demo-Matches/-Bewerbungen oben.
+ * Demo earnings for the overview and the earnings area.
+ * EXPLICITLY demo data (marked as such everywhere in the app) —
+ * they only show what the area will look like with real projects.
+ * Amounts in euros, aligned with the demo matches/applications above.
  */
 export type DemoInvoice = {
   id: string;
@@ -162,68 +162,68 @@ export type DemoInvoice = {
   project: string;
   amount: number;
   due: string;
-  status: "Offen" | "Bezahlt";
+  status: "Open" | "Paid";
 };
 
 export const demoEarnings = {
-  currentMonthLabel: "Dezember 2026",
+  currentMonthLabel: "December 2026",
   currentMonth: 12480,
   outstanding: 4960,
   outstandingCount: 2,
   lastProject: {
-    title: "Next.js Frontend für E-Commerce-Plattform",
-    company: "Handelsgruppe, Köln",
+    title: "Next.js Frontend for E-Commerce Platform",
+    company: "Retail group, Cologne",
     amount: 8640,
-    note: "720 € / Tag · Laufzeit 6 Monate",
+    note: "€720 / day · 6 months runtime",
   },
-  /** Verlauf der letzten 6 Monate (Demo). */
+  /** The last 6 months (demo). */
   monthly: [
     { label: "Jul", amount: 9120 },
     { label: "Aug", amount: 10480 },
     { label: "Sep", amount: 8960 },
-    { label: "Okt", amount: 11200 },
+    { label: "Oct", amount: 11200 },
     { label: "Nov", amount: 12160 },
-    { label: "Dez", amount: 12480 },
+    { label: "Dec", amount: 12480 },
   ],
   invoices: [
     {
       id: "r1",
-      label: "Rechnung 2026-041",
-      project: "Senior React Developer (m/w/d) · FinTech, Frankfurt",
+      label: "Invoice 2026-041",
+      project: "Senior React Developer · FinTech, Frankfurt",
       amount: 3200,
-      due: "fällig am 12. Dez. 2026",
-      status: "Offen",
+      due: "due Dec 12, 2026",
+      status: "Open",
     },
     {
       id: "r2",
-      label: "Rechnung 2026-042",
-      project: "TypeScript Fullstack – Plattform-Team · SaaS, München",
+      label: "Invoice 2026-042",
+      project: "TypeScript Fullstack — Platform Team · SaaS, Munich",
       amount: 1760,
-      due: "fällig am 19. Dez. 2026",
-      status: "Offen",
+      due: "due Dec 19, 2026",
+      status: "Open",
     },
     {
       id: "r3",
-      label: "Rechnung 2026-039",
-      project: "Next.js Frontend für E-Commerce-Plattform · Köln",
+      label: "Invoice 2026-039",
+      project: "Next.js Frontend for E-Commerce Platform · Cologne",
       amount: 2880,
-      due: "bezahlt am 28. Nov. 2026",
-      status: "Bezahlt",
+      due: "paid Nov 28, 2026",
+      status: "Paid",
     },
     {
       id: "r4",
-      label: "Rechnung 2026-036",
-      project: "Design-System-Beratung · Versicherung, Hamburg",
+      label: "Invoice 2026-036",
+      project: "Design system consulting · Insurance, Hamburg",
       amount: 2240,
-      due: "bezahlt am 14. Nov. 2026",
-      status: "Bezahlt",
+      due: "paid Nov 14, 2026",
+      status: "Paid",
     },
   ] as DemoInvoice[],
 };
 
-/** Demo-Profilstärke für die Übersicht (wird in der App als Demo gezeigt). */
+/** Demo profile strength for the overview (shown as demo in the app). */
 export const demoProfileStrength = {
   percent: 86,
-  done: ["Master-Profil erstellt", "Skills und Tagessatz hinterlegt", "Verfügbarkeit aktuell"],
-  open: ["Referenzen ergänzen", "Profilfoto hinzufügen"],
+  done: ["Master profile created", "Skills and day rate stored", "Availability up to date"],
+  open: ["Add references", "Add a profile photo"],
 };

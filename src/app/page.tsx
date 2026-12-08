@@ -2,6 +2,7 @@ import Link from "next/link";
 import WaitlistForm from "@/components/WaitlistForm";
 import InstallButton from "@/components/InstallButton";
 import DashboardPreview from "@/components/DashboardPreview";
+import RotatingHeadline from "@/components/RotatingHeadline";
 import MatchDemo from "@/components/MatchDemo";
 import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
@@ -13,56 +14,41 @@ const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "F
 const people = [
   {
     img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&h=128&fit=crop&crop=faces",
-    role: "Frontend-Entwicklerin, München",
-    focus: "React- und Next.js-Projekte, nur remote, Start ab Januar.",
+    role: "Frontend developer, Munich",
+    focus: "React and Next.js projects, remote only, starting in January.",
   },
   {
     img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=128&h=128&fit=crop&crop=faces",
-    role: "UX-Designer, Berlin",
-    focus: "Produkt-Design-Projekte in FinTech und SaaS.",
+    role: "UX designer, Berlin",
+    focus: "Product design projects in fintech and SaaS.",
   },
   {
     img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=128&h=128&fit=crop&crop=faces",
-    role: "Backend-Entwickler, Hamburg",
-    focus: "Node.js- und API-Projekte, Tagessatz ab 800 €.",
-  },
-];
-
-const steps = [
-  {
-    title: "Profil erstellen",
-    text: "CV oder Profil-Link einfügen – die KI erstellt dein Master-Profil.",
-  },
-  {
-    title: "Projekte mit Score sehen",
-    text: "Alle Projekte in einer Ansicht, jedes mit Score und Begründung.",
-  },
-  {
-    title: "Bewerbung freigeben",
-    text: "Myulo schreibt den Entwurf – du prüfst und gibst ihn frei.",
+    role: "Backend developer, Hamburg",
+    focus: "Node.js and API projects, day rate from €800.",
   },
 ];
 
 const faqs = [
   {
-    q: "Ist das Spam?",
-    a: "Nein. Myulo bewirbt dich nur auf konkrete Ausschreibungen über deiner Score-Schwelle – maximal 5 am Tag, jede von dir freigegeben.",
+    q: "Is this spam?",
+    a: "No. Myulo only applies you to concrete job posts above your score threshold — at most 5 a day, each one approved by you.",
   },
   {
-    q: "Woher kommen die Projekte?",
-    a: "Aus den Projekt-Alerts, die du bei den Plattformen ohnehin abonniert hast. Du leitest deine Alert-Mails an Myulo weiter – wir lesen keine Plattform-Websites aus und scrapen nicht.",
+    q: "Where do the projects come from?",
+    a: "From the project alerts you've subscribed to on the platforms anyway. You forward your alert emails to Myulo — we never scrape platform websites.",
   },
   {
-    q: "Muss ich jede Bewerbung freigeben?",
-    a: "Ja. Myulo entwirft, du prüfst und sendest – ohne deine Freigabe geht nichts raus.",
+    q: "Do I have to approve every application?",
+    a: "Yes. Myulo drafts, you review and send — nothing goes out without your approval.",
   },
   {
-    q: "Wie kommt mein Profil auf die Plattformen?",
-    a: "Die KI erstellt aus deinem CV ein Master-Profil und passt es an die Felder jeder Plattform an. Wo kein direkter Zugang erlaubt ist, bestätigst du die Übertragung selbst.",
+    q: "How does my profile get onto the platforms?",
+    a: "The AI creates a master profile from your CV and adapts it to each platform's fields. Where no direct access is allowed, you confirm the transfer yourself.",
   },
   {
-    q: "Für wen ist Myulo gemacht?",
-    a: "Für erfahrene IT- und Design-Freelancer im DACH-Raum, die auf mehreren Plattformen aktiv sind.",
+    q: "Who is Myulo for?",
+    a: "Experienced IT and design freelancers in the DACH region who are active on several platforms.",
   },
 ];
 
@@ -87,46 +73,82 @@ function CheckIcon({ className = "" }: { className?: string }) {
   );
 }
 
+/* Platform logos as small rounded chips, embedded directly in the statement's text flow (forma.si pattern) */
+const statementPlatforms = [
+  { name: "freelancermap", logo: "/logos/freelancermap.svg" },
+  { name: "GULP", logo: "/logos/gulp.svg" },
+  { name: "Malt", logo: "/logos/malt.svg" },
+  { name: "freelance.de", logo: "/logos/freelance-de.svg" },
+  { name: "Upwork", logo: "/logos/upwork.svg" },
+  { name: "Fiverr", logo: "/logos/fiverr.svg" },
+];
+
+function PlatformChip({ name, logo }: { name: string; logo: string }) {
+  return (
+    <span className="mx-[0.14em] inline-flex items-center rounded-[0.42em] bg-ink/8 px-[0.5em] py-[0.24em] ring-1 ring-ink/10 [vertical-align:0.05em]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={logo}
+        alt={name}
+        loading="lazy"
+        className="partner-logo-strong h-[0.72em] w-auto"
+      />
+    </span>
+  );
+}
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      {/* ---------- Hero: nur Headline, ein Button, darunter die Produkt-Ansicht ---------- */}
+      {/* ---------- Hero: rotating headline, one button row, the product view below ---------- */}
       <section className="relative overflow-hidden">
         <div className="shell relative pt-24 sm:pt-36">
           <Reveal>
             <div className="max-w-3xl">
-              <h1 className="font-display t-hero font-medium text-ink">
-                Clients &amp; developers.
-                <br />
-                Matched. Properly organized.
-              </h1>
+              <RotatingHeadline />
+              {/* Statement in the forma.si pattern: big flowing type, the platform logos sit as chips inside the sentence */}
+              <p className="mt-8 text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
+                Myulo reads every project on{" "}
+                {statementPlatforms.map((p, i) => (
+                  <span key={p.name}>
+                    <PlatformChip name={p.name} logo={p.logo} />
+                    {i === statementPlatforms.length - 2
+                      ? " and "
+                      : i < statementPlatforms.length - 1
+                        ? " "
+                        : ""}
+                  </span>
+                ))}{" "}
+                — scores each one against your profile, and brings the ones
+                that fit into one view.
+              </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
                   className="inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
                 >
-                  Auf die Warteliste
+                  Join the waitlist
                   <span aria-hidden="true">→</span>
                 </Link>
                 <InstallButton />
                 <Link
-                  href="#so-funktionierts"
+                  href="#how-it-works"
                   className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:text-ink/65"
                 >
-                  Mehr erfahren
+                  Learn more
                 </Link>
               </div>
             </div>
           </Reveal>
 
-          {/* Produkt-Vorschau: groß inszeniert, klickbar in die Demo – ohne Glow-Bühne, die Karte trägt allein */}
+          {/* Product view: staged wide, clickable into the demo */}
           <Reveal delay={150} className="relative mt-16 pb-16 sm:mt-20 sm:pb-24 lg:-mx-6 xl:-mx-10">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
-              aria-label="Demo ansehen: Myulo-Dashboard öffnen"
+              aria-label="See the demo: open the Myulo dashboard"
             >
               <DashboardPreview />
             </Link>
@@ -134,43 +156,122 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- These: Erstellen wird beliebig ---------- */}
+      {/* ---------- Thesis: building is becoming a commodity ---------- */}
       <section className="shell py-16 sm:py-20">
         <Reveal>
-          <h2 className={headingClass}>Erstellen wird beliebig.</h2>
+          <h2 className={headingClass}>Building is becoming a commodity.</h2>
           <p className="lead mt-4 max-w-2xl text-mist">
-            KI macht Bauen billig und für jeden verfügbar – knapp wird
-            nicht die Umsetzung, sondern der Überblick.
+            AI makes building cheap and available to everyone — what gets
+            scarce is not the building, it&apos;s the overview.
           </p>
         </Reveal>
       </section>
 
-      {/* ---------- Problem: Überblick und Vertrauen werden knapp ---------- */}
+      {/* ---------- Problem: overview and trust get scarce ---------- */}
       <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
-            <h2 className={headingClass}>Der Engpass ist nicht das Bauen.</h2>
+            <h2 className={headingClass}>The bottleneck isn&apos;t building.</h2>
             <p className="lead mt-4 max-w-2xl text-mist">
-              Projekte und Anbieter werden immer mehr – entscheiden wird,
-              wer schnell die Richtigen findet und wem man vertrauen kann.
+              Projects and providers keep multiplying — what decides is who
+              finds the right ones fast, and who can be trusted.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------- App-Abschnitt ---------- */}
-      <AppShowcase />
+      {/* ---------- What the app does: collect → score → draft, shown visually ---------- */}
+      <section className="shell py-16 sm:py-20">
+        <Reveal>
+          <h2 className={headingClass}>What our app does.</h2>
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {/* Collect */}
+          <Reveal className="h-full">
+            <div className={cardClass}>
+              <div className="flex h-40 flex-col items-center justify-center gap-2" aria-hidden="true">
+                <div className="flex gap-2">
+                  {statementPlatforms.slice(0, 3).map((p) => (
+                    <span key={p.name} className="inline-flex items-center rounded-lg bg-ink/6 px-2.5 py-1.5 ring-1 ring-ink/10">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.logo} alt="" loading="lazy" className="partner-logo-strong h-3.5 w-auto" />
+                    </span>
+                  ))}
+                </div>
+                <svg viewBox="0 0 24 24" className="h-4 w-4 text-fog" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 4v13m0 0l-5-5m5 5l5-5" />
+                </svg>
+                <span className="font-display rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-night">
+                  One inbox
+                </span>
+              </div>
+              <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Collect</h3>
+              <p className="mt-2 leading-relaxed text-mist">
+                Every platform&apos;s projects flow into one view — no more
+                six inboxes.
+              </p>
+            </div>
+          </Reveal>
+          {/* Score */}
+          <Reveal delay={100} className="h-full">
+            <div className={cardClass}>
+              <div className="flex h-40 items-center justify-center" aria-hidden="true">
+                <span className="relative block h-24 w-24">
+                  <svg viewBox="0 0 64 64" className="h-24 w-24 -rotate-90">
+                    <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
+                    <circle
+                      cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round"
+                      strokeDasharray={169.6} strokeDashoffset={169.6 * 0.06}
+                      style={{ stroke: "var(--color-ink)" }}
+                    />
+                  </svg>
+                  <span className="font-display absolute inset-0 flex items-center justify-center text-xl font-semibold text-ink">
+                    94&nbsp;%
+                  </span>
+                </span>
+              </div>
+              <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Score</h3>
+              <p className="mt-2 leading-relaxed text-mist">
+                Each project gets a score and a reason against your
+                profile — hard exclusions cap it.
+              </p>
+            </div>
+          </Reveal>
+          {/* Draft */}
+          <Reveal delay={200} className="h-full">
+            <div className={cardClass}>
+              <div className="flex h-40 items-center justify-center" aria-hidden="true">
+                <div className="w-40 rounded-xl bg-ink/[0.04] p-4 ring-1 ring-ink/10">
+                  <div className="h-1.5 w-3/4 rounded-full bg-ink/25" />
+                  <div className="mt-2.5 h-1.5 w-full rounded-full bg-ink/15" />
+                  <div className="mt-2.5 h-1.5 w-5/6 rounded-full bg-ink/15" />
+                  <div className="mt-2.5 h-1.5 w-2/3 rounded-full bg-ink/15" />
+                  <span className="font-display mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-night">
+                    <CheckIcon className="w-3.5" />
+                    Draft ready
+                  </span>
+                </div>
+              </div>
+              <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Draft</h3>
+              <p className="mt-2 leading-relaxed text-mist">
+                The application is written from the job post — you review
+                and approve it.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-      {/* ---------- Live-Demo: Match-Score mit Claude ---------- */}
+      {/* ---------- Live demo: match score with Claude ---------- */}
       <Reveal>
         <MatchDemo />
       </Reveal>
 
-      {/* ---------- Für wen (schließt bündig an die Demo-Fläche oben an) ---------- */}
+      {/* ---------- Who it's for (sits flush under the demo surface) ---------- */}
       <section className="border-b border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
-            <h2 className={headingClass}>Gefunden werden statt suchen.</h2>
+            <h2 className={headingClass}>Be found, don&apos;t search.</h2>
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {people.map((person, i) => (
@@ -183,7 +284,7 @@ export default function Home() {
                     width={48}
                     height={48}
                     loading="lazy"
-                    className="mb-6 h-12 w-12 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
+                    className="mb-6 h-12 w-12 rounded-full bg-panel-3 object-cover"
                   />
                   <h3 className="font-display text-[15px] font-semibold text-ink">
                     {person.role}
@@ -198,51 +299,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Profil-Erstellung per KI ---------- */}
+      {/* ---------- Profile creation with AI ---------- */}
       <section className="shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <h2 className={headingClass}>Profil aus CV oder Link.</h2>
+          <h2 className={headingClass}>Profile from a CV or link.</h2>
           <p className="lead mt-4 max-w-xl text-mist">
-            CV oder Profil-Link einfügen – die KI erstellt daraus dein
-            Profil.
+            Paste a CV or a profile link — the AI builds your profile from
+            it.
           </p>
           <Link
             href="/login"
-            className="mt-8 inline-flex min-h-11 items-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
+            className="mt-8 inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
           >
-            So sieht die Web-App aus
+            See what the web app looks like
           </Link>
         </Reveal>
-        <Reveal delay={120}>
-          {/* Mini-UI: Profil-Import, als Produktfläche gebaut */}
+        <Reveal delay={120} className="h-full">
+          {/* Mini UI: profile import, built as a product surface — same height as its column */}
           <div
             aria-hidden="true"
-            className="card-shadow overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
+            className="card-shadow flex h-full flex-col overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
           >
-            <div className="flex items-center justify-between border-b border-ink/[0.06] bg-panel-2 px-5 py-3.5">
+            <div className="flex items-center justify-between bg-panel-2 px-5 py-3.5">
               <span className="text-sm font-medium text-ink">
-                Profil-Import
+                Profile import
               </span>
-              <span className="rounded-full bg-ink/10 px-2.5 py-1 text-xs font-medium text-mist ring-1 ring-ink/20">
-                Beispiel
+              <span className="rounded-full bg-ink/10 px-2.5 py-1 text-xs font-medium text-mist">
+                Example
               </span>
             </div>
-            <div className="px-5 py-5">
-              <div className="flex items-center justify-between gap-4 rounded-xl bg-ink/[0.04] px-4 py-3 ring-1 ring-ink/[0.06]">
+            <div className="flex flex-1 flex-col px-5 py-5">
+              <div className="flex items-center justify-between gap-4 rounded-xl bg-ink/[0.04] px-4 py-3">
                 <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink/[0.06] text-[11px] font-semibold text-ink ring-1 ring-ink/10">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink/[0.06] text-[11px] font-semibold text-ink">
                     PDF
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium text-ink">
-                      Lebenslauf.pdf
+                      CV.pdf
                     </span>
                   </span>
                 </span>
                 <CheckIcon className="w-5 shrink-0 text-mist" />
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                {["React · 6 J.", "TypeScript · 5 J.", "Next.js · 4 J.", "Node.js · 5 J.", "Remote", "Start: Januar"].map(
+                {["React · 6 yrs", "TypeScript · 5 yrs", "Next.js · 4 yrs", "Node.js · 5 yrs", "Remote", "Start: January"].map(
                   (chip) => (
                     <span
                       key={chip}
@@ -253,12 +354,12 @@ export default function Home() {
                   ),
                 )}
               </div>
-              <div className="mt-5 flex items-center gap-3 border-t border-ink/[0.06] pt-4">
-                <span className="min-w-0 flex-1 truncate rounded-lg bg-ink/[0.04] px-3.5 py-2.5 text-sm text-ink ring-1 ring-ink/[0.06]">
-                  Oder Profil-Link einfügen …
+              <div className="mt-auto flex items-center gap-3 pt-5">
+                <span className="min-w-0 flex-1 truncate rounded-lg bg-ink/[0.04] px-3.5 py-2.5 text-sm text-ink">
+                  Or paste a profile link …
                 </span>
-                <span className="shrink-0 rounded-lg bg-ink text-night px-4 py-2.5 text-sm font-medium">
-                  Profil erstellen
+                <span className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
+                  Create profile
                 </span>
               </div>
             </div>
@@ -266,14 +367,14 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* ---------- Ein Profil. Alle Plattformen. ---------- */}
+      {/* ---------- One profile. Every platform. ---------- */}
       <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
-            <h2 className={headingClass}>Ein Profil für alle Plattformen.</h2>
+            <h2 className={headingClass}>One profile. Every platform.</h2>
             <p className="lead mt-4 max-w-3xl text-mist">
-              Du pflegst dein Master-Profil an einer Stelle – Änderungen
-              gehen in deine Plattform-Profile.
+              You maintain your master profile in one place — changes flow
+              into your platform profiles.
             </p>
             <div className="mt-10 flex flex-wrap gap-2.5">
               {platforms.map((p) => (
@@ -289,71 +390,145 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- So funktioniert's ---------- */}
-      <section id="so-funktionierts" className="shell scroll-mt-20 py-16 sm:py-20">
+      {/* ---------- How it works: 4 steps ---------- */}
+      <section id="how-it-works" className="shell scroll-mt-20 py-16 sm:py-20">
         <Reveal>
-          <h2 className={headingClass}>So funktioniert&rsquo;s</h2>
+          <h2 className={headingClass}>How it works</h2>
         </Reveal>
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {steps.map((step, i) => (
-            <Reveal key={step.title} delay={i * 100}>
-              <span className="font-display text-sm font-semibold tracking-widest text-fog">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="font-display mt-3 text-[15px] font-semibold text-ink">
-                {step.title}
-              </h3>
-              <p className="mt-2.5 leading-relaxed text-mist">{step.text}</p>
-            </Reveal>
-          ))}
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Step 1: profile */}
+          <Reveal className="h-full">
+            <div className={cardClass}>
+              <div className="flex h-32 items-center justify-center" aria-hidden="true">
+                <div className="w-full max-w-44 rounded-xl bg-ink/[0.04] p-3.5 ring-1 ring-ink/10">
+                  <div className="flex items-center gap-2.5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=96&h=96&fit=crop&crop=faces" alt="" loading="lazy" className="h-8 w-8 rounded-full bg-panel-3 object-cover" />
+                    <div className="min-w-0 flex-1">
+                      <div className="h-1.5 w-4/5 rounded-full bg-ink/25" />
+                      <div className="mt-1.5 h-1.5 w-3/5 rounded-full bg-ink/15" />
+                    </div>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {["React", "TypeScript", "Next.js"].map((chip) => (
+                      <span key={chip} className="rounded-full bg-panel-2 px-2 py-1 text-[10px] font-medium text-mist ring-1 ring-ink/10">
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">01</p>
+              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Create your profile once</h3>
+              <p className="mt-2 leading-relaxed text-mist">60 seconds, parsed by AI.</p>
+            </div>
+          </Reveal>
+          {/* Step 2: connect */}
+          <Reveal delay={80} className="h-full">
+            <div className={cardClass}>
+              <div className="flex h-32 flex-col items-center justify-center gap-2" aria-hidden="true">
+                <div className="flex gap-1.5">
+                  {statementPlatforms.slice(0, 4).map((p) => (
+                    <span key={p.name} className="inline-flex items-center rounded-lg bg-ink/6 px-2 py-1.5 ring-1 ring-ink/10">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.logo} alt="" loading="lazy" className="partner-logo-strong h-3 w-auto" />
+                    </span>
+                  ))}
+                </div>
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-fog" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 4v13m0 0l-5-5m5 5l5-5" />
+                </svg>
+                <span className="font-display rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-night">One view</span>
+              </div>
+              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">02</p>
+              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Connect your platforms</h3>
+              <p className="mt-2 leading-relaxed text-mist">Your alerts flow into one view.</p>
+            </div>
+          </Reveal>
+          {/* Step 3: scored matches */}
+          <Reveal delay={160} className="h-full">
+            <div className={cardClass}>
+              <div className="flex h-32 items-center justify-center" aria-hidden="true">
+                <span className="relative block h-20 w-20">
+                  <svg viewBox="0 0 64 64" className="h-20 w-20 -rotate-90">
+                    <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
+                    <circle cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={169.6} strokeDashoffset={169.6 * 0.11} style={{ stroke: "var(--color-ink)" }} />
+                  </svg>
+                  <span className="font-display absolute inset-0 flex items-center justify-center text-base font-semibold text-ink">89&nbsp;%</span>
+                </span>
+              </div>
+              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">03</p>
+              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Get scored matches</h3>
+              <p className="mt-2 leading-relaxed text-mist">Every project, with a reason you can read.</p>
+            </div>
+          </Reveal>
+          {/* Step 4: approve */}
+          <Reveal delay={240} className="h-full">
+            <div className={cardClass}>
+              <div className="flex h-32 items-center justify-center" aria-hidden="true">
+                <div className="w-full max-w-44 rounded-xl bg-ink/[0.04] p-3.5 ring-1 ring-ink/10">
+                  <div className="h-1.5 w-3/4 rounded-full bg-ink/25" />
+                  <div className="mt-2 h-1.5 w-full rounded-full bg-ink/15" />
+                  <div className="mt-2 h-1.5 w-5/6 rounded-full bg-ink/15" />
+                  <span className="font-display mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-night">
+                    <CheckIcon className="w-3" />
+                    Approve &amp; send
+                  </span>
+                </div>
+              </div>
+              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">04</p>
+              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Approve the draft</h3>
+              <p className="mt-2 leading-relaxed text-mist">Nothing is sent without you.</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* ---------- Qualität ---------- */}
+      {/* ---------- Quality ---------- */}
       <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
-            <h2 className={headingClass}>Vertrauen statt Masse.</h2>
+            <h2 className={headingClass}>Trust over volume.</h2>
             <p className="lead mt-4 max-w-3xl text-mist">
-              Maximal <strong className="font-semibold text-ink">5</strong>{" "}
-              Bewerbungen am Tag, nur über deiner Score-Schwelle – jeder
-              Entwurf aus der konkreten Ausschreibung.
+              At most <strong className="font-semibold text-ink">5</strong>{" "}
+              applications a day, only above your score threshold — every
+              draft written from the actual job post.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------- Preise ---------- */}
+      {/* ---------- Pricing ---------- */}
       <section className="shell py-16 sm:py-20">
         <Reveal>
-          <h2 className={headingClass}>Preise</h2>
+          <h2 className={headingClass}>Pricing</h2>
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           <Reveal className="h-full">
             <div className={cardClass}>
               <h3 className="font-display text-[15px] font-semibold text-ink">Free</h3>
               <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
-                0&nbsp;€
+                €0
               </p>
-              {/* Platzhalter in gleicher Höhe wie die „pro Monat"-Zeile der anderen Karten – hält die Textkante bündig */}
+              {/* Placeholder at the same height as the “per month” line of the other cards — keeps the text edge flush */}
               <p aria-hidden="true" className="mt-1.5 text-sm opacity-0 select-none">
-                pro Monat
+                per month
               </p>
               <p className="mt-5 leading-relaxed text-mist">
-                Projekt-Alerts von 1 Plattform, Matching-Score inklusive.
+                Project alerts from 1 platform, matching score included.
               </p>
             </div>
           </Reveal>
           <Reveal delay={100} className="h-full">
             <div className="card-shadow card-lift h-full rounded-2xl bg-ink p-6 text-night sm:p-7">
-              <h3 className="font-display text-[15px] font-semibold">Basis</h3>
+              <h3 className="font-display text-[15px] font-semibold">Basic</h3>
               <p className="font-display mt-4 text-3xl font-bold tracking-tight">
-                29&nbsp;€
+                €29
               </p>
-              <p className="mt-1.5 text-sm text-night">pro Monat</p>
+              <p className="mt-1.5 text-sm text-night">per month</p>
               <p className="mt-5 leading-relaxed text-night">
-                Alle Plattformen, Matching mit Begründung und
-                Bewerbungsentwürfe aus der Ausschreibung.
+                Every platform, matching with reasons, and application
+                drafts written from the job post.
               </p>
             </div>
           </Reveal>
@@ -361,12 +536,12 @@ export default function Home() {
             <div className={cardClass}>
               <h3 className="font-display text-[15px] font-semibold text-ink">Pro</h3>
               <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
-                59&nbsp;€
+                €59
               </p>
-              <p className="mt-1.5 text-sm text-fog">pro Monat</p>
+              <p className="mt-1.5 text-sm text-fog">per month</p>
               <p className="mt-5 leading-relaxed text-mist">
-                Alles aus Basis, dazu Follow-up-Automatisierung und
-                Auswertungen zu deinen Bewerbungen.
+                Everything in Basic, plus follow-up automation and
+                analytics on your applications.
               </p>
             </div>
           </Reveal>
@@ -377,7 +552,7 @@ export default function Home() {
       <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
-            <h2 className={headingClass}>Fragen, ehrlich beantwortet</h2>
+            <h2 className={headingClass}>Questions, honestly answered</h2>
           </Reveal>
           <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
             {faqs.map((f, i) => (
@@ -392,14 +567,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Warteliste unten ---------- */}
+      {/* ---------- Waitlist at the bottom ---------- */}
       <section id="warteliste" className="shell scroll-mt-24 py-16 sm:py-20">
         <Reveal>
           <div className="max-w-2xl">
-            <h2 className={headingClass}>Auf die Warteliste.</h2>
+            <h2 className={headingClass}>Join the waitlist.</h2>
             <p className="lead mt-4 text-mist">
-              Die Warteliste ist offen – wir melden uns, sobald die Beta
-              startet.
+              The waitlist is open — we&apos;ll email you as soon as the
+              beta starts.
             </p>
             <div className="mt-9">
               <WaitlistForm variant="hero" />
@@ -408,7 +583,10 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* ---------- Abschluss: eine große Zeile, ein Button ---------- */}
+      {/* ---------- App section: last content section before the closing call ---------- */}
+      <AppShowcase />
+
+      {/* ---------- Closing: one big line, one button ---------- */}
       <section className="shell py-20 text-center sm:py-28">
         <Reveal>
           <h2 className="font-display t-hero mx-auto max-w-3xl font-bold text-ink">
@@ -421,7 +599,7 @@ export default function Home() {
               href="/#warteliste"
               className="inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
             >
-              Auf die Warteliste
+              Join the waitlist
               <span aria-hidden="true">→</span>
             </Link>
           </div>

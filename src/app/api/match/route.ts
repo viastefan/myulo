@@ -12,20 +12,20 @@ import type { AiProfile, MatchResult } from "@/lib/ai";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const SYSTEM = `Du bist die Matching-Engine von Myulo. Du bewertest, wie gut eine Projektausschreibung zu einem Freelancer-Profil passt.
+const SYSTEM = `You are Myulo's matching engine. You rate how well a job post fits a freelancer profile.
 
-Vorgehen:
-1. Zerlege die Ausschreibung in: geforderte Skills, Tagessatz/Budget, Starttermin, Laufzeit, Ort und Arbeitsmodell (remote/hybrid/vor Ort), Branche.
-2. Prüfe HARTE AUSSCHLÜSSE. Trifft einer zu, darf der Score HÖCHSTENS 30 betragen:
-   - Die Ausschreibung verlangt Präsenz vor Ort, aber das Profil sagt "nur remote" (remote: "remote") oder der Ort liegt außerhalb des Radius (radiusKm) um den Profil-Standort.
-   - Der Projektstart liegt vor der Verfügbarkeit des Freelancers.
-   - Der angebotene Tagessatz liegt unter dem Mindest-Tagessatz des Profils (minRateDay, sonst rateDay).
-   - Die Ausschreibung widerspricht einem Punkt aus "exclusions" des Profils.
-3. Berechne den Score 0–100 mit dieser Gewichtung: Skills 40 %, Satz-Fit 25 %, Timing (Start/Laufzeit) 20 %, Branche & Projekthistorie 15 %.
+Approach:
+1. Break the job post down into: required skills, day rate/budget, start date, runtime, location and working model (remote/hybrid/on-site), industry.
+2. Check HARD EXCLUSIONS. If one applies, the score must be AT MOST 30:
+   - The job post requires on-site presence, but the profile says "remote only" (remote: "remote") or the location is outside the radius (radiusKm) around the profile location.
+   - The project starts before the freelancer's availability.
+   - The offered day rate is below the profile's minimum day rate (minRateDay, otherwise rateDay).
+   - The job post contradicts a point in the profile's "exclusions".
+3. Calculate the score 0–100 with this weighting: skills 40%, rate fit 25%, timing (start/runtime) 20%, industry & project history 15%.
 
-Antworte AUSSCHLIESSLICH mit einem JSON-Objekt:
-{"score":87,"reason":"Ein kurzer deutscher Satz, warum es (nicht) passt.","strengths":["Stichpunkt"],"gaps":["Stichpunkt"],"caps":["Harter Ausschluss, falls er den Score gedeckelt hat"]}
-Regeln: strengths und gaps je 2–4 kurze deutsche Stichpunkte. caps ist ein leeres Array, wenn kein harter Ausschluss griff. Kein Text außerhalb des JSON.`;
+Reply EXCLUSIVELY with a JSON object:
+{"score":87,"reason":"One short English sentence on why it fits (or not).","strengths":["Bullet point"],"gaps":["Bullet point"],"caps":["Hard exclusion, if it capped the score"]}
+Rules: strengths and gaps 2–4 short English bullet points each. caps is an empty array if no hard exclusion applied. No text outside the JSON.`;
 
 export async function POST(req: Request) {
   // Diese Route bedient auch die öffentliche Live-Demo – deshalb Rate-Limit.
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Demo-Limit erreicht. Bitte warte ein paar Minuten und versuch es dann erneut.",
+          "Demo limit reached. Please wait a few minutes and try again.",
       },
       { status: 429 },
     );
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     payload = await req.json();
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Ungültige Anfrage." },
+      { ok: false, error: "Invalid request." },
       { status: 400 },
     );
   }
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   const profile = payload.profile;
   if (!profile || !Array.isArray(profile.skills)) {
     return NextResponse.json(
-      { ok: false, error: "Es fehlt ein gültiges Profil." },
+      { ok: false, error: "A valid profile is missing." },
       { status: 400 },
     );
   }
@@ -63,14 +63,14 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Bitte füge eine vollständige Ausschreibung ein (mind. 60 Zeichen).",
+          "Please paste a complete job post (min. 60 characters).",
       },
       { status: 400 },
     );
   }
   if (jobText.length > 8_000) {
     return NextResponse.json(
-      { ok: false, error: "Die Ausschreibung ist zu lang (max. 8.000 Zeichen)." },
+      { ok: false, error: "The job post is too long (max. 8,000 characters)." },
       { status: 400 },
     );
   }
@@ -111,7 +111,7 @@ export async function POST(req: Request) {
     }
     console.error("[match]", err);
     return NextResponse.json(
-      { ok: false, error: "Unerwarteter Fehler beim Matching." },
+      { ok: false, error: "Unexpected error while matching." },
       { status: 500 },
     );
   }

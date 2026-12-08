@@ -28,6 +28,29 @@ export const DEMO_USER: StoredUser = {
 };
 export const DEMO_PASSWORD = "myulo-demo";
 
+/**
+ * Stefan's personal test account — built in like the demo account, so it
+ * works without the Blob store. Only he gets the password (via the report);
+ * it is also the admin account for /app/admin.
+ */
+export const TEST_USER: StoredUser = {
+  name: "Stefan Dirnberger",
+  email: "stefan@myulo.de",
+  passwordHash: "",
+  createdAt: "2026-12-08T00:00:00.000Z",
+};
+export const TEST_PASSWORD = "Myulo-Stefan-2026!";
+
+/** Accounts that may open the admin area (Stefan only). */
+const ADMIN_EMAILS = new Set([
+  TEST_USER.email,
+  "stefandirnberger@viawen.com",
+]);
+
+export function isAdminEmail(email: string): boolean {
+  return ADMIN_EMAILS.has(email.trim().toLowerCase());
+}
+
 /* ---------- Passwort-Hashing (scrypt, Salz pro Nutzer) ---------- */
 
 export async function hashPassword(password: string): Promise<string> {
@@ -115,6 +138,12 @@ export async function findUser(email: string): Promise<StoredUser | null> {
       DEMO_USER.passwordHash = await hashPassword(DEMO_PASSWORD);
     }
     return DEMO_USER;
+  }
+  if (normalized === TEST_USER.email) {
+    if (!TEST_USER.passwordHash) {
+      TEST_USER.passwordHash = await hashPassword(TEST_PASSWORD);
+    }
+    return TEST_USER;
   }
   if (!blobAvailable()) return null;
   try {

@@ -3,8 +3,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Impressum – Myulo",
-  description: "Impressum von Myulo, ein Projekt von Stefan Dirnberger (forma.si).",
+  title: "Imprint – Myulo",
+  description: "Imprint of Myulo, a project by Stefan Dirnberger (forma.si). The legal text itself is in German, as required.",
 };
 
 export default function ImpressumPage() {
@@ -14,7 +14,7 @@ export default function ImpressumPage() {
 
       <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
         <h1 className="font-display t-page font-bold text-ink">
-          Impressum
+          Imprint
         </h1>
 
         <div className="mt-10 flex flex-col gap-10 leading-relaxed text-mist">
@@ -38,7 +38,7 @@ export default function ImpressumPage() {
 
           <div>
             <h2 className="font-display text-xl font-semibold text-ink">
-              Kontakt
+              Contact
             </h2>
             <p className="mt-3">
               E-Mail:{" "}
@@ -53,7 +53,7 @@ export default function ImpressumPage() {
 
           <div>
             <h2 className="font-display text-xl font-semibold text-ink">
-              Verantwortlich für den Inhalt
+              Responsible for the content
             </h2>
             <p className="mt-3">
               Stefan Dirnberger, Anschrift wie oben.

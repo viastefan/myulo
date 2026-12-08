@@ -12,22 +12,22 @@ import type { AiProfile } from "@/lib/ai";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const SYSTEM = `Du extrahierst aus einem Freelancer-Lebenslauf oder Profiltext ein strukturiertes Profil.
-Antworte AUSSCHLIESSLICH mit einem JSON-Objekt in genau dieser Form:
-{"skills":[{"name":"React","years":7}],"rateDay":800,"location":"München","remote":"remote","industries":["FinTech"],"availability":"ab Januar 2027"}
-Regeln:
-- skills: alle erkennbaren Fähigkeiten, years = geschätzte Erfahrungsjahre als Zahl oder null.
-- rateDay: Tagessatz in EUR als Zahl. Wenn nur ein Stundensatz genannt ist, rechne × 8. Wenn kein Satz genannt ist: null.
-- remote: "remote", "hybrid" oder "onsite" – leerer String, wenn nicht erkennbar.
-- availability: kurzer deutscher Freitext (z. B. "sofort", "ab 1. Februar 2027"), leer wenn unbekannt.
-- industries: Branchen als deutsche Begriffe, leeres Array wenn keine erkennbar.
-- location: Wohn-/Arbeitsort oder leerer String.
-Kein Text außerhalb des JSON, keine Erklärung.`;
+const SYSTEM = `You extract a structured profile from a freelancer CV or profile text.
+Reply EXCLUSIVELY with a JSON object in exactly this shape:
+{"skills":[{"name":"React","years":7}],"rateDay":800,"location":"Munich","remote":"remote","industries":["FinTech"],"availability":"from January 2027"}
+Rules:
+- skills: all detectable skills, years = estimated years of experience as a number or null.
+- rateDay: day rate in EUR as a number. If only an hourly rate is given, multiply by 8. If no rate is given: null.
+- remote: "remote", "hybrid" or "onsite" — empty string if not detectable.
+- availability: short English free text (e.g. "now", "from February 1, 2027"), empty if unknown.
+- industries: industries as English terms, empty array if none detectable.
+- location: place of residence/work or empty string.
+No text outside the JSON, no explanation.`;
 
 export async function POST(req: Request) {
   if (!rateLimit(clientIp(req), 15, 10 * 60_000)) {
     return NextResponse.json(
-      { ok: false, error: "Zu viele Anfragen. Bitte warte kurz." },
+      { ok: false, error: "Too many requests. Please wait a moment." },
       { status: 429 },
     );
   }
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     payload = await req.json();
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Ungültige Anfrage." },
+      { ok: false, error: "Invalid request." },
       { status: 400 },
     );
   }
@@ -48,14 +48,14 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Bitte füge einen etwas ausführlicheren CV- oder Profiltext ein (mind. 40 Zeichen).",
+          "Please paste a slightly more detailed CV or profile text (min. 40 characters).",
       },
       { status: 400 },
     );
   }
   if (text.length > 12_000) {
     return NextResponse.json(
-      { ok: false, error: "Der Text ist zu lang (max. 12.000 Zeichen)." },
+      { ok: false, error: "The text is too long (max. 12,000 characters)." },
       { status: 400 },
     );
   }
@@ -96,7 +96,7 @@ export async function POST(req: Request) {
     }
     console.error("[profile-parse]", err);
     return NextResponse.json(
-      { ok: false, error: "Unerwarteter Fehler beim Auswerten." },
+      { ok: false, error: "Unexpected error while evaluating." },
       { status: 500 },
     );
   }

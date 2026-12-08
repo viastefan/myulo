@@ -12,9 +12,9 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Myulo – Alle Plattformen. Eine Ansicht.",
+  title: "Myulo – Every platform. One view.",
   description:
-    "Myulo findet die Projekte, die wirklich zu dir passen – und schreibt die Bewerbung gleich mit. Du gibst nur noch frei.",
+    "Myulo finds the projects that truly fit you — and writes the application along with them. You just approve.",
   manifest: "/manifest.webmanifest",
   themeColor: "#0f0e0d",
   appleWebApp: {
@@ -33,7 +33,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="de"
+      lang="en"
       className={interTight.variable}
       suppressHydrationWarning
     >

@@ -5,8 +5,8 @@ import Link from "next/link";
 import { LogoLockup } from "@/components/LogoMark";
 
 const navLinks = [
-  { href: "/plattformen", label: "Plattformen" },
-  { href: "/preise", label: "Preise" },
+  { href: "/plattformen", label: "Platforms" },
+  { href: "/preise", label: "Pricing" },
   { href: "/faq", label: "FAQ" },
 ];
 
@@ -56,12 +56,12 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-night/75 backdrop-blur-md">
-      <div className="relative z-40 flex h-10 w-full items-center justify-between px-5 sm:px-8">
+      <div className="relative z-40 flex h-10 w-full items-center justify-between px-3 sm:px-4">
         {/* Logo ganz links am Rand */}
         <Link
           href="/"
           className="flex shrink-0 items-center"
-          aria-label="Myulo – zur Startseite"
+          aria-label="Myulo – back to the homepage"
           onClick={() => {
             if (mounted) closeMenu();
           }}
@@ -75,15 +75,15 @@ export default function SiteHeader() {
             href="/login"
             className="px-2 py-1.5 text-xs font-medium text-ink transition hover:opacity-60"
           >
-            Anmelden
+            Sign in
           </Link>
 
           {/* Burger: feine, dünne Striche, kleines Ziel */}
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
             aria-expanded={open}
-            aria-label={open ? "Menü schließen" : "Menü öffnen"}
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={toggleMenu}
           >
             <span className="relative block h-[8px] w-4" aria-hidden="true">
@@ -120,16 +120,16 @@ export default function SiteHeader() {
                 ? "translate-y-0 opacity-100"
                 : "pointer-events-none -translate-y-2 opacity-0"
             }`}
-            aria-label="Navigation"
+            aria-label="Main navigation"
           >
-            <div className="w-full px-5 pt-2 pb-6 sm:px-8">
+            <div className="w-full px-3 pt-2 pb-6 sm:px-4">
               <div>
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={closeMenu}
-                    className="font-display flex min-h-[64px] items-center text-lg font-semibold text-ink"
+                    className="font-display flex min-h-[52px] items-center text-base font-semibold text-ink"
                   >
                     {link.label}
                   </Link>
@@ -137,18 +137,18 @@ export default function SiteHeader() {
                 <Link
                   href="/login"
                   onClick={closeMenu}
-                  className="font-display flex min-h-[64px] items-center text-lg font-semibold text-ink"
+                  className="font-display flex min-h-[52px] items-center text-base font-semibold text-ink"
                 >
-                  Anmelden
+                  Sign in
                 </Link>
               </div>
               <div className="pt-5">
                 <Link
                   href="/#warteliste"
                   onClick={closeMenu}
-                  className="flex min-h-[54px] items-center justify-center rounded-full bg-ink text-base font-medium text-night transition hover:bg-ink/85"
+                  className="flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
                 >
-                  Auf die Warteliste
+                  Join the waitlist
                 </Link>
               </div>
             </div>

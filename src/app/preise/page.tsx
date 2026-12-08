@@ -4,9 +4,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Preise – Myulo",
+  title: "Pricing – Myulo",
   description:
-    "Myulo Preise: Free für immer kostenlos, Basis 29 €, Pro 59 € pro Monat. Keine Massenbewerbungen – Qualität statt Volumen.",
+    "Myulo pricing: Free free forever, Basic €29, Pro €59 per month. No mass applications — quality over volume.",
 };
 
 type Tier = {
@@ -21,53 +21,53 @@ type Tier = {
 const tiers: Tier[] = [
   {
     name: "Free",
-    price: "0 €",
-    note: "für immer kostenlos",
-    cta: "Kostenlos vormerken",
+    price: "€0",
+    note: "free forever",
+    cta: "Reserve Free",
     features: [
-      "Projekte von 1 Plattform in einer Ansicht",
-      "Matching-Score mit Begründung",
-      "Tägliche Projekt-Übersicht",
-      "1 Bewerbung pro Tag",
+      "Projects from 1 platform in one view",
+      "Matching score with a reason",
+      "Daily project overview",
+      "1 application per day",
     ],
   },
   {
-    name: "Basis",
-    price: "29 €",
-    note: "pro Monat",
-    cta: "Basis vormerken",
+    name: "Basic",
+    price: "€29",
+    note: "per month",
+    cta: "Reserve Basic",
     highlighted: true,
     features: [
-      "Alle 6 Plattformen in einer Ansicht",
-      "Matching-Score mit Begründung",
-      "Bewerbungsentwürfe aus der Ausschreibung",
-      "Master-Profil mit Plattform-Sync",
-      "Bis zu 5 Bewerbungen pro Tag",
+      "All 6 platforms in one view",
+      "Matching score with a reason",
+      "Application drafts written from the job post",
+      "Master profile with platform sync",
+      "Up to 5 applications per day",
     ],
   },
   {
     name: "Pro",
-    price: "59 €",
-    note: "pro Monat",
-    cta: "Pro vormerken",
+    price: "€59",
+    note: "per month",
+    cta: "Reserve Pro",
     features: [
-      "Alles aus Basis",
-      "Neue Matches zuerst in deiner Ansicht",
-      "Follow-up-Automatisierung",
-      "Antwortquoten-Auswertung für deinen Score",
-      "Bevorzugter Support",
+      "Everything in Basic",
+      "New matches first in your view",
+      "Follow-up automation",
+      "Reply-rate analytics for your score",
+      "Priority support",
     ],
   },
 ];
 
 const comparison: { label: string; values: [string, string, string] }[] = [
-  { label: "Plattformen in der Ansicht", values: ["1", "Alle 6", "Alle 6"] },
-  { label: "Matching-Score mit Begründung", values: ["Ja", "Ja", "Ja"] },
-  { label: "Bewerbungsentwürfe", values: ["–", "Ja", "Ja"] },
-  { label: "Master-Profil & Sync", values: ["–", "Ja", "Ja"] },
-  { label: "Bewerbungen pro Tag", values: ["1", "5", "5"] },
-  { label: "Follow-up-Automatisierung", values: ["–", "–", "Ja"] },
-  { label: "Antwortquoten-Auswertung", values: ["–", "–", "Ja"] },
+  { label: "Platforms in the view", values: ["1", "Alle 6", "Alle 6"] },
+  { label: "Matching score with a reason", values: ["Yes", "Yes", "Yes"] },
+  { label: "Application drafts", values: ["–", "Yes", "Yes"] },
+  { label: "Master profile & sync", values: ["–", "Yes", "Yes"] },
+  { label: "Applications per day", values: ["1", "5", "5"] },
+  { label: "Follow-up automation", values: ["–", "–", "Yes"] },
+  { label: "Reply-rate analytics", values: ["–", "–", "Yes"] },
 ];
 
 export default function PreisePage() {
@@ -77,12 +77,12 @@ export default function PreisePage() {
 
       <section className="shell pt-14 pb-20">
         <h1 className="font-display t-page max-w-3xl font-bold text-ink">
-          Preise.
+          Pricing.
         </h1>
         <p className="lead mt-5 max-w-2xl text-mist">
-          Myulo ist noch nicht gestartet – aktuell ist die Warteliste
-          offen. Diese Preise gelten zum Start. Monatlich kündbar, keine
-          Einrichtungsgebühr.
+          Myulo hasn't launched yet — the waitlist is currently
+          open. These prices apply at launch. Cancel monthly, no
+          setup fee.
         </p>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -132,8 +132,8 @@ export default function PreisePage() {
                 href="/#warteliste"
                 className={
                   tier.highlighted
-                    ? "mt-8 rounded-xl bg-night text-ink hover:bg-night/85 px-5 py-3 text-center font-semibold transition"
-                    : "mt-8 rounded-xl bg-ink text-night hover:bg-ink/85 px-5 py-3 text-center font-semibold transition"
+                    ? "mt-8 inline-flex min-h-9 items-center justify-center rounded-full bg-night px-5 py-2 text-sm font-semibold text-ink transition hover:bg-night/85"
+                    : "mt-8 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
                 }
               >
                 {tier.cta}
@@ -143,15 +143,15 @@ export default function PreisePage() {
         </div>
 
         <h2 className="font-display t-h2 mt-20 font-semibold text-ink">
-          Im Vergleich
+          Side by side
         </h2>
         <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-ink/10">
           <table className="w-full min-w-[560px] text-left">
             <thead>
               <tr className="border-b border-ink/8 text-sm">
-                <th className="px-6 py-4 font-semibold text-fog">Leistung</th>
+                <th className="px-6 py-4 font-semibold text-fog">Feature</th>
                 <th className="px-6 py-4 font-display font-semibold text-ink">Free</th>
-                <th className="px-6 py-4 font-display font-semibold text-ink">Basis</th>
+                <th className="px-6 py-4 font-display font-semibold text-ink">Basic</th>
                 <th className="px-6 py-4 font-display font-semibold text-ink">Pro</th>
               </tr>
             </thead>
@@ -171,9 +171,9 @@ export default function PreisePage() {
         </div>
 
         <p className="mt-8 max-w-3xl leading-relaxed text-fog">
-          Alle Preise verstehen sich zzgl. MwSt. Der Deckel von maximal 5
-          Bewerbungen pro Tag gilt in jedem Tarif – er ist Teil des Produkts,
-          kein Limit, das man wegkaufen kann.
+          All prices exclude VAT. The cap of at most 5 applications per
+          day applies to every plan — it is part of the product, not a
+          limit you can buy your way out of.
         </p>
       </section>
 

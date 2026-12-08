@@ -77,17 +77,17 @@ function footer(): string {
       </tr>
       <tr>
         <td align="center" style="padding:0 0 14px;font-family:${FONT};font-weight:500;letter-spacing:0;font-size:12px;line-height:1.6;color:${C.soft};">
-          Bitte nicht auf diese E-Mail antworten – sie wurde automatisch versendet.
+          Please do not reply to this email — it was sent automatically.
         </td>
       </tr>
       <tr>
         <td align="center" style="padding:0 0 8px;font-family:${FONT};font-weight:500;letter-spacing:0;font-size:12px;line-height:1.7;color:${C.soft};">
-          ${link(APP, "myulo.de")}${dot}${link(`${APP}/datenschutz`, "Datenschutz")}${dot}${link(`${APP}/impressum`, "Impressum")}
+          ${link(APP, "myulo.de")}${dot}${link(`${APP}/datenschutz`, "Privacy")}${dot}${link(`${APP}/impressum`, "Imprint")}
         </td>
       </tr>
       <tr>
         <td align="center" style="padding:0;font-family:${FONT};font-weight:500;letter-spacing:0;font-size:12px;line-height:1.6;color:${C.soft};">
-          Myulo · Ein Projekt von forma.si
+          Myulo · A forma.si project
         </td>
       </tr>
     </table>`;
@@ -105,7 +105,7 @@ export function layout(opts: {
   body: string;
 }): string {
   return `<!doctype html>
-<html lang="de"><head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -156,31 +156,31 @@ ${opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;font-s
 /** Wartelisten-Bestätigung (Noreply) — HTML + Textfassung. */
 export function waitlistMail(firstName: string): { html: string; text: string } {
   const body = `
-    ${p(`Hallo ${esc(firstName)},`)}
-    ${p("du bist auf der Warteliste von Myulo. Wir melden uns, sobald dein Beta-Platz frei wird.")}
-    ${p("Myulo findet die Projekte, die wirklich zu dir passen – und schreibt die Bewerbung gleich mit. Du gibst nur noch frei.")}
-    <div style="margin:4px 0 24px;">${button(APP, "Myulo entdecken")}</div>
-    ${p("Bis bald<br>Dein Myulo-Team", "0")}
+    ${p(`Hi ${esc(firstName)},`)}
+    ${p("you are on the Myulo waitlist. We will let you know as soon as your beta spot opens up.")}
+    ${p("Myulo finds the projects that truly fit you — and writes the application along with them. You just approve.")}
+    <div style="margin:4px 0 24px;">${button(APP, "Discover Myulo")}</div>
+    ${p("See you soon<br>Your Myulo team", "0")}
   `;
   const html = layout({
-    preheader: "Du bist auf der Warteliste – wir melden uns, sobald dein Beta-Platz frei wird.",
-    chip: "Warteliste",
-    title: "Du bist auf der Warteliste",
-    subtitle: "Willkommen bei Myulo.",
+    preheader: "You are on the waitlist — we will let you know as soon as your beta spot opens up.",
+    chip: "Waitlist",
+    title: "You are on the waitlist",
+    subtitle: "Welcome to Myulo.",
     body,
   });
-  const text = `Hallo ${firstName},
+  const text = `Hi ${firstName},
 
-du bist auf der Warteliste von Myulo. Wir melden uns, sobald dein Beta-Platz frei wird.
+you are on the Myulo waitlist. We will let you know as soon as your beta spot opens up.
 
-Myulo findet die Projekte, die wirklich zu dir passen – und schreibt die Bewerbung gleich mit. Du gibst nur noch frei.
+Myulo finds the projects that truly fit you — and writes the application along with them. You just approve.
 
-Myulo entdecken: ${APP}
+Discover Myulo: ${APP}
 
-Bis bald
-Dein Myulo-Team
+See you soon
+Your Myulo team
 
-Bitte nicht auf diese E-Mail antworten – sie wurde automatisch versendet.
-Myulo · Ein Projekt von forma.si`;
+Please do not reply to this email — it was sent automatically.
+Myulo · A forma.si project`;
   return { html, text };
 }

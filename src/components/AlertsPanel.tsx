@@ -6,23 +6,23 @@ import type { AlertConsent } from "@/lib/alerts";
 import MatchList from "@/components/MatchList";
 
 const CONSENT_TEXT =
-  "Ich willige ein, dass Myulo die Projekt-Alert-Mails auswertet, die ich hier einfüge. Verarbeitet werden nur diese Alert-Mails – keine anderen E-Mails und kein Zugriff auf mein Postfach. Ich kann diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.";
+  "I consent to Myulo evaluating the project alert emails I paste here. Only these alert emails are processed — no other emails and no access to my inbox. I can revoke this consent at any time with effect for the future.";
 
 const steps = [
   {
     n: "1",
-    title: "Deine Plattformen schicken dir Alerts",
-    text: "Du hast bei freelancermap, GULP, Malt und Co. Projekt-Alerts abonniert. Diese Mails gehören dir – Myulo braucht keinen Zugang zu den Plattformen.",
+    title: "Your platforms send you alerts",
+    text: "You have subscribed to project alerts on freelancermap, GULP, Malt and others. These emails belong to you — Myulo needs no access to the platforms.",
   },
   {
     n: "2",
-    title: "Myulo liest sie – nur mit deiner Einwilligung",
-    text: "Du fügst eine Alert-Mail hier ein. Myulo erkennt Projekt, Satz, Skills und Start und bewertet alles gegen dein Profil. Ohne deine Einwilligung passiert nichts.",
+    title: "Myulo reads them — only with your consent",
+    text: "You paste an alert email here. Myulo detects the project, rate, skills and start, and scores everything against your profile. Nothing happens without your consent.",
   },
   {
     n: "3",
     title: "Die Projekte landen in deiner einen Ansicht",
-    text: "Jedes Projekt erscheint als Match-Karte mit Score und Begründung – mit dem Hinweis „Aus deinem Alert“. Entwürfe schreibst du wie gewohnt per Klick, gesendet wird nur nach deiner Freigabe.",
+    text: "Every project appears as a match card with a score and a reason — marked “From your alert”. You write drafts by click as usual; sending only happens after your approval.",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function AlertsPanel({
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         setConsentError(
-          data.error ?? "Die Einwilligung konnte nicht gespeichert werden.",
+          data.error ?? "The consent could not be saved.",
         );
         return;
       }
@@ -82,7 +82,7 @@ export default function AlertsPanel({
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         setParseError(
-          data.error ?? "Die Alert-Mail konnte nicht ausgewertet werden.",
+          data.error ?? "The alert email could not be evaluated.",
         );
         return;
       }
@@ -116,25 +116,25 @@ export default function AlertsPanel({
       {/* Einwilligung */}
       <section className="mt-6 rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
         <h2 className="font-display text-lg font-semibold text-ink">
-          Deine Einwilligung
+          Your consent
         </h2>
         {consent.active ? (
           <>
             <p className="mt-2 max-w-2xl leading-relaxed text-mist">
-              Aktiv
+              Active
               {consent.at
-                ? ` seit ${new Date(consent.at).toLocaleDateString("de-DE")}`
+                ? ` since ${new Date(consent.at).toLocaleDateString("en-GB")}`
                 : ""}
-              . Myulo wertet die Alert-Mails aus, die du unten einfügst –
-              nur diese, nichts sonst.
+              . Myulo evaluates the alert emails you paste below —
+              only these, nothing else.
             </p>
             <button
               type="button"
               onClick={() => saveConsent(false)}
               disabled={consentBusy}
-              className="mt-4 rounded-full px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/25 transition hover:ring-ink/50 disabled:opacity-50"
+              className="mt-4 inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/25 transition hover:ring-ink/50 disabled:opacity-50"
             >
-              {consentBusy ? "Wird gespeichert …" : "Einwilligung widerrufen"}
+              {consentBusy ? "Saving …" : "Revoke consent"}
             </button>
           </>
         ) : (
@@ -152,13 +152,13 @@ export default function AlertsPanel({
               type="button"
               onClick={() => saveConsent(true)}
               disabled={!checked || consentBusy}
-              className="mt-4 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-40"
+              className="glass-btn mt-4 inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {consentBusy ? "Wird gespeichert …" : "Einwilligung speichern & aktivieren"}
+              {consentBusy ? "Saving …" : "Save & activate consent"}
             </button>
             <p className="mt-3 text-sm text-fog">
-              Ohne Haken kein Aktivieren – und ohne Aktivierung keine
-              Auswertung.
+              No tick, no activation — and without activation, no
+              evaluation.
             </p>
           </>
         )}
@@ -172,12 +172,12 @@ export default function AlertsPanel({
       {/* Alert einfügen */}
       <section className="mt-6 rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
         <h2 className="font-display text-lg font-semibold text-ink">
-          Alert-Mail einfügen
+          Paste an alert email
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-mist">
-          Kopiere den Text einer Projekt-Alert-Mail hier hinein – zum
-          Beispiel von freelancermap, GULP oder Malt. Myulo erkennt Titel,
-          Plattform, Satz, Skills, Start und den Link zur Ausschreibung.
+          Copy the text of a project alert email in here — for
+          example from freelancermap, GULP or Malt. Myulo detects the title,
+          platform, rate, skills, start and the link to the job post.
         </p>
         <textarea
           value={text}
@@ -186,8 +186,8 @@ export default function AlertsPanel({
           disabled={!consent.active || parsing}
           placeholder={
             consent.active
-              ? "Text der Alert-Mail hier einfügen …"
-              : "Bitte zuerst oben die Einwilligung aktivieren."
+              ? "Paste the alert email text here …"
+              : "Please activate the consent above first."
           }
           className="mt-4 w-full rounded-xl bg-night p-4 leading-relaxed text-ink ring-1 ring-ink/15 outline-none placeholder:text-fog focus:ring-ink/40 disabled:opacity-50"
         />
@@ -196,12 +196,12 @@ export default function AlertsPanel({
             type="button"
             onClick={parseAlert}
             disabled={!consent.active || parsing || text.trim().length < 40}
-            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-40"
+            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {parsing ? "Wird ausgewertet …" : "Alert auswerten"}
+            {parsing ? "Evaluating …" : "Evaluate alert"}
           </button>
           <span className="text-sm text-fog">
-            Das Ergebnis erscheint unten und in deinen Matches.
+            The result appears below and in your matches.
           </span>
         </div>
         {parseError && (
@@ -220,7 +220,7 @@ export default function AlertsPanel({
       {matches.length > 0 && (
         <>
           <h2 className="font-display mt-10 text-xl font-semibold tracking-tight text-ink">
-            Aus deinen Alerts
+            From your alerts
           </h2>
           <MatchList matches={matches} />
         </>

@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   try {
     payload = await req.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "Ungültige Anfrage." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
   const name = (payload.name ?? "").trim();
@@ -22,21 +22,21 @@ export async function POST(req: Request) {
   const password = payload.password ?? "";
 
   if (!name || name.length > 120) {
-    return NextResponse.json({ ok: false, error: "Bitte einen Namen eingeben." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Please enter a name." }, { status: 400 });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return NextResponse.json({ ok: false, error: "Bitte eine gültige E-Mail-Adresse eingeben." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });
   }
   if (password.length < 8) {
     return NextResponse.json(
-      { ok: false, error: "Das Passwort braucht mindestens 8 Zeichen." },
+      { ok: false, error: "The password needs at least 8 characters." },
       { status: 400 },
     );
   }
 
   if (await findUser(email)) {
     return NextResponse.json(
-      { ok: false, error: "Für diese E-Mail gibt es schon ein Konto. Bitte einloggen." },
+      { ok: false, error: "An account already exists for this email. Please sign in." },
       { status: 409 },
     );
   }
@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Registrierung ist gerade nicht möglich. Bitte nutze den Demo-Zugang auf dieser Seite.",
+          "Registration is not possible right now. Please use the demo access on this page.",
       },
       { status: 503 },
     );

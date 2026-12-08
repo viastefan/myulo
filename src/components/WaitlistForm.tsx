@@ -6,8 +6,8 @@ type Status = "idle" | "sending" | "done" | "error";
 
 type WaitlistFormProps = {
   /**
-   * "hero" = maximal reduziert: ein einziges E-Mail-Feld + Button in einer Zeile.
-   * "full" = Name + E-Mail (Standard).
+   * "hero" = maximally reduced: a single email field + button in one row.
+   * "full" = name + email (default).
    */
   variant?: "hero" | "full";
 };
@@ -23,7 +23,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
     setStatus("sending");
     try {
       const trimmedEmail = email.trim();
-      // Die API erwartet einen Namen – im Hero leiten wir ihn aus der E-Mail ab.
+      // The API expects a name — in the hero we derive it from the email.
       const effectiveName =
         variant === "hero"
           ? name.trim() ||
@@ -31,7 +31,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
               .split("@")[0]
               .replace(/[._-]+/g, " ")
               .trim() ||
-            "Interessent"
+            "Interested"
           : name.trim();
       const res = await fetch("/api/waitlist", {
         method: "POST",
@@ -48,8 +48,8 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
   if (status === "done") {
     return (
       <div className="max-w-xl rounded-2xl bg-ink/8 px-6 py-5 text-base font-medium text-ink ring-1 ring-ink/10">
-        Du bist dabei! Wir melden uns per E-Mail, sobald dein Beta-Platz frei
-        wird.
+        You&apos;re in! We&apos;ll email you as soon as your beta spot opens
+        up.
       </div>
     );
   }
@@ -63,22 +63,22 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Deine E-Mail-Adresse"
+            placeholder="Your email address"
             autoComplete="email"
-            aria-label="E-Mail-Adresse für die Warteliste"
-            className="min-h-12 min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-ink placeholder:text-ink focus:outline-none"
+            aria-label="Email address for the waitlist"
+            className="min-h-10 min-w-0 flex-1 bg-transparent px-4 py-2 text-base text-ink placeholder:text-ink focus:outline-none"
           />
           <button
             type="submit"
             disabled={status === "sending"}
-            className="min-h-12 shrink-0 rounded-full bg-ink text-night px-5 py-2.5 text-base font-medium whitespace-nowrap transition hover:bg-ink/85 disabled:opacity-60"
+            className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium whitespace-nowrap text-night transition hover:bg-ink/85 disabled:opacity-60"
           >
-            {status === "sending" ? "Einen Moment …" : "Platz sichern"}
+            {status === "sending" ? "One moment …" : "Save my spot"}
           </button>
         </div>
         {status === "error" && (
           <p className="mt-3 text-sm text-error">
-            Das hat nicht geklappt. Bitte versuch es noch einmal.
+            That didn&apos;t work. Please try again.
           </p>
         )}
       </form>
@@ -96,7 +96,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Dein Name"
+          placeholder="Your name"
           autoComplete="name"
           className={inputClass}
         />
@@ -105,7 +105,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="E-Mail-Adresse"
+          placeholder="Email address"
           autoComplete="email"
           className={inputClass}
         />
@@ -113,15 +113,13 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="min-h-12 rounded-full bg-ink text-night hover:bg-ink/85 px-6 py-3 text-base font-medium transition disabled:opacity-60"
+        className="inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85 disabled:opacity-60"
       >
-        {status === "sending"
-          ? "Wird eingetragen …"
-          : "Platz auf der Warteliste sichern"}
+        {status === "sending" ? "Saving …" : "Save my spot on the waitlist"}
       </button>
       {status === "error" && (
         <p className="text-sm text-error">
-          Das hat nicht geklappt. Bitte versuch es noch einmal.
+          That didn&apos;t work. Please try again.
         </p>
       )}
     </form>

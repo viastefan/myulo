@@ -12,15 +12,15 @@ export default async function AlertsPage() {
 
   return (
     <>
-      <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        Alerts verbinden
+      <h1 className="font-display t-h2 font-semibold text-ink">
+        Connect alerts
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        So kommen deine Projekte zu Myulo – durch die Vordertür: Deine
-        Plattformen schicken dir ohnehin Alert-Mails. Myulo wertet sie mit
-        deiner ausdrücklichen Einwilligung aus und legt die Projekte
-        bewertet in deine Ansicht. Kein Scraping, kein Passwort, kein
-        Auto-Versand.
+        This is how your projects reach Myulo — through the front door: your
+        platforms send you alert emails anyway. Myulo evaluates them with
+        your explicit consent and places the projects, scored, into your
+        view. No scraping, no password, no
+        auto-sending.
       </p>
 
       <AlertsPanel

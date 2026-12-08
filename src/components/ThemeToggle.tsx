@@ -39,9 +39,9 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       type="button"
       onClick={() => apply(theme === "dark" ? "light" : "dark")}
       aria-label={
-        theme === "dark" ? "Zum Lightmode wechseln" : "Zum Darkmode wechseln"
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
       }
-      title={theme === "dark" ? "Lightmode" : "Darkmode"}
+      title={theme === "dark" ? "Light mode" : "Dark mode"}
       className={`flex h-9 w-9 items-center justify-center rounded-full text-mist transition hover:bg-ink/5 hover:text-ink ${className}`}
     >
       {theme === "dark" ? (
@@ -93,7 +93,7 @@ export function ThemeSwitch() {
     <div
       className="flex items-center gap-3"
       role="group"
-      aria-label="Darstellung: Hell oder Dunkel"
+      aria-label="Appearance: light or dark"
     >
       <button
         type="button"
@@ -101,7 +101,7 @@ export function ThemeSwitch() {
         aria-pressed={theme === "light"}
         className={optionClass(theme === "light")}
       >
-        Hell
+        Light
       </button>
       <span className="h-3.5 w-px bg-ink/15" aria-hidden="true" />
       <button
@@ -110,7 +110,7 @@ export function ThemeSwitch() {
         aria-pressed={theme === "dark"}
         className={optionClass(theme === "dark")}
       >
-        Dunkel
+        Dark
       </button>
     </div>
   );

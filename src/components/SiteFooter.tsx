@@ -5,12 +5,12 @@ import { ThemeSwitch } from "@/components/ThemeToggle";
 
 const columns = [
   {
-    title: "Produkt",
+    title: "Product",
     links: [
-      { href: "/plattformen", label: "Plattformen" },
-      { href: "/preise", label: "Preise" },
+      { href: "/plattformen", label: "Platforms" },
+      { href: "/preise", label: "Pricing" },
       { href: "/faq", label: "FAQ" },
-      { href: "/login", label: "Anmelden" },
+      { href: "/login", label: "Sign in" },
     ],
     external: false,
   },
@@ -24,10 +24,10 @@ const columns = [
     external: true,
   },
   {
-    title: "Rechtliches",
+    title: "Legal",
     links: [
-      { href: "/impressum", label: "Impressum" },
-      { href: "/datenschutz", label: "Datenschutz" },
+      { href: "/impressum", label: "Imprint" },
+      { href: "/datenschutz", label: "Privacy Policy" },
     ],
     external: false,
   },
@@ -43,8 +43,8 @@ export default function SiteFooter() {
               <LogoLockup />
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-fog">
-              Clients &amp; developers. Matched. Properly organized. Ein
-              Projekt von forma.si.
+              Clients &amp; developers. Matched. Properly organized. A
+              forma.si project.
             </p>
           </div>
           {columns.map((col) => (
@@ -79,12 +79,14 @@ export default function SiteFooter() {
         <div className="border-t border-ink/[0.06]">
           <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
             <p className="text-sm text-fog">© 2026 Myulo</p>
-            {/* Abstand nach rechts: Die fixe Support-Pille (unten rechts) darf den Umschalter nie überdecken */}
-            <div className="mr-28 sm:mr-32">
-              <ThemeSwitch />
-            </div>
+            <ThemeSwitch />
           </div>
         </div>
+        {/* Dock space at the very end of the page: the fixed support pill
+            stays floating while scrolling, but once the page end is reached
+            it rests inside this empty strip — below the last footer text,
+            never covering footer content. */}
+        <div aria-hidden="true" className="h-24" />
       </footer>
       <SupportChat />
     </>

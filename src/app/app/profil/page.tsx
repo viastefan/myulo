@@ -15,7 +15,7 @@ const emptyProfile: Profile = {
   skills: "",
   rate: "",
   start: "",
-  remote: "Nur remote",
+  remote: "Remote only",
   industries: "",
   exclusions: "",
 };
@@ -69,7 +69,7 @@ export default function ProfilPage() {
       if (!res.ok || !data.ok) {
         setAiError(
           data.error ??
-            "Das Auswerten hat gerade nicht geklappt. Bitte versuch es noch einmal.",
+            "The evaluation didn't work just now. Please try again.",
         );
         return;
       }
@@ -84,29 +84,29 @@ export default function ProfilPage() {
       setProfile((prev) => ({
         ...prev,
         skills: p.skills
-          .map((s) => (s.years ? `${s.name} (${s.years} J.)` : s.name))
+          .map((s) => (s.years ? `${s.name} (${s.years} yrs)` : s.name))
           .join(", "),
         rate: p.rateDay ? String(p.rateDay) : prev.rate,
         start: p.availability || prev.start,
         remote:
           p.remote === "hybrid"
-            ? "Remote bevorzugt, Hybrid möglich"
+            ? "Remote preferred, hybrid possible"
             : p.remote === "onsite"
-              ? "Auch vor Ort möglich"
+              ? "On-site also possible"
               : p.remote === "remote"
-                ? "Nur remote"
+                ? "Remote only"
                 : prev.remote,
         industries: p.industries.join(", ") || prev.industries,
       }));
       setSaved(false);
       setAiNote(
         p.location
-          ? `Felder sind gefüllt – bitte kurz gegenlesen. Erkannter Standort: ${p.location} (wird beim Matching für den Radius genutzt).`
-          : "Felder sind gefüllt – bitte kurz gegenlesen und dann speichern.",
+          ? `Fields are filled — please review them briefly. Detected location: ${p.location} (used for the radius in matching).`
+          : "Fields are filled — please review them briefly, then save.",
       );
     } catch {
       setAiError(
-        "Keine Verbindung zum Server. Bitte versuch es gleich noch einmal.",
+        "No connection to the server. Please try again in a moment.",
       );
     } finally {
       setAiLoading(false);
@@ -120,27 +120,27 @@ export default function ProfilPage() {
 
   return (
     <>
-      <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        Dein Profil in 60 Sekunden
+      <h1 className="font-display t-h2 font-semibold text-ink">
+        Your profile in 60 seconds
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Kein Formular-Marathon: Lade deinen CV hoch oder füll nur die wenigen
-        Felder aus, die das Matching wirklich braucht. Daraus entsteht dein
-        Master-Profil für alle Plattformen.
+        No form marathon: upload your CV or fill in only the few
+        fields that matching really needs. That becomes your
+        master profile for all platforms.
       </p>
 
       {/* CV-Upload */}
       <section className="mt-8 rounded-2xl border-2 border-dashed border-ink/15 bg-panel p-6 sm:p-8">
         <p className="font-display text-[15px] font-semibold text-ink">
-          CV hochladen – die KI baut dein Profil
+          Upload your CV — the AI builds your profile
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
-          PDF oder Word. Die Datei-Auswertung folgt im nächsten Schritt –
-          den Text deines CV oder Profils kannst du schon jetzt unten
-          einfügen, die KI füllt damit alle Felder aus.
+          PDF or Word. File evaluation follows in the next step —
+          you can already paste the text of your CV or profile below;
+          the AI fills in all the fields from it.
         </p>
-        <label className="mt-5 inline-block cursor-pointer rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-night transition hover:bg-ink/85">
-          Datei auswählen
+        <label className="glass-btn mt-5 inline-flex min-h-9 cursor-pointer items-center rounded-full px-4 py-2 text-sm font-semibold">
+          Choose file
           <input
             type="file"
             accept=".pdf,.doc,.docx"
@@ -150,26 +150,26 @@ export default function ProfilPage() {
         </label>
         {cvName && (
           <p className="mt-3 text-sm text-mist">
-            Ausgewählt: <span className="font-semibold text-ink">{cvName}</span>
+            Selected: <span className="font-semibold text-ink">{cvName}</span>
           </p>
         )}
       </section>
 
-      {/* Mit KI ausfüllen */}
+      {/* Fill in with AI */}
       <section className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-ink/8 sm:p-8">
         <p className="font-display text-[15px] font-semibold text-ink">
-          Mit KI ausfüllen
+          Fill in with AI
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
-          Füge den Text deines CV oder deines Plattform-Profils ein – Claude
-          liest Skills, Satz, Standort und Verfügbarkeit heraus und füllt die
-          Felder unten aus. Du liest nur noch gegen.
+          Paste the text of your CV or platform profile — Claude
+          reads out skills, rate, location and availability and fills in the
+          fields below. You just review.
         </p>
         <textarea
           value={aiText}
           onChange={(e) => setAiText(e.target.value)}
           rows={7}
-          placeholder="z. B. den Text deines Lebenslaufs oder deines freelancermap-Profils hier einfügen …"
+          placeholder="e.g. paste the text of your CV or your freelancermap profile here …"
           className="mt-5 w-full resize-y rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none"
         />
         <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -177,9 +177,9 @@ export default function ProfilPage() {
             type="button"
             onClick={fillWithAi}
             disabled={aiLoading || aiText.trim().length < 40}
-            className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-40"
+            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {aiLoading ? "Claude liest …" : "Felder mit KI ausfüllen"}
+            {aiLoading ? "Claude is reading …" : "Fill fields with AI"}
           </button>
           {aiNote && (
             <p className="max-w-xl text-sm font-medium text-ink">{aiNote}</p>
@@ -203,7 +203,7 @@ export default function ProfilPage() {
             type="text"
             value={profile.skills}
             onChange={(e) => set("skills", e.target.value)}
-            placeholder="z. B. React, TypeScript, Next.js, Node.js, UI-Design"
+            placeholder="e.g. React, TypeScript, Next.js, Node.js, UI design"
             className={`mt-2 ${inputClass}`}
           />
         </div>
@@ -211,7 +211,7 @@ export default function ProfilPage() {
         <div className="grid gap-6 sm:grid-cols-3">
           <div>
             <label htmlFor="rate" className={labelClass}>
-              Tagessatz (EUR)
+              Day rate (EUR)
             </label>
             <input
               id="rate"
@@ -219,26 +219,26 @@ export default function ProfilPage() {
               inputMode="numeric"
               value={profile.rate}
               onChange={(e) => set("rate", e.target.value)}
-              placeholder="z. B. 800"
+              placeholder="e.g. 800"
               className={`mt-2 ${inputClass}`}
             />
           </div>
           <div>
             <label htmlFor="start" className={labelClass}>
-              Verfügbar ab
+              Available from
             </label>
             <input
               id="start"
               type="text"
               value={profile.start}
               onChange={(e) => set("start", e.target.value)}
-              placeholder="z. B. sofort / 1. Februar"
+              placeholder="e.g. now / February 1"
               className={`mt-2 ${inputClass}`}
             />
           </div>
           <div>
             <label htmlFor="remote" className={labelClass}>
-              Arbeitsort
+              Work location
             </label>
             <select
               id="remote"
@@ -246,55 +246,55 @@ export default function ProfilPage() {
               onChange={(e) => set("remote", e.target.value)}
               className={`mt-2 ${inputClass} appearance-none [&>option]:bg-panel`}
             >
-              <option>Nur remote</option>
-              <option>Remote bevorzugt, Hybrid möglich</option>
-              <option>Auch vor Ort möglich</option>
+              <option>Remote only</option>
+              <option>Remote preferred, hybrid possible</option>
+              <option>On-site also possible</option>
             </select>
           </div>
         </div>
 
         <div>
           <label htmlFor="industries" className={labelClass}>
-            Branchen, die du magst
+            Industries you like
           </label>
           <input
             id="industries"
             type="text"
             value={profile.industries}
             onChange={(e) => set("industries", e.target.value)}
-            placeholder="z. B. FinTech, E-Commerce, SaaS"
+            placeholder="e.g. FinTech, E-Commerce, SaaS"
             className={`mt-2 ${inputClass}`}
           />
         </div>
 
         <div>
           <label htmlFor="exclusions" className={labelClass}>
-            Absolute Ausschlüsse
+            Hard exclusions
           </label>
           <input
             id="exclusions"
             type="text"
             value={profile.exclusions}
             onChange={(e) => set("exclusions", e.target.value)}
-            placeholder="z. B. keine Festanstellung, keine Projekte unter 3 Monaten, kein Angular"
+            placeholder="e.g. no permanent employment, no projects under 3 months, no Angular"
             className={`mt-2 ${inputClass}`}
           />
           <p className="mt-2 text-sm text-fog">
-            Was hier steht, killt jedes Projekt sofort – kein Score rettet es.
+            Whatever is written here kills a project instantly — no score can save it.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            className="rounded-xl bg-ink px-6 py-3 text-base font-semibold text-night transition hover:bg-ink/85"
+            className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-semibold"
           >
-            Profil speichern
+            Save profile
           </button>
           {saved && (
             <p className="text-sm font-medium text-ink">
-              Gespeichert. (MVP-Stand: aktuell nur lokal in deinem Browser –
-              Server-Speicherung folgt.)
+              Saved. (MVP state: currently only locally in your browser —
+              server storage follows.)
             </p>
           )}
         </div>

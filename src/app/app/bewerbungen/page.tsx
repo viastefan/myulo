@@ -4,9 +4,9 @@ import { useState } from "react";
 import { demoApplications } from "@/lib/data";
 
 const statusClass: Record<string, string> = {
-  "Entwurf bereit": "bg-ink text-night",
-  Gesendet: "bg-ink/10 text-ink",
-  "Antwort erhalten": "bg-ink/10 text-ink",
+  "Draft ready": "bg-ink text-night",
+  Sent: "bg-ink/10 text-ink",
+  "Reply received": "bg-ink/10 text-ink",
   Abgelehnt: "bg-transparent text-fog ring-1 ring-ink/15",
 };
 
@@ -17,21 +17,21 @@ export default function BewerbungenPage() {
 
   return (
     <>
-      <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        Deine Bewerbungen
+      <h1 className="font-display t-h2 font-semibold text-ink">
+        Your applications
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Demo-Daten: Jede Bewerbung an einem Ort – egal, von welcher Plattform
-        das Projekt kam. Nichts geht ohne deine Freigabe raus. Der erste
-        Entwurf ist aufgeklappt, damit du siehst, wie ein Myulo-Entwurf
-        aussieht.
+        Demo data: every application in one place — no matter which platform
+        the project came from. Nothing goes out without your approval. The first
+        draft is expanded so you can see what a Myulo draft
+        looks like.
       </p>
 
       <div className="mt-8 overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/8">
         <div className="hidden grid-cols-[1fr_140px_150px_170px] gap-4 border-b border-ink/8 px-6 py-4 text-xs font-semibold tracking-wider text-fog uppercase sm:grid">
-          <span>Projekt</span>
-          <span>Plattform</span>
-          <span>Gesendet</span>
+          <span>Project</span>
+          <span>Platform</span>
+          <span>Sent</span>
           <span>Status</span>
         </div>
         <div className="divide-y divide-ink/6">
@@ -59,24 +59,24 @@ export default function BewerbungenPage() {
                       type="button"
                       onClick={() => setOpenId(isOpen ? null : a.id)}
                       aria-expanded={isOpen}
-                      className="mt-3 rounded-lg bg-ink/8 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/12 transition hover:bg-ink/12"
+                      className="glass-btn mt-3 inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold"
                     >
-                      {isOpen ? "Entwurf zuklappen" : "Entwurf lesen"}
+                      {isOpen ? "Collapse draft" : "Read draft"}
                     </button>
                     {isOpen && (
                       <div className="mt-4 rounded-2xl bg-night/70 p-5 ring-1 ring-ink/8 sm:p-6">
                         <p className="text-xs font-semibold tracking-wider text-fog uppercase">
-                          Bewerbungsentwurf – Beispiel
+                          Application draft — sample
                         </p>
                         <div className="mt-3 text-[15px] leading-relaxed whitespace-pre-line text-mist">
                           {a.draft}
                         </div>
                         <div className="mt-5 flex flex-wrap gap-3">
-                          <span className="rounded-full bg-ink text-night px-4 py-2 text-sm font-semibold">
-                            Freigeben &amp; senden
+                          <span className="glass-btn inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold">
+                            Approve &amp; send
                           </span>
-                          <span className="rounded-full px-4 py-2 text-sm font-semibold text-mist ring-1 ring-ink/20">
-                            Entwurf anpassen
+                          <span className="inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold text-mist ring-1 ring-ink/20">
+                            Adjust draft
                           </span>
                         </div>
                       </div>

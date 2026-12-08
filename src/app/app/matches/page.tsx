@@ -16,32 +16,32 @@ export default async function MatchesPage() {
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          Deine Matches heute
+        <h1 className="font-display t-h2 font-semibold text-ink">
+          Your matches today
         </h1>
         <p className="text-sm text-fog">
           {ownMatches.length > 0
-            ? `${ownMatches.length} aus deinen Alerts · dazu Demo-Daten`
-            : "4 von 128 Projekten passen zu dir"}
+            ? `${ownMatches.length} from your alerts · plus demo data`
+            : "4 of 128 projects match you"}
         </p>
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
         {ownMatches.length > 0 ? (
           <>
-            Oben stehen die Projekte aus deinen eigenen Alerts (Badge „Aus
-            deinem Alert“), darunter Demo-Daten als Beispiel, wie deine eine
-            Ansicht aussieht.
+            At the top are the projects from your own alerts (badge “From
+            your alert”), below them demo data as an example of what your one
+            view looks like.
           </>
         ) : (
           <>
-            Demo-Daten: So sieht deine eine Ansicht aus. Später kommen hier
-            die echten Projekte aus deinen Plattform-Alerts an – gefiltert,
-            bewertet und mit Begründung.{" "}
+            Demo data: this is what your one view looks like. Later, the real
+            projects from your platform alerts will arrive here — filtered,
+            scored and with a reason.{" "}
             <a
               href="/app/alerts"
               className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
             >
-              Jetzt Alerts verbinden
+              Connect alerts now
             </a>
           </>
         )}
