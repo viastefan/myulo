@@ -15,66 +15,42 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/[0.06] bg-night/75 backdrop-blur-md">
-      <div className="shell flex h-[52px] items-center justify-between gap-4">
-        {/* Links: Logo + Navigation als eine ruhige Gruppe */}
-        <div className="flex min-w-0 items-center gap-7">
-          <Link
-            href="/"
-            className="flex shrink-0 items-center"
-            aria-label="Myulo – zur Startseite"
-            onClick={() => setOpen(false)}
-          >
-            <LogoLockup />
-          </Link>
+      <div className="flex h-[52px] w-full items-center justify-between px-5 sm:px-8">
+        {/* Logo ganz links am Rand */}
+        <Link
+          href="/"
+          className="flex shrink-0 items-center"
+          aria-label="Myulo – zur Startseite"
+          onClick={() => setOpen(false)}
+        >
+          <LogoLockup />
+        </Link>
 
-          {/* Desktop-Navigation */}
-          <nav
-            className="hidden items-center gap-0.5 md:flex"
-            aria-label="Hauptnavigation"
-          >
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded-md px-2.5 py-1.5 text-sm text-mist transition hover:text-ink"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        {/* Rechts: Anmelden, CTA, Burger */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        {/* Rechts, minimal: nur Anmelden + Burger */}
+        <div className="flex shrink-0 items-center gap-1">
           <Link
             href="/login"
-            className="hidden px-2 py-1.5 text-sm text-mist transition hover:text-ink sm:block"
+            className="px-2 py-1.5 text-[13px] font-medium text-ink transition hover:opacity-60"
           >
             Anmelden
           </Link>
-          <Link
-            href="/#warteliste"
-            className="ml-0.5 hidden rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-night transition hover:bg-ink/85 sm:block"
-          >
-            Auf die Warteliste
-          </Link>
 
-          {/* Burger-Button (mobil): feine Linien, animiert zum X */}
+          {/* Burger: feine, dünne Striche, kleines Ziel */}
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:bg-ink/5 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
             aria-expanded={open}
             aria-label={open ? "Menü schließen" : "Menü öffnen"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="relative block h-3 w-5" aria-hidden="true">
+            <span className="relative block h-[9px] w-[18px]" aria-hidden="true">
               <span
-                className={`absolute left-0 block h-[1.5px] w-full rounded bg-current transition-all duration-300 ease-out ${
+                className={`absolute left-0 block h-px w-full rounded bg-current transition-all duration-300 ease-out ${
                   open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
                 }`}
               />
               <span
-                className={`absolute left-0 block h-[1.5px] w-full rounded bg-current transition-all duration-300 ease-out ${
+                className={`absolute left-0 block h-px w-full rounded bg-current transition-all duration-300 ease-out ${
                   open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"
                 }`}
               />
@@ -83,13 +59,13 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobiles Menü-Panel: großzügige Einträge, Haarlinien dazwischen */}
+      {/* Menü-Panel: großzügige Einträge, Haarlinien dazwischen */}
       {open && (
         <nav
-          className="animate-menu-in border-t border-ink/[0.06] bg-night/[0.97] backdrop-blur-md md:hidden"
-          aria-label="Mobile Navigation"
+          className="animate-menu-in border-t border-ink/[0.06] bg-night/[0.97] backdrop-blur-md"
+          aria-label="Navigation"
         >
-          <div className="shell pt-2 pb-6">
+          <div className="w-full px-5 pt-2 pb-6 sm:px-8">
             <div className="divide-y divide-ink/[0.06]">
               {navLinks.map((link) => (
                 <Link

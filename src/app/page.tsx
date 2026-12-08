@@ -9,25 +9,19 @@ import Reveal from "@/components/Reveal";
 
 const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
 
-const partners = [
-  { name: "GULP", src: "/logos/gulp.svg", className: "h-8 w-auto" },
-  { name: "freelancermap", src: "/logos/freelancermap.svg", className: "h-4 w-auto" },
-  { name: "Malt", src: "/logos/malt.svg", className: "h-[18px] w-auto" },
-  { name: "freelance.de", src: "/logos/freelance-de.svg", className: "h-[22px] w-auto" },
-  { name: "Upwork", src: "/logos/upwork.svg", className: "h-[18px] w-auto" },
-  { name: "Fiverr", src: "/logos/fiverr.svg", className: "h-[17px] w-auto" },
-];
-
 const people = [
   {
+    img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "Frontend-Entwicklerin, München",
     focus: "Sucht React- und Next.js-Projekte, nur remote, Start ab Januar.",
   },
   {
+    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "UX-Designer, Berlin",
     focus: "Sucht Produkt-Design-Projekte in FinTech und SaaS, 3–6 Monate Laufzeit.",
   },
   {
+    img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "Backend-Entwickler, Hamburg",
     focus: "Sucht Node.js- und API-Projekte, Tagessatz ab 800 €, keine Festanstellung.",
   },
@@ -98,52 +92,37 @@ export default function Home() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      {/* ---------- Hero: reduziert, Vorschau als Visual ---------- */}
+      {/* ---------- Hero: nur Headline, ein Button, darunter die Produkt-Ansicht ---------- */}
       <section className="relative overflow-hidden">
-        <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="shell relative pt-14 pb-16 sm:pt-20">
+        <div className="shell relative pt-24 sm:pt-36">
           <Reveal>
             <div className="max-w-3xl">
-              <h1 className="font-display t-hero font-extrabold text-ink">
+              <h1 className="font-display t-hero font-medium text-ink">
                 Alle Plattformen.
                 <br />
                 Eine Ansicht.
               </h1>
-              <p className="lead mt-6 max-w-xl text-mist">
-                Myulo sammelt Projekte von freelancermap, GULP, Malt &amp; Co.
-                in einer Ansicht – mit Score und Begründung gegen dein Profil
-                und einem Bewerbungsentwurf dazu. Du gibst frei.
-              </p>
-              <div id="warteliste" className="mt-9 scroll-mt-28">
-                <WaitlistForm variant="hero" />
+              <div className="mt-9">
+                <Link
+                  href="/#warteliste"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
+                >
+                  Auf die Warteliste
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
           </Reveal>
 
-          {/* Plattform-Logos unter dem Hero-Formular */}
-          <Reveal delay={120}>
-            <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-5">
-              {partners.map((p) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={p.name}
-                  src={p.src}
-                  alt={p.name}
-                  className={`${p.className} partner-logo`}
-                />
-              ))}
-            </div>
-          </Reveal>
-
-          {/* Produkt-Vorschau */}
-          <Reveal delay={150} className="mt-16 sm:mt-20">
-            <div className="relative mx-auto max-w-5xl">
+          {/* Produkt-Vorschau: groß, klickbar in die Demo */}
+          <Reveal delay={150} className="mt-14 pb-16 sm:mt-16 sm:pb-20">
+            <Link
+              href="/app"
+              className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
+              aria-label="Demo ansehen: Myulo-Dashboard öffnen"
+            >
               <DashboardPreview />
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-night to-transparent"
-                aria-hidden="true"
-              />
-            </div>
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -171,6 +150,15 @@ export default function Home() {
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={person.img}
+                    alt=""
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    className="mb-4 h-12 w-12 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
+                  />
                   <h3 className="font-display text-[15px] font-semibold text-ink">
                     {person.role}
                   </h3>
@@ -389,7 +377,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Warteliste unten ---------- */}
-      <section className="shell py-16 sm:py-20">
+      <section id="warteliste" className="shell scroll-mt-24 py-16 sm:py-20">
         <Reveal>
           <div className="max-w-2xl">
             <h2 className={headingClass}>Auf die Warteliste.</h2>

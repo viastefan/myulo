@@ -1,29 +1,45 @@
 const RING_C = 169.6; // Umfang des Score-Rings (r = 27)
 
+/* Echte Fotos (Unsplash, freie Lizenz) als runde Profilbilder – keine Initialen-Platzhalter. */
+const avatar = (id: string) =>
+  `https://images.unsplash.com/${id}?q=80&w=128&h=128&fit=crop&crop=faces`;
+
 const matches = [
   {
     title: "Senior React Developer (m/w/d)",
+    company: "Finaro AG",
+    contact: "Sarah Klein",
     meta: "FinTech · Remote · Start Januar",
+    rate: "780 € / Tag",
     platform: "freelancermap",
     score: 94,
     status: "Entwurf bereit",
     statusClass: "bg-ink text-night",
+    img: avatar("photo-1494790108377-be9c29b29330"),
   },
   {
     title: "Next.js Frontend für E-Commerce",
+    company: "Nordhandel GmbH",
+    contact: "Marco Weiss",
     meta: "Handel · Remote · 6 Monate",
+    rate: "720 € / Tag",
     platform: "GULP",
     score: 89,
     status: "Gesendet",
     statusClass: "bg-ink/12 text-ink",
+    img: avatar("photo-1507003211169-0a1dd7228f2d"),
   },
   {
     title: "TypeScript Fullstack – Plattform-Team",
+    company: "Cloudfair GmbH",
+    contact: "Julia Sommer",
     meta: "SaaS · Hybrid München · Start sofort",
+    rate: "800 € / Tag",
     platform: "Malt",
     score: 86,
     status: "Antwort erhalten",
     statusClass: "bg-ink/20 text-ink",
+    img: avatar("photo-1438761681033-6461ffad8d80"),
   },
 ];
 
@@ -80,19 +96,19 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
 
 export default function DashboardPreview() {
   return (
-    <div
-      aria-hidden="true"
-      className="overflow-hidden rounded-2xl bg-panel text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-ink/10"
-    >
+    <div className="overflow-hidden rounded-2xl bg-panel text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-ink/10 transition duration-300 group-hover:ring-ink/25">
       {/* Fensterleiste */}
       <div className="flex items-center gap-3 border-b border-ink/8 bg-panel-2 px-5 py-3">
-        <span className="flex gap-1.5">
+        <span className="flex gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
         </span>
         <span className="rounded-md bg-ink/5 px-3 py-1 text-xs font-medium text-ink ring-1 ring-ink/8">
           myulo.de/app
+        </span>
+        <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink uppercase ring-1 ring-ink/20">
+          Demo-Ansicht
         </span>
       </div>
 
@@ -119,18 +135,39 @@ export default function DashboardPreview() {
               </span>
             ))}
           </nav>
-          <div className="mt-auto border-t border-ink/8 pt-4">
-            <p className="px-2 text-[11px] font-medium tracking-wider text-ink uppercase">
-              Synchronisiert
-            </p>
-            <ul className="mt-2 flex flex-col gap-1.5 px-2 text-sm text-ink">
-              {syncPlatforms.map((p) => (
-                <li key={p} className="flex items-center justify-between">
-                  {p}
-                  <span className="font-semibold text-mist">✓</span>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-auto">
+            <div className="flex items-center gap-2.5 px-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={avatar("photo-1472099645785-5658abf4ff4e")}
+                alt=""
+                width={36}
+                height={36}
+                loading="lazy"
+                className="h-9 w-9 shrink-0 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
+              />
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold text-ink">
+                  Jonas Berger
+                </span>
+                <span className="block truncate text-xs text-ink">
+                  Senior Frontend-Entwickler
+                </span>
+              </span>
+            </div>
+            <div className="mt-4 border-t border-ink/8 pt-4">
+              <p className="px-2 text-[11px] font-medium tracking-wider text-ink uppercase">
+                Synchronisiert
+              </p>
+              <ul className="mt-2 flex flex-col gap-1.5 px-2 text-sm text-ink">
+                {syncPlatforms.map((p) => (
+                  <li key={p} className="flex items-center justify-between">
+                    {p}
+                    <span className="font-semibold text-ink">✓</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </aside>
 
@@ -149,15 +186,27 @@ export default function DashboardPreview() {
             {matches.map((m, i) => (
               <div
                 key={m.title}
-                className="match-row flex items-center gap-4 py-4 first:pt-1 last:pb-1 sm:gap-6"
+                className="match-row flex items-center gap-4 py-4 first:pt-1 last:pb-1 sm:gap-5"
                 style={{ "--i": i } as React.CSSProperties}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={m.img}
+                  alt=""
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15 sm:h-11 sm:w-11"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="font-display truncate text-base font-semibold text-ink sm:text-lg">
                     {m.title}
                   </p>
                   <p className="mt-0.5 truncate text-sm text-ink">
-                    {m.meta}
+                    {m.company} · {m.contact}
+                  </p>
+                  <p className="truncate text-sm text-ink">
+                    {m.meta} · {m.rate}
                   </p>
                 </div>
                 <span

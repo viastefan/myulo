@@ -145,9 +145,25 @@ export default function MatchDemo() {
             </div>
 
             <div className="mt-8 rounded-2xl bg-night p-5 ring-1 ring-ink/8">
-              <p className="text-sm font-medium text-ink">
-                Geprüft wird gegen dieses Beispiel-Profil:
-              </p>
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=128&h=128&fit=crop&crop=faces"
+                  alt=""
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
+                />
+                <p className="min-w-0">
+                  <span className="block truncate text-sm font-semibold text-ink">
+                    Jonas Berger
+                  </span>
+                  <span className="block truncate text-sm text-ink">
+                    Beispiel-Profil (Demo) – dagegen wird geprüft
+                  </span>
+                </p>
+              </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {sampleProfile.skills.map((s) => (
                   <span

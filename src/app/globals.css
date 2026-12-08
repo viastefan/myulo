@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Monochrom: Darkmode = tiefes Schwarz, Lightmode = Weiss. Kein Blau. */
-  --color-night: #070707;
-  --color-panel: #0c0c0d;
-  --color-panel-2: #121213;
-  --color-panel-3: #1a1a1c;
+  /* Monochrom: Darkmode = warmes Fast-Schwarz (Cursor-Sprache), Lightmode = Weiss. Kein Blau. */
+  --color-night: #0f0e0d;
+  --color-panel: #161514;
+  --color-panel-2: #1b1a18;
+  --color-panel-3: #232120;
   /* "ink" = Vordergrund-Farbe: Weiß im Darkmode, fast Schwarz im Lightmode.
      Alle Haarlinien/Overlays/Text laufen über ink und kippen sauber mit. */
   --color-ink: #ffffff;
@@ -96,12 +96,12 @@ body {
   background:
     radial-gradient(
       ellipse 55% 42% at 50% -4%,
-      rgba(255, 255, 255, 0.055),
+      rgba(255, 244, 230, 0.04),
       transparent 70%
     ),
     radial-gradient(
       ellipse 38% 30% at 82% 0%,
-      rgba(255, 255, 255, 0.03),
+      rgba(255, 244, 230, 0.02),
       transparent 70%
     );
 }
