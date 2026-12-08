@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Myulo finds the projects that truly fit you — and writes the application along with them. You just approve.",
   manifest: "/manifest.webmanifest",
-  themeColor: "#0f0e0d",
+  themeColor: "#ffffff",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -38,10 +38,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Theme vor dem ersten Paint setzen (gespeicherte Wahl, sonst System, sonst Dark) – verhindert Flackern */}
+        {/* Theme vor dem ersten Paint setzen (gespeicherte Wahl, sonst LIGHT – Dark nur per Toggle) – verhindert Flackern */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("myulo-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("myulo-theme");if(t!=="light"&&t!=="dark"){t="light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`,
           }}
         />
       </head>

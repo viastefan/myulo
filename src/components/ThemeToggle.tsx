@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 type Theme = "dark" | "light";
 
 function useTheme() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     setTheme(

@@ -40,6 +40,13 @@ const matches = [
   },
 ];
 
+/* Platform connector logos (monochrome, same files as the statement) — shown under each score ring */
+const platformLogos: Record<string, string> = {
+  freelancermap: "/logos/freelancermap.svg",
+  GULP: "/logos/gulp.svg",
+  Malt: "/logos/malt.svg",
+};
+
 function ScoreRing({ score, platform }: { score: number; platform: string }) {
   const target = RING_C * (1 - score / 100);
   return (
@@ -75,9 +82,13 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
           {score}&nbsp;%
         </span>
       </span>
-      <span className="text-[11px] font-medium tracking-wide text-ink uppercase">
-        {platform}
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={platformLogos[platform]}
+        alt={platform}
+        loading="lazy"
+        className="partner-logo-strong h-[15px] w-auto"
+      />
     </span>
   );
 }

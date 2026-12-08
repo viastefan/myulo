@@ -8,6 +8,7 @@ import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
+import { LogoGlyph } from "@/components/LogoMark";
 
 const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
 
@@ -224,6 +225,10 @@ export default function Home() {
         <Reveal>
           <div className="max-w-3xl">
             <p className="text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
+              <LogoGlyph
+                tone="current"
+                className="mr-[0.14em] inline h-[0.66em] w-auto [vertical-align:-0.03em]"
+              />
               Myulo reads every project on{" "}
               {statementPlatforms.map((p, i) => (
                 <span key={p.name}>
