@@ -142,7 +142,7 @@ export default function PreisePage() {
           ))}
         </div>
 
-        <h2 className="font-display t-h2 mt-20 font-bold text-ink">
+        <h2 className="font-display t-h2 mt-20 font-semibold text-ink">
           Im Vergleich
         </h2>
         <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-ink/10">

@@ -149,3 +149,81 @@ export const demoPlatforms: PlatformConnection[] = [
   { name: "Upwork", projectsPerDay: "international, gefiltert auf DACH", status: "Per Alert verbinden" },
   { name: "Fiverr", projectsPerDay: "Briefings statt Ausschreibungen", status: "Per Alert verbinden" },
 ];
+
+/**
+ * Demo-Einnahmen für Übersicht und Einnahmen-Bereich.
+ * AUSDRÜCKLICH Demo-Daten (in der App überall als solche gekennzeichnet) –
+ * sie zeigen nur, wie der Bereich mit echten Projekten aussehen wird.
+ * Beträge in Euro, abgestimmt auf die Demo-Matches/-Bewerbungen oben.
+ */
+export type DemoInvoice = {
+  id: string;
+  label: string;
+  project: string;
+  amount: number;
+  due: string;
+  status: "Offen" | "Bezahlt";
+};
+
+export const demoEarnings = {
+  currentMonthLabel: "Dezember 2026",
+  currentMonth: 12480,
+  outstanding: 4960,
+  outstandingCount: 2,
+  lastProject: {
+    title: "Next.js Frontend für E-Commerce-Plattform",
+    company: "Handelsgruppe, Köln",
+    amount: 8640,
+    note: "720 € / Tag · Laufzeit 6 Monate",
+  },
+  /** Verlauf der letzten 6 Monate (Demo). */
+  monthly: [
+    { label: "Jul", amount: 9120 },
+    { label: "Aug", amount: 10480 },
+    { label: "Sep", amount: 8960 },
+    { label: "Okt", amount: 11200 },
+    { label: "Nov", amount: 12160 },
+    { label: "Dez", amount: 12480 },
+  ],
+  invoices: [
+    {
+      id: "r1",
+      label: "Rechnung 2026-041",
+      project: "Senior React Developer (m/w/d) · FinTech, Frankfurt",
+      amount: 3200,
+      due: "fällig am 12. Dez. 2026",
+      status: "Offen",
+    },
+    {
+      id: "r2",
+      label: "Rechnung 2026-042",
+      project: "TypeScript Fullstack – Plattform-Team · SaaS, München",
+      amount: 1760,
+      due: "fällig am 19. Dez. 2026",
+      status: "Offen",
+    },
+    {
+      id: "r3",
+      label: "Rechnung 2026-039",
+      project: "Next.js Frontend für E-Commerce-Plattform · Köln",
+      amount: 2880,
+      due: "bezahlt am 28. Nov. 2026",
+      status: "Bezahlt",
+    },
+    {
+      id: "r4",
+      label: "Rechnung 2026-036",
+      project: "Design-System-Beratung · Versicherung, Hamburg",
+      amount: 2240,
+      due: "bezahlt am 14. Nov. 2026",
+      status: "Bezahlt",
+    },
+  ] as DemoInvoice[],
+};
+
+/** Demo-Profilstärke für die Übersicht (wird in der App als Demo gezeigt). */
+export const demoProfileStrength = {
+  percent: 86,
+  done: ["Master-Profil erstellt", "Skills und Tagessatz hinterlegt", "Verfügbarkeit aktuell"],
+  open: ["Referenzen ergänzen", "Profilfoto hinzufügen"],
+};

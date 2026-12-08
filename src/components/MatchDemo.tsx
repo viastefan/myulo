@@ -98,7 +98,7 @@ export default function MatchDemo() {
   return (
     <section className="border-y border-ink/[0.06] bg-panel">
       <div className="shell py-16 sm:py-20">
-        <h2 className="font-display t-h2 max-w-2xl font-bold text-ink">
+        <h2 className="font-display t-h2 max-w-2xl font-semibold text-ink">
           Bewertet statt gelistet.
         </h2>
         <p className="lead mt-4 max-w-2xl text-mist">

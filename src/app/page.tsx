@@ -66,7 +66,7 @@ const faqs = [
   },
 ];
 
-const headingClass = "font-display t-h2 max-w-2xl font-bold text-ink";
+const headingClass = "font-display t-h2 max-w-2xl font-semibold text-ink";
 const cardClass =
   "card-shadow card-lift h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
@@ -187,7 +187,7 @@ export default function Home() {
                     width={48}
                     height={48}
                     loading="lazy"
-                    className="mb-4 h-12 w-12 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
+                    className="mb-6 h-12 w-12 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
                   />
                   <h3 className="font-display text-[15px] font-semibold text-ink">
                     {person.role}

@@ -2,13 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { demoMatches } from "@/lib/data";
 
 const navItems = [
-  { href: "/app", label: "Matches", badge: "4" },
-  { href: "/app/bewerbungen", label: "Bewerbungen", badge: null as string | null },
-  { href: "/app/profil", label: "Profil", badge: null as string | null },
-  { href: "/app/plattformen", label: "Plattformen", badge: null as string | null },
-  { href: "/app/alerts", label: "Alerts", badge: null as string | null },
+  { href: "/app", label: "Übersicht", badge: null as string | null },
+  {
+    href: "/app/matches",
+    label: "Matches",
+    badge: String(demoMatches.length),
+  },
+  { href: "/app/bewerbungen", label: "Bewerbungen", badge: null },
+  { href: "/app/einnahmen", label: "Einnahmen", badge: null },
+  { href: "/app/profil", label: "Profil", badge: null },
+  { href: "/app/plattformen", label: "Plattformen", badge: null },
+  { href: "/app/alerts", label: "Alerts", badge: null },
 ];
 
 function isActive(pathname: string, href: string): boolean {
@@ -19,7 +26,7 @@ function isActive(pathname: string, href: string): boolean {
 export function AppSidebarNav() {
   const pathname = usePathname();
   return (
-    <nav className="mt-10 flex flex-col gap-1">
+    <nav className="mt-10 flex flex-col gap-1" aria-label="App-Navigation">
       {navItems.map((item) => {
         const active = isActive(pathname, item.href);
         return (
@@ -49,7 +56,10 @@ export function AppSidebarNav() {
 export function AppMobileNav() {
   const pathname = usePathname();
   return (
-    <nav className="flex gap-1 text-sm font-medium">
+    <nav
+      className="flex gap-1 overflow-x-auto px-4 pb-3 text-sm font-medium [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      aria-label="App-Navigation"
+    >
       {navItems.map((item) => {
         const active = isActive(pathname, item.href);
         return (
@@ -57,7 +67,7 @@ export function AppMobileNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-lg px-2.5 py-1.5 transition ${
+            className={`shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition ${
               active ? "bg-ink/10 text-ink" : "text-mist hover:text-ink"
             }`}
           >

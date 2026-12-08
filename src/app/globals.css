@@ -80,7 +80,7 @@ body {
   letter-spacing: -0.025em;
 }
 .t-h2 {
-  font-size: clamp(1.3rem, 1rem + 1.3vw, 1.65rem);
+  font-size: clamp(1.15rem, 0.95rem + 1vw, 1.4rem);
   line-height: 1.22;
   letter-spacing: -0.018em;
 }

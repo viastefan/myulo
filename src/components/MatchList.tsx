@@ -53,7 +53,7 @@ function MatchCard({ match }: { match: Match }) {
     <article className="rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
+          <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">
             {match.title}
           </h2>
           <p className="mt-1 text-sm text-fog">

@@ -103,7 +103,7 @@ export default function PlattformenPage() {
         </div>
 
         <div className="mt-14 rounded-2xl bg-panel p-7 ring-1 ring-ink/10 sm:p-8">
-          <h2 className="font-display text-2xl font-bold text-ink">
+          <h2 className="font-display t-h2 font-semibold text-ink">
             Wie die Verbindung funktioniert
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-mist">

@@ -42,15 +42,15 @@ export default async function AppLayout({
 
       {/* Hauptbereich */}
       <div className="min-w-0 flex-1">
-        {/* Mobile Kopfzeile */}
-        <header className="flex items-center justify-between gap-3 border-b border-ink/8 bg-panel px-5 py-3 md:hidden">
-          <Link href="/app" className="flex shrink-0 items-center" aria-label="Myulo – zur Übersicht">
-            <LogoLockup />
-          </Link>
-          <div className="flex items-center gap-1">
-            <AppMobileNav />
+        {/* Mobile Kopfzeile: Logo + Theme, darunter die Nav als ruhige, scrollbare Leiste */}
+        <header className="border-b border-ink/8 bg-panel md:hidden">
+          <div className="flex items-center justify-between gap-3 px-5 py-3">
+            <Link href="/app" className="flex shrink-0 items-center" aria-label="Myulo – zur Übersicht">
+              <LogoLockup />
+            </Link>
             <ThemeToggle />
           </div>
+          <AppMobileNav />
         </header>
         <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 sm:py-10">
           {children}

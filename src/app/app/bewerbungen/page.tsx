@@ -5,8 +5,8 @@ import { demoApplications } from "@/lib/data";
 
 const statusClass: Record<string, string> = {
   "Entwurf bereit": "bg-ink text-night",
-  Gesendet: "bg-ink/12 text-ink",
-  "Antwort erhalten": "bg-ink/20 text-ink",
+  Gesendet: "bg-ink/10 text-ink",
+  "Antwort erhalten": "bg-ink/10 text-ink",
   Abgelehnt: "bg-transparent text-fog ring-1 ring-ink/15",
 };
 
