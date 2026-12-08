@@ -10,9 +10,11 @@ type InstallPromptEvent = Event & {
 };
 
 /**
- * Kompakter Button „Web App installieren": Löst den PWA-Install des
- * Browsers aus, wenn er angeboten wird. Sonst führt er dezent in die
- * Web-App (Demo) – z. B. auf iOS, wo es keinen Install-Prompt gibt.
+ * Button „Web App installieren" (in der Hero-Button-Reihe, gleiche Höhe
+ * wie der Haupt-CTA): Löst den PWA-Install des Browsers aus, wenn er
+ * angeboten wird. Sonst führt er dezent in die Web-App (Demo) – z. B.
+ * auf iOS, wo es keinen Install-Prompt gibt. Ruhige Behandlung: Text
+ * hellgrau, nur ein Hauch Hintergrund, kein Rahmen, Icon rechts.
  */
 export default function InstallButton({ className = "" }: { className?: string }) {
   const promptRef = useRef<InstallPromptEvent | null>(null);
@@ -41,8 +43,9 @@ export default function InstallButton({ className = "" }: { className?: string }
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium text-ink ring-1 ring-ink/25 transition hover:bg-ink/5 hover:ring-ink/40 ${className}`}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-ink/5 px-4 py-2.5 text-sm font-medium text-ink/65 transition hover:bg-ink/10 hover:text-ink ${className}`}
     >
+      Web App installieren
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -51,12 +54,11 @@ export default function InstallButton({ className = "" }: { className?: string }
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className="h-3.5 w-3.5"
+        className="h-4 w-4"
       >
         <path d="M12 4v11m0 0l-4-4m4 4l4-4" />
         <path d="M4 19h16" />
       </svg>
-      Web App installieren
     </button>
   );
 }

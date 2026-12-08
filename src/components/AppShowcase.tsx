@@ -33,7 +33,7 @@ function AppleGlyph({ className = "" }: { className?: string }) {
 }
 
 const storeButtonClass =
-  "flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-ink/[0.05] px-5 py-3 ring-1 ring-ink/15 transition hover:bg-ink/[0.09] hover:ring-ink/25 sm:justify-start";
+  "card-shadow flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-ink/[0.05] px-5 py-3 ring-1 ring-ink/15 transition hover:bg-ink/[0.09] hover:ring-ink/25 sm:justify-start";
 
 export default function AppShowcase() {
   return (
@@ -41,7 +41,7 @@ export default function AppShowcase() {
       <div className="shell py-16 sm:py-20">
         <Reveal>
           <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-14">
-            <div className="shrink-0 pt-2 pb-8 lg:pl-4">
+            <div className="shrink-0 pt-2 lg:pl-4">
               <AppIcon3D />
             </div>
             <div className="max-w-2xl">

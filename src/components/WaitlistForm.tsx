@@ -113,7 +113,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-xl bg-ink text-night hover:bg-ink/85 px-6 py-3 text-base font-medium transition disabled:opacity-60"
+        className="min-h-12 rounded-full bg-ink text-night hover:bg-ink/85 px-6 py-3 text-base font-medium transition disabled:opacity-60"
       >
         {status === "sending"
           ? "Wird eingetragen …"

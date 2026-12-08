@@ -93,7 +93,7 @@ export default function MatchDemo() {
   }
 
   const inputClass =
-    "w-full rounded-2xl border border-ink/12 bg-ink/5 px-5 py-4 text-base leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
+    "w-full rounded-2xl border border-ink/15 bg-ink/5 px-5 py-4 text-base leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
 
   return (
     <section className="border-y border-ink/[0.06] bg-panel">
@@ -107,7 +107,7 @@ export default function MatchDemo() {
         </p>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="demo-job"
               className="text-sm font-medium tracking-wide text-ink"
@@ -186,7 +186,7 @@ export default function MatchDemo() {
             </div>
           </div>
 
-          <div aria-live="polite">
+          <div aria-live="polite" className="min-w-0">
             {loading && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
                 <p className="font-display text-[15px] font-semibold text-ink">
@@ -207,7 +207,7 @@ export default function MatchDemo() {
             )}
 
             {!loading && !error && !result && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/12 p-8 text-center">
+              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-ink/15 p-8 text-center">
                 <p className="font-display text-[15px] font-semibold text-ink">
                   Hier erscheint dein Score
                 </p>
@@ -224,7 +224,7 @@ export default function MatchDemo() {
                 </div>
 
                 {result.caps.length > 0 && (
-                  <div className="mt-6 rounded-2xl bg-ink/6 px-5 py-4 ring-1 ring-ink/10">
+                  <div className="mt-6 rounded-2xl bg-ink/5 px-5 py-4 ring-1 ring-ink/10">
                     <p className="text-sm font-semibold text-ink">
                       Score gedeckelt – harter Ausschluss:
                     </p>

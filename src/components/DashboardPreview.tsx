@@ -26,7 +26,7 @@ const matches = [
     platform: "GULP",
     score: 89,
     status: "Gesendet",
-    statusClass: "bg-ink/12 text-ink",
+    statusClass: "bg-ink/10 text-ink",
     img: avatar("photo-1507003211169-0a1dd7228f2d"),
   },
   {
@@ -38,7 +38,7 @@ const matches = [
     platform: "Malt",
     score: 86,
     status: "Antwort erhalten",
-    statusClass: "bg-ink/20 text-ink",
+    statusClass: "bg-ink/10 text-ink",
     img: avatar("photo-1438761681033-6461ffad8d80"),
   },
 ];
@@ -64,14 +64,14 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             r="27"
             fill="none"
             className="ring-track"
-            strokeWidth="4"
+            strokeWidth="5"
           />
           <circle
             cx="32"
             cy="32"
             r="27"
             fill="none"
-            strokeWidth="4"
+            strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray={RING_C}
             className="score-ring-fg"
@@ -83,7 +83,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             }
           />
         </svg>
-        <span className="font-display absolute inset-0 flex items-center justify-center text-[15px] font-semibold text-ink">
+        <span className="font-display absolute inset-0 flex items-center justify-center text-base font-semibold text-ink">
           {score}&nbsp;%
         </span>
       </span>
@@ -97,14 +97,9 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
 export default function DashboardPreview() {
   return (
     <div className="preview-card overflow-hidden rounded-[20px] bg-panel text-left ring-1 ring-ink/10">
-      {/* Fensterleiste */}
-      <div className="flex items-center gap-3 border-b border-ink/8 bg-panel-2 px-5 py-2.5">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-ink/15" />
-          <span className="h-2 w-2 rounded-full bg-ink/15" />
-          <span className="h-2 w-2 rounded-full bg-ink/15" />
-        </span>
-        <span className="rounded-md bg-ink/5 px-3 py-1 text-[11px] font-medium text-ink ring-1 ring-ink/8">
+      {/* Fensterleiste – bewusst ohne Fensterpunkte, nur URL und Kennzeichnung */}
+      <div className="flex items-center gap-3 border-b border-ink/8 bg-panel-2 px-5 py-3">
+        <span className="rounded-md bg-ink/5 px-3.5 py-1 text-xs font-medium text-ink ring-1 ring-ink/8">
           myulo.de/app
         </span>
         <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink uppercase ring-1 ring-ink/20">
@@ -186,7 +181,7 @@ export default function DashboardPreview() {
             {matches.map((m, i) => (
               <div
                 key={m.title}
-                className="match-row flex items-center gap-4 py-[18px] first:pt-1 last:pb-1 sm:gap-5"
+                className="match-row flex items-center gap-4 py-5 first:pt-1.5 last:pb-1.5 sm:gap-6"
                 style={{ "--i": i } as React.CSSProperties}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

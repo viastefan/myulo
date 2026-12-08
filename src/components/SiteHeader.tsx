@@ -89,7 +89,7 @@ export default function SiteHeader() {
               <Link
                 href="/#warteliste"
                 onClick={() => setOpen(false)}
-                className="flex min-h-[54px] items-center justify-center rounded-xl bg-ink text-base font-medium text-night transition hover:bg-ink/85"
+                className="flex min-h-[54px] items-center justify-center rounded-full bg-ink text-base font-medium text-night transition hover:bg-ink/85"
               >
                 Auf die Warteliste
               </Link>

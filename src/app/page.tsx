@@ -68,7 +68,7 @@ const faqs = [
 
 const headingClass = "font-display t-h2 max-w-2xl font-bold text-ink";
 const cardClass =
-  "card-lift h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
+  "card-shadow card-lift h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
 function CheckIcon({ className = "" }: { className?: string }) {
   return (
@@ -98,11 +98,11 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl">
               <h1 className="font-display t-hero font-medium text-ink">
-                Bauen kann bald jeder.
+                Bauen wird bald jeder.
                 <br />
-                Zusammenfinden zählt.
+                Wir matchen und sparen Tokens.
               </h1>
-              <div className="mt-9">
+              <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
@@ -110,15 +110,12 @@ export default function Home() {
                   Auf die Warteliste
                   <span aria-hidden="true">→</span>
                 </Link>
-              </div>
-              <div className="mt-4 flex flex-col items-start gap-2.5">
                 <InstallButton />
                 <Link
                   href="#so-funktionierts"
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium text-ink ring-1 ring-ink/25 transition hover:bg-ink/5 hover:ring-ink/40"
+                  className="inline-flex min-h-11 items-center rounded-full px-3 py-2.5 text-sm font-medium text-ink transition hover:text-ink/65"
                 >
                   Mehr erfahren
-                  <span aria-hidden="true">↓</span>
                 </Link>
               </div>
             </div>
@@ -173,13 +170,13 @@ export default function Home() {
         <MatchDemo />
       </Reveal>
 
-      {/* ---------- Für wen ---------- */}
-      <section className="border-y border-ink/[0.06] bg-panel">
+      {/* ---------- Für wen (schließt bündig an die Demo-Fläche oben an) ---------- */}
+      <section className="border-b border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Gefunden werden statt suchen.</h2>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
@@ -209,13 +206,13 @@ export default function Home() {
       <section className="shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className={headingClass}>Profil aus CV oder Link.</h2>
-          <p className="lead mt-5 max-w-xl text-mist">
+          <p className="lead mt-4 max-w-xl text-mist">
             CV oder Profil-Link einfügen – die KI erstellt daraus dein
             Profil.
           </p>
           <Link
             href="/login"
-            className="mt-8 inline-block rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-night transition hover:bg-ink/85"
+            className="mt-8 inline-flex min-h-11 items-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
           >
             So sieht die Web-App aus
           </Link>
@@ -224,7 +221,7 @@ export default function Home() {
           {/* Mini-UI: Profil-Import, als Produktfläche gebaut */}
           <div
             aria-hidden="true"
-            className="overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
+            className="card-shadow overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
           >
             <div className="flex items-center justify-between border-b border-ink/[0.06] bg-panel-2 px-5 py-3.5">
               <span className="text-sm font-medium text-ink">
@@ -278,7 +275,7 @@ export default function Home() {
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Ein Profil für alle Plattformen.</h2>
-            <p className="lead mt-5 max-w-3xl text-mist">
+            <p className="lead mt-4 max-w-3xl text-mist">
               Du pflegst dein Master-Profil an einer Stelle – Änderungen
               gehen in deine Plattform-Profile.
             </p>
@@ -321,7 +318,7 @@ export default function Home() {
         <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Vertrauen statt Masse.</h2>
-            <p className="lead mt-5 max-w-3xl text-mist">
+            <p className="lead mt-4 max-w-3xl text-mist">
               Maximal <strong className="font-semibold text-ink">5</strong>{" "}
               Bewerbungen am Tag, nur über deiner Score-Schwelle – jeder
               Entwurf aus der konkreten Ausschreibung.
@@ -341,6 +338,10 @@ export default function Home() {
               <h3 className="font-display text-[15px] font-semibold text-ink">Free</h3>
               <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
                 0&nbsp;€
+              </p>
+              {/* Platzhalter in gleicher Höhe wie die „pro Monat"-Zeile der anderen Karten – hält die Textkante bündig */}
+              <p aria-hidden="true" className="mt-1.5 text-sm opacity-0 select-none">
+                pro Monat
               </p>
               <p className="mt-5 leading-relaxed text-mist">
                 Projekt-Alerts von 1 Plattform, Matching-Score inklusive.
