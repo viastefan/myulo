@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
 import { LogoLockup } from "@/components/LogoMark";
-import ThemeToggle from "@/components/ThemeToggle";
 
 type Mode = "login" | "register";
 type Status = "idle" | "sending" | "error";
@@ -60,16 +59,13 @@ export default function LoginPage() {
         <Link href="/" className="flex items-center" aria-label="Myulo – zur Startseite">
           <LogoLockup />
         </Link>
-        <div className="flex items-center gap-1.5">
-          <ThemeToggle />
-          <Link href="/" className="px-2 text-sm text-mist transition hover:text-ink">
-            Zur Startseite
-          </Link>
-        </div>
+        <Link href="/" className="px-2 text-sm text-mist transition hover:text-ink">
+          Zur Startseite
+        </Link>
       </header>
 
       <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-24">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-ink">
+        <h1 className="font-display text-[2rem] leading-tight font-medium tracking-tight text-ink">
           {mode === "login" ? "Willkommen zurück." : "Konto erstellen."}
         </h1>
         <p className="mt-3 leading-relaxed text-mist">

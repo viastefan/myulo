@@ -65,21 +65,27 @@ body {
   }
 }
 
-/* ---------- Typo-Skala (flüssig, keine Sprünge) ---------- */
+/* ---------- Typo-Skala (flüssig, kompakt-modern, ruhiges Leading) ---------- */
 .t-hero {
-  font-size: clamp(2.65rem, 1.4rem + 5.6vw, 4.4rem);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-}
-.t-page {
-  font-size: clamp(2.4rem, 1.5rem + 4.2vw, 3.8rem);
-  line-height: 1.06;
+  font-size: clamp(2.3rem, 1.25rem + 4.4vw, 3.5rem);
+  line-height: 1.07;
   letter-spacing: -0.03em;
 }
+.t-page {
+  font-size: clamp(2.05rem, 1.35rem + 3.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
 .t-h2 {
-  font-size: clamp(1.85rem, 1.15rem + 2.9vw, 2.7rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.55rem, 1.05rem + 2vw, 2.15rem);
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+}
+
+/* Einleitungs-Absatz unter Headlines: etwas kleiner als bisher, ruhige Zeilenhöhe */
+.lead {
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 /* ---------- Licht-Stimmung: sehr dezenter Verlauf oben ---------- */

@@ -40,52 +40,35 @@ export default function AppShowcase() {
     <section>
       <div className="shell py-20 sm:py-24">
         <Reveal>
-          <div className="flex flex-col items-center gap-12 text-center sm:gap-14 lg:flex-row lg:text-left">
+          <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-14">
             <div className="shrink-0 pt-2 pb-8 lg:pl-4">
               <AppIcon3D />
             </div>
             <div className="max-w-2xl">
-              <p className="text-[13px] font-semibold tracking-widest text-mist uppercase">
-                Die Myulo-App
-              </p>
-              <h2 className="font-display t-h2 mt-4 font-medium text-ink">
+              <h2 className="font-display t-h2 font-medium text-ink">
                 Myulo gibt es als App.
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-mist">
+              <p className="lead mt-4 text-mist">
                 Matches prüfen, Entwurf freigeben, Profil pflegen – am Handy
                 genauso wie am Desktop. Die Web-App zeigt den aktuellen
                 Stand mit Demo-Daten, eine iOS-App ist geplant.
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-night ring-1 ring-ink/20">
                     <LogoGlyph tone="current" className="w-5" />
                   </span>
-                  <span className="text-left">
-                    <span className="block text-[11px] leading-tight font-medium tracking-wide text-fog uppercase">
-                      Aktueller Stand
-                    </span>
-                    <span className="block text-base leading-snug font-semibold text-ink">
-                      Web-App ansehen
-                    </span>
+                  <span className="text-base font-semibold text-ink">
+                    Web-App ansehen
                   </span>
                 </Link>
                 <Link href="/#warteliste" className={storeButtonClass}>
-                  <AppleGlyph className="h-8 w-8 text-ink" />
-                  <span className="text-left">
-                    <span className="block text-[11px] leading-tight font-medium tracking-wide text-fog uppercase">
-                      Laden im
-                    </span>
-                    <span className="block text-base leading-snug font-semibold text-ink">
-                      App Store
-                    </span>
+                  <AppleGlyph className="h-7 w-7 text-ink" />
+                  <span className="text-base font-semibold text-ink">
+                    App Store
                   </span>
                 </Link>
               </div>
-              <p className="mt-4 text-sm text-fog">
-                Die iOS-App ist geplant. Über die Warteliste erfährst du,
-                wenn es Neuigkeiten gibt.
-              </p>
             </div>
           </div>
         </Reveal>

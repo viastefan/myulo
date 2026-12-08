@@ -52,7 +52,7 @@ export default function FaqPage() {
         <h1 className="font-display t-page max-w-3xl font-medium text-ink">
           Fragen, ehrlich beantwortet.
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+        <p className="lead mt-5 max-w-2xl text-mist">
           Kein Marketing-Sprech. Hier steht auch, was Myulo bewusst nicht
           tut.
         </p>
@@ -60,7 +60,7 @@ export default function FaqPage() {
         <div className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h2 className="font-display text-xl font-medium text-ink">
+              <h2 className="font-display text-lg font-medium text-ink">
                 {f.q}
               </h2>
               <p className="mt-3 leading-relaxed text-mist">{f.a}</p>

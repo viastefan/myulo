@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
 import { LogoLockup } from "@/components/LogoMark";
+import { ThemeSwitch } from "@/components/ThemeToggle";
 
 const columns = [
   {
@@ -67,6 +68,12 @@ export default function SiteFooter() {
             </ul>
           </nav>
         ))}
+      </div>
+      <div className="border-t border-ink/[0.06]">
+        <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
+          <p className="text-sm text-fog">© 2026 Myulo</p>
+          <ThemeSwitch />
+        </div>
       </div>
       </footer>
       <SupportChat />

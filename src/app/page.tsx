@@ -72,9 +72,9 @@ const faqs = [
 ];
 
 const headingClass = "font-display t-h2 max-w-2xl font-medium text-ink";
-const leadClass = "mt-5 max-w-2xl text-lg leading-relaxed text-mist";
+const leadClass = "lead mt-4 max-w-2xl text-mist";
 const cardClass =
-  "h-full rounded-2xl bg-panel p-7 ring-1 ring-ink/10 transition duration-300 hover:ring-ink/15";
+  "h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 transition duration-300 hover:ring-ink/15 sm:p-7";
 
 function CheckIcon({ className = "" }: { className?: string }) {
   return (
@@ -103,29 +103,26 @@ export default function Home() {
         <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="shell relative pt-16 pb-20 sm:pt-24">
           <Reveal>
-            <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <div className="max-w-3xl">
               <h1 className="font-display t-hero font-medium text-ink">
                 Alle Plattformen.
                 <br />
                 Eine Ansicht.
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
+              <p className="lead mt-6 max-w-xl text-mist">
                 Myulo sammelt Projekte von freelancermap, GULP, Malt &amp; Co.
                 in einer Ansicht – mit Score und Begründung gegen dein Profil
                 und einem Bewerbungsentwurf dazu. Du gibst frei.
               </p>
-              <div id="warteliste" className="mt-9 flex w-full scroll-mt-28 justify-center">
+              <div id="warteliste" className="mt-9 scroll-mt-28">
                 <WaitlistForm variant="hero" />
               </div>
-              <p className="mt-4 text-sm text-fog">
-                Aktuell ist die Warteliste offen. Kein Massenversand.
-              </p>
             </div>
           </Reveal>
 
           {/* Plattform-Logos unter dem Hero-Formular */}
           <Reveal delay={120}>
-            <div className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+            <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-5">
               {partners.map((p) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -174,7 +171,7 @@ export default function Home() {
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
-                  <h3 className="font-display text-lg font-medium text-ink">
+                  <h3 className="font-display text-[17px] font-medium text-ink">
                     {person.role}
                   </h3>
                   <p className="mt-2 leading-relaxed text-mist">
@@ -191,14 +188,14 @@ export default function Home() {
       <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className={headingClass}>Profil aus CV oder Link.</h2>
-          <p className="mt-6 text-lg leading-relaxed text-mist">
+          <p className="lead mt-5 max-w-xl text-mist">
             Statt Formulare auszufüllen, fügst du deinen CV oder einen
             Profil-Link ein. Die KI liest Skills, Sätze und Erfahrung heraus
             und erstellt daraus dein Profil. Du prüfst es und passt es an.
           </p>
           <Link
             href="/login"
-            className="mt-8 inline-block rounded-full bg-ink text-night hover:bg-ink/85 px-6 py-3 font-medium transition"
+            className="mt-8 inline-block rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-night transition hover:bg-ink/85"
           >
             So sieht die Web-App aus
           </Link>
@@ -264,7 +261,7 @@ export default function Home() {
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Ein Profil für alle Plattformen.</h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
+            <p className="lead mt-5 max-w-3xl text-mist">
               Dein Master-Profil pflegst du an einer Stelle. Ziel ist, dass
               Änderungen an Satz, Skills oder Verfügbarkeit in deine
               verbundenen Plattform-Profile übernommen werden – angepasst an
@@ -300,7 +297,7 @@ export default function Home() {
               <span className="font-display text-sm font-semibold tracking-widest text-fog">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-display mt-3 text-xl font-medium text-ink">
+              <h3 className="font-display mt-3 text-lg font-medium text-ink">
                 {step.title}
               </h3>
               <p className="mt-2.5 leading-relaxed text-mist">{step.text}</p>
@@ -314,7 +311,7 @@ export default function Home() {
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Qualität statt Masse.</h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
+            <p className="lead mt-5 max-w-3xl text-mist">
               Keine Massenbewerbungen: maximal{" "}
               <strong className="font-semibold text-ink">5</strong> am Tag,
               nur Projekte über deiner Score-Schwelle, und jeder Entwurf
@@ -333,8 +330,8 @@ export default function Home() {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           <Reveal className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-lg font-medium text-ink">Free</h3>
-              <p className="font-display mt-4 text-5xl font-semibold tracking-tight text-ink">
+              <h3 className="font-display text-[17px] font-medium text-ink">Free</h3>
+              <p className="font-display mt-4 text-4xl font-semibold tracking-tight text-ink">
                 0&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">für immer kostenlos</p>
@@ -344,9 +341,9 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={100} className="h-full">
-            <div className="card-shadow h-full rounded-2xl bg-ink p-7 text-night transition duration-300">
-              <h3 className="font-display text-lg font-medium">Basis</h3>
-              <p className="font-display mt-4 text-5xl font-semibold tracking-tight">
+            <div className="card-shadow h-full rounded-2xl bg-ink p-6 text-night sm:p-7 transition duration-300">
+              <h3 className="font-display text-[17px] font-medium">Basis</h3>
+              <p className="font-display mt-4 text-4xl font-semibold tracking-tight">
                 29&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-night/50">pro Monat</p>
@@ -358,8 +355,8 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200} className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-lg font-medium text-ink">Pro</h3>
-              <p className="font-display mt-4 text-5xl font-semibold tracking-tight text-ink">
+              <h3 className="font-display text-[17px] font-medium text-ink">Pro</h3>
+              <p className="font-display mt-4 text-4xl font-semibold tracking-tight text-ink">
                 59&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">pro Monat</p>
@@ -381,7 +378,7 @@ export default function Home() {
           <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
             {faqs.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 80}>
-                <h3 className="font-display text-lg font-medium text-ink">
+                <h3 className="font-display text-[17px] font-medium text-ink">
                   {f.q}
                 </h3>
                 <p className="mt-2.5 leading-relaxed text-mist">{f.a}</p>
@@ -394,13 +391,13 @@ export default function Home() {
       {/* ---------- Warteliste unten ---------- */}
       <section className="shell py-20 sm:py-24">
         <Reveal>
-          <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <div className="max-w-2xl">
             <h2 className={headingClass}>Auf die Warteliste.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-mist">
+            <p className="lead mt-4 text-mist">
               Myulo ist noch nicht gestartet. Die Warteliste ist offen – wir
               melden uns per E-Mail, sobald die Beta startet.
             </p>
-            <div className="mt-9 flex w-full justify-center">
+            <div className="mt-9">
               <WaitlistForm variant="hero" />
             </div>
           </div>

@@ -12,7 +12,7 @@ const platformDetails = [
   {
     name: "GULP",
     src: "/logos/gulp.svg",
-    logoClass: "h-12 w-auto",
+    logoClass: "h-10 w-auto",
     description:
       "IT-Projekte großer Unternehmen, vermittelt über Randstad Professional. Oft lange Laufzeiten von 6 bis 12 Monaten und viele Starts zum Quartalsbeginn.",
     volume: "ca. 40 neue Projekte pro Tag",
@@ -68,7 +68,7 @@ export default function PlattformenPage() {
         <h1 className="font-display t-page max-w-3xl font-medium text-ink">
           Sechs Plattformen. Eine Ansicht.
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+        <p className="lead mt-5 max-w-2xl text-mist">
           Statt in sechs Postfächern zu suchen: Myulo wird die Projekte
           dieser Plattformen in einer Ansicht sammeln und gegen dein Profil
           bewerten. Aktuell ist die Warteliste offen.
@@ -78,7 +78,7 @@ export default function PlattformenPage() {
           {platformDetails.map((p) => (
             <article
               key={p.name}
-              className="flex flex-col rounded-2xl bg-panel p-7 ring-1 ring-ink/10"
+              className="flex flex-col rounded-2xl bg-panel p-6 ring-1 ring-ink/10 sm:p-7"
             >
               <div className="flex items-center justify-between gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -95,9 +95,8 @@ export default function PlattformenPage() {
               <p className="mt-5 flex-1 leading-relaxed text-mist">
                 {p.description}
               </p>
-              <p className="mt-5 flex items-center justify-between border-t border-ink/8 pt-4 text-sm">
-                <span className="text-fog">{p.volume}</span>
-                <span className="font-medium text-fog">API-Anbindung folgt</span>
+              <p className="mt-5 border-t border-ink/8 pt-4 text-sm text-fog">
+                {p.volume}
               </p>
             </article>
           ))}

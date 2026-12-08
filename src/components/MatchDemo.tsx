@@ -101,7 +101,7 @@ export default function MatchDemo() {
         <h2 className="font-display t-h2 max-w-2xl font-medium text-ink">
           Teste den Match-Score. Live.
         </h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
+        <p className="lead mt-4 max-w-2xl text-mist">
           Diese Demo läuft wirklich: Claude liest die Ausschreibung, prüft
           sie gegen ein Beispiel-Profil und begründet den Score –
           inklusive harter Ausschlüsse, die alles deckeln.
@@ -211,7 +211,7 @@ export default function MatchDemo() {
               <div className="rounded-2xl bg-night p-7 ring-1 ring-ink/8 sm:p-8">
                 <div className="flex flex-wrap items-center gap-6">
                   <ScoreRing score={result.score} />
-                  <p className="min-w-48 flex-1 text-lg leading-relaxed text-ink">
+                  <p className="min-w-48 flex-1 text-[17px] leading-relaxed text-ink">
                     {result.reason}
                   </p>
                 </div>

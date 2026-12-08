@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { LogoLockup } from "@/components/LogoMark";
-import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
   { href: "/plattformen", label: "Plattformen" },
@@ -45,9 +44,8 @@ export default function SiteHeader() {
           </nav>
         </div>
 
-        {/* Rechts: Theme-Schalter, Anmelden, CTA */}
+        {/* Rechts: Anmelden, CTA, Burger */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <ThemeToggle />
           <Link
             href="/login"
             className="hidden px-2 py-1.5 text-sm text-mist transition hover:text-ink sm:block"
@@ -85,20 +83,20 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobiles Menü-Panel: Vercel-Stil mit Haarlinien zwischen den Einträgen */}
+      {/* Mobiles Menü-Panel: großzügige Einträge, Haarlinien dazwischen */}
       {open && (
         <nav
           className="animate-menu-in border-t border-ink/[0.06] bg-night/[0.97] backdrop-blur-md md:hidden"
           aria-label="Mobile Navigation"
         >
-          <div className="shell">
+          <div className="shell pt-2 pb-6">
             <div className="divide-y divide-ink/[0.06]">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[52px] items-center text-[15px] text-ink"
+                  className="font-display flex min-h-[64px] items-center text-lg font-medium text-ink"
                 >
                   {link.label}
                 </Link>
@@ -106,16 +104,16 @@ export default function SiteHeader() {
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
-                className="flex min-h-[52px] items-center text-[15px] text-ink"
+                className="font-display flex min-h-[64px] items-center text-lg font-medium text-ink"
               >
                 Anmelden
               </Link>
             </div>
-            <div className="py-4">
+            <div className="pt-5">
               <Link
                 href="/#warteliste"
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center justify-center rounded-lg bg-ink text-[15px] font-medium text-night transition hover:bg-ink/85"
+                className="flex min-h-[54px] items-center justify-center rounded-xl bg-ink text-base font-medium text-night transition hover:bg-ink/85"
               >
                 Auf die Warteliste
               </Link>

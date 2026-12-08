@@ -79,7 +79,7 @@ export default function PreisePage() {
         <h1 className="font-display t-page max-w-3xl font-medium text-ink">
           Preise.
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+        <p className="lead mt-5 max-w-2xl text-mist">
           Myulo ist noch nicht gestartet – aktuell ist die Warteliste
           offen. Diese Preise gelten zum Start. Monatlich kündbar, keine
           Einrichtungsgebühr.
@@ -96,14 +96,14 @@ export default function PreisePage() {
               }
             >
               <h2
-                className={`font-display text-xl font-medium ${
+                className={`font-display text-[17px] font-medium ${
                   tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
                 {tier.name}
               </h2>
               <p
-                className={`font-display mt-4 text-5xl font-semibold ${
+                className={`font-display mt-4 text-4xl font-semibold tracking-tight ${
                   tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
@@ -142,7 +142,7 @@ export default function PreisePage() {
           ))}
         </div>
 
-        <h2 className="font-display mt-20 text-3xl font-semibold tracking-tight text-ink">
+        <h2 className="font-display t-h2 mt-20 font-medium text-ink">
           Im Vergleich
         </h2>
         <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-ink/10">

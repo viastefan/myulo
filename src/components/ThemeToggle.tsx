@@ -4,12 +4,7 @@ import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
-/**
- * Dezenter Light-/Darkmode-Schalter (Sonne/Mond).
- * Die initiale Theme setzt das Inline-Script im Head (kein Flackern);
- * hier wird nur umgeschaltet und die Wahl in localStorage gespeichert.
- */
-export default function ThemeToggle({ className = "" }: { className?: string }) {
+function useTheme() {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -18,8 +13,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     );
   }, []);
 
-  function toggle() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+  function apply(next: Theme) {
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem("myulo-theme", next);
@@ -29,10 +23,21 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     setTheme(next);
   }
 
+  return { theme, apply };
+}
+
+/**
+ * Dezenter Light-/Darkmode-Schalter (Sonne/Mond) für kompakte Stellen (App-Shell).
+ * Die initiale Theme setzt das Inline-Script im Head (kein Flackern);
+ * hier wird nur umgeschaltet und die Wahl in localStorage gespeichert.
+ */
+export default function ThemeToggle({ className = "" }: { className?: string }) {
+  const { theme, apply } = useTheme();
+
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => apply(theme === "dark" ? "light" : "dark")}
       aria-label={
         theme === "dark" ? "Zum Lightmode wechseln" : "Zum Darkmode wechseln"
       }
@@ -69,5 +74,44 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
         </svg>
       )}
     </button>
+  );
+}
+
+/**
+ * Ruhiger Theme-Schalter für den Footer: zwei Text-Optionen „Hell / Dunkel",
+ * die aktive ist gesetzt, die andere dezent. Kein Icon, keine Kachel.
+ */
+export function ThemeSwitch() {
+  const { theme, apply } = useTheme();
+
+  const optionClass = (active: boolean) =>
+    `py-1 text-sm transition ${
+      active ? "font-medium text-ink" : "text-fog hover:text-mist"
+    }`;
+
+  return (
+    <div
+      className="flex items-center gap-3"
+      role="group"
+      aria-label="Darstellung: Hell oder Dunkel"
+    >
+      <button
+        type="button"
+        onClick={() => apply("light")}
+        aria-pressed={theme === "light"}
+        className={optionClass(theme === "light")}
+      >
+        Hell
+      </button>
+      <span className="h-3.5 w-px bg-ink/15" aria-hidden="true" />
+      <button
+        type="button"
+        onClick={() => apply("dark")}
+        aria-pressed={theme === "dark"}
+        className={optionClass(theme === "dark")}
+      >
+        Dunkel
+      </button>
+    </div>
   );
 }
