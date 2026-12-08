@@ -99,7 +99,7 @@ export default function MatchDemo() {
     <section className="border-y border-ink/[0.06] bg-panel">
       <div className="shell py-16 sm:py-20">
         <h2 className="font-display t-h2 max-w-2xl font-bold text-ink">
-          Teste den Match-Score. Live.
+          Bewertet statt gelistet.
         </h2>
         <p className="lead mt-4 max-w-2xl text-mist">
           Claude liest eine echte Ausschreibung und begründet den Score

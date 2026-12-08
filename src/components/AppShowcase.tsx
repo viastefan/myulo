@@ -46,11 +46,11 @@ export default function AppShowcase() {
             </div>
             <div className="max-w-2xl">
               <h2 className="font-display t-h2 font-bold text-ink">
-                Myulo gibt es als App.
+                Nicht Vermittlung. Infrastruktur.
               </h2>
               <p className="lead mt-4 text-mist">
-                Die Web-App läuft am Handy wie am Desktop – eine iOS-App
-                ist geplant.
+                Ein Profil, alle Plattformen, bewertete Matches mit
+                Begründung – du gibst frei, am Handy wie am Desktop.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>

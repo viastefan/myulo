@@ -32,7 +32,8 @@ export default function SiteFooter() {
             <LogoLockup />
           </p>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-fog">
-            Alle Plattformen. Eine Ansicht. Ein Projekt von forma.si.
+            Bauen kann bald jeder. Zusammenfinden zählt. Ein Projekt von
+            forma.si.
           </p>
           <div className="mt-4 flex gap-5 text-sm">
             <a

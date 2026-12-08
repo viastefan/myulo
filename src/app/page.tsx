@@ -1,5 +1,6 @@
 import Link from "next/link";
 import WaitlistForm from "@/components/WaitlistForm";
+import InstallButton from "@/components/InstallButton";
 import DashboardPreview from "@/components/DashboardPreview";
 import MatchDemo from "@/components/MatchDemo";
 import AppShowcase from "@/components/AppShowcase";
@@ -13,17 +14,17 @@ const people = [
   {
     img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "Frontend-Entwicklerin, München",
-    focus: "Sucht React- und Next.js-Projekte, nur remote, Start ab Januar.",
+    focus: "React- und Next.js-Projekte, nur remote, Start ab Januar.",
   },
   {
     img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "UX-Designer, Berlin",
-    focus: "Sucht Produkt-Design-Projekte in FinTech und SaaS.",
+    focus: "Produkt-Design-Projekte in FinTech und SaaS.",
   },
   {
     img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=128&h=128&fit=crop&crop=faces",
     role: "Backend-Entwickler, Hamburg",
-    focus: "Sucht Node.js- und API-Projekte, Tagessatz ab 800 €.",
+    focus: "Node.js- und API-Projekte, Tagessatz ab 800 €.",
   },
 ];
 
@@ -97,9 +98,9 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl">
               <h1 className="font-display t-hero font-medium text-ink">
-                Alle Plattformen.
+                Bauen kann bald jeder.
                 <br />
-                Eine Ansicht.
+                Zusammenfinden zählt.
               </h1>
               <div className="mt-9">
                 <Link
@@ -108,6 +109,16 @@ export default function Home() {
                 >
                   Auf die Warteliste
                   <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <div className="mt-4 flex flex-col items-start gap-2.5">
+                <InstallButton />
+                <Link
+                  href="#so-funktionierts"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium text-ink ring-1 ring-ink/25 transition hover:bg-ink/5 hover:ring-ink/40"
+                >
+                  Mehr erfahren
+                  <span aria-hidden="true">↓</span>
                 </Link>
               </div>
             </div>
@@ -130,6 +141,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- These: Erstellen wird beliebig ---------- */}
+      <section className="shell py-16 sm:py-20">
+        <Reveal>
+          <h2 className={headingClass}>Erstellen wird beliebig.</h2>
+          <p className="lead mt-4 max-w-2xl text-mist">
+            KI macht Bauen billig und für jeden verfügbar – knapp wird
+            nicht die Umsetzung, sondern der Überblick.
+          </p>
+        </Reveal>
+      </section>
+
+      {/* ---------- Problem: Überblick und Vertrauen werden knapp ---------- */}
+      <section className="border-y border-ink/[0.06] bg-panel">
+        <div className="shell py-16 sm:py-20">
+          <Reveal>
+            <h2 className={headingClass}>Der Engpass ist nicht das Bauen.</h2>
+            <p className="lead mt-4 max-w-2xl text-mist">
+              Projekte und Anbieter werden immer mehr – entscheiden wird,
+              wer schnell die Richtigen findet und wem man vertrauen kann.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ---------- App-Abschnitt ---------- */}
       <AppShowcase />
 
@@ -142,7 +177,7 @@ export default function Home() {
       <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
-            <h2 className={headingClass}>Gebaut für Freelancer wie diese.</h2>
+            <h2 className={headingClass}>Gefunden werden statt suchen.</h2>
           </Reveal>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {people.map((person, i) => (
@@ -262,7 +297,7 @@ export default function Home() {
       </section>
 
       {/* ---------- So funktioniert's ---------- */}
-      <section className="shell py-16 sm:py-20">
+      <section id="so-funktionierts" className="shell scroll-mt-20 py-16 sm:py-20">
         <Reveal>
           <h2 className={headingClass}>So funktioniert&rsquo;s</h2>
         </Reveal>
@@ -285,7 +320,7 @@ export default function Home() {
       <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-16 sm:py-20">
           <Reveal>
-            <h2 className={headingClass}>Qualität statt Masse.</h2>
+            <h2 className={headingClass}>Vertrauen statt Masse.</h2>
             <p className="lead mt-5 max-w-3xl text-mist">
               Maximal <strong className="font-semibold text-ink">5</strong>{" "}
               Bewerbungen am Tag, nur über deiner Score-Schwelle – jeder

@@ -15,6 +15,17 @@ export const metadata: Metadata = {
   title: "Myulo – Alle Plattformen. Eine Ansicht.",
   description:
     "Myulo findet die Projekte, die wirklich zu dir passen – und schreibt die Bewerbung gleich mit. Du gibst nur noch frei.",
+  manifest: "/manifest.webmanifest",
+  themeColor: "#0f0e0d",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Myulo",
+  },
+  icons: {
+    icon: "/icons/icon.svg",
+    apple: "/icons/icon.svg",
+  },
 };
 
 export default function RootLayout({
