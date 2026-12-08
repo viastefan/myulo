@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 import os from "os";
+import { MAIL_FROM, waitlistMail } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -9,7 +10,7 @@ type Signup = { name: string; email: string; ts: string };
 
 const RESEND_BASE = "https://api.resend.com";
 const AUDIENCE_NAME = "Myulo Waitlist";
-const FROM = "Myulo <hallo@festag.app>";
+const FROM = MAIL_FROM;
 
 async function resend(pathname: string, method: string, body?: unknown) {
   const res = await fetch(RESEND_BASE + pathname, {
@@ -44,11 +45,13 @@ async function storeInResend(signup: Signup): Promise<void> {
     unsubscribed: false,
   });
 
+  const mail = waitlistMail(firstName);
   await resend("/emails", "POST", {
     from: FROM,
     to: [signup.email],
     subject: "Du bist auf der Myulo-Warteliste",
-    text: `Hallo ${firstName},\n\ndu bist auf der Warteliste von Myulo. Wir melden uns, sobald dein Beta-Platz frei wird.\n\nMyulo findet die Projekte, die wirklich zu dir passen – und schreibt die Bewerbung gleich mit. Du gibst nur noch frei.\n\nBis bald\nDein Myulo-Team\n\nein Projekt von forma.si – https://forma-si.de`,
+    html: mail.html,
+    text: mail.text,
   });
 }
 
