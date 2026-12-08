@@ -15,6 +15,12 @@ export type Match = {
   status: "Entwurf bereit" | "Gesendet" | "Antwort erhalten" | "Neu";
   /** Ausschreibungstext (Kurzfassung) – Eingabe für die KI-Entwurfserstellung. */
   jobText: string;
+  /** Herkunft: aus dem eigenen Plattform-Alert des Nutzers ausgewertet. */
+  origin?: "alert";
+  /** Link zur Original-Ausschreibung (aus der Alert-Mail). */
+  link?: string;
+  /** Parser konnte nicht alles erkennen – Nutzer soll die Details prüfen. */
+  needsReview?: boolean;
 };
 
 export const demoMatches: Match[] = [

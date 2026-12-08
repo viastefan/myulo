@@ -8,6 +8,7 @@ const navItems = [
   { href: "/app/bewerbungen", label: "Bewerbungen", badge: null as string | null },
   { href: "/app/profil", label: "Profil", badge: null as string | null },
   { href: "/app/plattformen", label: "Plattformen", badge: null as string | null },
+  { href: "/app/alerts", label: "Alerts", badge: null as string | null },
 ];
 
 function isActive(pathname: string, href: string): boolean {

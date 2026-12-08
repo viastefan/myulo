@@ -18,6 +18,10 @@ const faqs = [
     a: "Aus den Projekt-Alerts, die du bei den Plattformen ohnehin abonniert hast. Du richtest bei GULP, freelancermap, Malt, freelance.de, Upwork oder Fiverr deinen normalen Alert ein und leitest die Mails an deine persönliche Myulo-Adresse weiter. Wir lesen keine Plattform-Websites aus und scrapen nicht.",
   },
   {
+    q: "Ist das erlaubt?",
+    a: "Ja – weil Myulo nur durch die Vordertür arbeitet: Wir werten ausschließlich die Projekt-Alerts aus deinem eigenen Postfach aus, und nur mit deiner ausdrücklichen Einwilligung, die du jederzeit widerrufen kannst. Wo es offizielle Schnittstellen gibt, nutzen wir die. Dein Profil gleichen wir nicht heimlich ab: Myulo bereitet alles vor, du bestätigst jeden Abgleich selbst mit einem Klick. Wir scrapen keine Plattformen und umgehen keine Zugänge – und ohne deine Freigabe geht keine Bewerbung raus.",
+  },
+  {
     q: "Muss ich jede Bewerbung freigeben?",
     a: "Ja. Standard ist: Myulo entwirft, du prüfst und sendest. Ohne deine Freigabe geht nichts raus – und das Tool erfindet keine Referenzen dazu, es nutzt nur dein hinterlegtes Profil.",
   },

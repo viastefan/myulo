@@ -22,7 +22,7 @@ Dieses Repo enthält die **Website und die erste Webapp** (Next.js, App Router, 
 - **Login** unter `/login`: E-Mail + Passwort, Session-Cookie (HMAC-signiert, httpOnly, 7 Tage).
 - **Demo-Zugang** (auf der Login-Seite offen ausgewiesen): `demo@myulo.de` / `myulo-demo`.
 - **Registrierung:** Konto wird als Datensatz im privaten Vercel Blob gespeichert, Passwort nur als scrypt-Hash mit individuellem Salz. Ohne gesetztes `BLOB_READ_WRITE_TOKEN` ist nur der Demo-Login möglich.
-- **Dashboard** unter `/app` (ohne Login Redirect auf `/login`): Matches mit Score + Begründung, `/app/bewerbungen` mit Statusliste und aufklappbarem Beispiel-Entwurf, `/app/plattformen` mit Verbindungskarten („Per Alert verbinden"), `/app/profil` mit dem 60-Sekunden-Profil (Skills, Tagessatz, Start, Remote, Ausschlüsse) und CV-Upload-Feld. Alle Inhalte sind als Demo-Daten gekennzeichnet; das Profil wird aktuell nur lokal im Browser gespeichert (localStorage), die CV-Extraktion folgt mit dem Alert-Parser.
+- **Dashboard** unter `/app` (ohne Login Redirect auf `/login`): Matches mit Score + Begründung, `/app/bewerbungen` mit Statusliste und aufklappbarem Beispiel-Entwurf, `/app/plattformen` mit Verbindungskarten („Per Alert verbinden"), `/app/alerts` mit dem Alert-Modell (Einwilligung + Alert-Mail einfügen, Parser wertet sie aus und legt das Projekt als Match mit Badge „Aus deinem Alert" ins Dashboard), `/app/profil` mit dem 60-Sekunden-Profil (Skills, Tagessatz, Start, Remote, Ausschlüsse) und CV-Upload-Feld. Die Demo-Inhalte sind als Demo-Daten gekennzeichnet; das Profil wird aktuell nur lokal im Browser gespeichert (localStorage).
 
 ## Start
 
@@ -50,10 +50,11 @@ Die API-Route `src/app/api/waitlist/route.ts` speichert Anmeldungen in dieser Re
 
 ## Bau-Roadmap
 
-### Phase 1 – Alert-Parser-Prototyp (nächster Schritt)
-- freelancermap- und GULP-Alert-Mails einlesen (Weiterleitung des Users, mit Einwilligung – kein Scraping).
-- Parser gegen echte Alert-Mails testen: Projekt-Titel, Skills, Satz/Budget, Start, Laufzeit, Ort/Remote-Anteil, Ansprechpartner extrahieren.
-- Datenmodell für Projekte und Profile anlegen (Supabase), Matching-Score mit Begründung als erste Version.
+### Phase 1 – Alert-Parser (v1 gebaut)
+- Alert-Mails des Users werden mit seiner ausdrücklichen Einwilligung ausgewertet (Einfügen im Dashboard unter `/app/alerts` – kein Scraping, kein Postfach-Zugriff).
+- Regelbasierter Parser extrahiert: Projekt-Titel, Plattform, Satz/Budget, Skills, Start, Laufzeit, Ort/Remote-Anteil und den Original-Link (getestet gegen freelancermap-, GULP- und Malt-Stil).
+- Score mit Begründung: KI-Matching (`/api/match`), solange verfügbar, sonst regelbasierter Score mit derselben Gewichtung (Skills 40 %, Satz 25 %, Timing 20 %, Branche 15 %, harte Ausschlüsse deckeln auf 30).
+- Einwilligung und Alert-Matches werden pro Nutzer im privaten Blob gespeichert (lokal: Temp-Datei-Fallback). Offen: automatische Weiterleitungs-Adresse pro Nutzer und Datenmodell in Supabase.
 
 ### Phase 2 – Master-Profil & unterstützter Profil-Sync
 - KI erstellt aus CV/Profil-Link ein Master-Profil (Skills, Sätze, Erfahrung, Referenzen).

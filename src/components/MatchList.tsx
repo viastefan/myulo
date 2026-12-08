@@ -73,6 +73,29 @@ function MatchCard({ match }: { match: Match }) {
         <span className="font-semibold text-ink">Warum es passt: </span>
         {match.reason}
       </p>
+      {match.origin === "alert" && (
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span className="rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-ink/25">
+            Aus deinem Alert
+          </span>
+          {match.link && (
+            <a
+              href={match.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+            >
+              Original-Ausschreibung ansehen
+            </a>
+          )}
+        </p>
+      )}
+      {match.needsReview && (
+        <p className="mt-3 text-sm leading-relaxed text-mist">
+          Hinweis: Nicht alles wurde sicher erkannt – bitte Titel und
+          Details anhand der Original-Ausschreibung prüfen.
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <span
           className={`rounded-full px-3 py-1.5 text-xs font-semibold ${statusClass[match.status]}`}

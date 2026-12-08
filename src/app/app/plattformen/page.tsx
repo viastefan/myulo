@@ -1,3 +1,4 @@
+import Link from "next/link";
 import platformsData from "@/data/platforms.json";
 
 type Platform = {
@@ -75,12 +76,21 @@ function PlatformCard({ platform }: { platform: Platform }) {
 
       {isActive ? (
         <>
-          <button
-            type="button"
-            className="mt-5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
-          >
-            {isApiPlatform ? "Per API verbinden" : "Per Alert verbinden"}
-          </button>
+          {isApiPlatform ? (
+            <button
+              type="button"
+              className="mt-5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
+            >
+              Per API verbinden
+            </button>
+          ) : (
+            <Link
+              href="/app/alerts"
+              className="mt-5 rounded-xl bg-ink px-4 py-2.5 text-center text-sm font-semibold text-night transition hover:bg-ink/85"
+            >
+              Per Alert verbinden
+            </Link>
+          )}
           <p className="mt-3 text-xs leading-relaxed text-fog">
             {isApiPlatform ? (
               <>
