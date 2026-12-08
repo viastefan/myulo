@@ -35,16 +35,16 @@ const people = [
 
 const steps = [
   {
-    title: "Profil per KI erstellen",
-    text: "In 60 Sekunden aus CV oder Profil-Link. Daraus entsteht dein Master-Profil – und wird in alle deine Plattform-Accounts eingespielt.",
+    title: "Profil erstellen",
+    text: "Du fügst deinen CV oder Profil-Link ein. Die KI liest Skills, Sätze und Erfahrung heraus und erstellt daraus dein Master-Profil.",
   },
   {
-    title: "Passende Projekte erhalten",
-    text: "Jeden Tag neue Projekte mit Score und Begründung, warum sie zu dir passen – und warum nicht.",
+    title: "Projekte mit Score sehen",
+    text: "Myulo sammelt die Projekte deiner Plattformen in einer Ansicht und bewertet jedes gegen dein Profil – mit Score und Begründung.",
   },
   {
     title: "Bewerbung freigeben",
-    text: "Myulo schreibt den Entwurf mit echten Details aus der Ausschreibung. Du prüfst ihn und gibst mit einem Klick frei.",
+    text: "Myulo schreibt den Entwurf aus den Details der Ausschreibung. Du prüfst ihn und gibst ihn frei – ohne deine Freigabe geht nichts raus.",
   },
 ];
 
@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "Wie kommt mein Profil auf die Plattformen?",
-    a: "Die KI baut aus deinem CV oder Profil-Link ein Master-Profil und überträgt es in deine Accounts – angepasst an Felder, Formate und Ton jeder Plattform. Änderst du etwas, bleiben alle Profile synchron. Wo eine Plattform keinen direkten Zugang erlaubt, bereitet Myulo alles vor und du bestätigst mit einem Klick.",
+    a: "Aus deinem CV oder Profil-Link erstellt die KI ein Master-Profil. Ziel ist, dass es in deine Plattform-Accounts übernommen wird – angepasst an Felder und Formate der jeweiligen Plattform. Wo eine Plattform keinen direkten Zugang erlaubt, bereitet Myulo die Übertragung vor und du bestätigst sie selbst.",
   },
   {
     q: "Für wen ist Myulo gemacht?",
@@ -71,10 +71,10 @@ const faqs = [
   },
 ];
 
-const headingClass = "font-display t-h2 max-w-2xl font-medium text-white";
+const headingClass = "font-display t-h2 max-w-2xl font-medium text-ink";
 const leadClass = "mt-5 max-w-2xl text-lg leading-relaxed text-mist";
 const cardClass =
-  "h-full rounded-2xl bg-panel p-7 ring-1 ring-white/10 transition duration-300 hover:ring-white/20";
+  "h-full rounded-2xl bg-panel p-7 ring-1 ring-ink/10 transition duration-300 hover:ring-ink/15";
 
 function CheckIcon({ className = "" }: { className?: string }) {
   return (
@@ -104,25 +104,21 @@ export default function Home() {
         <div className="shell relative pt-16 pb-20 sm:pt-24">
           <Reveal>
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-              <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-mist ring-1 ring-white/10">
-                <span className="h-1.5 w-1.5 rounded-full bg-steel" />
-                Geschlossene Beta – jetzt Plätze sichern
-              </span>
-              <h1 className="font-display t-hero mt-7 font-medium text-white">
+              <h1 className="font-display t-hero font-medium text-ink">
                 Alle Plattformen.
                 <br />
                 Eine Ansicht.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
-                freelancermap, GULP, Malt &amp; Co. sind voll und
-                unübersichtlich. Myulo ist der eine ruhige Bildschirm für
-                alles: deine Matches, deine Bewerbungen, dein Profil.
+                Myulo sammelt Projekte von freelancermap, GULP, Malt &amp; Co.
+                in einer Ansicht – mit Score und Begründung gegen dein Profil
+                und einem Bewerbungsentwurf dazu. Du gibst frei.
               </p>
               <div id="warteliste" className="mt-9 flex w-full scroll-mt-28 justify-center">
                 <WaitlistForm variant="hero" />
               </div>
               <p className="mt-4 text-sm text-fog">
-                Keine Massenbewerbungen – versprochen.
+                Aktuell ist die Warteliste offen. Kein Massenversand.
               </p>
             </div>
           </Reveal>
@@ -136,7 +132,7 @@ export default function Home() {
                   key={p.name}
                   src={p.src}
                   alt={p.name}
-                  className={`${p.className} brightness-0 invert opacity-40`}
+                  className={`${p.className} partner-logo`}
                 />
               ))}
             </div>
@@ -164,7 +160,7 @@ export default function Home() {
       </Reveal>
 
       {/* ---------- Für wen ---------- */}
-      <section className="border-y border-white/[0.06] bg-panel">
+      <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Gebaut für Freelancer wie diese.</h2>
@@ -178,10 +174,7 @@ export default function Home() {
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.06] ring-1 ring-white/10">
-                    <CheckIcon className="w-4.5 text-white" />
-                  </span>
-                  <h3 className="font-display mt-5 text-lg font-medium text-white">
+                  <h3 className="font-display text-lg font-medium text-ink">
                     {person.role}
                   </h3>
                   <p className="mt-2 leading-relaxed text-mist">
@@ -194,44 +187,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Profil in 60 Sekunden ---------- */}
+      {/* ---------- Profil-Erstellung per KI ---------- */}
       <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <h2 className={headingClass}>Dein Profil in 60 Sekunden.</h2>
+          <h2 className={headingClass}>Profil aus CV oder Link.</h2>
           <p className="mt-6 text-lg leading-relaxed text-mist">
-            Profil anlegen nervt – deshalb macht es die KI. CV hochladen oder
-            Profil-Link einfügen: Myulo liest Skills, Sätze und Erfahrung
-            heraus und baut dein Profil. Du bestätigst nur noch.
+            Statt Formulare auszufüllen, fügst du deinen CV oder einen
+            Profil-Link ein. Die KI liest Skills, Sätze und Erfahrung heraus
+            und erstellt daraus dein Profil. Du prüfst es und passt es an.
           </p>
           <Link
             href="/login"
-            className="mt-8 inline-block rounded-full bg-marine text-white hover:bg-marine-2 px-6 py-3 font-medium transition"
+            className="mt-8 inline-block rounded-full bg-ink text-night hover:bg-ink/85 px-6 py-3 font-medium transition"
           >
-            Profil per KI erstellen
+            So sieht die Web-App aus
           </Link>
         </Reveal>
         <Reveal delay={120}>
           {/* Mini-UI: Profil-Import, als Produktfläche gebaut */}
           <div
             aria-hidden="true"
-            className="overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10"
+            className="overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.06] bg-panel-2 px-5 py-3.5">
-              <span className="text-sm font-medium text-white">
+            <div className="flex items-center justify-between border-b border-ink/[0.06] bg-panel-2 px-5 py-3.5">
+              <span className="text-sm font-medium text-ink">
                 Profil-Import
               </span>
-              <span className="rounded-full bg-steel/10 px-2.5 py-1 text-xs font-medium text-steel ring-1 ring-steel/25">
-                Fertig in 48 Sek.
+              <span className="rounded-full bg-ink/10 px-2.5 py-1 text-xs font-medium text-mist ring-1 ring-ink/20">
+                Beispiel
               </span>
             </div>
             <div className="px-5 py-5">
-              <div className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/[0.06]">
+              <div className="flex items-center justify-between gap-4 rounded-xl bg-ink/[0.04] px-4 py-3 ring-1 ring-ink/[0.06]">
                 <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-[11px] font-semibold text-white ring-1 ring-white/10">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink/[0.06] text-[11px] font-semibold text-ink ring-1 ring-ink/10">
                     PDF
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium text-white">
+                    <span className="block truncate text-sm font-medium text-ink">
                       Lebenslauf.pdf
                     </span>
                     <span className="block text-xs text-fog">
@@ -239,25 +232,25 @@ export default function Home() {
                     </span>
                   </span>
                 </span>
-                <CheckIcon className="w-5 shrink-0 text-steel" />
+                <CheckIcon className="w-5 shrink-0 text-mist" />
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {["React · 6 J.", "TypeScript · 5 J.", "Next.js · 4 J.", "Node.js · 5 J.", "Remote", "Start: Januar"].map(
                   (chip) => (
                     <span
                       key={chip}
-                      className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-white/10"
+                      className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10"
                     >
                       {chip}
                     </span>
                   ),
                 )}
               </div>
-              <div className="mt-5 flex items-center gap-3 border-t border-white/[0.06] pt-4">
-                <span className="min-w-0 flex-1 truncate rounded-lg bg-white/[0.04] px-3.5 py-2.5 text-sm text-white/40 ring-1 ring-white/[0.06]">
+              <div className="mt-5 flex items-center gap-3 border-t border-ink/[0.06] pt-4">
+                <span className="min-w-0 flex-1 truncate rounded-lg bg-ink/[0.04] px-3.5 py-2.5 text-sm text-ink/40 ring-1 ring-ink/[0.06]">
                   Oder Profil-Link einfügen …
                 </span>
-                <span className="shrink-0 rounded-lg bg-marine px-4 py-2.5 text-sm font-medium text-white">
+                <span className="shrink-0 rounded-lg bg-ink text-night px-4 py-2.5 text-sm font-medium">
                   Profil erstellen
                 </span>
               </div>
@@ -267,33 +260,30 @@ export default function Home() {
       </section>
 
       {/* ---------- Ein Profil. Alle Plattformen. ---------- */}
-      <section className="border-y border-white/[0.06] bg-panel">
+      <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-20 sm:py-24">
           <Reveal>
-            <h2 className={headingClass}>Einmal pflegen. Überall synchron.</h2>
+            <h2 className={headingClass}>Ein Profil für alle Plattformen.</h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
-              Die KI erstellt aus deinem CV oder Profil-Link ein Master-Profil
-              und spielt es in alle deine Accounts ein – jeweils angepasst an
-              Felder, Formate und Ton der Plattform. Du pflegst dein Profil
-              nur noch an einer Stelle: Änderst du Satz, Skills oder
-              Verfügbarkeit, zieht Myulo die Änderung in jedem verbundenen
-              Profil nach.
+              Dein Master-Profil pflegst du an einer Stelle. Ziel ist, dass
+              Änderungen an Satz, Skills oder Verfügbarkeit in deine
+              verbundenen Plattform-Profile übernommen werden – angepasst an
+              die Felder und Formate der jeweiligen Plattform.
             </p>
             <div className="mt-10 flex flex-wrap gap-2.5">
               {platforms.map((p) => (
                 <span
                   key={p}
-                  className="font-display rounded-full bg-panel-2 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/10 transition hover:ring-white/25"
+                  className="font-display rounded-full bg-panel-2 px-4 py-2 text-sm font-medium text-ink ring-1 ring-ink/10 transition hover:ring-ink/25"
                 >
                   {p}
                 </span>
               ))}
             </div>
-            <p className="mt-10 max-w-3xl rounded-2xl bg-night px-6 py-5 text-base leading-relaxed text-mist ring-1 ring-white/[0.08]">
+            <p className="mt-10 max-w-3xl text-base leading-relaxed text-fog">
               Ehrlich gesagt: Wo eine Plattform keinen direkten Zugang
-              erlaubt, bereitet Myulo alles vor und du bestätigst mit einem
-              Klick. Kein Scraping, keine Tricks – deine Accounts bleiben
-              sicher.
+              erlaubt, bereitet Myulo die Übertragung vor und du bestätigst
+              sie selbst. Kein Scraping, keine Passwort-Weitergabe.
             </p>
           </Reveal>
         </div>
@@ -310,7 +300,7 @@ export default function Home() {
               <span className="font-display text-sm font-semibold tracking-widest text-fog">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-display mt-3 text-xl font-medium text-white">
+              <h3 className="font-display mt-3 text-xl font-medium text-ink">
                 {step.title}
               </h3>
               <p className="mt-2.5 leading-relaxed text-mist">{step.text}</p>
@@ -320,17 +310,16 @@ export default function Home() {
       </section>
 
       {/* ---------- Qualität ---------- */}
-      <section className="border-y border-white/[0.06] bg-panel">
+      <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-20 sm:py-24">
           <Reveal>
-            <h2 className={headingClass}>Weniger bewerben. Mehr gewinnen.</h2>
+            <h2 className={headingClass}>Qualität statt Masse.</h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
-              Keine Massenbewerbungen. Maximal{" "}
-              <strong className="font-semibold text-white">5</strong> am Tag,
-              nur Projekte über deiner Pass-Schwelle – mit echten Details aus
-              der Ausschreibung statt Textbausteinen. Denn wenn alle mit
-              generischen KI-Texten auf alles schießen, gewinnt am Ende
-              keiner. Wir machen das Gegenteil.
+              Keine Massenbewerbungen: maximal{" "}
+              <strong className="font-semibold text-ink">5</strong> am Tag,
+              nur Projekte über deiner Score-Schwelle, und jeder Entwurf
+              entsteht aus den Details der konkreten Ausschreibung – nicht
+              aus Textbausteinen.
             </p>
           </Reveal>
         </div>
@@ -344,8 +333,8 @@ export default function Home() {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           <Reveal className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-lg font-medium text-white">Free</h3>
-              <p className="font-display mt-4 text-5xl font-semibold tracking-tight text-white">
+              <h3 className="font-display text-lg font-medium text-ink">Free</h3>
+              <p className="font-display mt-4 text-5xl font-semibold tracking-tight text-ink">
                 0&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">für immer kostenlos</p>
@@ -355,7 +344,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={100} className="h-full">
-            <div className="h-full rounded-2xl bg-white p-7 text-night transition duration-300 hover:ring-4 hover:ring-white/10">
+            <div className="card-shadow h-full rounded-2xl bg-ink p-7 text-night transition duration-300">
               <h3 className="font-display text-lg font-medium">Basis</h3>
               <p className="font-display mt-4 text-5xl font-semibold tracking-tight">
                 29&nbsp;€
@@ -363,21 +352,20 @@ export default function Home() {
               <p className="mt-1.5 text-sm text-night/50">pro Monat</p>
               <p className="mt-5 leading-relaxed text-night/75">
                 Alle Plattformen, Matching mit Begründung und
-                Bewerbungsentwürfe. Ein gewonnener Projekttag zahlt den Monat
-                mehrfach.
+                Bewerbungsentwürfe aus der Ausschreibung.
               </p>
             </div>
           </Reveal>
           <Reveal delay={200} className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-lg font-medium text-white">Pro</h3>
-              <p className="font-display mt-4 text-5xl font-semibold tracking-tight text-white">
+              <h3 className="font-display text-lg font-medium text-ink">Pro</h3>
+              <p className="font-display mt-4 text-5xl font-semibold tracking-tight text-ink">
                 59&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">pro Monat</p>
               <p className="mt-5 leading-relaxed text-mist">
-                Alles aus Basis, dazu priorisierte Matches, mehr Volumen und
-                Follow-up-Automatisierung.
+                Alles aus Basis, dazu Follow-up-Automatisierung und
+                Auswertungen zu deinen Bewerbungen.
               </p>
             </div>
           </Reveal>
@@ -385,7 +373,7 @@ export default function Home() {
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <section className="border-y border-white/[0.06] bg-panel">
+      <section className="border-y border-ink/[0.06] bg-panel">
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Fragen, ehrlich beantwortet</h2>
@@ -393,7 +381,7 @@ export default function Home() {
           <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
             {faqs.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 80}>
-                <h3 className="font-display text-lg font-medium text-white">
+                <h3 className="font-display text-lg font-medium text-ink">
                   {f.q}
                 </h3>
                 <p className="mt-2.5 leading-relaxed text-mist">{f.a}</p>
@@ -409,8 +397,8 @@ export default function Home() {
           <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
             <h2 className={headingClass}>Auf die Warteliste.</h2>
             <p className="mt-5 text-lg leading-relaxed text-mist">
-              Myulo startet als geschlossene Beta mit wenigen Plätzen. Trag
-              dich ein – wir melden uns per E-Mail, sobald deiner frei wird.
+              Myulo ist noch nicht gestartet. Die Warteliste ist offen – wir
+              melden uns per E-Mail, sobald die Beta startet.
             </p>
             <div className="mt-9 flex w-full justify-center">
               <WaitlistForm variant="hero" />

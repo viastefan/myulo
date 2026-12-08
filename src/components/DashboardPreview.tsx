@@ -7,7 +7,7 @@ const matches = [
     platform: "freelancermap",
     score: 94,
     status: "Entwurf bereit",
-    statusClass: "bg-marine text-white",
+    statusClass: "bg-ink text-night",
   },
   {
     title: "Next.js Frontend für E-Commerce",
@@ -15,7 +15,7 @@ const matches = [
     platform: "GULP",
     score: 89,
     status: "Gesendet",
-    statusClass: "bg-white/12 text-white",
+    statusClass: "bg-ink/12 text-ink",
   },
   {
     title: "TypeScript Fullstack – Plattform-Team",
@@ -23,7 +23,7 @@ const matches = [
     platform: "Malt",
     score: 86,
     status: "Antwort erhalten",
-    statusClass: "bg-white/20 text-white",
+    statusClass: "bg-ink/20 text-ink",
   },
 ];
 
@@ -47,7 +47,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             cy="32"
             r="27"
             fill="none"
-            stroke="rgba(255,255,255,0.09)"
+            className="ring-track"
             strokeWidth="4"
           />
           <circle
@@ -55,19 +55,23 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             cy="32"
             r="27"
             fill="none"
-            stroke="#4a6fa5"
             strokeWidth="4"
             strokeLinecap="round"
             strokeDasharray={RING_C}
             className="score-ring-fg"
-            style={{ "--ring-target": target } as React.CSSProperties}
+            style={
+              {
+                "--ring-target": target,
+                stroke: "var(--color-ink)",
+              } as React.CSSProperties
+            }
           />
         </svg>
-        <span className="font-display absolute inset-0 flex items-center justify-center text-[15px] font-semibold text-white">
+        <span className="font-display absolute inset-0 flex items-center justify-center text-[15px] font-semibold text-ink">
           {score}&nbsp;%
         </span>
       </span>
-      <span className="text-[11px] font-medium tracking-wide text-white/35 uppercase">
+      <span className="text-[11px] font-medium tracking-wide text-ink/35 uppercase">
         {platform}
       </span>
     </span>
@@ -78,24 +82,24 @@ export default function DashboardPreview() {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden rounded-2xl bg-panel text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/10"
+      className="overflow-hidden rounded-2xl bg-panel text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-ink/10"
     >
       {/* Fensterleiste */}
-      <div className="flex items-center gap-3 border-b border-white/8 bg-panel-2 px-5 py-3">
+      <div className="flex items-center gap-3 border-b border-ink/8 bg-panel-2 px-5 py-3">
         <span className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
         </span>
-        <span className="rounded-md bg-white/5 px-3 py-1 text-xs font-medium text-white/50 ring-1 ring-white/8">
+        <span className="rounded-md bg-ink/5 px-3 py-1 text-xs font-medium text-ink/50 ring-1 ring-ink/8">
           myulo.de/app
         </span>
       </div>
 
       <div className="flex">
         {/* Sidebar */}
-        <aside className="hidden w-52 shrink-0 flex-col border-r border-white/8 bg-night/60 px-4 py-6 sm:flex">
-          <span className="font-display px-2 text-lg font-semibold tracking-tight text-white">
+        <aside className="hidden w-52 shrink-0 flex-col border-r border-ink/8 bg-night/60 px-4 py-6 sm:flex">
+          <span className="font-display px-2 text-lg font-semibold tracking-tight text-ink">
             Myulo
           </span>
           <nav className="mt-8 flex flex-col gap-1">
@@ -103,27 +107,27 @@ export default function DashboardPreview() {
               <span
                 key={item.label}
                 className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium ${
-                  item.active ? "bg-white/10 text-white" : "text-white/45"
+                  item.active ? "bg-ink/10 text-ink" : "text-ink/45"
                 }`}
               >
                 {item.label}
                 {item.badge && (
-                  <span className="rounded-full bg-marine px-2 py-0.5 text-xs font-semibold text-white">
+                  <span className="rounded-full bg-ink text-night px-2 py-0.5 text-xs font-semibold">
                     {item.badge}
                   </span>
                 )}
               </span>
             ))}
           </nav>
-          <div className="mt-auto border-t border-white/8 pt-4">
-            <p className="px-2 text-[11px] font-medium tracking-wider text-white/35 uppercase">
+          <div className="mt-auto border-t border-ink/8 pt-4">
+            <p className="px-2 text-[11px] font-medium tracking-wider text-ink/35 uppercase">
               Synchronisiert
             </p>
-            <ul className="mt-2 flex flex-col gap-1.5 px-2 text-sm text-white/70">
+            <ul className="mt-2 flex flex-col gap-1.5 px-2 text-sm text-ink/70">
               {syncPlatforms.map((p) => (
                 <li key={p} className="flex items-center justify-between">
                   {p}
-                  <span className="font-semibold text-steel">✓</span>
+                  <span className="font-semibold text-mist">✓</span>
                 </li>
               ))}
             </ul>
@@ -133,15 +137,15 @@ export default function DashboardPreview() {
         {/* Hauptbereich */}
         <div className="min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-7">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-xl font-medium text-white sm:text-2xl">
+            <h3 className="font-display text-xl font-medium text-ink sm:text-2xl">
               Deine Matches heute
             </h3>
-            <span className="hidden text-sm text-white/40 md:block">
+            <span className="hidden text-sm text-ink/40 md:block">
               3 von 128 Projekten passen zu dir
             </span>
           </div>
 
-          <div className="mt-5 flex flex-col divide-y divide-white/7">
+          <div className="mt-5 flex flex-col divide-y divide-ink/7">
             {matches.map((m, i) => (
               <div
                 key={m.title}
@@ -149,10 +153,10 @@ export default function DashboardPreview() {
                 style={{ "--i": i } as React.CSSProperties}
               >
                 <div className="min-w-0 flex-1">
-                  <p className="font-display truncate text-base font-medium text-white sm:text-lg">
+                  <p className="font-display truncate text-base font-medium text-ink sm:text-lg">
                     {m.title}
                   </p>
-                  <p className="mt-0.5 truncate text-sm text-white/45">
+                  <p className="mt-0.5 truncate text-sm text-ink/45">
                     {m.meta}
                   </p>
                 </div>
@@ -166,12 +170,12 @@ export default function DashboardPreview() {
             ))}
           </div>
 
-          <div className="mt-5 flex items-center justify-between rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/8 sm:px-5">
-            <p className="text-sm text-white/60">
-              <span className="font-medium text-white">Bewerbung bereit:</span>{" "}
+          <div className="mt-5 flex items-center justify-between rounded-2xl bg-ink/5 px-4 py-3 ring-1 ring-ink/8 sm:px-5">
+            <p className="text-sm text-ink/60">
+              <span className="font-medium text-ink">Bewerbung bereit:</span>{" "}
               Senior React Developer – Entwurf aus der Ausschreibung erstellt.
             </p>
-            <span className="ml-4 hidden shrink-0 rounded-full bg-marine px-4 py-2 text-sm font-medium text-white sm:inline-block">
+            <span className="ml-4 hidden shrink-0 rounded-full bg-ink text-night px-4 py-2 text-sm font-medium sm:inline-block">
               Prüfen &amp; freigeben
             </span>
           </div>

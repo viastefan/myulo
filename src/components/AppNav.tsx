@@ -28,13 +28,13 @@ export function AppSidebarNav() {
             aria-current={active ? "page" : undefined}
             className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition ${
               active
-                ? "bg-white/10 text-white"
-                : "text-mist hover:bg-white/5 hover:text-white"
+                ? "bg-ink/10 text-ink"
+                : "text-mist hover:bg-ink/5 hover:text-ink"
             }`}
           >
             {item.label}
             {item.badge && (
-              <span className="rounded-full bg-marine px-2 py-0.5 text-xs font-medium text-white">
+              <span className="rounded-full bg-ink text-night px-2 py-0.5 text-xs font-medium">
                 {item.badge}
               </span>
             )}
@@ -57,7 +57,7 @@ export function AppMobileNav() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={`rounded-lg px-2.5 py-1.5 transition ${
-              active ? "bg-white/10 text-white" : "text-mist hover:text-white"
+              active ? "bg-ink/10 text-ink" : "text-mist hover:text-ink"
             }`}
           >
             {item.label}

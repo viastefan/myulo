@@ -13,13 +13,13 @@ export default function ImpressumPage() {
       <SiteHeader />
 
       <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
-        <h1 className="font-display t-page font-medium text-white">
+        <h1 className="font-display t-page font-medium text-ink">
           Impressum
         </h1>
 
         <div className="mt-10 flex flex-col gap-10 leading-relaxed text-mist">
           <div>
-            <h2 className="font-display text-xl font-medium text-white">
+            <h2 className="font-display text-xl font-medium text-ink">
               Anbieter
             </h2>
             <p className="mt-3">
@@ -37,14 +37,14 @@ export default function ImpressumPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-medium text-white">
+            <h2 className="font-display text-xl font-medium text-ink">
               Kontakt
             </h2>
             <p className="mt-3">
               E-Mail:{" "}
               <a
                 href="mailto:stefandirnberger@viawen.com"
-                className="font-medium text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white"
+                className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
               >
                 stefandirnberger@viawen.com
               </a>
@@ -52,7 +52,7 @@ export default function ImpressumPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-medium text-white">
+            <h2 className="font-display text-xl font-medium text-ink">
               Verantwortlich für den Inhalt
             </h2>
             <p className="mt-3">
@@ -61,7 +61,7 @@ export default function ImpressumPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-medium text-white">
+            <h2 className="font-display text-xl font-medium text-ink">
               Hinweis zu Plattform-Namen
             </h2>
             <p className="mt-3">

@@ -114,13 +114,13 @@ export default function ProfilPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none";
+    "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none";
   const labelClass =
-    "font-display text-sm font-bold tracking-wide text-white uppercase";
+    "font-display text-sm font-bold tracking-wide text-ink uppercase";
 
   return (
     <>
-      <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
+      <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         Dein Profil in 60 Sekunden
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
@@ -130,8 +130,8 @@ export default function ProfilPage() {
       </p>
 
       {/* CV-Upload */}
-      <section className="mt-8 rounded-2xl border-2 border-dashed border-white/15 bg-panel p-6 sm:p-8">
-        <p className="font-display text-lg font-extrabold text-white">
+      <section className="mt-8 rounded-2xl border-2 border-dashed border-ink/15 bg-panel p-6 sm:p-8">
+        <p className="font-display text-lg font-semibold text-ink">
           CV hochladen – die KI baut dein Profil
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
@@ -139,7 +139,7 @@ export default function ProfilPage() {
           den Text deines CV oder Profils kannst du schon jetzt unten
           einfügen, die KI füllt damit alle Felder aus.
         </p>
-        <label className="mt-5 inline-block cursor-pointer rounded-xl bg-white px-5 py-3 text-sm font-semibold text-night transition hover:bg-white/85">
+        <label className="mt-5 inline-block cursor-pointer rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-night transition hover:bg-ink/85">
           Datei auswählen
           <input
             type="file"
@@ -150,14 +150,14 @@ export default function ProfilPage() {
         </label>
         {cvName && (
           <p className="mt-3 text-sm text-mist">
-            Ausgewählt: <span className="font-semibold text-white">{cvName}</span>
+            Ausgewählt: <span className="font-semibold text-ink">{cvName}</span>
           </p>
         )}
       </section>
 
       {/* Mit KI ausfüllen */}
-      <section className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-white/8 sm:p-8">
-        <p className="font-display text-lg font-extrabold text-white">
+      <section className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-ink/8 sm:p-8">
+        <p className="font-display text-lg font-semibold text-ink">
           Mit KI ausfüllen
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
@@ -170,23 +170,23 @@ export default function ProfilPage() {
           onChange={(e) => setAiText(e.target.value)}
           rows={7}
           placeholder="z. B. den Text deines Lebenslaufs oder deines freelancermap-Profils hier einfügen …"
-          className="mt-5 w-full resize-y rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-base leading-relaxed text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none"
+          className="mt-5 w-full resize-y rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none"
         />
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={fillWithAi}
             disabled={aiLoading || aiText.trim().length < 40}
-            className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-night transition hover:bg-white/85 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {aiLoading ? "Claude liest …" : "Felder mit KI ausfüllen"}
           </button>
           {aiNote && (
-            <p className="max-w-xl text-sm font-medium text-white">{aiNote}</p>
+            <p className="max-w-xl text-sm font-medium text-ink">{aiNote}</p>
           )}
         </div>
         {aiError && (
-          <p className="mt-4 rounded-xl bg-white/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-white/10">
+          <p className="mt-4 rounded-xl bg-ink/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-ink/10">
             {aiError}
           </p>
         )}
@@ -287,12 +287,12 @@ export default function ProfilPage() {
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            className="rounded-xl bg-white px-6 py-3 text-base font-semibold text-night transition hover:bg-white/85"
+            className="rounded-xl bg-ink px-6 py-3 text-base font-semibold text-night transition hover:bg-ink/85"
           >
             Profil speichern
           </button>
           {saved && (
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-ink">
               Gespeichert. (MVP-Stand: aktuell nur lokal in deinem Browser –
               Server-Speicherung folgt.)
             </p>

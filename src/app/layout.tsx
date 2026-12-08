@@ -26,7 +26,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={`${archivo.variable} ${inter.variable}`}>
+    <html
+      lang="de"
+      className={`${archivo.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Theme vor dem ersten Paint setzen (gespeicherte Wahl, sonst System, sonst Dark) – verhindert Flackern */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("myulo-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

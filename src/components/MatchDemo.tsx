@@ -31,7 +31,7 @@ function ScoreRing({ score }: { score: number }) {
           cy="60"
           r={r}
           fill="none"
-          stroke="rgba(255,255,255,0.08)"
+          className="ring-track"
           strokeWidth="7"
         />
         <circle
@@ -39,15 +39,15 @@ function ScoreRing({ score }: { score: number }) {
           cy="60"
           r={r}
           fill="none"
-          stroke="#4a6fa5"
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={offset}
+          style={{ stroke: "var(--color-ink)" }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-4xl font-semibold text-white">
+        <span className="font-display text-4xl font-semibold text-ink">
           {shown}
         </span>
         <span className="text-[11px] font-medium tracking-wider text-fog uppercase">
@@ -93,17 +93,17 @@ export default function MatchDemo() {
   }
 
   const inputClass =
-    "w-full rounded-2xl border border-white/12 bg-white/5 px-5 py-4 text-base leading-relaxed text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none";
+    "w-full rounded-2xl border border-ink/12 bg-ink/5 px-5 py-4 text-base leading-relaxed text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none";
 
   return (
-    <section className="border-y border-white/[0.06] bg-panel">
+    <section className="border-y border-ink/[0.06] bg-panel">
       <div className="shell py-20 sm:py-24">
-        <h2 className="font-display t-h2 max-w-2xl font-medium text-white">
+        <h2 className="font-display t-h2 max-w-2xl font-medium text-ink">
           Teste den Match-Score. Live.
         </h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-          Das ist keine Attrappe: Unsere Claude-KI liest die Ausschreibung,
-          prüft sie gegen ein Freelancer-Profil und begründet den Score –
+          Diese Demo läuft wirklich: Claude liest die Ausschreibung, prüft
+          sie gegen ein Beispiel-Profil und begründet den Score –
           inklusive harter Ausschlüsse, die alles deckeln.
         </p>
 
@@ -111,7 +111,7 @@ export default function MatchDemo() {
           <div>
             <label
               htmlFor="demo-job"
-              className="text-sm font-medium tracking-wide text-white"
+              className="text-sm font-medium tracking-wide text-ink"
             >
               Projektausschreibung
             </label>
@@ -128,7 +128,7 @@ export default function MatchDemo() {
                 type="button"
                 onClick={run}
                 disabled={loading || jobText.trim().length < 60}
-                className="rounded-full bg-marine text-white hover:bg-marine-2 px-6 py-3 font-medium transition disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-ink text-night hover:bg-ink/85 px-6 py-3 font-medium transition disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {loading ? "Claude prüft …" : "Score berechnen"}
               </button>
@@ -138,33 +138,33 @@ export default function MatchDemo() {
                   setJobText(sampleJobText);
                   setError("");
                 }}
-                className="rounded-full px-5 py-3 font-medium text-mist ring-1 ring-white/20 transition hover:text-white hover:ring-white/40"
+                className="rounded-full px-5 py-3 font-medium text-mist ring-1 ring-ink/20 transition hover:text-ink hover:ring-ink/40"
               >
                 Beispiel laden
               </button>
             </div>
 
-            <div className="mt-8 rounded-2xl bg-night p-5 ring-1 ring-white/8">
-              <p className="text-sm font-medium text-white">
+            <div className="mt-8 rounded-2xl bg-night p-5 ring-1 ring-ink/8">
+              <p className="text-sm font-medium text-ink">
                 Geprüft wird gegen dieses Beispiel-Profil:
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {sampleProfile.skills.map((s) => (
                   <span
                     key={s.name}
-                    className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-white/10"
+                    className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10"
                   >
                     {s.name}
                     {s.years ? ` · ${s.years} J.` : ""}
                   </span>
                 ))}
-                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-white/10">
+                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10">
                   Tagessatz {sampleProfile.rateDay} €
                 </span>
-                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-white/10">
+                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10">
                   Nur remote
                 </span>
-                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-white/10">
+                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10">
                   Verfügbar {sampleProfile.availability}
                 </span>
               </div>
@@ -173,8 +173,8 @@ export default function MatchDemo() {
 
           <div aria-live="polite">
             {loading && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-white/8">
-                <p className="font-display text-lg font-medium text-white">
+              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
+                <p className="font-display text-lg font-medium text-ink">
                   Claude liest die Ausschreibung …
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-fog">
@@ -185,8 +185,8 @@ export default function MatchDemo() {
             )}
 
             {!loading && error && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-white/8">
-                <p className="font-display text-lg font-medium text-white">
+              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
+                <p className="font-display text-lg font-medium text-ink">
                   Gerade nicht möglich
                 </p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-mist">
@@ -196,29 +196,29 @@ export default function MatchDemo() {
             )}
 
             {!loading && !error && !result && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/12 p-8 text-center">
-                <p className="font-display text-lg font-medium text-white">
+              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/12 p-8 text-center">
+                <p className="font-display text-lg font-medium text-ink">
                   Hier erscheint dein Score
                 </p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-fog">
-                  Mit Begründung, Stärken und ehrlichen Lücken – so, wie du
-                  es später jeden Morgen in deiner Ansicht siehst.
+                  Mit Begründung, Stärken und ehrlichen Lücken – so, wie es in der
+                  Web-App aussehen wird.
                 </p>
               </div>
             )}
 
             {!loading && result && (
-              <div className="rounded-2xl bg-night p-7 ring-1 ring-white/8 sm:p-8">
+              <div className="rounded-2xl bg-night p-7 ring-1 ring-ink/8 sm:p-8">
                 <div className="flex flex-wrap items-center gap-6">
                   <ScoreRing score={result.score} />
-                  <p className="min-w-48 flex-1 text-lg leading-relaxed text-white">
+                  <p className="min-w-48 flex-1 text-lg leading-relaxed text-ink">
                     {result.reason}
                   </p>
                 </div>
 
                 {result.caps.length > 0 && (
-                  <div className="mt-6 rounded-2xl bg-white/6 px-5 py-4 ring-1 ring-white/10">
-                    <p className="text-sm font-semibold text-white">
+                  <div className="mt-6 rounded-2xl bg-ink/6 px-5 py-4 ring-1 ring-ink/10">
+                    <p className="text-sm font-semibold text-ink">
                       Score gedeckelt – harter Ausschluss:
                     </p>
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-mist">
@@ -231,7 +231,7 @@ export default function MatchDemo() {
 
                 <div className="mt-6 grid gap-6 sm:grid-cols-2">
                   <div>
-                    <p className="text-sm font-semibold text-white">Stärken</p>
+                    <p className="text-sm font-semibold text-ink">Stärken</p>
                     <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-mist">
                       {result.strengths.map((s) => (
                         <li key={s}>{s}</li>
@@ -239,7 +239,7 @@ export default function MatchDemo() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">Lücken</p>
+                    <p className="text-sm font-semibold text-ink">Lücken</p>
                     <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-mist">
                       {result.gaps.map((g) => (
                         <li key={g}>{g}</li>
@@ -251,7 +251,7 @@ export default function MatchDemo() {
                 <p className="mt-7 text-sm text-fog">
                   Gefällt dir das Ergebnis? In der Beta schreibt Myulo dazu
                   gleich den Bewerbungsentwurf.{" "}
-                  <a href="#warteliste" className="font-medium text-steel underline underline-offset-4">
+                  <a href="#warteliste" className="font-medium text-mist underline underline-offset-4">
                     Auf die Warteliste
                   </a>
                 </p>

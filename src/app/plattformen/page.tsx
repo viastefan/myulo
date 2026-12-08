@@ -65,36 +65,37 @@ export default function PlattformenPage() {
       <SiteHeader />
 
       <section className="shell pt-14 pb-24">
-        <h1 className="font-display t-page max-w-3xl font-medium text-white">
+        <h1 className="font-display t-page max-w-3xl font-medium text-ink">
           Sechs Plattformen. Eine Ansicht.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
-          Du musst nicht mehr in sechs Postfächern suchen. Myulo liest die
-          Projekt-Alerts aller großen Plattformen, bewertet jedes Projekt
-          gegen dein Profil und zeigt dir nur die Treffer – an einem Ort.
+          Statt in sechs Postfächern zu suchen: Myulo wird die Projekte
+          dieser Plattformen in einer Ansicht sammeln und gegen dein Profil
+          bewerten. Aktuell ist die Warteliste offen.
         </p>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {platformDetails.map((p) => (
             <article
               key={p.name}
-              className="flex flex-col rounded-2xl bg-panel p-7 ring-1 ring-white/10"
+              className="flex flex-col rounded-2xl bg-panel p-7 ring-1 ring-ink/10"
             >
               <div className="flex items-center justify-between gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={p.src}
                   alt={p.name}
-                  className={`${p.logoClass} brightness-0 invert opacity-80`}
+                  className={`${p.logoClass} partner-logo-strong`}
                 />
-                <span className="rounded-full bg-white/8 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white ring-1 ring-white/10">
-                  Alert-Anbindung aktiv
+                <span className="flex shrink-0 items-center gap-2 text-xs font-medium whitespace-nowrap text-mist">
+                  <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+                  Anbindung über Projekt-Alerts
                 </span>
               </div>
               <p className="mt-5 flex-1 leading-relaxed text-mist">
                 {p.description}
               </p>
-              <p className="mt-5 flex items-center justify-between border-t border-white/8 pt-4 text-sm">
+              <p className="mt-5 flex items-center justify-between border-t border-ink/8 pt-4 text-sm">
                 <span className="text-fog">{p.volume}</span>
                 <span className="font-medium text-fog">API-Anbindung folgt</span>
               </p>
@@ -102,18 +103,18 @@ export default function PlattformenPage() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-2xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
-          <h2 className="font-display text-2xl font-medium text-white">
+        <div className="mt-14 rounded-2xl bg-panel p-7 ring-1 ring-ink/10 sm:p-8">
+          <h2 className="font-display text-2xl font-medium text-ink">
             Wie die Verbindung funktioniert
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-mist">
-            Ehrlich und ohne Tricks: Du richtest bei jeder Plattform deinen
-            normalen Projekt-Alert ein und leitest die Alert-Mails an deine
-            persönliche Myulo-Adresse weiter. Myulo liest daraus die Projekte
-            – kein Scraping, keine Passwort-Weitergabe, keine Umgehung von
-            Plattform-Regeln. Wo Plattformen später offizielle
-            API-Schnittstellen öffnen, stellen wir die Verbindung automatisch
-            darauf um.
+            Ehrlich und ohne Tricks: Zum Start richtest du bei jeder
+            Plattform deinen normalen Projekt-Alert ein und leitest die
+            Alert-Mails an deine persönliche Myulo-Adresse weiter. Daraus
+            liest Myulo die Projekte – kein Scraping, keine
+            Passwort-Weitergabe, keine Umgehung von Plattform-Regeln. Wenn
+            Plattformen offizielle API-Schnittstellen öffnen, stellen wir
+            die Verbindung darauf um.
           </p>
         </div>
       </section>

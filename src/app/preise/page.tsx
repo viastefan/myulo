@@ -23,9 +23,9 @@ const tiers: Tier[] = [
     name: "Free",
     price: "0 €",
     note: "für immer kostenlos",
-    cta: "Kostenlos starten",
+    cta: "Kostenlos vormerken",
     features: [
-      "1 Plattform verbunden",
+      "Projekte von 1 Plattform in einer Ansicht",
       "Matching-Score mit Begründung",
       "Tägliche Projekt-Übersicht",
       "1 Bewerbung pro Tag",
@@ -35,10 +35,10 @@ const tiers: Tier[] = [
     name: "Basis",
     price: "29 €",
     note: "pro Monat",
-    cta: "Basis wählen",
+    cta: "Basis vormerken",
     highlighted: true,
     features: [
-      "Alle 6 Plattformen verbunden",
+      "Alle 6 Plattformen in einer Ansicht",
       "Matching-Score mit Begründung",
       "Bewerbungsentwürfe aus der Ausschreibung",
       "Master-Profil mit Plattform-Sync",
@@ -49,10 +49,10 @@ const tiers: Tier[] = [
     name: "Pro",
     price: "59 €",
     note: "pro Monat",
-    cta: "Pro wählen",
+    cta: "Pro vormerken",
     features: [
       "Alles aus Basis",
-      "Priorisierte Matches in Echtzeit",
+      "Neue Matches zuerst in deiner Ansicht",
       "Follow-up-Automatisierung",
       "Antwortquoten-Auswertung für deinen Score",
       "Bevorzugter Support",
@@ -61,11 +61,11 @@ const tiers: Tier[] = [
 ];
 
 const comparison: { label: string; values: [string, string, string] }[] = [
-  { label: "Verbundene Plattformen", values: ["1", "Alle 6", "Alle 6"] },
+  { label: "Plattformen in der Ansicht", values: ["1", "Alle 6", "Alle 6"] },
   { label: "Matching-Score mit Begründung", values: ["Ja", "Ja", "Ja"] },
   { label: "Bewerbungsentwürfe", values: ["–", "Ja", "Ja"] },
   { label: "Master-Profil & Sync", values: ["–", "Ja", "Ja"] },
-  { label: "Bewerbungen pro Tag", values: ["1", "5", "5, priorisiert"] },
+  { label: "Bewerbungen pro Tag", values: ["1", "5", "5"] },
   { label: "Follow-up-Automatisierung", values: ["–", "–", "Ja"] },
   { label: "Antwortquoten-Auswertung", values: ["–", "–", "Ja"] },
 ];
@@ -76,13 +76,13 @@ export default function PreisePage() {
       <SiteHeader />
 
       <section className="shell pt-14 pb-24">
-        <h1 className="font-display t-page max-w-3xl font-medium text-white">
-          Ein gewonnener Projekttag zahlt den Monat.
+        <h1 className="font-display t-page max-w-3xl font-medium text-ink">
+          Preise.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
-          Myulo kostet weniger als ein einziger Tagessatz – und spart dir
-          jede Woche Stunden an Suchen, Kopieren und Formulieren. Monatlich
-          kündbar, keine Einrichtungsgebühr.
+          Myulo ist noch nicht gestartet – aktuell ist die Warteliste
+          offen. Diese Preise gelten zum Start. Monatlich kündbar, keine
+          Einrichtungsgebühr.
         </p>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -91,20 +91,20 @@ export default function PreisePage() {
               key={tier.name}
               className={
                 tier.highlighted
-                  ? "flex flex-col rounded-2xl bg-white p-8 text-night"
-                  : "flex flex-col rounded-2xl bg-panel p-8 ring-1 ring-white/10"
+                  ? "card-shadow flex flex-col rounded-2xl bg-ink p-8 text-night"
+                  : "flex flex-col rounded-2xl bg-panel p-8 ring-1 ring-ink/10"
               }
             >
               <h2
                 className={`font-display text-xl font-medium ${
-                  tier.highlighted ? "text-night" : "text-white"
+                  tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
                 {tier.name}
               </h2>
               <p
                 className={`font-display mt-4 text-5xl font-semibold ${
-                  tier.highlighted ? "text-night" : "text-white"
+                  tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
                 {tier.price}
@@ -129,11 +129,11 @@ export default function PreisePage() {
                 ))}
               </ul>
               <Link
-                href="/login"
+                href="/#warteliste"
                 className={
                   tier.highlighted
-                    ? "mt-8 rounded-xl bg-marine text-white hover:bg-marine-2 px-5 py-3 text-center font-semibold transition"
-                    : "mt-8 rounded-xl bg-marine text-white hover:bg-marine-2 px-5 py-3 text-center font-semibold transition"
+                    ? "mt-8 rounded-xl bg-night text-ink hover:bg-night/85 px-5 py-3 text-center font-semibold transition"
+                    : "mt-8 rounded-xl bg-ink text-night hover:bg-ink/85 px-5 py-3 text-center font-semibold transition"
                 }
               >
                 {tier.cta}
@@ -142,23 +142,23 @@ export default function PreisePage() {
           ))}
         </div>
 
-        <h2 className="font-display mt-20 text-3xl font-semibold tracking-tight text-white">
+        <h2 className="font-display mt-20 text-3xl font-semibold tracking-tight text-ink">
           Im Vergleich
         </h2>
-        <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-white/10">
+        <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-ink/10">
           <table className="w-full min-w-[560px] text-left">
             <thead>
-              <tr className="border-b border-white/8 text-sm">
+              <tr className="border-b border-ink/8 text-sm">
                 <th className="px-6 py-4 font-semibold text-fog">Leistung</th>
-                <th className="px-6 py-4 font-display font-medium text-white">Free</th>
-                <th className="px-6 py-4 font-display font-medium text-white">Basis</th>
-                <th className="px-6 py-4 font-display font-medium text-white">Pro</th>
+                <th className="px-6 py-4 font-display font-medium text-ink">Free</th>
+                <th className="px-6 py-4 font-display font-medium text-ink">Basis</th>
+                <th className="px-6 py-4 font-display font-medium text-ink">Pro</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/6">
+            <tbody className="divide-y divide-ink/6">
               {comparison.map((row) => (
                 <tr key={row.label}>
-                  <td className="px-6 py-4 font-medium text-white">{row.label}</td>
+                  <td className="px-6 py-4 font-medium text-ink">{row.label}</td>
                   {row.values.map((v, i) => (
                     <td key={i} className="px-6 py-4 text-mist">
                       {v}

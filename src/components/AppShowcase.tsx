@@ -9,7 +9,7 @@ function AppIcon3D() {
       <div className="animate-float-slow">
         <div className="relative h-36 w-36 transition-transform duration-500 ease-out [transform:rotateX(10deg)_rotateY(-14deg)] hover:[transform:rotateX(4deg)_rotateY(-6deg)] sm:h-44 sm:w-44">
           {/* Korpus */}
-          <div className="absolute inset-0 rounded-[27%] bg-gradient-to-br from-marine-2 via-marine to-[#14263f] shadow-[0_36px_60px_-18px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-14px_28px_rgba(0,0,0,0.35)] ring-1 ring-white/15" />
+          <div className="absolute inset-0 rounded-[27%] bg-gradient-to-br from-[#404046] via-[#1b1b1f] to-[#0a0a0b] shadow-[0_36px_60px_-18px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-14px_28px_rgba(0,0,0,0.35)] ring-1 ring-ink/15" />
           {/* Glanzlicht */}
           <div className="absolute inset-0 rounded-[27%] bg-[radial-gradient(ellipse_75%_55%_at_28%_12%,rgba(255,255,255,0.28),transparent_62%)]" />
           {/* Zeichen */}
@@ -33,7 +33,7 @@ function AppleGlyph({ className = "" }: { className?: string }) {
 }
 
 const storeButtonClass =
-  "flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-white/[0.05] px-5 py-3 ring-1 ring-white/15 transition hover:bg-white/[0.09] hover:ring-white/25 sm:justify-start";
+  "flex min-h-[52px] items-center justify-center gap-3 rounded-xl bg-ink/[0.05] px-5 py-3 ring-1 ring-ink/15 transition hover:bg-ink/[0.09] hover:ring-ink/25 sm:justify-start";
 
 export default function AppShowcase() {
   return (
@@ -45,46 +45,46 @@ export default function AppShowcase() {
               <AppIcon3D />
             </div>
             <div className="max-w-2xl">
-              <p className="text-[13px] font-semibold tracking-widest text-steel uppercase">
+              <p className="text-[13px] font-semibold tracking-widest text-mist uppercase">
                 Die Myulo-App
               </p>
-              <h2 className="font-display t-h2 mt-4 font-medium text-white">
+              <h2 className="font-display t-h2 mt-4 font-medium text-ink">
                 Myulo gibt es als App.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-mist">
                 Matches prüfen, Entwurf freigeben, Profil pflegen – am Handy
-                genauso wie am Desktop. Die Web-App läuft heute schon, die
-                iOS-App folgt.
+                genauso wie am Desktop. Die Web-App zeigt den aktuellen
+                Stand mit Demo-Daten, eine iOS-App ist geplant.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
                 <Link href="/login" className={storeButtonClass}>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-marine ring-1 ring-white/20">
-                    <LogoGlyph className="w-5" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-night ring-1 ring-ink/20">
+                    <LogoGlyph tone="current" className="w-5" />
                   </span>
                   <span className="text-left">
                     <span className="block text-[11px] leading-tight font-medium tracking-wide text-fog uppercase">
-                      Jetzt verfügbar
+                      Aktueller Stand
                     </span>
-                    <span className="block text-base leading-snug font-semibold text-white">
-                      Web-App öffnen
+                    <span className="block text-base leading-snug font-semibold text-ink">
+                      Web-App ansehen
                     </span>
                   </span>
                 </Link>
                 <Link href="/#warteliste" className={storeButtonClass}>
-                  <AppleGlyph className="h-8 w-8 text-white" />
+                  <AppleGlyph className="h-8 w-8 text-ink" />
                   <span className="text-left">
                     <span className="block text-[11px] leading-tight font-medium tracking-wide text-fog uppercase">
                       Laden im
                     </span>
-                    <span className="block text-base leading-snug font-semibold text-white">
+                    <span className="block text-base leading-snug font-semibold text-ink">
                       App Store
                     </span>
                   </span>
                 </Link>
               </div>
               <p className="mt-4 text-sm text-fog">
-                iOS-App folgt – trag dich auf der Warteliste ein und erfahre
-                es zuerst.
+                Die iOS-App ist geplant. Über die Warteliste erfährst du,
+                wenn es Neuigkeiten gibt.
               </p>
             </div>
           </div>

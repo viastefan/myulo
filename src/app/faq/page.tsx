@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "Wie kommt mein Profil auf die Plattformen?",
-    a: "Die KI baut aus deinem CV oder Profil-Link ein Master-Profil und überträgt es in deine Accounts – angepasst an Felder, Formate und Ton jeder Plattform. Änderst du etwas, bleiben alle Profile synchron. Wo eine Plattform keinen direkten Zugang erlaubt, bereitet Myulo alles vor und du bestätigst mit einem Klick.",
+    a: "Aus deinem CV oder Profil-Link erstellt die KI ein Master-Profil. Ziel ist, dass es in deine Plattform-Accounts übernommen wird – angepasst an Felder und Formate der jeweiligen Plattform. Wo eine Plattform keinen direkten Zugang erlaubt, bereitet Myulo die Übertragung vor und du bestätigst sie selbst.",
   },
   {
     q: "Was passiert, wenn alle Freelancer Myulo nutzen?",
@@ -49,7 +49,7 @@ export default function FaqPage() {
       <SiteHeader />
 
       <section className="shell pt-14 pb-24">
-        <h1 className="font-display t-page max-w-3xl font-medium text-white">
+        <h1 className="font-display t-page max-w-3xl font-medium text-ink">
           Fragen, ehrlich beantwortet.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
@@ -60,7 +60,7 @@ export default function FaqPage() {
         <div className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h2 className="font-display text-xl font-medium text-white">
+              <h2 className="font-display text-xl font-medium text-ink">
                 {f.q}
               </h2>
               <p className="mt-3 leading-relaxed text-mist">{f.a}</p>

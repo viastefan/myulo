@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "Wann startet es?",
-    a: "Myulo startet als geschlossene Beta mit wenigen Plätzen. Trag dich auf der Warteliste ein – wir melden uns per E-Mail, sobald dein Platz frei wird.",
+    a: "Myulo ist noch nicht gestartet. Die Warteliste ist offen – wir melden uns per E-Mail, sobald die Beta startet.",
   },
 ];
 
@@ -28,21 +28,21 @@ export default function SupportChat() {
   return (
     <div className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       {open && (
-        <div className="animate-pop-in w-[min(92vw,360px)] overflow-hidden rounded-3xl bg-panel-2 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.75)] ring-1 ring-white/12">
-          <div className="flex items-center justify-between border-b border-white/8 px-5 py-4">
+        <div className="animate-pop-in w-[min(92vw,360px)] overflow-hidden rounded-3xl bg-panel-2 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.75)] ring-1 ring-ink/12">
+          <div className="flex items-center justify-between border-b border-ink/8 px-5 py-4">
             <div>
-              <p className="font-display text-base font-semibold text-white">
+              <p className="font-display text-base font-semibold text-ink">
                 Fragen? Wir helfen gern.
               </p>
               <p className="mt-0.5 text-xs text-fog">
-                Die häufigsten Antworten – sofort, ohne Warten.
+                Die häufigsten Antworten auf einen Blick.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Support-Chat schließen"
-              className="rounded-full p-1.5 text-mist transition hover:bg-white/8 hover:text-white"
+              className="rounded-full p-1.5 text-mist transition hover:bg-ink/8 hover:text-ink"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -57,7 +57,7 @@ export default function SupportChat() {
             </button>
           </div>
 
-          <div className="max-h-[46vh] divide-y divide-white/6 overflow-y-auto px-5">
+          <div className="max-h-[46vh] divide-y divide-ink/6 overflow-y-auto px-5">
             {faqs.map((f, i) => (
               <div key={f.q} className="py-1.5">
                 <button
@@ -67,7 +67,7 @@ export default function SupportChat() {
                 >
                   <span
                     className={`text-sm font-medium transition ${
-                      active === i ? "text-white" : "text-mist hover:text-white"
+                      active === i ? "text-ink" : "text-mist hover:text-ink"
                     }`}
                   >
                     {f.q}
@@ -89,13 +89,13 @@ export default function SupportChat() {
             ))}
           </div>
 
-          <div className="border-t border-white/8 px-5 py-4">
+          <div className="border-t border-ink/8 px-5 py-4">
             <p className="text-sm leading-relaxed text-mist">
               Nicht dabei? Schreib uns einfach:
             </p>
             <a
               href="mailto:stefandirnberger@viawen.com"
-              className="mt-1 inline-block text-sm font-medium text-steel underline decoration-steel/40 underline-offset-4 transition hover:decoration-steel"
+              className="mt-1 inline-block text-sm font-medium text-mist underline decoration-ink/40 underline-offset-4 transition hover:decoration-ink"
             >
               stefandirnberger@viawen.com
             </a>
@@ -107,7 +107,7 @@ export default function SupportChat() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Support-Chat schließen" : "Support-Chat öffnen"}
-        className="flex items-center gap-2.5 rounded-full bg-white py-3 pr-5 pl-4 text-sm font-medium text-night shadow-[0_16px_35px_-10px_rgba(0,0,0,0.7)] transition hover:bg-white/85"
+        className="flex items-center gap-2.5 rounded-full bg-ink py-3 pr-5 pl-4 text-sm font-medium text-night shadow-[0_16px_35px_-10px_rgba(0,0,0,0.7)] transition hover:bg-ink/85"
       >
         <svg
           viewBox="0 0 24 24"

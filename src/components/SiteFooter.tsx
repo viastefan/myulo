@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
-import LogoMark from "@/components/LogoMark";
+import { LogoLockup } from "@/components/LogoMark";
 
 const columns = [
   {
@@ -9,7 +9,7 @@ const columns = [
       { href: "/plattformen", label: "Plattformen" },
       { href: "/preise", label: "Preise" },
       { href: "/faq", label: "FAQ" },
-      { href: "/login", label: "Login" },
+      { href: "/login", label: "Anmelden" },
     ],
   },
   {
@@ -24,14 +24,11 @@ const columns = [
 export default function SiteFooter() {
   return (
     <>
-      <footer className="border-t border-white/[0.06]">
-      <div className="shell grid gap-10 py-14 sm:grid-cols-[1fr_auto_auto] sm:gap-20">
+      <footer className="border-t border-ink/[0.06]">
+      <div className="shell grid gap-10 py-12 sm:grid-cols-[1fr_auto_auto] sm:gap-20">
         <div>
-          <p className="flex items-center gap-2.5">
-            <LogoMark className="h-7 w-7" />
-            <span className="font-display text-[17px] font-semibold tracking-tight text-white">
-              Myulo
-            </span>
+          <p className="flex items-center">
+            <LogoLockup />
           </p>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-fog">
             Alle Plattformen. Eine Ansicht. Ein Projekt von forma.si.
@@ -39,13 +36,13 @@ export default function SiteFooter() {
           <div className="mt-4 flex gap-5 text-sm">
             <a
               href="https://forma-si.de"
-              className="font-medium text-mist transition hover:text-white"
+              className="font-medium text-mist transition hover:text-ink"
             >
               forma-si.de
             </a>
             <a
               href="https://www.instagram.com/howclaudeai/"
-              className="font-medium text-mist transition hover:text-white"
+              className="font-medium text-mist transition hover:text-ink"
             >
               Instagram @howclaudeai
             </a>
@@ -61,7 +58,7 @@ export default function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-block py-1 text-sm font-medium text-mist transition hover:text-white"
+                    className="inline-block py-1 text-sm font-medium text-mist transition hover:text-ink"
                   >
                     {link.label}
                   </Link>

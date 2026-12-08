@@ -47,7 +47,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
 
   if (status === "done") {
     return (
-      <div className="max-w-xl rounded-2xl bg-white/8 px-6 py-5 text-base font-normal text-white ring-1 ring-white/10">
+      <div className="max-w-xl rounded-2xl bg-ink/8 px-6 py-5 text-base font-normal text-ink ring-1 ring-ink/10">
         Du bist dabei! Wir melden uns per E-Mail, sobald dein Beta-Platz frei
         wird.
       </div>
@@ -57,7 +57,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
   if (variant === "hero") {
     return (
       <form onSubmit={submit} className="w-full max-w-xl">
-        <div className="flex flex-col gap-2 rounded-3xl bg-white/6 p-1.5 ring-1 ring-white/15 transition focus-within:ring-white/40 sm:flex-row sm:items-center sm:rounded-full">
+        <div className="flex flex-col gap-2 rounded-3xl bg-ink/6 p-1.5 ring-1 ring-ink/15 transition focus-within:ring-ink/40 sm:flex-row sm:items-center sm:rounded-full">
           <input
             type="email"
             required
@@ -66,18 +66,18 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
             placeholder="Deine E-Mail-Adresse"
             autoComplete="email"
             aria-label="E-Mail-Adresse für die Warteliste"
-            className="min-h-12 min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-white placeholder:text-white/35 focus:outline-none"
+            className="min-h-12 min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-ink placeholder:text-ink/35 focus:outline-none"
           />
           <button
             type="submit"
             disabled={status === "sending"}
-            className="min-h-12 shrink-0 rounded-full bg-marine px-5 py-2.5 text-base font-medium whitespace-nowrap text-white transition hover:bg-marine-2 disabled:opacity-60"
+            className="min-h-12 shrink-0 rounded-full bg-ink text-night px-5 py-2.5 text-base font-medium whitespace-nowrap transition hover:bg-ink/85 disabled:opacity-60"
           >
             {status === "sending" ? "Einen Moment …" : "Platz sichern"}
           </button>
         </div>
         {status === "error" && (
-          <p className="mt-3 text-sm text-red-300">
+          <p className="mt-3 text-sm text-error">
             Das hat nicht geklappt. Bitte versuch es noch einmal.
           </p>
         )}
@@ -86,7 +86,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-white/45 focus:outline-none";
+    "w-full rounded-xl border border-ink/15 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink/35 focus:border-ink/45 focus:outline-none";
 
   return (
     <form onSubmit={submit} className="flex w-full max-w-xl flex-col gap-3">
@@ -113,14 +113,14 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-xl bg-marine text-white hover:bg-marine-2 px-6 py-3 text-base font-medium transition disabled:opacity-60"
+        className="rounded-xl bg-ink text-night hover:bg-ink/85 px-6 py-3 text-base font-medium transition disabled:opacity-60"
       >
         {status === "sending"
           ? "Wird eingetragen …"
           : "Platz auf der Warteliste sichern"}
       </button>
       {status === "error" && (
-        <p className="text-sm text-red-300">
+        <p className="text-sm text-error">
           Das hat nicht geklappt. Bitte versuch es noch einmal.
         </p>
       )}

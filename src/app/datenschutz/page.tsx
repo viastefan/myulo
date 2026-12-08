@@ -17,7 +17,7 @@ function Section({
 }) {
   return (
     <div>
-      <h2 className="font-display text-xl font-medium text-white">{title}</h2>
+      <h2 className="font-display text-xl font-medium text-ink">{title}</h2>
       <div className="mt-3 flex flex-col gap-3">{children}</div>
     </div>
   );
@@ -29,7 +29,7 @@ export default function DatenschutzPage() {
       <SiteHeader />
 
       <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
-        <h1 className="font-display t-page font-medium text-white">
+        <h1 className="font-display t-page font-medium text-ink">
           Datenschutz
         </h1>
         <p className="mt-5 leading-relaxed text-mist">
@@ -43,7 +43,7 @@ export default function DatenschutzPage() {
               Stefan Dirnberger, Lindenstr. 15, 84036 Kumhausen, E-Mail:{" "}
               <a
                 href="mailto:stefandirnberger@viawen.com"
-                className="font-medium text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white"
+                className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
               >
                 stefandirnberger@viawen.com
               </a>

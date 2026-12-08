@@ -5,10 +5,10 @@ import type { Match } from "@/lib/data";
 import { sampleProfile } from "@/lib/ai";
 
 const statusClass: Record<string, string> = {
-  "Entwurf bereit": "bg-marine text-white",
-  Gesendet: "bg-white/12 text-white",
-  "Antwort erhalten": "bg-white/20 text-white",
-  Neu: "bg-transparent text-mist ring-1 ring-white/20",
+  "Entwurf bereit": "bg-ink text-night",
+  Gesendet: "bg-ink/12 text-ink",
+  "Antwort erhalten": "bg-ink/20 text-ink",
+  Neu: "bg-transparent text-mist ring-1 ring-ink/20",
 };
 
 function MatchCard({ match }: { match: Match }) {
@@ -50,10 +50,10 @@ function MatchCard({ match }: { match: Match }) {
   }
 
   return (
-    <article className="rounded-2xl bg-panel p-5 ring-1 ring-white/8 sm:p-6">
+    <article className="rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-display text-lg font-extrabold text-white sm:text-xl">
+          <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">
             {match.title}
           </h2>
           <p className="mt-1 text-sm text-fog">
@@ -61,7 +61,7 @@ function MatchCard({ match }: { match: Match }) {
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <span className="font-display block text-3xl leading-none font-black text-white">
+          <span className="font-display block text-3xl leading-none font-semibold text-ink">
             {match.score}&nbsp;%
           </span>
           <span className="mt-1.5 block text-[11px] font-medium tracking-wider text-fog uppercase">
@@ -70,7 +70,7 @@ function MatchCard({ match }: { match: Match }) {
         </div>
       </div>
       <p className="mt-4 leading-relaxed text-mist">
-        <span className="font-semibold text-white">Warum es passt: </span>
+        <span className="font-semibold text-ink">Warum es passt: </span>
         {match.reason}
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -80,7 +80,7 @@ function MatchCard({ match }: { match: Match }) {
           {match.status}
         </span>
         {match.status === "Entwurf bereit" && (
-          <span className="rounded-full bg-marine px-4 py-1.5 text-xs font-semibold text-white">
+          <span className="rounded-full bg-ink text-night px-4 py-1.5 text-xs font-semibold">
             Entwurf prüfen &amp; freigeben
           </span>
         )}
@@ -89,7 +89,7 @@ function MatchCard({ match }: { match: Match }) {
             type="button"
             onClick={generateDraft}
             disabled={loading}
-            className="rounded-full px-4 py-1.5 text-xs font-semibold text-white ring-1 ring-white/25 transition hover:ring-steel/60 disabled:opacity-50"
+            className="rounded-full px-4 py-1.5 text-xs font-semibold text-ink ring-1 ring-ink/25 transition hover:ring-ink/50 disabled:opacity-50"
           >
             {loading
               ? "Claude schreibt …"
@@ -103,13 +103,13 @@ function MatchCard({ match }: { match: Match }) {
       </div>
 
       {error && (
-        <p className="mt-4 rounded-xl bg-white/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-white/10">
+        <p className="mt-4 rounded-xl bg-ink/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-ink/10">
           {error}
         </p>
       )}
 
       {draft && open && (
-        <div className="mt-5 rounded-2xl bg-night p-5 ring-1 ring-white/10 sm:p-6">
+        <div className="mt-5 rounded-2xl bg-night p-5 ring-1 ring-ink/10 sm:p-6">
           <p className="text-xs font-semibold tracking-wider text-fog uppercase">
             Von Claude erzeugter Entwurf – vor dem Senden immer prüfen
           </p>

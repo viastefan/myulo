@@ -39,7 +39,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
   const isApiPlatform =
     platform.id === "freelancer-com" || platform.id === "remoteok";
   return (
-    <article className="flex flex-col rounded-2xl bg-panel p-6 ring-1 ring-white/8">
+    <article className="flex flex-col rounded-2xl bg-panel p-6 ring-1 ring-ink/8">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           {platform.logo ? (
@@ -47,19 +47,19 @@ function PlatformCard({ platform }: { platform: Platform }) {
             <img
               src={platform.logo}
               alt=""
-              className="h-6 w-auto max-w-28 shrink-0 object-contain brightness-0 invert opacity-80"
+              className="h-6 w-auto max-w-28 shrink-0 object-contain partner-logo-strong"
             />
           ) : null}
-          <h3 className="font-display truncate text-xl font-extrabold text-white">
+          <h3 className="font-display truncate text-xl font-semibold text-ink">
             {platform.name}
           </h3>
         </div>
         {isActive ? (
-          <span className="shrink-0 rounded-full bg-marine px-3 py-1 text-xs font-bold text-white">
+          <span className="shrink-0 rounded-full bg-ink text-night px-3 py-1 text-xs font-bold">
             {isApiPlatform ? "API-Anbindung" : "Alert-Anbindung"}
           </span>
         ) : (
-          <span className="shrink-0 rounded-full bg-white/8 px-3 py-1 text-xs font-semibold text-mist ring-1 ring-white/10">
+          <span className="shrink-0 rounded-full bg-ink/8 px-3 py-1 text-xs font-semibold text-mist ring-1 ring-ink/10">
             folgt
           </span>
         )}
@@ -77,16 +77,16 @@ function PlatformCard({ platform }: { platform: Platform }) {
         <>
           <button
             type="button"
-            className="mt-5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-white/85"
+            className="mt-5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
           >
             {isApiPlatform ? "Per API verbinden" : "Per Alert verbinden"}
           </button>
           <p className="mt-3 text-xs leading-relaxed text-fog">
             {isApiPlatform ? (
               <>
-                Die Verbindung läuft über die offizielle API von{" "}
-                {platform.name} – neue Projekte landen automatisch in deiner
-                Match-Liste, ganz ohne Alert-Weiterleitung.
+                Die Verbindung ist über die offizielle API von{" "}
+                {platform.name} vorgesehen – neue Projekte erscheinen dann
+                in deiner Match-Liste, ganz ohne Alert-Weiterleitung.
               </>
             ) : (
               <>
@@ -105,7 +105,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
           <button
             type="button"
             disabled
-            className="mt-5 cursor-not-allowed rounded-xl bg-white/8 px-4 py-2.5 text-sm font-semibold text-fog ring-1 ring-white/10"
+            className="mt-5 cursor-not-allowed rounded-xl bg-ink/8 px-4 py-2.5 text-sm font-semibold text-fog ring-1 ring-ink/10"
           >
             Anbindung folgt
           </button>
@@ -125,17 +125,17 @@ export default function PlattformenPage() {
   ).length;
   return (
     <>
-      <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
+      <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         Deine Plattformen
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Verbinde deine Plattformen einmal – Myulo hält dein Profil überall
-        synchron und liest neue Projekte aus deinen Alerts. Kein Scraping,
-        keine Passwort-Weitergabe: Die Verbindung läuft über deine eigenen
-        Projekt-Alerts.
+        So ist die Anbindung gedacht: Du verbindest deine Plattformen
+        einmal, neue Projekte kommen aus deinen eigenen Projekt-Alerts.
+        Kein Scraping, keine Passwort-Weitergabe. Alle Angaben auf dieser
+        Seite sind Demo-Daten.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-marine/25 px-4 py-2 text-sm font-semibold text-white ring-1 ring-marine">
-        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink text-night/25 px-4 py-2 text-sm font-semibold ring-1 ring-ink/40">
+        <span className="h-2 w-2 rounded-full bg-ink" />
         {activeCount} von {platforms.length} Plattformen aktiv angebunden
       </p>
 
@@ -145,7 +145,7 @@ export default function PlattformenPage() {
         return (
           <section key={group.key} className="mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-display text-2xl font-black tracking-tight text-white">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
                 {group.title}
               </h2>
               <span className="text-sm text-fog">

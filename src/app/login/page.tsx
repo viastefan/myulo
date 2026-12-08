@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
-import LogoMark from "@/components/LogoMark";
+import { LogoLockup } from "@/components/LogoMark";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type Mode = "login" | "register";
 type Status = "idle" | "sending" | "error";
@@ -51,40 +52,40 @@ export default function LoginPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none";
+    "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none";
 
   return (
     <main className="flex min-h-screen flex-col">
-      <header className="shell flex items-center justify-between py-6">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Myulo – zur Startseite">
-          <LogoMark className="h-7 w-7" />
-          <span className="font-display text-[17px] font-semibold tracking-tight text-white">
-            Myulo
-          </span>
+      <header className="shell flex h-[52px] items-center justify-between">
+        <Link href="/" className="flex items-center" aria-label="Myulo – zur Startseite">
+          <LogoLockup />
         </Link>
-        <Link href="/" className="text-sm font-medium text-mist transition hover:text-white">
-          ← Zur Startseite
-        </Link>
+        <div className="flex items-center gap-1.5">
+          <ThemeToggle />
+          <Link href="/" className="px-2 text-sm text-mist transition hover:text-ink">
+            Zur Startseite
+          </Link>
+        </div>
       </header>
 
       <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-24">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-white">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-ink">
           {mode === "login" ? "Willkommen zurück." : "Konto erstellen."}
         </h1>
         <p className="mt-3 leading-relaxed text-mist">
           {mode === "login"
-            ? "Log dich ein und sieh dir deine Matches an – alles in einer Ansicht."
-            : "Erstelle dein Konto und lege in 60 Sekunden dein Profil an."}
+            ? "Melde dich an. Die Web-App zeigt dir den aktuellen Stand von Myulo – mit Demo-Daten."
+            : "Konto erstellen und den aktuellen Stand der Web-App ansehen – mit Demo-Daten."}
         </p>
 
-        <div className="mt-8 grid grid-cols-2 rounded-xl bg-panel p-1 ring-1 ring-white/8">
+        <div className="mt-8 grid grid-cols-2 rounded-xl bg-panel p-1 ring-1 ring-ink/8">
           {(["login", "register"] as Mode[]).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setMode(m)}
               className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
-                mode === m ? "bg-marine text-white" : "text-mist hover:text-white"
+                mode === m ? "bg-ink text-night" : "text-mist hover:text-ink"
               }`}
             >
               {m === "login" ? "Einloggen" : "Registrieren"}
@@ -126,7 +127,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="mt-1 rounded-xl bg-marine text-white hover:bg-marine-2 px-6 py-3 text-base font-semibold transition disabled:opacity-60"
+            className="mt-1 rounded-xl bg-ink text-night hover:bg-ink/85 px-6 py-3 text-base font-semibold transition disabled:opacity-60"
           >
             {status === "sending"
               ? "Einen Moment …"
@@ -134,22 +135,22 @@ export default function LoginPage() {
                 ? "Einloggen"
                 : "Konto erstellen"}
           </button>
-          {status === "error" && <p className="text-sm text-red-300">{error}</p>}
+          {status === "error" && <p className="text-sm text-error">{error}</p>}
         </form>
 
-        <div className="mt-8 rounded-2xl bg-panel p-5 ring-1 ring-white/8">
-          <p className="font-display text-sm font-medium tracking-wide text-white uppercase">
+        <div className="mt-8 rounded-2xl bg-panel p-5 ring-1 ring-ink/8">
+          <p className="font-display text-sm font-medium tracking-wide text-ink uppercase">
             Demo-Zugang
           </p>
           <p className="mt-2 text-sm leading-relaxed text-mist">
             Erster Webapp-Stand: Schau dich mit dem Demo-Konto um – E-Mail{" "}
-            <span className="font-semibold text-white">demo@myulo.de</span>,
-            Passwort <span className="font-semibold text-white">myulo-demo</span>.
+            <span className="font-semibold text-ink">demo@myulo.de</span>,
+            Passwort <span className="font-semibold text-ink">myulo-demo</span>.
           </p>
           <button
             type="button"
             onClick={fillDemo}
-            className="mt-4 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15"
+            className="mt-4 rounded-lg bg-ink/10 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/15 transition hover:bg-ink/15"
           >
             Demo-Zugang übernehmen
           </button>
