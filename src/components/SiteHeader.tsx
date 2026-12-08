@@ -96,7 +96,7 @@ export default function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="font-display flex min-h-[64px] items-center text-lg font-medium text-ink"
+                  className="font-display flex min-h-[64px] items-center text-lg font-semibold text-ink"
                 >
                   {link.label}
                 </Link>
@@ -104,7 +104,7 @@ export default function SiteHeader() {
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
-                className="font-display flex min-h-[64px] items-center text-lg font-medium text-ink"
+                className="font-display flex min-h-[64px] items-center text-lg font-semibold text-ink"
               >
                 Anmelden
               </Link>

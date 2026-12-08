@@ -65,7 +65,7 @@ export default function PlattformenPage() {
       <SiteHeader />
 
       <section className="shell pt-14 pb-24">
-        <h1 className="font-display t-page max-w-3xl font-medium text-ink">
+        <h1 className="font-display t-page max-w-3xl font-bold text-ink">
           Sechs Plattformen. Eine Ansicht.
         </h1>
         <p className="lead mt-5 max-w-2xl text-mist">
@@ -103,7 +103,7 @@ export default function PlattformenPage() {
         </div>
 
         <div className="mt-14 rounded-2xl bg-panel p-7 ring-1 ring-ink/10 sm:p-8">
-          <h2 className="font-display text-2xl font-medium text-ink">
+          <h2 className="font-display text-2xl font-bold text-ink">
             Wie die Verbindung funktioniert
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-mist">

@@ -137,7 +137,7 @@ export default function DashboardPreview() {
         {/* Hauptbereich */}
         <div className="min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-7">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-xl font-medium text-ink sm:text-2xl">
+            <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
               Deine Matches heute
             </h3>
             <span className="hidden text-sm text-ink/40 md:block">
@@ -153,7 +153,7 @@ export default function DashboardPreview() {
                 style={{ "--i": i } as React.CSSProperties}
               >
                 <div className="min-w-0 flex-1">
-                  <p className="font-display truncate text-base font-medium text-ink sm:text-lg">
+                  <p className="font-display truncate text-base font-semibold text-ink sm:text-lg">
                     {m.title}
                   </p>
                   <p className="mt-0.5 truncate text-sm text-ink/45">

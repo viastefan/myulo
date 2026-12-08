@@ -13,13 +13,13 @@ export default function ImpressumPage() {
       <SiteHeader />
 
       <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
-        <h1 className="font-display t-page font-medium text-ink">
+        <h1 className="font-display t-page font-bold text-ink">
           Impressum
         </h1>
 
         <div className="mt-10 flex flex-col gap-10 leading-relaxed text-mist">
           <div>
-            <h2 className="font-display text-xl font-medium text-ink">
+            <h2 className="font-display text-xl font-semibold text-ink">
               Anbieter
             </h2>
             <p className="mt-3">
@@ -37,7 +37,7 @@ export default function ImpressumPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-medium text-ink">
+            <h2 className="font-display text-xl font-semibold text-ink">
               Kontakt
             </h2>
             <p className="mt-3">
@@ -52,7 +52,7 @@ export default function ImpressumPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-medium text-ink">
+            <h2 className="font-display text-xl font-semibold text-ink">
               Verantwortlich für den Inhalt
             </h2>
             <p className="mt-3">
@@ -61,7 +61,7 @@ export default function ImpressumPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-medium text-ink">
+            <h2 className="font-display text-xl font-semibold text-ink">
               Hinweis zu Plattform-Namen
             </h2>
             <p className="mt-3">

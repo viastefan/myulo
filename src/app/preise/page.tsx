@@ -76,7 +76,7 @@ export default function PreisePage() {
       <SiteHeader />
 
       <section className="shell pt-14 pb-24">
-        <h1 className="font-display t-page max-w-3xl font-medium text-ink">
+        <h1 className="font-display t-page max-w-3xl font-bold text-ink">
           Preise.
         </h1>
         <p className="lead mt-5 max-w-2xl text-mist">
@@ -96,14 +96,14 @@ export default function PreisePage() {
               }
             >
               <h2
-                className={`font-display text-[17px] font-medium ${
+                className={`font-display text-[17px] font-semibold ${
                   tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
                 {tier.name}
               </h2>
               <p
-                className={`font-display mt-4 text-4xl font-semibold tracking-tight ${
+                className={`font-display mt-4 text-4xl font-bold tracking-tight ${
                   tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
@@ -142,7 +142,7 @@ export default function PreisePage() {
           ))}
         </div>
 
-        <h2 className="font-display t-h2 mt-20 font-medium text-ink">
+        <h2 className="font-display t-h2 mt-20 font-bold text-ink">
           Im Vergleich
         </h2>
         <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-ink/10">
@@ -150,9 +150,9 @@ export default function PreisePage() {
             <thead>
               <tr className="border-b border-ink/8 text-sm">
                 <th className="px-6 py-4 font-semibold text-fog">Leistung</th>
-                <th className="px-6 py-4 font-display font-medium text-ink">Free</th>
-                <th className="px-6 py-4 font-display font-medium text-ink">Basis</th>
-                <th className="px-6 py-4 font-display font-medium text-ink">Pro</th>
+                <th className="px-6 py-4 font-display font-semibold text-ink">Free</th>
+                <th className="px-6 py-4 font-display font-semibold text-ink">Basis</th>
+                <th className="px-6 py-4 font-display font-semibold text-ink">Pro</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/6">

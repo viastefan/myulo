@@ -71,7 +71,7 @@ const faqs = [
   },
 ];
 
-const headingClass = "font-display t-h2 max-w-2xl font-medium text-ink";
+const headingClass = "font-display t-h2 max-w-2xl font-bold text-ink";
 const leadClass = "lead mt-4 max-w-2xl text-mist";
 const cardClass =
   "h-full rounded-2xl bg-panel p-6 ring-1 ring-ink/10 transition duration-300 hover:ring-ink/15 sm:p-7";
@@ -104,7 +104,7 @@ export default function Home() {
         <div className="shell relative pt-16 pb-20 sm:pt-24">
           <Reveal>
             <div className="max-w-3xl">
-              <h1 className="font-display t-hero font-medium text-ink">
+              <h1 className="font-display t-hero font-extrabold text-ink">
                 Alle Plattformen.
                 <br />
                 Eine Ansicht.
@@ -171,7 +171,7 @@ export default function Home() {
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
-                  <h3 className="font-display text-[17px] font-medium text-ink">
+                  <h3 className="font-display text-[17px] font-semibold text-ink">
                     {person.role}
                   </h3>
                   <p className="mt-2 leading-relaxed text-mist">
@@ -297,7 +297,7 @@ export default function Home() {
               <span className="font-display text-sm font-semibold tracking-widest text-fog">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-display mt-3 text-lg font-medium text-ink">
+              <h3 className="font-display mt-3 text-lg font-semibold text-ink">
                 {step.title}
               </h3>
               <p className="mt-2.5 leading-relaxed text-mist">{step.text}</p>
@@ -330,8 +330,8 @@ export default function Home() {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           <Reveal className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-[17px] font-medium text-ink">Free</h3>
-              <p className="font-display mt-4 text-4xl font-semibold tracking-tight text-ink">
+              <h3 className="font-display text-[17px] font-semibold text-ink">Free</h3>
+              <p className="font-display mt-4 text-4xl font-bold tracking-tight text-ink">
                 0&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">für immer kostenlos</p>
@@ -342,8 +342,8 @@ export default function Home() {
           </Reveal>
           <Reveal delay={100} className="h-full">
             <div className="card-shadow h-full rounded-2xl bg-ink p-6 text-night sm:p-7 transition duration-300">
-              <h3 className="font-display text-[17px] font-medium">Basis</h3>
-              <p className="font-display mt-4 text-4xl font-semibold tracking-tight">
+              <h3 className="font-display text-[17px] font-semibold">Basis</h3>
+              <p className="font-display mt-4 text-4xl font-bold tracking-tight">
                 29&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-night/50">pro Monat</p>
@@ -355,8 +355,8 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200} className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-[17px] font-medium text-ink">Pro</h3>
-              <p className="font-display mt-4 text-4xl font-semibold tracking-tight text-ink">
+              <h3 className="font-display text-[17px] font-semibold text-ink">Pro</h3>
+              <p className="font-display mt-4 text-4xl font-bold tracking-tight text-ink">
                 59&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">pro Monat</p>
@@ -378,7 +378,7 @@ export default function Home() {
           <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
             {faqs.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 80}>
-                <h3 className="font-display text-[17px] font-medium text-ink">
+                <h3 className="font-display text-[17px] font-semibold text-ink">
                   {f.q}
                 </h3>
                 <p className="mt-2.5 leading-relaxed text-mist">{f.a}</p>

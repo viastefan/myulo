@@ -47,7 +47,7 @@ function ScoreRing({ score }: { score: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-4xl font-semibold text-ink">
+        <span className="font-display text-4xl font-bold text-ink">
           {shown}
         </span>
         <span className="text-[11px] font-medium tracking-wider text-fog uppercase">
@@ -98,7 +98,7 @@ export default function MatchDemo() {
   return (
     <section className="border-y border-ink/[0.06] bg-panel">
       <div className="shell py-20 sm:py-24">
-        <h2 className="font-display t-h2 max-w-2xl font-medium text-ink">
+        <h2 className="font-display t-h2 max-w-2xl font-bold text-ink">
           Teste den Match-Score. Live.
         </h2>
         <p className="lead mt-4 max-w-2xl text-mist">
@@ -174,7 +174,7 @@ export default function MatchDemo() {
           <div aria-live="polite">
             {loading && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
-                <p className="font-display text-lg font-medium text-ink">
+                <p className="font-display text-lg font-semibold text-ink">
                   Claude liest die Ausschreibung …
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-fog">
@@ -186,7 +186,7 @@ export default function MatchDemo() {
 
             {!loading && error && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
-                <p className="font-display text-lg font-medium text-ink">
+                <p className="font-display text-lg font-semibold text-ink">
                   Gerade nicht möglich
                 </p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-mist">
@@ -197,7 +197,7 @@ export default function MatchDemo() {
 
             {!loading && !error && !result && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/12 p-8 text-center">
-                <p className="font-display text-lg font-medium text-ink">
+                <p className="font-display text-lg font-semibold text-ink">
                   Hier erscheint dein Score
                 </p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-fog">

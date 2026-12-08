@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
+/* Eine Schrift für alles: Inter Tight – wie in den Instagram-Posts.
+   Headlines laufen über die Gewichte 700/800, Fließtext über 500/600. */
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -28,7 +23,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${archivo.variable} ${inter.variable}`}
+      className={interTight.variable}
       suppressHydrationWarning
     >
       <head>

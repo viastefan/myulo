@@ -11,8 +11,8 @@
   --color-ink: #ffffff;
   --color-mist: #a8a8ad;
   --color-fog: #6e6e73;
-  --font-display: "Archivo", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
 }
 
 /* ---------- Lightmode: Vercel-Light, kein bloßes Invertieren ---------- */
@@ -34,6 +34,7 @@ body {
   background-color: var(--color-night);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;

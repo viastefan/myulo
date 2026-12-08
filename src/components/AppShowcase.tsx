@@ -45,7 +45,7 @@ export default function AppShowcase() {
               <AppIcon3D />
             </div>
             <div className="max-w-2xl">
-              <h2 className="font-display t-h2 font-medium text-ink">
+              <h2 className="font-display t-h2 font-bold text-ink">
                 Myulo gibt es als App.
               </h2>
               <p className="lead mt-4 text-mist">

@@ -65,7 +65,7 @@ export default function LoginPage() {
       </header>
 
       <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-24">
-        <h1 className="font-display text-[2rem] leading-tight font-medium tracking-tight text-ink">
+        <h1 className="font-display text-[2rem] leading-tight font-bold tracking-tight text-ink">
           {mode === "login" ? "Willkommen zurück." : "Konto erstellen."}
         </h1>
         <p className="mt-3 leading-relaxed text-mist">

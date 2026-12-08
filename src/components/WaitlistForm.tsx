@@ -47,7 +47,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
 
   if (status === "done") {
     return (
-      <div className="max-w-xl rounded-2xl bg-ink/8 px-6 py-5 text-base font-normal text-ink ring-1 ring-ink/10">
+      <div className="max-w-xl rounded-2xl bg-ink/8 px-6 py-5 text-base font-medium text-ink ring-1 ring-ink/10">
         Du bist dabei! Wir melden uns per E-Mail, sobald dein Beta-Platz frei
         wird.
       </div>

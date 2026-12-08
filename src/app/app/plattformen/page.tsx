@@ -50,7 +50,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
               className="h-6 w-auto max-w-28 shrink-0 object-contain partner-logo-strong"
             />
           ) : null}
-          <h3 className="font-display truncate text-xl font-semibold text-ink">
+          <h3 className="font-display truncate text-xl font-bold text-ink">
             {platform.name}
           </h3>
         </div>
@@ -125,7 +125,7 @@ export default function PlattformenPage() {
   ).length;
   return (
     <>
-      <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         Deine Plattformen
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
@@ -145,7 +145,7 @@ export default function PlattformenPage() {
         return (
           <section key={group.key} className="mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
                 {group.title}
               </h2>
               <span className="text-sm text-fog">

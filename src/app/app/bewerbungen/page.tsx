@@ -17,7 +17,7 @@ export default function BewerbungenPage() {
 
   return (
     <>
-      <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         Deine Bewerbungen
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
