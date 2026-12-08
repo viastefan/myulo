@@ -145,7 +145,7 @@ export default function PlattformenPage() {
         demo data.
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
-        <span className="h-2 w-2 rounded-full bg-ink" />
+        <span className="h-2 w-2 rounded-full bg-accent" />
         {activeCount} of {platforms.length} platforms actively connected
       </p>
 

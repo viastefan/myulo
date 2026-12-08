@@ -21,7 +21,7 @@ const steps = [
   },
   {
     n: "3",
-    title: "Die Projekte landen in deiner einen Ansicht",
+    title: "The projects land in your one view",
     text: "Every project appears as a match card with a score and a reason — marked “From your alert”. You write drafts by click as usual; sending only happens after your approval.",
   },
 ];
@@ -63,7 +63,7 @@ export default function AlertsPanel({
       setConsent(data.consent as AlertConsent);
       if (!active) setChecked(false);
     } catch {
-      setConsentError("Keine Verbindung zum Server. Bitte noch einmal versuchen.");
+      setConsentError("No connection to the server. Please try again in a moment.");
     } finally {
       setConsentBusy(false);
     }
@@ -90,7 +90,7 @@ export default function AlertsPanel({
       setText("");
       if (data.note) setParseNote(data.note as string);
     } catch {
-      setParseError("Keine Verbindung zum Server. Bitte noch einmal versuchen.");
+      setParseError("No connection to the server. Please try again in a moment.");
     } finally {
       setParsing(false);
     }

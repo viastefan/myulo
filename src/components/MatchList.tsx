@@ -42,7 +42,7 @@ function MatchCard({ match }: { match: Match }) {
       setOpen(true);
     } catch {
       setError(
-        "Keine Verbindung zum Server. Bitte versuch es gleich noch einmal.",
+        "No connection to the server. Please try again in a moment.",
       );
     } finally {
       setLoading(false);
@@ -115,7 +115,7 @@ function MatchCard({ match }: { match: Match }) {
             className="rounded-full bg-ink/8 px-4 py-1.5 text-xs font-medium text-ink transition hover:bg-ink/12 disabled:opacity-50"
           >
             {loading
-              ? "Claude schreibt …"
+              ? "Claude is writing …"
               : draft
                 ? open
                   ? "Hide draft"

@@ -37,7 +37,7 @@
       "focus": "IT",
       "alerts": "yes",
       "apiStatus": "no",
-      "logo": "/logos/gulp.svg"
+      "logo": "/logos/gulp-wordmark.svg"
     },
     {
       "id": "malt",
@@ -73,7 +73,7 @@
       "focus": "All",
       "alerts": "yes",
       "apiStatus": "no",
-      "logo": "/logos/freelance-de.svg"
+      "logo": "/logos/freelance-de-wordmark.svg"
     },
     {
       "id": "upwork",
