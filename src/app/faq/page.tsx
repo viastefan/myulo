@@ -19,13 +19,9 @@ export default function FaqPage() {
 
       <section className="shell pt-14 pb-20">
         <h1 className="font-display t-page max-w-3xl text-ink">
-          Questions, honestly answered.
+          Questions, honestly answered — how Myulo works, what it costs,
+          and what it deliberately does not do.
         </h1>
-        <p className="lead mt-5 max-w-2xl text-mist">
-          Direct answers on how Myulo works, what it costs, and what it
-          deliberately does not do. If your question is not covered here,
-          the support chat on this page reaches us directly.
-        </p>
 
         <div className="mt-12 max-w-4xl">
           <FaqAccordion items={faqs} />

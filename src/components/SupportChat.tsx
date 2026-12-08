@@ -225,7 +225,7 @@ export default function SupportChat() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close support chat" : "Open support chat"}
-        className="flex min-h-9 items-center gap-2 rounded-full bg-panel py-1.5 pr-3.5 pl-1.5 text-[13px] font-medium text-mist shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] ring-1 ring-ink/10 transition hover:text-ink hover:ring-ink/20"
+        className="flex min-h-9 items-center gap-2 rounded-full bg-panel py-1.5 pr-3.5 pl-1.5 text-[13px] font-medium text-mist shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] transition hover:text-ink"
       >
         {/* A real photo on the button too, kept calm: small and slightly desaturated */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

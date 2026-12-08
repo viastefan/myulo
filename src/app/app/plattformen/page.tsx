@@ -60,7 +60,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
             {isApiPlatform ? "API connection" : "Alert connection"}
           </span>
         ) : (
-          <span className="shrink-0 rounded-full bg-ink/8 px-3 py-1 text-xs font-semibold text-mist ring-1 ring-ink/10">
+          <span className="shrink-0 rounded-full bg-ink/8 px-3 py-1 text-xs font-semibold text-mist">
             coming soon
           </span>
         )}
@@ -115,7 +115,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
           <button
             type="button"
             disabled
-            className="mt-5 inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-full bg-ink/8 px-4 py-2 text-sm font-semibold text-fog ring-1 ring-ink/10"
+            className="mt-5 inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-full bg-ink/8 px-4 py-2 text-sm font-semibold text-fog"
           >
             Connection coming soon
           </button>
@@ -144,7 +144,7 @@ export default function PlattformenPage() {
         No scraping, no sharing passwords. Everything on this page is
         demo data.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink text-night px-4 py-2 text-sm font-semibold ring-1 ring-ink/40">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-night">
         <span className="h-2 w-2 rounded-full bg-ink" />
         {activeCount} of {platforms.length} platforms actively connected
       </p>

@@ -98,6 +98,21 @@ export default async function OverviewPage() {
     ? await loadAlertStore(user.email)
     : { consent: { active: false, at: null }, matches: [] };
   const allMatches = [...store.matches, ...demoMatches];
+  const matchesByPlatform = new Map<string, number>();
+  for (const m of allMatches) {
+    matchesByPlatform.set(m.platform, (matchesByPlatform.get(m.platform) ?? 0) + 1);
+  }
+  const scoreBands = [
+    { label: "90–100", count: allMatches.filter((m) => m.score >= 90).length },
+    { label: "80–89", count: allMatches.filter((m) => m.score >= 80 && m.score < 90).length },
+    { label: "70–79", count: allMatches.filter((m) => m.score >= 70 && m.score < 80).length },
+    { label: "Below 70", count: allMatches.filter((m) => m.score < 70).length },
+  ];
+  const maxBand = Math.max(1, ...scoreBands.map((b) => b.count));
+  const averageScore =
+    allMatches.length > 0
+      ? Math.round(allMatches.reduce((sum, m) => sum + m.score, 0) / allMatches.length)
+      : 0;
   const openApplications = demoApplications.filter(
     (a) => a.status !== "Rejected",
   ).length;
@@ -238,12 +253,20 @@ export default async function OverviewPage() {
                 key={p.name}
                 className="flex items-center justify-between gap-3 py-2.5"
               >
-                <span className="text-sm font-medium text-ink">{p.name}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-ink">{p.name}</span>
+                  {(matchesByPlatform.get(p.name) ?? 0) > 0 && (
+                    <span className="block text-xs text-fog">
+                      {matchesByPlatform.get(p.name)}{" "}
+                      {matchesByPlatform.get(p.name) === 1 ? "match" : "matches"}
+                    </span>
+                  )}
+                </span>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
                     store.consent.active
                       ? "bg-ink text-night"
-                      : "bg-ink/8 text-mist ring-1 ring-ink/10"
+                      : "bg-ink/8 text-mist"
                   }`}
                 >
                   {store.consent.active ? "Alert active" : p.status}
@@ -258,6 +281,40 @@ export default async function OverviewPage() {
             Manage all platforms
           </Link>
         </div>
+      </div>
+
+      {/* Score-Verteilung über alle Matches */}
+      <div className={`${cardClass} mt-4`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-lg font-semibold text-ink">
+            Score distribution
+          </h2>
+          <span className="text-sm text-fog">
+            Average {averageScore}&nbsp;% · {allMatches.length} matches · Demo data
+          </span>
+        </div>
+        <ul className="mt-5 flex flex-col gap-3">
+          {scoreBands.map((band) => (
+            <li key={band.label} className="flex items-center gap-4">
+              <span className="w-16 shrink-0 text-sm font-medium text-mist">
+                {band.label}
+              </span>
+              <span
+                className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10"
+                role="img"
+                aria-label={`${band.count} matches with a score of ${band.label}`}
+              >
+                <span
+                  className="block h-full rounded-full bg-ink"
+                  style={{ width: `${Math.round((band.count / maxBand) * 100)}%` }}
+                />
+              </span>
+              <span className="w-8 shrink-0 text-right font-display text-sm font-semibold text-ink">
+                {band.count}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Latest matches */}

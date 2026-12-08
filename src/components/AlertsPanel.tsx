@@ -132,7 +132,7 @@ export default function AlertsPanel({
               type="button"
               onClick={() => saveConsent(false)}
               disabled={consentBusy}
-              className="mt-4 inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/25 transition hover:ring-ink/50 disabled:opacity-50"
+              className="mt-4 inline-flex min-h-9 items-center rounded-full bg-ink/8 px-4 py-2 text-sm font-semibold text-ink transition hover:bg-ink/12 disabled:opacity-50"
             >
               {consentBusy ? "Saving …" : "Revoke consent"}
             </button>

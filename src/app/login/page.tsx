@@ -179,11 +179,25 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={fillDemo}
-              className="mt-4 inline-flex h-[38px] items-center rounded-full px-4 text-sm font-medium text-ink ring-1 ring-ink/15 transition hover:bg-ink/5 hover:ring-ink/25"
+              className="mt-4 inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
             >
               Use the demo access
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* Breites Stimmungs-Band unter dem Formular: glückliche Kunden unter
+          einem gelb-blauen Himmel (generiertes Foto, Route /login-hero). */}
+      <section className="px-3 pb-14 sm:px-5 sm:pb-20">
+        <div className="mx-auto w-full max-w-[1240px] overflow-hidden rounded-[24px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/login-hero"
+            alt="Happy freelancers and clients under a yellow-and-blue sky"
+            loading="lazy"
+            className="h-52 w-full object-cover sm:h-80"
+          />
         </div>
       </section>
       <SupportChat />

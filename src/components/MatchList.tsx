@@ -8,7 +8,7 @@ const statusClass: Record<string, string> = {
   "Draft ready": "bg-ink text-night",
   Sent: "bg-ink/12 text-ink",
   "Reply received": "bg-ink/20 text-ink",
-  New: "bg-transparent text-mist ring-1 ring-ink/20",
+  New: "bg-ink/8 text-mist",
 };
 
 function MatchCard({ match }: { match: Match }) {
@@ -75,7 +75,7 @@ function MatchCard({ match }: { match: Match }) {
       </p>
       {match.origin === "alert" && (
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <span className="rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-ink/25">
+          <span className="rounded-full bg-ink/8 px-3 py-1 text-xs font-semibold text-mist">
             From your alert
           </span>
           {match.link && (
@@ -112,7 +112,7 @@ function MatchCard({ match }: { match: Match }) {
             type="button"
             onClick={generateDraft}
             disabled={loading}
-            className="rounded-full px-4 py-1.5 text-xs font-semibold text-ink ring-1 ring-ink/25 transition hover:ring-ink/50 disabled:opacity-50"
+            className="rounded-full bg-ink/8 px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-ink/12 disabled:opacity-50"
           >
             {loading
               ? "Claude schreibt …"
@@ -146,11 +146,90 @@ function MatchCard({ match }: { match: Match }) {
 }
 
 export default function MatchList({ matches }: { matches: Match[] }) {
+  const [status, setStatus] = useState("All");
+  const [platform, setPlatform] = useState("All");
+  const [sort, setSort] = useState<"best" | "lowest">("best");
+
+  const statuses = Array.from(new Set(matches.map((m) => m.status)));
+  const platforms = Array.from(new Set(matches.map((m) => m.platform)));
+  const visible = matches
+    .filter(
+      (m) =>
+        (status === "All" || m.status === status) &&
+        (platform === "All" || m.platform === platform),
+    )
+    .sort((a, b) => (sort === "best" ? b.score - a.score : a.score - b.score));
+
+  const chip = (active: boolean) =>
+    `rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+      active
+        ? "bg-ink text-night"
+        : "bg-ink/6 text-mist hover:bg-ink/10 hover:text-ink"
+    }`;
+
   return (
-    <div className="mt-8 flex flex-col gap-4">
-      {matches.map((m) => (
-        <MatchCard key={m.id} match={m} />
-      ))}
+    <div className="mt-8">
+      {/* Echte Filter-/Sortier-Elemente — ohne Ränder, aktive Auswahl als volle Fläche */}
+      <div
+        className="flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label="Filter and sort matches"
+      >
+        {["All", ...statuses].map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setStatus(s)}
+            aria-pressed={status === s}
+            className={chip(status === s)}
+          >
+            {s === "All" ? "All statuses" : s}
+          </button>
+        ))}
+        <span aria-hidden="true" className="mx-1 hidden h-4 w-px bg-ink/10 sm:block" />
+        {["All", ...platforms].map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => setPlatform(p)}
+            aria-pressed={platform === p}
+            className={chip(platform === p)}
+          >
+            {p === "All" ? "All platforms" : p}
+          </button>
+        ))}
+        <span className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSort("best")}
+            aria-pressed={sort === "best"}
+            className={chip(sort === "best")}
+          >
+            Best score
+          </button>
+          <button
+            type="button"
+            onClick={() => setSort("lowest")}
+            aria-pressed={sort === "lowest"}
+            className={chip(sort === "lowest")}
+          >
+            Lowest score
+          </button>
+        </span>
+      </div>
+      <p className="mt-3 text-sm text-fog" aria-live="polite">
+        {visible.length} of {matches.length} matches
+      </p>
+      <div className="mt-4 flex flex-col gap-4">
+        {visible.map((m) => (
+          <MatchCard key={m.id} match={m} />
+        ))}
+        {visible.length === 0 && (
+          <p className="rounded-2xl bg-panel px-5 py-6 text-mist ring-1 ring-ink/8">
+            No matches with this filter.
+          </p>
+        )}
+      </div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ const cardClass =
   "card-shadow rounded-2xl bg-panel p-6 ring-1 ring-ink/10 sm:p-7";
 
 const statusClass: Record<string, string> = {
-  Open: "bg-transparent text-ink ring-1 ring-ink/25",
+  Open: "bg-ink/8 text-ink",
   Paid: "bg-ink/10 text-ink",
 };
 
@@ -124,6 +124,42 @@ export default function EinnahmenPage() {
             })}
           </div>
         </figure>
+      </div>
+
+      {/* Monatsübersicht mit Veränderung zum Vormonat */}
+      <div className={`${cardClass} mt-4`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-lg font-semibold text-ink">
+            Month by month
+          </h2>
+          <span className="text-sm text-fog">Change vs. previous month</span>
+        </div>
+        <ul className="mt-4 flex flex-col divide-y divide-ink/[0.06]">
+          {demoEarnings.monthly.map((m, i) => {
+            const prev = i > 0 ? demoEarnings.monthly[i - 1].amount : null;
+            const delta = prev !== null ? m.amount - prev : null;
+            return (
+              <li
+                key={m.label}
+                className="flex items-baseline justify-between gap-4 py-3 first:pt-1 last:pb-0"
+              >
+                <span className="text-sm font-medium text-ink">
+                  {m.label} 2026
+                </span>
+                <span className="flex items-baseline gap-4">
+                  <span className="text-sm text-fog">
+                    {delta === null
+                      ? "—"
+                      : `${delta >= 0 ? "+" : "−"}${eur.format(Math.abs(delta))}`}
+                  </span>
+                  <span className="font-display text-[15px] font-semibold text-ink">
+                    {eur.format(m.amount)}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       {/* Rechnungen & Posten */}

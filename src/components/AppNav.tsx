@@ -47,7 +47,7 @@ export function AppSidebarNav({ admin = false }: { admin?: boolean }) {
             aria-current={active ? "page" : undefined}
             className={`flex items-center justify-between rounded-full px-3.5 py-2.5 text-sm font-medium transition ${
               active
-                ? "glass font-semibold text-ink"
+                ? "bg-ink font-semibold text-night"
                 : "text-mist hover:bg-ink/5 hover:text-ink"
             }`}
           >
@@ -80,8 +80,8 @@ export function AppMobileNav({ admin = false }: { admin?: boolean }) {
             aria-current={active ? "page" : undefined}
             className={`shrink-0 rounded-full px-3.5 py-2 whitespace-nowrap transition ${
               active
-                ? "glass font-semibold text-ink"
-                : "bg-panel text-mist ring-1 ring-ink/10 hover:text-ink"
+                ? "bg-ink font-semibold text-night"
+                : "bg-ink/6 text-mist hover:text-ink"
             }`}
           >
             {item.label}

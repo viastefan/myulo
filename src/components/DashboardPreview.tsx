@@ -32,13 +32,13 @@ const matches = [
 ];
 
 /* Platform connector logos (monochrome, same files as the statement) — shown under each score ring
-   in one fixed column. Sizes are capped so no wordmark can overflow the column: freelancermap is a
-   very wide wordmark (149:20), so it is width-capped; GULP's file includes its tagline, so its total
-   height is larger while the letters land at the same optical height as the others. */
+   in one fixed column. All wordmarks are normalised to the same optical ink height (~11–12 px):
+   freelancermap is a very wide wordmark (149:20), so it is width-capped; GULP is used WITHOUT its
+   tagline (gulp-wordmark.svg) — with the tagline it stood far taller than the others. */
 const platformLogos: Record<string, { src: string; cls: string }> = {
   freelancermap: { src: "/logos/freelancermap.svg", cls: "h-auto w-[84px] max-w-full" },
-  GULP: { src: "/logos/gulp.svg", cls: "h-[21px] w-auto max-w-full" },
-  Malt: { src: "/logos/malt.svg", cls: "h-[13px] w-auto max-w-full" },
+  GULP: { src: "/logos/gulp-wordmark.svg", cls: "h-[12px] w-auto max-w-full" },
+  Malt: { src: "/logos/malt.svg", cls: "h-[12px] w-auto max-w-full" },
 };
 
 function ScoreRing({ score, platform }: { score: number; platform: string }) {

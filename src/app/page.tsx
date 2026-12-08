@@ -56,15 +56,17 @@ function CheckIcon({ className = "" }: { className?: string }) {
 }
 
 /* Platform logos embedded directly in the statement's text flow — no chip background, the monochrome logos stand free in the sentence (forma.si pattern).
-   Each logo carries its own height so all wordmarks share one optical height in the sentence:
-   GULP's file includes the “experts united” tagline (needs more height), freelancermap reads heavier (slightly less). */
+   ALL logos are normalised to the SAME optical wordmark height (~0.6 em of ink):
+   each height below divides the target ink height by the ink fraction of its file.
+   GULP is used WITHOUT its “experts united” tagline (gulp-wordmark.svg, letters only) —
+   with the tagline it stood roughly twice as tall as every other wordmark. */
 const statementPlatforms = [
-  { name: "freelancermap", logo: "/logos/freelancermap.svg", h: "h-[0.6em]" },
-  { name: "GULP", logo: "/logos/gulp.svg", h: "h-[1.15em]" },
-  { name: "Malt", logo: "/logos/malt.svg", h: "h-[0.68em]" },
-  { name: "freelance.de", logo: "/logos/freelance-de.svg", h: "h-[0.64em]" },
-  { name: "Upwork", logo: "/logos/upwork.svg", h: "h-[0.66em]" },
-  { name: "Fiverr", logo: "/logos/fiverr.svg", h: "h-[0.7em]" },
+  { name: "freelancermap", logo: "/logos/freelancermap.svg", h: "h-[0.63em]" },
+  { name: "GULP", logo: "/logos/gulp-wordmark.svg", h: "h-[0.57em]" },
+  { name: "Malt", logo: "/logos/malt.svg", h: "h-[0.64em]" },
+  { name: "freelance.de", logo: "/logos/freelance-de-wordmark.svg", h: "h-[0.7em]" },
+  { name: "Upwork", logo: "/logos/upwork.svg", h: "h-[0.6em]" },
+  { name: "Fiverr", logo: "/logos/fiverr.svg", h: "h-[0.64em]" },
 ];
 
 function PlatformLogo({
@@ -175,14 +177,14 @@ export default function Home() {
           <Reveal delay={150} className="relative -mx-2 mt-16 pb-12 sm:-mx-4 sm:mt-20 sm:pb-16 lg:-mx-10 xl:-mx-20">
             {/* Liquid-glass iPhones as the stage behind the demo view (decorative) */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
-              <div className="glass-phone animate-float-slow absolute -top-12 left-2 h-72 w-36 -rotate-12 rounded-[2.4rem] lg:-left-6">
+              <div className="glass-phone absolute -top-12 left-2 h-72 w-36 -rotate-12 rounded-[2.4rem] lg:-left-6">
                 <div className="absolute top-3 left-1/2 h-4 w-14 -translate-x-1/2 rounded-full bg-ink/15" />
                 <div className="absolute right-4 bottom-5 left-4 flex items-center justify-end">
                   <div className="h-11 w-11 rounded-full ring-2 ring-ink/25" />
                 </div>
               </div>
               <div
-                className="glass-phone animate-float-slow absolute -right-2 -bottom-8 h-80 w-40 rotate-12 rounded-[2.6rem] lg:-right-6"
+                className="glass-phone absolute -right-2 -bottom-8 h-80 w-40 rotate-12 rounded-[2.6rem] lg:-right-6"
                 style={{ animationDelay: "-3.5s" }}
               >
                 <div className="absolute top-3 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-ink/15" />
@@ -204,8 +206,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Statement: its own section right under the hero, tight spacing — platform logos free in the text flow, no chip backgrounds ---------- */}
-      <section className="shell pb-20 sm:pb-24">
+      {/* ---------- Statement: its own section right under the hero — platform logos free in the text flow, no chip backgrounds, generous space above and below ---------- */}
+      <section className="shell pt-14 pb-28 sm:pt-20 sm:pb-36">
         <Reveal>
           <div className="max-w-3xl">
             <p className="text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
@@ -228,12 +230,9 @@ export default function Home() {
               that fit into one view. You approve every application —
               nothing is sent without you.
             </p>
-            <p className="mt-6 text-base leading-relaxed text-mist">
-              Myulo is a web app for experienced IT and design freelancers
-              in the DACH region. It gathers new projects from 48 platforms
-              — including freelancermap, GULP, Malt, freelance.de, Upwork
-              and Fiverr — into one view, scores every project against your
-              profile, and drafts the application for your approval.
+            <p className="mt-8 text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
+              A web app for experienced IT and design freelancers in the
+              DACH region — 48 platforms, one scored view.
             </p>
           </div>
         </Reveal>
@@ -242,11 +241,9 @@ export default function Home() {
       {/* ---------- Pricing: section 3 — three quiet cards, Basic in liquid glass ---------- */}
       <section className="shell pb-20 sm:pb-24">
         <Reveal>
-          <h2 className={headingClass}>Pricing</h2>
-          <p className="lead mt-4 max-w-2xl text-mist">
-            Reserve your plan on the waitlist — these are the launch
-            prices. Cancel monthly, no setup fee.
-          </p>
+          <h2 className={headingClass}>
+            Pricing. Launch prices — cancel monthly, no setup fee.
+          </h2>
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {pricingTiers.map((tier, i) => (
@@ -313,12 +310,11 @@ export default function Home() {
       {/* ---------- Thesis: building is cheap — what gets scarce is overview, finding and trust ---------- */}
       <section className="shell py-12 sm:py-14">
         <Reveal>
-          <h2 className={headingClass}>The bottleneck isn&apos;t building.</h2>
-          <p className="lead mt-4 max-w-2xl text-mist">
-            AI makes building cheap and available to everyone — what gets
-            scarce is the overview: finding the right project fast, and
-            knowing who to trust.
-          </p>
+          <h2 className={headingClass}>
+            The bottleneck isn&apos;t building. AI makes building cheap —
+            what gets scarce is the overview: finding the right project
+            fast, and knowing who to trust.
+          </h2>
         </Reveal>
       </section>
 
@@ -378,27 +374,33 @@ export default function Home() {
           <Reveal>
             <h2 className={headingClass}>Be found, don&apos;t search.</h2>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-3">
-            {people.map((person, i) => (
-              <Reveal key={person.role} delay={i * 100} className="h-full">
-                <article className={cardClass}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={person.img}
-                    alt={person.role}
-                    width={48}
-                    height={48}
-                    loading="lazy"
-                    className="mb-6 h-12 w-12 rounded-full bg-panel-3 object-cover"
-                  />
-                  <h3 className="font-display text-[15px] font-medium text-ink">
+          {/* Editorial index instead of cards: quiet rows on the base
+              surface, hairline separators, photo left, role and focus as
+              sentences in the same large type (text rule). */}
+          <div className="mt-10 border-y border-ink/10 sm:mt-12">
+            {people.map((person) => (
+              <article
+                key={person.role}
+                className="flex items-center gap-5 border-b border-ink/10 py-7 last:border-b-0 sm:gap-8 sm:py-9"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={person.img}
+                  alt={person.role}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  className="h-14 w-14 shrink-0 rounded-full bg-panel-3 object-cover sm:h-16 sm:w-16"
+                />
+                <div className="min-w-0">
+                  <h3 className="font-display t-h2 text-ink">
                     {person.role}
                   </h3>
-                  <p className="mt-2 leading-relaxed text-mist">
+                  <p className="font-display t-h2 text-fog">
                     {person.focus}
                   </p>
-                </article>
-              </Reveal>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -407,10 +409,9 @@ export default function Home() {
       {/* ---------- Profile creation with AI ---------- */}
       <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <h2 className={headingClass}>Profile from a CV or link.</h2>
-          <p className="lead mt-4 max-w-xl text-mist">
-            Paste a CV or a link — the AI builds your profile.
-          </p>
+          <h2 className={headingClass}>
+            Profile from a CV or link — the AI builds it for you.
+          </h2>
           <Link
             href="/login"
             className="mt-8 inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
@@ -475,10 +476,9 @@ export default function Home() {
       <section>
         <div className="shell py-20 sm:py-24">
           <Reveal>
-            <h2 className={headingClass}>One profile. Every platform.</h2>
-            <p className="lead mt-4 max-w-3xl text-mist">
-              One master profile — changes flow to every platform.
-            </p>
+            <h2 className={headingClass}>
+              One profile. Every platform. Changes flow to every platform.
+            </h2>
             <div className="mt-10 flex flex-wrap gap-2.5">
               {platforms.map((p) => (
                 <span
@@ -591,12 +591,10 @@ export default function Home() {
       <section>
         <div className="shell py-20 sm:py-24">
           <Reveal>
-            <h2 className={headingClass}>Trust over volume.</h2>
-            <p className="lead mt-4 max-w-3xl text-mist">
-              At most <strong className="font-medium text-ink">5</strong>{" "}
-              applications a day, only above your score — every draft from
-              the real job post.
-            </p>
+            <h2 className={headingClass}>
+              Trust over volume. At most 5 applications a day, only above
+              your score — every draft from the real job post.
+            </h2>
           </Reveal>
         </div>
       </section>
@@ -620,10 +618,9 @@ export default function Home() {
       <section id="warteliste" className="shell scroll-mt-24 py-20 sm:py-24">
         <Reveal>
           <div className="max-w-2xl">
-            <h2 className={headingClass}>Join the waitlist.</h2>
-            <p className="lead mt-4 text-mist">
-              Open now — we email you when the beta starts.
-            </p>
+            <h2 className={headingClass}>
+              Join the waitlist. We email you when the beta starts.
+            </h2>
             <div className="mt-9">
               <WaitlistForm variant="hero" />
             </div>

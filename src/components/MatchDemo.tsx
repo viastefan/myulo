@@ -59,10 +59,13 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 export default function MatchDemo() {
-  const [jobText, setJobText] = useState("");
+  // Die Beispiel-Ausschreibung ist vorbefüllt — die Demo ist sofort
+  // ausprobierbar, kein riesiges leeres Textfeld als Dauerzustand.
+  const [jobText, setJobText] = useState(sampleJobText);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<MatchResult | null>(null);
+  const [ruleBased, setRuleBased] = useState(false);
 
   async function run() {
     setLoading(true);
@@ -83,6 +86,7 @@ export default function MatchDemo() {
         return;
       }
       setResult(data.result as MatchResult);
+      setRuleBased(data.source === "rule-based");
     } catch {
       setError(
         "No connection to the server. Please check your internet connection and try again.",
@@ -92,21 +96,15 @@ export default function MatchDemo() {
     }
   }
 
-  const inputClass =
-    "w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-[15px] leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
-
   return (
     <section>
       <div className="shell py-20 sm:py-24">
         <h2 className="font-display t-h2 max-w-2xl font-medium text-ink">
-          Scored, not just listed.
+          Scored, not just listed — Claude scores a real job post against
+          a sample profile, and shows its reasoning.
         </h2>
-        <p className="lead mt-4 max-w-2xl text-mist">
-          Claude scores a real job post against a sample profile — and
-          shows its reasoning.
-        </p>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:gap-12">
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
           <div className="min-w-0">
             <label
               htmlFor="demo-job"
@@ -118,9 +116,9 @@ export default function MatchDemo() {
               id="demo-job"
               value={jobText}
               onChange={(e) => setJobText(e.target.value)}
-              rows={5}
+              rows={6}
               placeholder="Paste the text of a real job post here — or load the sample."
-              className={`mt-3 ${inputClass} resize-y`}
+              className="mt-3 w-full resize-y rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-fog focus:border-ink/40 focus:outline-none"
             />
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
@@ -137,66 +135,54 @@ export default function MatchDemo() {
                   setJobText(sampleJobText);
                   setError("");
                 }}
-                className="inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-medium text-mist ring-1 ring-ink/20 transition hover:text-ink hover:ring-ink/40"
+                className="inline-flex min-h-9 items-center rounded-full bg-ink/6 px-4 py-2 text-sm font-medium text-mist transition hover:bg-ink/10 hover:text-ink"
               >
                 Load sample
               </button>
             </div>
 
-            <div className="mt-8 rounded-2xl bg-panel p-5 ring-1 ring-ink/8">
-              <div className="flex items-center gap-3">
+            {/* Beispiel-Profil als ruhige redaktionelle Zeilen — keine Chip-Wand */}
+            <div className="mt-9 border-t border-ink/10 pt-6">
+              <div className="flex items-center gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=128&h=128&fit=crop&crop=faces"
                   alt=""
-                  width={40}
-                  height={40}
+                  width={48}
+                  height={48}
                   loading="lazy"
-                  className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
+                  className="h-12 w-12 shrink-0 rounded-full bg-panel-3 object-cover"
                 />
                 <p className="min-w-0">
-                  <span className="block truncate text-sm font-medium text-ink">
+                  <span className="block text-[15px] font-medium text-ink">
                     Jonas Berger
                   </span>
-                  <span className="block truncate text-sm text-ink">
+                  <span className="block text-[15px] text-mist">
                     Sample profile — the score runs against this
                   </span>
                 </p>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {sampleProfile.skills.map((s) => (
-                  <span
-                    key={s.name}
-                    className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10"
-                  >
-                    {s.name}
-                    {s.years ? ` · ${s.years} yrs` : ""}
-                  </span>
-                ))}
-                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10">
-                  Day rate €{sampleProfile.rateDay}
-                </span>
-                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10">
-                  Remote only
-                </span>
-                <span className="rounded-full bg-panel-2 px-3 py-1.5 text-xs font-medium text-mist ring-1 ring-ink/10">
-                  Available {sampleProfile.availability}
-                </span>
-              </div>
+              <p className="mt-4 leading-relaxed text-mist">
+                {sampleProfile.skills
+                  .map((s) => `${s.name}${s.years ? ` · ${s.years} yrs` : ""}`)
+                  .join("  —  ")}
+              </p>
+              <p className="leading-relaxed text-mist">
+                Day rate €{sampleProfile.rateDay} · Remote only · Available{" "}
+                {sampleProfile.availability}
+              </p>
             </div>
           </div>
 
           <div aria-live="polite" className="min-w-0">
             {loading && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-panel p-8 text-center ring-1 ring-ink/8">
-                <p className="font-display text-[15px] font-medium text-ink">
-                  Claude is reading the job post …
-                </p>
-              </div>
+              <p className="font-display pt-2 text-[15px] font-medium text-ink">
+                Claude is reading the job post …
+              </p>
             )}
 
             {!loading && error && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-panel p-8 text-center ring-1 ring-ink/8">
+              <div className="pt-2">
                 <p className="font-display text-[15px] font-medium text-ink">
                   Not possible right now
                 </p>
@@ -207,11 +193,9 @@ export default function MatchDemo() {
             )}
 
             {!loading && !error && !result && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-ink/15 p-8 text-center">
-                <p className="font-display text-[15px] font-medium text-ink">
-                  Your score will appear here
-                </p>
-              </div>
+              <p className="pt-2 text-[15px] text-fog">
+                Your score will appear here.
+              </p>
             )}
 
             {!loading && result && (
@@ -223,8 +207,15 @@ export default function MatchDemo() {
                   </p>
                 </div>
 
+                {ruleBased && (
+                  <p className="mt-5 text-sm text-fog">
+                    Quick rule-based estimate — the full Claude scoring
+                    starts with the beta.
+                  </p>
+                )}
+
                 {result.caps.length > 0 && (
-                  <div className="mt-6 rounded-2xl bg-ink/5 px-5 py-4 ring-1 ring-ink/10">
+                  <div className="mt-6 rounded-2xl bg-ink/5 px-5 py-4">
                     <p className="text-sm font-medium text-ink">
                       Score capped — hard exclusion:
                     </p>

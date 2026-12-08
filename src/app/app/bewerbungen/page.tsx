@@ -7,7 +7,7 @@ const statusClass: Record<string, string> = {
   "Draft ready": "bg-ink text-night",
   Sent: "bg-ink/10 text-ink",
   "Reply received": "bg-ink/10 text-ink",
-  Abgelehnt: "bg-transparent text-fog ring-1 ring-ink/15",
+  Abgelehnt: "bg-error/10 text-error",
 };
 
 export default function BewerbungenPage() {
@@ -75,7 +75,7 @@ export default function BewerbungenPage() {
                           <span className="glass-btn inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold">
                             Approve &amp; send
                           </span>
-                          <span className="inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold text-mist ring-1 ring-ink/20">
+                          <span className="inline-flex min-h-9 items-center rounded-full bg-ink/6 px-4 py-2 text-sm font-semibold text-mist">
                             Adjust draft
                           </span>
                         </div>

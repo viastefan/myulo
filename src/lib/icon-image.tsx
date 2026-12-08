@@ -27,9 +27,16 @@ function glyphImg(color: string, height: number) {
   );
 }
 
-/** Die App-Kachel: dunkler Verlauf, weißes Herz-M — wie das gesetzte App-Icon.
- *  square=true für Apple (dort maskiert das System selbst). */
-export function tileIcon(size: number, opts?: { square?: boolean }) {
+/** Die App-Kachel im Stil einer echten iOS-App-Kachel: dunkler Drei-Stufen-
+ *  Verlauf mit weichem Glanzlicht oben, weißes Herz-M mit korrekter
+ *  Safe-Zone (Zeichen ~54 % der Kachelhöhe, rundum Luft). square=true für
+ *  Apple (dort maskiert das System selbst); maskable=true rendert die
+ *  vollflächige Android-Fassung mit kleinerem Zeichen in der Safe-Zone. */
+export function tileIcon(
+  size: number,
+  opts?: { square?: boolean; maskable?: boolean },
+) {
+  const glyphH = Math.round(size * (opts?.maskable ? 0.44 : 0.54));
   return new ImageResponse(
     (
       <div
@@ -39,11 +46,13 @@ export function tileIcon(size: number, opts?: { square?: boolean }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #404046 0%, #101013 100%)",
-          borderRadius: opts?.square ? 0 : Math.round(size * 0.26),
+          position: "relative",
+          background:
+            "linear-gradient(155deg, #48484f 0%, #232328 45%, #0b0b0d 100%)",
+          borderRadius: opts?.square || opts?.maskable ? 0 : Math.round(size * 0.24),
         }}
       >
-        {glyphImg("#ffffff", Math.round(size * 0.49))}
+        {glyphImg("#ffffff", glyphH)}
       </div>
     ),
     { width: size, height: size },

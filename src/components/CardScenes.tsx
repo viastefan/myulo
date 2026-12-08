@@ -11,9 +11,9 @@ import { useEffect, useRef, useState } from "react";
  */
 
 const collectLogos = [
-  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[9px] w-auto" },
-  { name: "GULP", src: "/logos/gulp.svg", cls: "h-[19px] w-auto" },
-  { name: "Malt", src: "/logos/malt.svg", cls: "h-[11px] w-auto" },
+  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[10px] w-auto" },
+  { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[10px] w-auto" },
+  { name: "Malt", src: "/logos/malt.svg", cls: "h-[10px] w-auto" },
 ];
 
 export function CollectScene() {

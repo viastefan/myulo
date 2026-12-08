@@ -71,10 +71,9 @@ body {
   }
 }
 
-/* ---------- Typo-Skala: EINE Headline-Größe für H1 und H2 (Nutzer-Vorgabe) ----------
+/* ---------- Typo-Skala: H2/Page eine Größe, Hero-H1 eine Stufe größer ----------
    Verbindliches Weight-System (Nutzer-Vorgabe): Headlines immer font-weight 500,
    Fließtext 400, Betonungen im Text ebenfalls 500 — keine weiteren Stärken. */
-.t-hero,
 .t-page,
 .t-h2 {
   font-size: clamp(1.3rem, 1.05rem + 1.3vw, 1.7rem);
@@ -83,11 +82,19 @@ body {
   font-weight: 500;
 }
 
-/* Einleitungs-Absatz unter Headlines: kompakt, ruhige Zeilenhöhe */
-.lead {
-  font-size: 0.9375rem;
-  line-height: 1.65;
+/* Hero-H1: eine Stufe größer als die Abschnitts-Größe — weiterhin exakt
+   2 Zeilen (die Rotations-Zeilen sind nowrap; die Skala ist so gewählt,
+   dass die längste Zeile „Matched. Properly organized." ab 360 px
+   Viewport-Breite in die Shell passt). */
+.t-hero {
+  font-size: clamp(1.5rem, 1.08rem + 1.65vw, 2.05rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  font-weight: 500;
 }
+
+/* (Früher: .lead-Einleitungsabsätze unter Headlines — per Text-Regel
+   abgeschafft; Aussagen stehen jetzt als Sätze in den H2s selbst.) */
 
 /* ---------- Licht-Stimmung: sehr dezenter Verlauf oben ---------- */
 .hero-glow {
@@ -236,19 +243,8 @@ body {
   stroke-dashoffset: var(--ring-target, 0);
 }
 
-/* ---------- App-Icon: ruhiges Schweben (Tilt liegt auf dem Kind-Element) ---------- */
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
-}
+/* (Früher: float-slow-Dauer-Schweben für Deko-Elemente — entfernt,
+   Motion gibt es nur noch, wo sie einen Ablauf erklärt.) */
 
 /* ---------- Support-Chat-Panel ---------- */
 @keyframes pop-in {
@@ -328,38 +324,28 @@ body {
     0 10px 24px -14px rgba(0, 0, 0, 0.35);
 }
 
-/* ---------- Frosted-Glass-CTA (Eiskristall): halbtransparent, Blur, feine helle Kante – die primäre Wartelisten-Taste ---------- */
+/* ---------- Primär-CTA (Warteliste): volle Fläche, NIE ein Rand (Nutzer-Regel) ----------
+   Lightmode: schwarze Fläche, weiße Schrift. Darkmode: weiße Fläche, schwarze
+   Schrift. Läuft über die ink/night-Tokens und kippt automatisch mit. */
 .glass-cta {
-  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
-  border: 1px solid color-mix(in srgb, var(--color-ink) 24%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -10px 18px -10px rgba(255, 255, 255, 0.14),
-    0 12px 28px -12px rgba(0, 0, 0, 0.45);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-night);
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.45);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.25s ease,
+    opacity 0.2s ease,
     box-shadow 0.25s ease;
 }
 .glass-cta:hover {
-  background: color-mix(in srgb, var(--color-ink) 17%, transparent);
+  opacity: 0.88;
   transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -10px 18px -10px rgba(255, 255, 255, 0.18),
-    0 16px 32px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.5);
 }
 .glass-cta:active {
   transform: translateY(0) scale(0.98);
 }
 [data-theme="light"] .glass-cta {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -10px 18px -10px rgba(255, 255, 255, 0.35),
-    0 12px 28px -14px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- Hero-Bühne: iPhones in Liquid Glass hinter der Demo-Ansicht ---------- */
@@ -474,6 +460,34 @@ body {
 }
 
 /* ---------- Weniger Bewegung, wenn das System es vorgibt ---------- */
+/* ---------- Erfolgs-Haken (Warteliste): Kreis + Haken zeichnen sich selbst ----------
+   Ruhig und hochwertig, in der Akzentfarbe (Grün). Reduced Motion: statisch. */
+@keyframes draw-circle {
+  from { stroke-dashoffset: 214; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes draw-check {
+  from { stroke-dashoffset: 44; }
+  to { stroke-dashoffset: 0; }
+}
+.success-check .sc-circle {
+  stroke-dasharray: 214;
+  stroke-dashoffset: 214;
+  animation: draw-circle 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.success-check .sc-mark {
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: draw-check 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .success-check .sc-circle,
+  .success-check .sc-mark {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -501,8 +515,7 @@ body {
     transition: none;
   }
   .animate-pop-in,
-  .animate-fade-in,
-  .animate-float-slow {
+  .animate-fade-in {
     animation: none;
   }
   /* Karten-Szenen: statischer Endzustand statt Animation */

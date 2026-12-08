@@ -79,13 +79,9 @@ export default function PreisePage() {
 
       <section className="shell pt-14 pb-20">
         <h1 className="font-display t-page max-w-3xl text-ink">
-          Pricing.
+          Pricing. The launch prices — you pay nothing before launch,
+          cancel monthly, no setup fee.
         </h1>
-        <p className="lead mt-5 max-w-2xl text-mist">
-          Myulo has not launched yet — the waitlist is open. These are
-          the launch prices. You pay nothing before launch. Cancel
-          monthly, no setup fee.
-        </p>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {tiers.map((tier) =>

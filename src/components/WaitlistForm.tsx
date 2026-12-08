@@ -12,6 +12,39 @@ type WaitlistFormProps = {
   variant?: "hero" | "full";
 };
 
+/** Sich selbst zeichnender Erfolgs-Haken im Kreis — Akzentfarbe, ruhig,
+ *  kein Konfetti. Die Stroke-Animation liegt in globals.css (.success-check),
+ *  bei Reduced Motion steht der Haken statisch. */
+function SuccessCheck() {
+  return (
+    <svg
+      viewBox="0 0 72 72"
+      className="success-check h-16 w-16"
+      role="img"
+      aria-label="Done"
+    >
+      <circle
+        className="sc-circle"
+        cx="36"
+        cy="36"
+        r="34"
+        fill="none"
+        stroke="var(--color-accent)"
+        strokeWidth="2.5"
+      />
+      <path
+        className="sc-mark"
+        d="M22 37.5 L32 47 L51 26"
+        fill="none"
+        stroke="var(--color-accent)"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -47,9 +80,12 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
 
   if (status === "done") {
     return (
-      <div className="max-w-xl rounded-2xl bg-ink/8 px-6 py-5 text-base font-medium text-ink ring-1 ring-ink/10">
-        You&apos;re in! We&apos;ll email you as soon as your beta spot opens
-        up.
+      <div className="flex max-w-xl flex-col items-start gap-5">
+        <SuccessCheck />
+        <p className="font-display t-h2 text-ink">
+          You&apos;re in. We&apos;ll email you as soon as your beta spot
+          opens up.
+        </p>
       </div>
     );
   }

@@ -7,7 +7,7 @@ import { AppleGlyph } from "@/components/InstallButton";
 function AppIcon3D() {
   return (
     <div className="[perspective:900px]" aria-hidden="true">
-      <div className="animate-float-slow">
+      <div>
         <div className="relative h-36 w-36 transition-transform duration-500 ease-out [transform:rotateX(10deg)_rotateY(-14deg)] hover:[transform:rotateX(4deg)_rotateY(-6deg)] sm:h-44 sm:w-44">
           {/* Korpus */}
           <div className="absolute inset-0 rounded-[27%] bg-gradient-to-br from-[#404046] via-[#1b1b1f] to-[#0a0a0b] shadow-[0_36px_60px_-18px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-14px_28px_rgba(0,0,0,0.35)] ring-1 ring-ink/15" />
@@ -26,7 +26,7 @@ function AppIcon3D() {
 }
 
 const storeButtonClass =
-  "inline-flex min-h-9 items-center justify-center gap-2 rounded-full bg-ink/[0.05] px-4 py-2 text-sm font-medium text-ink ring-1 ring-ink/15 transition hover:bg-ink/[0.09] hover:ring-ink/25 sm:justify-start";
+  "inline-flex min-h-9 items-center justify-center gap-2 rounded-full bg-ink/[0.06] px-4 py-2 text-sm font-medium text-ink transition hover:bg-ink/[0.1] sm:justify-start";
 
 export default function AppShowcase() {
   return (
@@ -39,12 +39,9 @@ export default function AppShowcase() {
             </div>
             <div className="max-w-2xl">
               <h2 className="font-display t-h2 font-medium text-ink">
-                Not placement. Infrastructure.
+                Not placement. Infrastructure — one profile, every
+                platform, scored matches with a reason. You approve.
               </h2>
-              <p className="lead mt-4 text-mist">
-                One profile, every platform, scored matches with a
-                reason. You approve.
-              </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>
                   <LogoGlyph tone="current" className="h-[16px] w-auto" />
