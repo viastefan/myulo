@@ -28,8 +28,8 @@ export default function DatenschutzPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="mx-auto w-full max-w-3xl px-6 pt-12 pb-24">
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-white">
+      <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
+        <h1 className="font-display t-page font-medium text-white">
           Datenschutz
         </h1>
         <p className="mt-5 leading-relaxed text-mist">
@@ -95,12 +95,12 @@ export default function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="Bilder">
+          <Section title="Bilder und externe Inhalte">
             <p>
-              Einzelne Fotos auf der Startseite werden vom Bilderdienst
-              Pexels geladen. Dabei wird deine IP-Adresse an Pexels
-              übermittelt, wie es bei jeder extern eingebundenen Datei
-              technisch üblich ist.
+              Die Startseite kommt ohne extern eingebundene Fotos aus –
+              alle Darstellungen werden direkt im Browser erzeugt. Es
+              werden keine Inhalte von Bilderdiensten oder anderen
+              Drittanbietern nachgeladen.
             </p>
           </Section>
 

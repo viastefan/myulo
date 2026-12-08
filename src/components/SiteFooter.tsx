@@ -23,8 +23,8 @@ const columns = [
 export default function SiteFooter() {
   return (
     <>
-      <footer className="border-t border-white/8">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-12 sm:grid-cols-[1fr_auto_auto] sm:gap-20">
+      <footer className="border-t border-white/[0.06]">
+      <div className="shell grid gap-10 py-14 sm:grid-cols-[1fr_auto_auto] sm:gap-20">
         <div>
           <p className="font-display text-xl font-semibold tracking-tight text-white">
             Myulo

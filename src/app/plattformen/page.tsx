@@ -64,8 +64,8 @@ export default function PlattformenPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="mx-auto w-full max-w-6xl px-6 pt-12 pb-24">
-        <h1 className="font-display max-w-3xl text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl">
+      <section className="shell pt-14 pb-24">
+        <h1 className="font-display t-page max-w-3xl font-medium text-white">
           Sechs Plattformen. Eine Ansicht.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
@@ -78,7 +78,7 @@ export default function PlattformenPage() {
           {platformDetails.map((p) => (
             <article
               key={p.name}
-              className="flex flex-col rounded-3xl bg-panel p-7 ring-1 ring-white/8"
+              className="flex flex-col rounded-2xl bg-panel p-7 ring-1 ring-white/10"
             >
               <div className="flex items-center justify-between gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -102,7 +102,7 @@ export default function PlattformenPage() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-3xl bg-panel p-7 ring-1 ring-white/8 sm:p-8">
+        <div className="mt-14 rounded-2xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
           <h2 className="font-display text-2xl font-medium text-white">
             Wie die Verbindung funktioniert
           </h2>

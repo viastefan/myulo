@@ -8,8 +8,8 @@ const navLinks = [
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-night/75 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-night/75 backdrop-blur-md">
+      <div className="shell flex items-center justify-between py-4">
         <Link
           href="/"
           className="font-display text-[22px] font-semibold tracking-tight text-white"
@@ -36,7 +36,7 @@ export default function SiteHeader() {
           </Link>
           <Link
             href="/#warteliste"
-            className="rounded-full bg-white px-5 py-2 text-sm font-medium text-night transition hover:bg-sand"
+            className="rounded-full bg-white px-5 py-2 text-sm font-medium text-night transition hover:bg-white/85"
           >
             Auf die Warteliste
           </Link>

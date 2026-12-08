@@ -12,8 +12,8 @@ export default function ImpressumPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="mx-auto w-full max-w-3xl px-6 pt-12 pb-24">
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-white">
+      <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
+        <h1 className="font-display t-page font-medium text-white">
           Impressum
         </h1>
 

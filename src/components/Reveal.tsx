@@ -11,9 +11,8 @@ type RevealProps = {
 };
 
 /**
- * Lässt Inhalte beim Scrollen sanft einblenden und aktiviert
- * enthaltene .scribble-Striche (sie „zeichnen" sich) sowie die
- * Animationen der Dashboard-Vorschau.
+ * Lässt Inhalte beim Scrollen sanft einblenden und aktiviert die
+ * Animationen der Dashboard-Vorschau (Zeilen, Score-Ringe).
  */
 export default function Reveal({
   children,

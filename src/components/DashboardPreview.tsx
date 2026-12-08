@@ -55,7 +55,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             cy="32"
             r="27"
             fill="none"
-            stroke="#e7dbc4"
+            stroke="#f4f4f5"
             strokeWidth="4"
             strokeLinecap="round"
             strokeDasharray={RING_C}
@@ -78,7 +78,7 @@ export default function DashboardPreview() {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden rounded-3xl bg-panel text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
+      className="overflow-hidden rounded-2xl bg-panel text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/10"
     >
       {/* Fensterleiste */}
       <div className="flex items-center gap-3 border-b border-white/8 bg-panel-2 px-5 py-3">
@@ -123,7 +123,7 @@ export default function DashboardPreview() {
               {syncPlatforms.map((p) => (
                 <li key={p} className="flex items-center justify-between">
                   {p}
-                  <span className="font-semibold text-sand">✓</span>
+                  <span className="font-semibold text-emerald-400">✓</span>
                 </li>
               ))}
             </ul>

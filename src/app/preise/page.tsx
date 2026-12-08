@@ -75,8 +75,8 @@ export default function PreisePage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="mx-auto w-full max-w-6xl px-6 pt-12 pb-24">
-        <h1 className="font-display max-w-3xl text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl">
+      <section className="shell pt-14 pb-24">
+        <h1 className="font-display t-page max-w-3xl font-medium text-white">
           Ein gewonnener Projekttag zahlt den Monat.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
@@ -91,8 +91,8 @@ export default function PreisePage() {
               key={tier.name}
               className={
                 tier.highlighted
-                  ? "flex flex-col rounded-3xl bg-white p-8 text-night"
-                  : "flex flex-col rounded-3xl bg-panel p-8 ring-1 ring-white/8"
+                  ? "flex flex-col rounded-2xl bg-white p-8 text-night"
+                  : "flex flex-col rounded-2xl bg-panel p-8 ring-1 ring-white/10"
               }
             >
               <h2
@@ -145,7 +145,7 @@ export default function PreisePage() {
         <h2 className="font-display mt-20 text-3xl font-semibold tracking-tight text-white">
           Im Vergleich
         </h2>
-        <div className="mt-8 overflow-x-auto rounded-3xl bg-panel ring-1 ring-white/8">
+        <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-white/10">
           <table className="w-full min-w-[560px] text-left">
             <thead>
               <tr className="border-b border-white/8 text-sm">

@@ -54,7 +54,7 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen flex-col">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+      <header className="shell flex items-center justify-between py-6">
         <Link href="/" className="font-display text-2xl font-semibold tracking-tight text-white">
           Myulo
         </Link>

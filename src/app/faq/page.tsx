@@ -48,8 +48,8 @@ export default function FaqPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="mx-auto w-full max-w-6xl px-6 pt-12 pb-24">
-        <h1 className="font-display max-w-3xl text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl">
+      <section className="shell pt-14 pb-24">
+        <h1 className="font-display t-page max-w-3xl font-medium text-white">
           Fragen, ehrlich beantwortet.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
