@@ -13,6 +13,8 @@ export type Match = {
   score: number;
   reason: string;
   status: "Entwurf bereit" | "Gesendet" | "Antwort erhalten" | "Neu";
+  /** Ausschreibungstext (Kurzfassung) – Eingabe für die KI-Entwurfserstellung. */
+  jobText: string;
 };
 
 export const demoMatches: Match[] = [
@@ -26,6 +28,8 @@ export const demoMatches: Match[] = [
     reason:
       "Stack deckt sich zu 100 % mit deinem Profil (React, TypeScript, Next.js), Remote, Start passt zu deiner Verfügbarkeit.",
     status: "Entwurf bereit",
+    jobText:
+      "Senior React Developer (m/w/d) für ein FinTech in Frankfurt: Migration der Kundenplattform auf React/Next.js, Design-System, Anbindung von Zahlungs- und KYC-Dienstleistern. 100 % Remote, Start Januar 2027, Laufzeit 6 Monate mit Verlängerungsoption.",
   },
   {
     id: "m2",
@@ -37,6 +41,8 @@ export const demoMatches: Match[] = [
     reason:
       "Next.js und E-Commerce-Erfahrung aus deinem Profil. Ein Punkt Abzug: gelegentliche Termine vor Ort in Köln.",
     status: "Gesendet",
+    jobText:
+      "Next.js Frontend-Entwickler für die E-Commerce-Plattform einer Handelsgruppe in Köln: Weiterentwicklung des Shop-Frontends mit Next.js und TypeScript, Performance-Optimierung. Remote mit gelegentlichen Terminen vor Ort in Köln, Laufzeit 6 Monate, Verlängerung möglich.",
   },
   {
     id: "m3",
@@ -48,6 +54,8 @@ export const demoMatches: Match[] = [
     reason:
       "Fullstack-Stack passt, Laufzeit attraktiv. Abzug für Hybrid-Modell – du hast „nur remote“ hinterlegt.",
     status: "Antwort erhalten",
+    jobText:
+      "TypeScript Fullstack-Entwickler für das Plattform-Team eines SaaS-Anbieters in München: Node.js-Services und React-Frontend, API-Design. Hybrid-Modell in München, Start sofort, Laufzeit 12 Monate.",
   },
   {
     id: "m4",
@@ -59,6 +67,8 @@ export const demoMatches: Match[] = [
     reason:
       "Design-System- und UI-Erfahrung vorhanden. Abzug: gesuchter Tagessatz liegt unter deiner hinterlegten Spanne.",
     status: "Neu",
+    jobText:
+      "Frontend-Entwicklerin für ein Design-System bei einer Versicherung in Hamburg: Aufbau und Dokumentation einer Komponentenbibliothek mit React und TypeScript, enge Zusammenarbeit mit UX-Design. 100 % Remote, Start Februar 2027, Laufzeit 4 Monate.",
   },
 ];
 

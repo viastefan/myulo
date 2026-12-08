@@ -26,6 +26,10 @@ export default function ProfilPage() {
   const [profile, setProfile] = useState<Profile>(emptyProfile);
   const [cvName, setCvName] = useState("");
   const [saved, setSaved] = useState(false);
+  const [aiText, setAiText] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState("");
+  const [aiNote, setAiNote] = useState("");
 
   useEffect(() => {
     try {
@@ -51,6 +55,64 @@ export default function ProfilPage() {
     setSaved(true);
   }
 
+  async function fillWithAi() {
+    setAiLoading(true);
+    setAiError("");
+    setAiNote("");
+    try {
+      const res = await fetch("/api/profile-parse", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: aiText }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setAiError(
+          data.error ??
+            "Das Auswerten hat gerade nicht geklappt. Bitte versuch es noch einmal.",
+        );
+        return;
+      }
+      const p = data.profile as {
+        skills: Array<{ name: string; years: number | null }>;
+        rateDay: number | null;
+        location: string;
+        remote: string;
+        industries: string[];
+        availability: string;
+      };
+      setProfile((prev) => ({
+        ...prev,
+        skills: p.skills
+          .map((s) => (s.years ? `${s.name} (${s.years} J.)` : s.name))
+          .join(", "),
+        rate: p.rateDay ? String(p.rateDay) : prev.rate,
+        start: p.availability || prev.start,
+        remote:
+          p.remote === "hybrid"
+            ? "Remote bevorzugt, Hybrid möglich"
+            : p.remote === "onsite"
+              ? "Auch vor Ort möglich"
+              : p.remote === "remote"
+                ? "Nur remote"
+                : prev.remote,
+        industries: p.industries.join(", ") || prev.industries,
+      }));
+      setSaved(false);
+      setAiNote(
+        p.location
+          ? `Felder sind gefüllt – bitte kurz gegenlesen. Erkannter Standort: ${p.location} (wird beim Matching für den Radius genutzt).`
+          : "Felder sind gefüllt – bitte kurz gegenlesen und dann speichern.",
+      );
+    } catch {
+      setAiError(
+        "Keine Verbindung zum Server. Bitte versuch es gleich noch einmal.",
+      );
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
   const inputClass =
     "w-full rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none";
   const labelClass =
@@ -73,9 +135,9 @@ export default function ProfilPage() {
           CV hochladen – die KI baut dein Profil
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
-          PDF oder Word. Die automatische Auswertung kommt mit dem
-          Alert-Parser im nächsten Ausbauschritt – bis dahin liest du die
-          Angaben unten kurz gegen.
+          PDF oder Word. Die Datei-Auswertung folgt im nächsten Schritt –
+          den Text deines CV oder Profils kannst du schon jetzt unten
+          einfügen, die KI füllt damit alle Felder aus.
         </p>
         <label className="mt-5 inline-block cursor-pointer rounded-xl bg-white px-5 py-3 text-sm font-semibold text-night transition hover:bg-white/85">
           Datei auswählen
@@ -89,6 +151,43 @@ export default function ProfilPage() {
         {cvName && (
           <p className="mt-3 text-sm text-mist">
             Ausgewählt: <span className="font-semibold text-white">{cvName}</span>
+          </p>
+        )}
+      </section>
+
+      {/* Mit KI ausfüllen */}
+      <section className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-white/8 sm:p-8">
+        <p className="font-display text-lg font-extrabold text-white">
+          Mit KI ausfüllen
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-fog">
+          Füge den Text deines CV oder deines Plattform-Profils ein – Claude
+          liest Skills, Satz, Standort und Verfügbarkeit heraus und füllt die
+          Felder unten aus. Du liest nur noch gegen.
+        </p>
+        <textarea
+          value={aiText}
+          onChange={(e) => setAiText(e.target.value)}
+          rows={7}
+          placeholder="z. B. den Text deines Lebenslaufs oder deines freelancermap-Profils hier einfügen …"
+          className="mt-5 w-full resize-y rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-base leading-relaxed text-white placeholder:text-white/35 focus:border-white/40 focus:outline-none"
+        />
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={fillWithAi}
+            disabled={aiLoading || aiText.trim().length < 40}
+            className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-night transition hover:bg-white/85 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {aiLoading ? "Claude liest …" : "Felder mit KI ausfüllen"}
+          </button>
+          {aiNote && (
+            <p className="max-w-xl text-sm font-medium text-white">{aiNote}</p>
+          )}
+        </div>
+        {aiError && (
+          <p className="mt-4 rounded-xl bg-white/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-white/10">
+            {aiError}
           </p>
         )}
       </section>
