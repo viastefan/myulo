@@ -43,7 +43,7 @@ export default function InstallButton({ className = "" }: { className?: string }
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-ink/5 px-4 py-2.5 text-sm font-medium text-ink/65 transition hover:bg-ink/10 hover:text-ink ${className}`}
+      className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-ink/5 px-4 py-2 text-sm font-medium text-ink/65 transition hover:bg-ink/10 hover:text-ink ${className}`}
     >
       Web App installieren
       <svg

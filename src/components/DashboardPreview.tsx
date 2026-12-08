@@ -98,18 +98,18 @@ export default function DashboardPreview() {
   return (
     <div className="preview-card overflow-hidden rounded-[20px] bg-panel text-left ring-1 ring-ink/10">
       {/* Fensterleiste – bewusst ohne Fensterpunkte, nur URL und Kennzeichnung */}
-      <div className="flex items-center gap-3 border-b border-ink/8 bg-panel-2 px-5 py-3">
-        <span className="rounded-md bg-ink/5 px-3.5 py-1 text-xs font-medium text-ink ring-1 ring-ink/8">
+      <div className="flex items-center gap-3 bg-panel-2 px-5 py-3">
+        <span className="rounded-md bg-ink/5 px-3.5 py-1 text-xs font-medium text-ink">
           myulo.de/app
         </span>
-        <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink uppercase ring-1 ring-ink/20">
+        <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink uppercase">
           Demo-Ansicht
         </span>
       </div>
 
       <div className="flex">
         {/* Sidebar */}
-        <aside className="hidden w-48 shrink-0 flex-col border-r border-ink/8 bg-night/60 px-4 py-6 sm:flex">
+        <aside className="hidden w-48 shrink-0 flex-col bg-night/60 px-4 py-6 sm:flex">
           <span className="font-display px-2 text-lg font-semibold tracking-tight text-ink">
             Myulo
           </span>
@@ -139,7 +139,7 @@ export default function DashboardPreview() {
                 width={36}
                 height={36}
                 loading="lazy"
-                className="h-9 w-9 shrink-0 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
+                className="h-9 w-9 shrink-0 rounded-full bg-panel-3 object-cover"
               />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold text-ink">
@@ -150,7 +150,7 @@ export default function DashboardPreview() {
                 </span>
               </span>
             </div>
-            <div className="mt-4 border-t border-ink/8 pt-4">
+            <div className="mt-6">
               <p className="px-2 text-[11px] font-medium tracking-wider text-ink uppercase">
                 Synchronisiert
               </p>
@@ -167,7 +167,7 @@ export default function DashboardPreview() {
         </aside>
 
         {/* Hauptbereich */}
-        <div className="min-w-0 flex-1 px-5 py-6 sm:px-9 sm:py-8">
+        <div className="min-w-0 flex-1 px-5 py-6 sm:px-10 sm:py-9">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-display text-lg font-semibold text-ink sm:text-xl">
               Deine Matches heute
@@ -177,7 +177,7 @@ export default function DashboardPreview() {
             </span>
           </div>
 
-          <div className="mt-6 flex flex-col divide-y divide-ink/7">
+          <div className="mt-6 flex flex-col">
             {matches.map((m, i) => (
               <div
                 key={m.title}
@@ -191,7 +191,7 @@ export default function DashboardPreview() {
                   width={44}
                   height={44}
                   loading="lazy"
-                  className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15 sm:h-11 sm:w-11"
+                  className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover sm:h-11 sm:w-11"
                 />
                 <div className="min-w-0 flex-1">
                   <p className="font-display truncate text-base font-semibold text-ink sm:text-lg">
@@ -214,7 +214,7 @@ export default function DashboardPreview() {
             ))}
           </div>
 
-          <div className="mt-6 flex items-center justify-between rounded-2xl bg-ink/5 px-4 py-3.5 ring-1 ring-ink/8 sm:px-5">
+          <div className="mt-6 flex items-center justify-between rounded-2xl bg-ink/5 px-4 py-3.5 sm:px-5">
             <p className="text-sm text-ink">
               <span className="font-medium text-ink">Bewerbung bereit:</span>{" "}
               Senior React Developer – Entwurf aus der Ausschreibung erstellt.

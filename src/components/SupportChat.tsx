@@ -30,13 +30,25 @@ export default function SupportChat() {
       {open && (
         <div className="animate-pop-in w-[min(92vw,360px)] overflow-hidden rounded-3xl bg-panel-2 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.75)] ring-1 ring-ink/12">
           <div className="flex items-center justify-between border-b border-ink/8 px-5 py-4">
-            <div>
-              <p className="font-display text-base font-semibold text-ink">
-                Fragen? Wir helfen gern.
-              </p>
-              <p className="mt-0.5 text-xs text-fog">
-                Die häufigsten Antworten auf einen Blick.
-              </p>
+            <div className="flex items-center gap-3">
+              {/* Echtes Foto statt Platzhalter: Gesicht zum Support */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=128&h=128&fit=crop&crop=faces"
+                alt=""
+                width={40}
+                height={40}
+                loading="lazy"
+                className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover"
+              />
+              <div>
+                <p className="font-display text-base font-semibold text-ink">
+                  Fragen? Wir helfen gern.
+                </p>
+                <p className="mt-0.5 text-xs text-fog">
+                  Die häufigsten Antworten auf einen Blick.
+                </p>
+              </div>
             </div>
             <button
               type="button"
@@ -107,19 +119,18 @@ export default function SupportChat() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Support-Chat schließen" : "Support-Chat öffnen"}
-        className="flex items-center gap-2.5 rounded-full bg-ink py-3 pr-5 pl-4 text-sm font-medium text-night shadow-[0_16px_35px_-10px_rgba(0,0,0,0.7)] transition hover:bg-ink/85"
+        className="flex items-center gap-2.5 rounded-full bg-ink py-2.5 pr-5 pl-3 text-sm font-medium text-night shadow-[0_16px_35px_-10px_rgba(0,0,0,0.7)] transition hover:bg-ink/85"
       >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.8}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-        </svg>
+        {/* Echtes Foto auch auf dem Button – der Chat hat ein Gesicht */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=128&h=128&fit=crop&crop=faces"
+          alt=""
+          width={24}
+          height={24}
+          loading="lazy"
+          className="h-6 w-6 shrink-0 rounded-full bg-panel-3 object-cover"
+        />
         Support
       </button>
     </div>

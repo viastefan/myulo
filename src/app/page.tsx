@@ -98,14 +98,14 @@ export default function Home() {
           <Reveal>
             <div className="max-w-3xl">
               <h1 className="font-display t-hero font-medium text-ink">
-                Bauen wird bald jeder.
+                Clients &amp; developers.
                 <br />
-                Wir matchen und sparen Tokens.
+                Matched. Properly organized.
               </h1>
               <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night transition hover:bg-ink/85"
+                  className="inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
                 >
                   Auf die Warteliste
                   <span aria-hidden="true">→</span>
@@ -113,7 +113,7 @@ export default function Home() {
                 <InstallButton />
                 <Link
                   href="#so-funktionierts"
-                  className="inline-flex min-h-11 items-center rounded-full px-3 py-2.5 text-sm font-medium text-ink transition hover:text-ink/65"
+                  className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:text-ink/65"
                 >
                   Mehr erfahren
                 </Link>
@@ -121,12 +121,8 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Produkt-Vorschau: groß, klickbar in die Demo */}
-          <Reveal delay={150} className="relative mt-16 pb-16 sm:mt-20 sm:pb-24">
-            <div
-              aria-hidden="true"
-              className="preview-glow pointer-events-none absolute inset-x-8 top-6 -bottom-4 rounded-[32px]"
-            />
+          {/* Produkt-Vorschau: groß inszeniert, klickbar in die Demo – ohne Glow-Bühne, die Karte trägt allein */}
+          <Reveal delay={150} className="relative mt-16 pb-16 sm:mt-20 sm:pb-24 lg:-mx-6 xl:-mx-10">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
@@ -408,6 +404,26 @@ export default function Home() {
             <div className="mt-9">
               <WaitlistForm variant="hero" />
             </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---------- Abschluss: eine große Zeile, ein Button ---------- */}
+      <section className="shell py-20 text-center sm:py-28">
+        <Reveal>
+          <h2 className="font-display t-hero mx-auto max-w-3xl font-bold text-ink">
+            Every platform.
+            <br />
+            One view.
+          </h2>
+          <div className="mt-9 flex justify-center">
+            <Link
+              href="/#warteliste"
+              className="inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
+            >
+              Auf die Warteliste
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </Reveal>
       </section>

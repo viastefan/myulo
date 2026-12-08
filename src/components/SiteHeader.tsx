@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LogoLockup } from "@/components/LogoMark";
 
@@ -11,17 +11,60 @@ const navLinks = [
 ];
 
 export default function SiteHeader() {
+  /* open = Zielzustand der Animation, mounted = Panel ist im DOM.
+     Beim Schließen läuft erst die Ausfahr-Animation, dann wird ausgehängt. */
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const timer = useRef<number | null>(null);
+
+  function openMenu() {
+    if (timer.current) window.clearTimeout(timer.current);
+    setMounted(true);
+    /* Erst im übernächsten Frame die Ziel-Klassen setzen, damit die Transition läuft */
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => setOpen(true)),
+    );
+  }
+
+  function closeMenu() {
+    if (timer.current) window.clearTimeout(timer.current);
+    setOpen(false);
+    timer.current = window.setTimeout(() => setMounted(false), 320);
+  }
+
+  function toggleMenu() {
+    if (open) closeMenu();
+    else openMenu();
+  }
+
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!mounted) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/[0.06] bg-night/75 backdrop-blur-md">
-      <div className="flex h-11 w-full items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-40 bg-night/75 backdrop-blur-md">
+      <div className="relative z-40 flex h-10 w-full items-center justify-between px-5 sm:px-8">
         {/* Logo ganz links am Rand */}
         <Link
           href="/"
           className="flex shrink-0 items-center"
           aria-label="Myulo – zur Startseite"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            if (mounted) closeMenu();
+          }}
         >
           <LogoLockup />
         </Link>
@@ -41,7 +84,7 @@ export default function SiteHeader() {
             className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
             aria-expanded={open}
             aria-label={open ? "Menü schließen" : "Menü öffnen"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggleMenu}
           >
             <span className="relative block h-[8px] w-4" aria-hidden="true">
               <span
@@ -59,43 +102,58 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Menü-Panel: großzügige Einträge, Haarlinien dazwischen */}
-      {open && (
-        <nav
-          className="animate-menu-in border-t border-ink/[0.06] bg-night/[0.97] backdrop-blur-md"
-          aria-label="Navigation"
-        >
-          <div className="w-full px-5 pt-2 pb-6 sm:px-8">
-            <div className="divide-y divide-ink/[0.06]">
-              {navLinks.map((link) => (
+      {mounted && (
+        <>
+          {/* Backdrop: dunkelt die Seite hinter dem Menü ab, Klick schließt */}
+          <div
+            aria-hidden="true"
+            onClick={closeMenu}
+            className={`absolute inset-x-0 top-full z-30 h-screen bg-black/60 transition-opacity duration-300 ease-out ${
+              open ? "opacity-100" : "opacity-0"
+            }`}
+          />
+
+          {/* Menü-Panel: fährt weich unter dem Header aus und wieder ein */}
+          <nav
+            className={`absolute inset-x-0 top-full z-40 bg-night shadow-[0_32px_56px_-20px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out ${
+              open
+                ? "translate-y-0 opacity-100"
+                : "pointer-events-none -translate-y-2 opacity-0"
+            }`}
+            aria-label="Navigation"
+          >
+            <div className="w-full px-5 pt-2 pb-6 sm:px-8">
+              <div>
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMenu}
+                    className="font-display flex min-h-[64px] items-center text-lg font-semibold text-ink"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
+                  href="/login"
+                  onClick={closeMenu}
                   className="font-display flex min-h-[64px] items-center text-lg font-semibold text-ink"
                 >
-                  {link.label}
+                  Anmelden
                 </Link>
-              ))}
-              <Link
-                href="/login"
-                onClick={() => setOpen(false)}
-                className="font-display flex min-h-[64px] items-center text-lg font-semibold text-ink"
-              >
-                Anmelden
-              </Link>
+              </div>
+              <div className="pt-5">
+                <Link
+                  href="/#warteliste"
+                  onClick={closeMenu}
+                  className="flex min-h-[54px] items-center justify-center rounded-full bg-ink text-base font-medium text-night transition hover:bg-ink/85"
+                >
+                  Auf die Warteliste
+                </Link>
+              </div>
             </div>
-            <div className="pt-5">
-              <Link
-                href="/#warteliste"
-                onClick={() => setOpen(false)}
-                className="flex min-h-[54px] items-center justify-center rounded-full bg-ink text-base font-medium text-night transition hover:bg-ink/85"
-              >
-                Auf die Warteliste
-              </Link>
-            </div>
-          </div>
-        </nav>
+          </nav>
+        </>
       )}
     </header>
   );

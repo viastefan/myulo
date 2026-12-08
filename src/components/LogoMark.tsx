@@ -50,7 +50,7 @@ export function LogoLockup({ className = "" }: { className?: string }) {
       aria-hidden="true"
     >
       <LogoGlyph tone="current" className="h-[20px] w-auto shrink-0" />
-      <span className="font-display text-[16px] leading-none font-bold tracking-[-0.015em]">
+      <span className="font-display text-[17px] leading-none font-bold tracking-[-0.015em]">
         Myulo
       </span>
     </span>

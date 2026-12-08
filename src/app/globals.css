@@ -109,12 +109,12 @@ body {
   background:
     radial-gradient(
       ellipse 55% 42% at 50% -4%,
-      rgba(0, 0, 0, 0.045),
+      rgba(0, 0, 0, 0.028),
       transparent 70%
     ),
     radial-gradient(
       ellipse 38% 30% at 82% 0%,
-      rgba(0, 0, 0, 0.03),
+      rgba(0, 0, 0, 0.018),
       transparent 70%
     );
 }
@@ -147,11 +147,9 @@ body {
   filter: brightness(0);
 }
 
-/* Im Lightmode tragen Karten zusätzlich einen weichen Schatten */
+/* Lightmode ultra clean: Karten tragen KEINEN Schatten – sie stehen nur über Fläche und feinem Ring */
 [data-theme="light"] .card-shadow {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 12px 32px -16px rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 
 /* ---------- Motion: ruhiges Einblenden beim Scrollen ---------- */
@@ -183,22 +181,7 @@ body {
   transform: translateY(-3px);
 }
 
-/* ---------- Produkt-Vorschau (Abschnitt 2): Bühne + Karte ---------- */
-.preview-glow {
-  background: radial-gradient(
-    ellipse 70% 60% at 50% 38%,
-    rgba(255, 244, 230, 0.07),
-    transparent 70%
-  );
-  filter: blur(10px);
-}
-[data-theme="light"] .preview-glow {
-  background: radial-gradient(
-    ellipse 70% 60% at 50% 38%,
-    rgba(0, 0, 0, 0.06),
-    transparent 70%
-  );
-}
+/* ---------- Produkt-Vorschau: die Karte trägt allein, ohne Bühne/Glow ---------- */
 .preview-card {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
@@ -209,8 +192,8 @@ body {
 }
 [data-theme="light"] .preview-card {
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 40px 80px -32px rgba(0, 0, 0, 0.28);
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 24px 48px -24px rgba(0, 0, 0, 0.16);
 }
 .group:hover .preview-card {
   transform: translateY(-4px);
@@ -220,8 +203,8 @@ body {
 }
 [data-theme="light"] .group:hover .preview-card {
   box-shadow:
-    0 2px 3px rgba(0, 0, 0, 0.05),
-    0 52px 96px -36px rgba(0, 0, 0, 0.32);
+    0 2px 3px rgba(0, 0, 0, 0.04),
+    0 32px 56px -28px rgba(0, 0, 0, 0.2);
 }
 
 /* ---------- Dashboard-Vorschau: Zeilen + Score-Ringe ---------- */
@@ -294,19 +277,7 @@ body {
   animation: fade-in 0.3s ease;
 }
 
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.animate-menu-in {
-  animation: menu-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* Menü-Panel: Ein-/Ausfahren läuft über Transitions in der Komponente (kein Keyframe nötig) */
 
 /* ---------- Weniger Bewegung, wenn das System es vorgibt ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -336,7 +307,6 @@ body {
   }
   .animate-pop-in,
   .animate-fade-in,
-  .animate-menu-in,
   .animate-float-slow {
     animation: none;
   }
