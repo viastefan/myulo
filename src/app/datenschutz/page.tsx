@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy – Myulo",
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy",
   description:
     "Privacy policy of Myulo: waitlist, login, storage and your rights — honest and short. The legal text itself is in German, as required.",
-};
+  path: "/datenschutz",
+});
 
 function Section({
   title,

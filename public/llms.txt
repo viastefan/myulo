@@ -1,0 +1,46 @@
+# Myulo
+
+> Myulo is a web app that matches freelancers with projects. It collects new freelance projects from 48 platforms into one view, scores every project against the freelancer's profile with a readable reason, and drafts the application. Nothing is sent without the freelancer's approval.
+
+## What Myulo is
+
+- Myulo is a matching and application tool for experienced IT and design freelancers, primarily in the DACH region (Germany, Austria, Switzerland).
+- Myulo is not a job board and not a recruitment agency. Projects come from the project alert emails of the platforms the freelancer already uses, and from official platform APIs where available. Myulo does not scrape platforms.
+- One master profile: Myulo builds a profile from a CV or profile text in about 60 seconds (parsed by AI) and adapts it to each platform.
+- Every project gets a match score with a written reason. Myulo drafts a personalised application from the real job post; the freelancer reviews and approves it. At most 5 applications per day, only above the freelancer's personal score threshold — quality over volume, no mass applications.
+
+## Platforms
+
+Myulo covers 48 platforms in one view, including:
+
+- DACH: freelancermap, GULP (Randstad Professional), Malt, freelance.de, Hays Contracting, SOLCOM, Etengo, Westhouse, Computer Futures, SThree and more
+- International: Upwork, Fiverr, Freelancer.com, RemoteOK and more
+- Job boards: LinkedIn, XING, Indeed, StepStone
+
+Full list: https://myulo-r48e.vercel.app/plattformen
+
+## Pricing
+
+- Free: €0, free forever — projects from 1 platform in one view, matching score with a reason, daily project overview, 1 application per day.
+- Basic: €29 per month — all platforms in one view, scored matches, application drafts.
+- Pro: €59 per month — everything in Basic, new matches first, follow-up automation, reply-rate analytics, priority support.
+- Launch prices; plans are reserved via the waitlist and can be cancelled monthly, no setup fee.
+
+Details: https://myulo-r48e.vercel.app/preise
+
+## Key pages
+
+- Homepage: https://myulo-r48e.vercel.app/
+- Platforms: https://myulo-r48e.vercel.app/plattformen
+- Pricing: https://myulo-r48e.vercel.app/preise
+- FAQ: https://myulo-r48e.vercel.app/faq
+- Log in / join the waitlist: https://myulo-r48e.vercel.app/login
+
+## Facts
+
+- Tagline: "Every platform. One view."
+- Claim: "We match freelancers with projects."
+- Status: waitlist open, beta in preparation (as of December 2026).
+- Operator: Myulo is a project by Stefan Dirnberger (forma.si), Kumhausen, Germany. Imprint: https://myulo-r48e.vercel.app/impressum
+- Instagram: https://www.instagram.com/myulo.de/
+- YouTube: https://www.youtube.com/@myuloapp

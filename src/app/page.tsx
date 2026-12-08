@@ -9,6 +9,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import { LogoGlyph } from "@/components/LogoMark";
+import { softwareApplicationJsonLd } from "@/lib/seo";
 
 const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
 
@@ -156,6 +157,13 @@ const pricingTiers = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-night">
+      {/* Strukturdaten: SoftwareApplication mit den echten Preisen (GEO/SEO) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(softwareApplicationJsonLd),
+        }}
+      />
       <SiteHeader />
 
       {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below ---------- */}
@@ -239,6 +247,13 @@ export default function Home() {
               — scores each one against your profile, and brings the ones
               that fit into one view. You approve every application —
               nothing is sent without you.
+            </p>
+            <p className="mt-6 text-base leading-relaxed text-mist">
+              Myulo is a web app for experienced IT and design freelancers
+              in the DACH region. It gathers new projects from 48 platforms
+              — including freelancermap, GULP, Malt, freelance.de, Upwork
+              and Fiverr — into one view, scores every project against your
+              profile, and drafts the application for your approval.
             </p>
           </div>
         </Reveal>
@@ -424,7 +439,7 @@ export default function Home() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={person.img}
-                    alt=""
+                    alt={person.role}
                     width={48}
                     height={48}
                     loading="lazy"

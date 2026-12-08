@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ – Myulo",
+export const metadata: Metadata = pageMeta({
+  title: "FAQ",
   description:
     "Honest answers: Is Myulo spam? Where do the projects come from? Do I have to approve every application?",
-};
+  path: "/faq",
+});
 
 const faqs = [
   {

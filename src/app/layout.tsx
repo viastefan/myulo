@@ -1,5 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
+import {
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 /* Eine Schrift für alles: Inter Tight – wie in den Instagram-Posts.
@@ -12,20 +19,72 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Myulo – Every platform. One view.",
-  description:
-    "Myulo finds the projects that truly fit you — and writes the application along with them. You just approve.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s – Myulo",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: "Myulo",
+  keywords: [
+    "freelancer projects",
+    "freelance matching",
+    "freelancermap",
+    "GULP",
+    "Malt",
+    "freelance platforms",
+    "project alerts",
+    "IT freelancer",
+    "DACH",
+    "Myulo",
+  ],
+  authors: [{ name: "Stefan Dirnberger", url: "https://forma-si.de" }],
+  creator: "forma.si",
+  publisher: "Myulo",
+  category: "business",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Myulo",
+    locale: "en_US",
+    url: "/",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
   manifest: "/manifest.webmanifest",
-  themeColor: "#ffffff",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Myulo",
   },
-  icons: {
-    icon: "/icons/icon.svg",
-    apple: "/icons/icon.svg",
-  },
+  /* Icons kommen aus den Datei-Konventionen (icon.svg theme-aware,
+     icon.tsx, apple-icon.tsx, favicon.ico-Route) — hier nichts setzen,
+     sonst überstimmt die Metadata-API die Konventionen. */
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0e0d" },
+  ],
 };
 
 export default function RootLayout({
@@ -42,6 +101,19 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("myulo-theme");if(t!=="light"&&t!=="dark"){t="light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`,
+          }}
+        />
+        {/* Strukturdaten: Organisation + Website (GEO/SEO) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd),
           }}
         />
       </head>

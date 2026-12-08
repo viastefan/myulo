@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { SESSION_COOKIE, verifySessionToken, isAdminEmail } from "@/lib/auth";
+
+/** Der eingeloggte Bereich gehört nicht in den Index. */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 import { AppMobileNav, AppSidebarNav } from "@/components/AppNav";
 import { LogoLockup } from "@/components/LogoMark";
 import ThemeToggle from "@/components/ThemeToggle";

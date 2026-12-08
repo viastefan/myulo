@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Platforms – Myulo",
+export const metadata: Metadata = pageMeta({
+  title: "Platforms",
   description:
-    "Myulo brings GULP, freelancermap, Malt, freelance.de, Upwork and Fiverr together in one view.",
-};
+    "Myulo brings 48 freelancer platforms together in one view — GULP, freelancermap, Malt, freelance.de, Upwork, Fiverr and 42 more.",
+  path: "/plattformen",
+});
 
 const platformDetails = [
   {

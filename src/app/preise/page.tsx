@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pricing – Myulo",
+export const metadata: Metadata = pageMeta({
+  title: "Pricing",
   description:
     "Myulo pricing: Free free forever, Basic €29, Pro €59 per month. No mass applications — quality over volume.",
-};
+  path: "/preise",
+});
 
 type Tier = {
   name: string;

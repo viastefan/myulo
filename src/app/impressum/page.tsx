@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Imprint – Myulo",
-  description: "Imprint of Myulo, a project by Stefan Dirnberger (forma.si). The legal text itself is in German, as required.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Imprint",
+  description:
+    "Imprint of Myulo, a project by Stefan Dirnberger (forma.si). The legal text itself is in German, as required.",
+  path: "/impressum",
+});
 
 export default function ImpressumPage() {
   return (
