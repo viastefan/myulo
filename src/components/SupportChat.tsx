@@ -64,7 +64,7 @@ export default function SupportChat() {
   return (
     <div className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       {open && (
-        <div className="animate-pop-in flex max-h-[min(640px,82vh)] w-[min(92vw,360px)] flex-col overflow-hidden rounded-3xl bg-panel-2 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.75)] ring-1 ring-ink/12">
+        <div className="animate-pop-in flex max-h-[min(640px,82vh)] w-[min(92vw,360px)] flex-col overflow-hidden rounded-3xl bg-panel-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-ink/10">
           <div className="flex shrink-0 items-center justify-between border-b border-ink/8 px-5 py-4">
             <div className="flex items-center gap-3">
               {/* A real photo instead of a placeholder: the chat has a face */}
@@ -75,10 +75,10 @@ export default function SupportChat() {
                 width={40}
                 height={40}
                 loading="lazy"
-                className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover"
+                className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover saturate-[0.65]"
               />
               <div>
-                <p className="font-display text-base font-semibold text-ink">
+                <p className="font-display text-base font-medium text-ink">
                   Questions? We&apos;re happy to help.
                 </p>
                 <p className="mt-0.5 text-xs text-fog">
@@ -225,17 +225,17 @@ export default function SupportChat() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close support chat" : "Open support chat"}
-        className="flex min-h-9 items-center gap-2.5 rounded-full bg-ink py-1.5 pr-4 pl-2 text-sm font-medium text-night shadow-[0_16px_35px_-10px_rgba(0,0,0,0.7)] transition hover:bg-ink/85"
+        className="flex min-h-9 items-center gap-2 rounded-full bg-panel py-1.5 pr-3.5 pl-1.5 text-[13px] font-medium text-mist shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] ring-1 ring-ink/10 transition hover:text-ink hover:ring-ink/20"
       >
-        {/* A real photo on the button too — the chat has a face */}
+        {/* A real photo on the button too, kept calm: small and slightly desaturated */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={SUPPORT_AVATAR}
           alt=""
-          width={24}
-          height={24}
+          width={20}
+          height={20}
           loading="lazy"
-          className="h-6 w-6 shrink-0 rounded-full bg-panel-3 object-cover"
+          className="h-5 w-5 shrink-0 rounded-full bg-panel-3 object-cover opacity-90 saturate-[0.65]"
         />
         Support
       </button>

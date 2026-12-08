@@ -40,7 +40,7 @@ const tiers: Tier[] = [
     cta: "Reserve Basic",
     highlighted: true,
     features: [
-      "All 6 platforms in one view",
+      "All platforms in one view",
       "Matching score with a reason",
       "Application drafts written from the job post",
       "Master profile with platform sync",
@@ -63,7 +63,7 @@ const tiers: Tier[] = [
 ];
 
 const comparison: { label: string; values: [string, string, string] }[] = [
-  { label: "Platforms in the view", values: ["1", "Alle 6", "Alle 6"] },
+  { label: "Platforms in the view", values: ["1", "All", "All"] },
   { label: "Matching score with a reason", values: ["Yes", "Yes", "Yes"] },
   { label: "Application drafts", values: ["–", "Yes", "Yes"] },
   { label: "Master profile & sync", values: ["–", "Yes", "Yes"] },
@@ -78,91 +78,99 @@ export default function PreisePage() {
       <SiteHeader />
 
       <section className="shell pt-14 pb-20">
-        <h1 className="font-display t-page max-w-3xl font-bold text-ink">
+        <h1 className="font-display t-page max-w-3xl text-ink">
           Pricing.
         </h1>
         <p className="lead mt-5 max-w-2xl text-mist">
-          Myulo hasn't launched yet — the waitlist is currently
-          open. These prices apply at launch. Cancel monthly, no
-          setup fee.
+          Myulo has not launched yet — the waitlist is open. These are
+          the launch prices. You pay nothing before launch. Cancel
+          monthly, no setup fee.
         </p>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {tiers.map((tier) => (
-            <div
-              key={tier.name}
-              className={
-                tier.highlighted
-                  ? "card-shadow flex flex-col rounded-2xl bg-ink p-8 text-night"
-                  : "flex flex-col rounded-2xl bg-panel p-8 ring-1 ring-ink/10"
-              }
-            >
-              <h2
-                className={`font-display text-[15px] font-semibold ${
-                  tier.highlighted ? "text-night" : "text-ink"
-                }`}
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {tiers.map((tier) =>
+            tier.highlighted ? (
+              <div
+                key={tier.name}
+                className="glass card-shadow relative flex flex-col overflow-hidden rounded-[24px] p-6"
               >
-                {tier.name}
-              </h2>
-              <p
-                className={`font-display mt-4 text-3xl font-bold tracking-tight ${
-                  tier.highlighted ? "text-night" : "text-ink"
-                }`}
+                {/* Sheen: one soft light reflex across the top of the glass */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_70%_100%_at_30%_0%,rgba(255,255,255,0.16),transparent_70%)]"
+                />
+                <h2 className="font-display relative text-sm font-medium text-ink">
+                  {tier.name}
+                </h2>
+                <p className="font-display relative mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
+                  {tier.price}
+                </p>
+                <p className="relative mt-1 text-[13px] text-fog">{tier.note}</p>
+                <ul className="relative mt-5 flex flex-1 flex-col gap-2 text-sm leading-relaxed text-mist">
+                  {tier.features.map((f) => (
+                    <li key={f} className="flex gap-2.5">
+                      <span aria-hidden="true">✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/#warteliste"
+                  className="glass-btn font-display relative mt-6 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
+                >
+                  {tier.cta}
+                </Link>
+              </div>
+            ) : (
+              <div
+                key={tier.name}
+                className="card-shadow flex flex-col rounded-[24px] bg-panel p-6 ring-1 ring-ink/10"
               >
-                {tier.price}
-              </p>
-              <p
-                className={`mt-1 text-sm ${
-                  tier.highlighted ? "text-night" : "text-fog"
-                }`}
-              >
-                {tier.note}
-              </p>
-              <ul
-                className={`mt-6 flex flex-1 flex-col gap-2.5 leading-relaxed ${
-                  tier.highlighted ? "text-night" : "text-mist"
-                }`}
-              >
-                {tier.features.map((f) => (
-                  <li key={f} className="flex gap-2.5">
-                    <span aria-hidden="true">✓</span>
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/#warteliste"
-                className={
-                  tier.highlighted
-                    ? "mt-8 inline-flex min-h-9 items-center justify-center rounded-full bg-night px-5 py-2 text-sm font-semibold text-ink transition hover:bg-night/85"
-                    : "mt-8 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
-                }
-              >
-                {tier.cta}
-              </Link>
-            </div>
-          ))}
+                <h2 className="font-display text-sm font-medium text-ink">
+                  {tier.name}
+                </h2>
+                <p className="font-display mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
+                  {tier.price}
+                </p>
+                <p className="mt-1 text-[13px] text-fog">{tier.note}</p>
+                <ul className="mt-5 flex flex-1 flex-col gap-2 text-sm leading-relaxed text-mist">
+                  {tier.features.map((f) => (
+                    <li key={f} className="flex gap-2.5">
+                      <span aria-hidden="true">✓</span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/#warteliste"
+                  className="font-display mt-6 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+                >
+                  {tier.cta}
+                </Link>
+              </div>
+            ),
+          )}
         </div>
 
-        <h2 className="font-display t-h2 mt-20 font-semibold text-ink">
+        <h2 className="font-display t-h2 mt-16 text-ink">
           Side by side
         </h2>
         <div className="mt-8 overflow-x-auto rounded-2xl bg-panel ring-1 ring-ink/10">
           <table className="w-full min-w-[560px] text-left">
             <thead>
               <tr className="border-b border-ink/8 text-sm">
-                <th className="px-6 py-4 font-semibold text-fog">Feature</th>
-                <th className="px-6 py-4 font-display font-semibold text-ink">Free</th>
-                <th className="px-6 py-4 font-display font-semibold text-ink">Basic</th>
-                <th className="px-6 py-4 font-display font-semibold text-ink">Pro</th>
+                <th className="px-6 py-3.5 font-medium text-fog">Feature</th>
+                <th className="px-6 py-3.5 font-display font-medium text-ink">Free</th>
+                <th className="px-6 py-3.5 font-display font-medium text-ink">Basic</th>
+                <th className="px-6 py-3.5 font-display font-medium text-ink">Pro</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/6">
               {comparison.map((row) => (
                 <tr key={row.label}>
-                  <td className="px-6 py-4 font-medium text-ink">{row.label}</td>
+                  <td className="px-6 py-3.5 font-medium text-ink">{row.label}</td>
                   {row.values.map((v, i) => (
-                    <td key={i} className="px-6 py-4 text-mist">
+                    <td key={i} className="px-6 py-3.5 text-mist">
                       {v}
                     </td>
                   ))}
@@ -172,10 +180,44 @@ export default function PreisePage() {
           </table>
         </div>
 
-        <p className="mt-8 max-w-3xl leading-relaxed text-fog">
-          All prices exclude VAT. The cap of at most 5 applications per
-          day applies to every plan — it is part of the product, not a
-          limit you can buy your way out of.
+        <h2 className="font-display t-h2 mt-16 text-ink">
+          Included in every plan
+        </h2>
+        <div className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-3">
+          <div>
+            <h3 className="font-display text-[15px] font-medium text-ink">
+              Approval, always
+            </h3>
+            <p className="mt-2 leading-relaxed text-mist">
+              Myulo drafts; you review and send. No plan removes the
+              approval step, and no draft uses anything beyond your stored
+              profile.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-display text-[15px] font-medium text-ink">
+              Your accounts stay yours
+            </h3>
+            <p className="mt-2 leading-relaxed text-mist">
+              Projects arrive via your own alerts or official interfaces.
+              Myulo stores no platform passwords and does not scrape.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-display text-[15px] font-medium text-ink">
+              The cap is part of the product
+            </h3>
+            <p className="mt-2 leading-relaxed text-mist">
+              At most 5 applications a day, only above your minimum score —
+              in every plan, including Pro.
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-10 max-w-3xl leading-relaxed text-fog">
+          All prices exclude VAT. Joining the waitlist is free and creates
+          no subscription; paid plans start at launch and can be cancelled
+          monthly.
         </p>
       </section>
 

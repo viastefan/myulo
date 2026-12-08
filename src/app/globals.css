@@ -71,13 +71,16 @@ body {
   }
 }
 
-/* ---------- Typo-Skala: EINE Headline-Größe für H1 und H2 (Nutzer-Vorgabe) ---------- */
+/* ---------- Typo-Skala: EINE Headline-Größe für H1 und H2 (Nutzer-Vorgabe) ----------
+   Verbindliches Weight-System (Nutzer-Vorgabe): Headlines immer font-weight 500,
+   Fließtext 400, Betonungen im Text ebenfalls 500 — keine weiteren Stärken. */
 .t-hero,
 .t-page,
 .t-h2 {
   font-size: clamp(1.3rem, 1.05rem + 1.3vw, 1.7rem);
   line-height: 1.18;
   letter-spacing: -0.02em;
+  font-weight: 500;
 }
 
 /* Einleitungs-Absatz unter Headlines: kompakt, ruhige Zeilenhöhe */
@@ -377,6 +380,99 @@ body {
     0 32px 64px -28px rgba(0, 0, 0, 0.28);
 }
 
+/* ---------- „What our app does“-Karten: Motion-Design-Szenen ----------
+   Collect: Logo-Chips fließen nacheinander nach unten in die Inbox-Pille.
+   Draft: Zeilen schreiben sich nacheinander, dann erscheint die Freigabe-Pille.
+   Ruhige Fenster-Animationen (5 s Zyklus), keine hektischen Bewegungen. */
+@keyframes chip-flow {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  46% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+}
+.scene-chip {
+  opacity: 0;
+  animation: chip-flow 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes inbox-pulse {
+  0%,
+  52% {
+    transform: scale(1);
+  }
+  62% {
+    transform: scale(1.06);
+  }
+  72%,
+  100% {
+    transform: scale(1);
+  }
+}
+.scene-inbox {
+  animation: inbox-pulse 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes line-write {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  5% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  84% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+.scene-line {
+  transform-origin: left center;
+  opacity: 0;
+  animation: line-write 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes draft-pill-in {
+  0%,
+  38% {
+    opacity: 0;
+    transform: scale(0.9) translateY(3px);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  84% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+.scene-draft-pill {
+  opacity: 0;
+  animation: draft-pill-in 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* ---------- Weniger Bewegung, wenn das System es vorgibt ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -407,6 +503,17 @@ body {
   .animate-pop-in,
   .animate-fade-in,
   .animate-float-slow {
+    animation: none;
+  }
+  /* Karten-Szenen: statischer Endzustand statt Animation */
+  .scene-chip,
+  .scene-line,
+  .scene-draft-pill {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .scene-inbox {
     animation: none;
   }
 }

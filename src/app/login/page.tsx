@@ -4,11 +4,17 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
-import { LogoLockup } from "@/components/LogoMark";
+import { LogoLockup, LogoGlyph } from "@/components/LogoMark";
 
 type Mode = "login" | "register";
 type Status = "idle" | "sending" | "error";
 
+/**
+ * Login/Register in der ruhigen Festag-Komposition, auf das Myulo-System
+ * übertragen: eine schmale, optisch zentrierte Spalte (400 px), Wortmarke
+ * über einer ruhigen H1 (29 px), alle Controls in einer Höhe (46 px) und
+ * einer Breite, Moduswechsel als ruhige Textzeile unter dem Formular.
+ */
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
@@ -48,13 +54,21 @@ export default function LoginPage() {
     setMode("login");
     setEmail("demo@myulo.de");
     setPassword("myulo-demo");
+    setStatus("idle");
+    setError("");
+  }
+
+  function switchMode(m: Mode) {
+    setMode(m);
+    setStatus("idle");
+    setError("");
   }
 
   const inputClass =
-    "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
+    "h-[46px] w-full rounded-xl bg-ink/[0.04] px-4 text-base text-ink ring-1 ring-ink/10 transition placeholder:text-fog hover:ring-ink/20 focus:bg-transparent focus:ring-ink/40 focus:outline-none";
 
   return (
-    <main className="flex min-h-screen flex-col">
+    <main className="flex min-h-screen flex-col bg-night">
       <header className="shell flex h-[52px] items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Myulo – back to the homepage">
           <LogoLockup />
@@ -64,92 +78,112 @@ export default function LoginPage() {
         </Link>
       </header>
 
-      <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-24">
-        <h1 className="font-display t-page font-bold text-ink">
-          {mode === "login" ? "Welcome back." : "Create your account."}
-        </h1>
-        <p className="mt-3 leading-relaxed text-mist">
-          {mode === "login"
-            ? "Sign in. The web app shows you the current state of Myulo — with demo data."
-            : "Create an account and look around the current state of the web app — with demo data."}
-        </p>
+      <section className="flex flex-1 items-center justify-center px-6 pt-6 pb-20">
+        <div className="w-full max-w-[400px]">
+          <p className="flex items-center" aria-hidden="true">
+            <LogoGlyph tone="current" className="h-[38px] w-auto text-ink" />
+          </p>
+          <h1 className="font-display mt-5 text-[29px] leading-[36px] font-medium tracking-[-0.01em] text-ink">
+            {mode === "login" ? "Welcome back." : "Create your account."}
+          </h1>
+          <p className="mt-2.5 text-[15px] leading-relaxed text-mist">
+            {mode === "login"
+              ? "Sign in to the web app. It shows the current state of Myulo, with demo data."
+              : "Create an account to see the current state of the web app, with demo data."}
+          </p>
 
-        <div className="mt-8 grid grid-cols-2 rounded-xl bg-panel p-1 ring-1 ring-ink/8">
-          {(["login", "register"] as Mode[]).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              className={`min-h-9 rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                mode === m ? "bg-ink text-night" : "text-mist hover:text-ink"
-              }`}
-            >
-              {m === "login" ? "Sign in" : "Register"}
-            </button>
-          ))}
-        </div>
-
-        <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
-          {mode === "register" && (
+          <form onSubmit={submit} className="mt-7 flex flex-col gap-2.5">
+            {mode === "register" && (
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                autoComplete="name"
+                className={inputClass}
+              />
+            )}
             <input
-              type="text"
+              type="email"
               required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-              autoComplete="name"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email address"
+              autoComplete="email"
               className={inputClass}
             />
-          )}
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email address"
-            autoComplete="email"
-            className={inputClass}
-          />
-          <input
-            type="password"
-            required
-            minLength={mode === "register" ? 8 : undefined}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password"
-            autoComplete={mode === "login" ? "current-password" : "new-password"}
-            className={inputClass}
-          />
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="mt-1 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:opacity-60"
-          >
-            {status === "sending"
-              ? "One moment …"
-              : mode === "login"
-                ? "Sign in"
-                : "Create account"}
-          </button>
-          {status === "error" && <p className="text-sm text-error">{error}</p>}
-        </form>
+            <input
+              type="password"
+              required
+              minLength={mode === "register" ? 8 : undefined}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+              autoComplete={mode === "login" ? "current-password" : "new-password"}
+              className={inputClass}
+            />
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="mt-1.5 inline-flex h-[46px] w-full items-center justify-center rounded-full bg-ink px-5 text-[15px] font-medium text-night transition hover:bg-ink/85 disabled:opacity-60"
+            >
+              {status === "sending"
+                ? "One moment …"
+                : mode === "login"
+                  ? "Sign in"
+                  : "Create account"}
+            </button>
+            {status === "error" && (
+              <p className="pt-1 text-sm text-error" role="alert">
+                {error}
+              </p>
+            )}
+          </form>
 
-        <div className="mt-8 rounded-2xl bg-panel p-5 ring-1 ring-ink/8">
-          <p className="font-display text-sm font-medium tracking-wide text-ink uppercase">
-            Demo access
+          <p className="mt-6 text-sm text-mist">
+            {mode === "login" ? (
+              <>
+                New to Myulo?{" "}
+                <button
+                  type="button"
+                  onClick={() => switchMode("register")}
+                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+                >
+                  Create an account
+                </button>
+              </>
+            ) : (
+              <>
+                Already have an account?{" "}
+                <button
+                  type="button"
+                  onClick={() => switchMode("login")}
+                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+                >
+                  Sign in
+                </button>
+              </>
+            )}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-mist">
-            First web app state: look around with the demo account — email{" "}
-            <span className="font-semibold text-ink">demo@myulo.de</span>,
-            password <span className="font-semibold text-ink">myulo-demo</span>.
-          </p>
-          <button
-            type="button"
-            onClick={fillDemo}
-            className="mt-4 inline-flex min-h-9 items-center rounded-full bg-ink/10 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/15 transition hover:bg-ink/15"
-          >
-            Use the demo access
-          </button>
+
+          <div className="mt-10 border-t border-ink/8 pt-6">
+            <p className="text-xs font-medium tracking-wider text-fog uppercase">
+              Demo access
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-mist">
+              Look around with the demo account — email{" "}
+              <span className="font-medium text-ink">demo@myulo.de</span>,
+              password <span className="font-medium text-ink">myulo-demo</span>.
+            </p>
+            <button
+              type="button"
+              onClick={fillDemo}
+              className="mt-4 inline-flex h-[38px] items-center rounded-full px-4 text-sm font-medium text-ink ring-1 ring-ink/15 transition hover:bg-ink/5 hover:ring-ink/25"
+            >
+              Use the demo access
+            </button>
+          </div>
         </div>
       </section>
       <SupportChat />

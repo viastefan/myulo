@@ -7,10 +7,7 @@ const avatar = (id: string) =>
 const matches = [
   {
     title: "Senior React Developer",
-    company: "Finaro AG",
-    contact: "Sarah Klein",
-    meta: "FinTech · Remote · Starts January · 6 months",
-    rate: "€780 / day",
+    facts: "Finaro AG · Remote · 6 months · €780 / day",
     platform: "freelancermap",
     score: 94,
     status: "Draft ready",
@@ -18,10 +15,7 @@ const matches = [
   },
   {
     title: "Next.js Frontend for E-Commerce Platform",
-    company: "Nordhandel GmbH",
-    contact: "Marco Weiss",
-    meta: "Retail · Remote · 6 months",
-    rate: "€720 / day",
+    facts: "Nordhandel GmbH · Remote · 6 months · €720 / day",
     platform: "GULP",
     score: 89,
     status: "Sent",
@@ -29,10 +23,7 @@ const matches = [
   },
   {
     title: "TypeScript Fullstack — Platform Team",
-    company: "Cloudfair GmbH",
-    contact: "Julia Sommer",
-    meta: "SaaS · Hybrid Munich · Starts now",
-    rate: "€800 / day",
+    facts: "Cloudfair GmbH · Hybrid Munich · €800 / day",
     platform: "Malt",
     score: 86,
     status: "Reply received",
@@ -40,18 +31,20 @@ const matches = [
   },
 ];
 
-/* Platform connector logos (monochrome, same files as the statement) — shown under each score ring,
-   heights normalised per logo so they share one optical height (GULP's file includes its tagline) */
-const platformLogos: Record<string, { src: string; h: string }> = {
-  freelancermap: { src: "/logos/freelancermap.svg", h: "h-[13px]" },
-  GULP: { src: "/logos/gulp.svg", h: "h-[25px]" },
-  Malt: { src: "/logos/malt.svg", h: "h-[15px]" },
+/* Platform connector logos (monochrome, same files as the statement) — shown under each score ring
+   in one fixed column. Sizes are capped so no wordmark can overflow the column: freelancermap is a
+   very wide wordmark (149:20), so it is width-capped; GULP's file includes its tagline, so its total
+   height is larger while the letters land at the same optical height as the others. */
+const platformLogos: Record<string, { src: string; cls: string }> = {
+  freelancermap: { src: "/logos/freelancermap.svg", cls: "h-auto w-[84px] max-w-full" },
+  GULP: { src: "/logos/gulp.svg", cls: "h-[21px] w-auto max-w-full" },
+  Malt: { src: "/logos/malt.svg", cls: "h-[13px] w-auto max-w-full" },
 };
 
 function ScoreRing({ score, platform }: { score: number; platform: string }) {
   const target = RING_C * (1 - score / 100);
   return (
-    <span className="flex shrink-0 flex-col items-center gap-1.5">
+    <span className="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-24">
       <span className="relative block h-14 w-14 sm:h-16 sm:w-16">
         <svg viewBox="0 0 64 64" className="h-14 w-14 -rotate-90 sm:h-16 sm:w-16">
           <circle
@@ -79,7 +72,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             }
           />
         </svg>
-        <span className="font-display absolute inset-0 flex items-center justify-center text-sm font-semibold text-ink sm:text-base">
+        <span className="font-display absolute inset-0 flex items-center justify-center text-sm font-medium text-ink sm:text-base">
           {score}&nbsp;%
         </span>
       </span>
@@ -88,7 +81,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
         src={platformLogos[platform].src}
         alt={platform}
         loading="lazy"
-        className={`partner-logo-strong w-auto ${platformLogos[platform].h}`}
+        className={`partner-logo-strong object-contain ${platformLogos[platform].cls}`}
       />
     </span>
   );
@@ -98,23 +91,20 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
  * Editorial container (replaces the classic dashboard card): a calm,
  * magazine-style front page of today's matches — big quiet type, numbered
  * editorial entries, no window chrome, no sidebar. Less text, clearer
- * staging: masthead, the scored matches, the “application ready” note
- * and the demo marking. Works in both themes via the token system.
+ * staging: masthead, the scored matches and the “application ready” note.
+ * Works in both themes via the token system.
  */
 export default function DashboardPreview() {
   return (
     <div className="preview-card overflow-hidden rounded-[20px] bg-panel text-left ring-1 ring-ink/10">
-      <div className="px-6 pt-8 pb-7 sm:px-11 sm:pt-11 sm:pb-9">
-        {/* Masthead: big, quiet editorial title — meta and demo marking on the right */}
+      <div className="px-5 pt-8 pb-7 sm:px-10 sm:pt-11 sm:pb-9">
+        {/* Masthead: big, quiet editorial title — the count as plain meta text */}
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-          <h3 className="font-display t-h2 font-semibold text-ink">
+          <h3 className="font-display t-h2 text-ink">
             Your matches today
           </h3>
-          <p className="flex items-center gap-3 pb-0.5 text-sm text-ink">
-            <span>3 of 128 projects match your profile</span>
-            <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase ring-1 ring-ink/20">
-              Demo view
-            </span>
+          <p className="pb-0.5 text-sm text-fog">
+            3 of 128 projects match your profile
           </p>
         </div>
 
@@ -127,7 +117,7 @@ export default function DashboardPreview() {
               style={{ "--i": i } as React.CSSProperties}
             >
               <span
-                className="font-display hidden w-8 shrink-0 pt-1 text-sm font-bold tracking-widest text-fog sm:block"
+                className="font-display hidden w-8 shrink-0 pt-1 text-sm font-medium tracking-widest text-fog sm:block"
                 aria-hidden="true"
               >
                 {String(i + 1).padStart(2, "0")}
@@ -142,16 +132,11 @@ export default function DashboardPreview() {
                 className="mt-0.5 h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover sm:h-11 sm:w-11"
               />
               <div className="min-w-0 flex-1">
-                <h4 className="font-display text-lg leading-snug font-semibold text-ink sm:text-xl">
+                <h4 className="font-display text-lg leading-snug font-medium text-ink sm:text-xl">
                   {m.title}
                 </h4>
-                <p className="mt-1 text-sm text-ink">
-                  {m.company} · {m.contact}
-                </p>
-                <p className="mt-0.5 text-sm text-fog">
-                  {m.meta} · {m.rate}
-                </p>
-                <p className="mt-2 text-[11px] font-semibold tracking-wider text-accent uppercase">
+                <p className="mt-1 text-sm text-fog">{m.facts}</p>
+                <p className="mt-2 text-[11px] font-medium tracking-wider text-accent uppercase">
                   {m.status}
                 </p>
               </div>
@@ -163,7 +148,7 @@ export default function DashboardPreview() {
         {/* Editorial callout: the application is already drafted */}
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl bg-ink/[0.03] px-5 py-4 sm:px-6">
           <p className="min-w-0 text-[15px] leading-relaxed text-ink">
-            <span className="font-display font-semibold">
+            <span className="font-display font-medium">
               Application ready.
             </span>
           </p>

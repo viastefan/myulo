@@ -7,6 +7,11 @@ import { useEffect, useState } from "react";
  * alle paar Sekunden – weiches Ein-/Ausblenden mit Blur, leichtem Fluss
  * (Translate + Scale), wie Glas, das sich neu formt. Kein hektisches
  * Karussell. Bei prefers-reduced-motion steht nur die Anker-Zeile still.
+ *
+ * Feste Blockhöhe: Der Block ist IMMER exakt 2 Zeilen hoch (min-height
+ * 2 × Zeilenhöhe der normalen H1-Skala) — jede Rotations-Zeile ist als
+ * nowrap gesetzt und passt in eine Zeile, damit der Abstand zu den
+ * Buttons darunter bei jedem Wechsel gleich bleibt.
  */
 const LINES: Array<[string, string]> = [
   ["Clients & developers.", "Matched. Properly organized."],
@@ -35,7 +40,7 @@ export default function RotatingHeadline() {
 
   return (
     <h1
-      className="font-display text-[clamp(2rem,1.35rem+3.8vw,3.6rem)] leading-[1.06] font-medium tracking-[-0.025em] text-ink"
+      className="font-display t-hero min-h-[2.36em] text-ink"
       aria-label="Clients & developers. Matched. Properly organized."
     >
       <span className="grid" aria-hidden="true">
@@ -55,9 +60,8 @@ export default function RotatingHeadline() {
                 pointerEvents: active ? "auto" : "none",
               }}
             >
-              {line1}
-              <br />
-              {line2}
+              <span className="block whitespace-nowrap">{line1}</span>
+              <span className="block whitespace-nowrap">{line2}</span>
             </span>
           );
         })}

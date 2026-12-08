@@ -129,7 +129,7 @@ export default function SiteHeader() {
                     key={link.href}
                     href={link.href}
                     onClick={closeMenu}
-                    className="font-display flex min-h-[52px] items-center text-base font-semibold text-ink"
+                    className="font-display flex min-h-[52px] items-center text-base font-medium text-ink"
                   >
                     {link.label}
                   </Link>
@@ -137,7 +137,7 @@ export default function SiteHeader() {
                 <Link
                   href="/login"
                   onClick={closeMenu}
-                  className="font-display flex min-h-[52px] items-center text-base font-semibold text-ink"
+                  className="font-display flex min-h-[52px] items-center text-base font-medium text-ink"
                 >
                   Sign in
                 </Link>

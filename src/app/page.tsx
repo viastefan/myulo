@@ -3,12 +3,15 @@ import WaitlistForm from "@/components/WaitlistForm";
 import InstallButton from "@/components/InstallButton";
 import DashboardPreview from "@/components/DashboardPreview";
 import RotatingHeadline from "@/components/RotatingHeadline";
+import { CollectScene, ScoreScene, DraftScene } from "@/components/CardScenes";
 import MatchDemo from "@/components/MatchDemo";
 import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import { LogoGlyph } from "@/components/LogoMark";
+import FaqAccordion from "@/components/FaqAccordion";
+import { faqs } from "@/lib/faqs";
 import { softwareApplicationJsonLd } from "@/lib/seo";
 
 const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
@@ -31,30 +34,7 @@ const people = [
   },
 ];
 
-const faqs = [
-  {
-    q: "Is this spam?",
-    a: "No. At most 5 applications a day, only above your score — and you approve each one.",
-  },
-  {
-    q: "Where do the projects come from?",
-    a: "From the alert emails you already get from your platforms. We never scrape.",
-  },
-  {
-    q: "Do I have to approve every application?",
-    a: "Yes. Myulo drafts — you review and send.",
-  },
-  {
-    q: "How does my profile get onto the platforms?",
-    a: "AI builds a master profile from your CV and adapts it per platform. You confirm each transfer.",
-  },
-  {
-    q: "Who is Myulo for?",
-    a: "Experienced IT and design freelancers in DACH, active on several platforms.",
-  },
-];
-
-const headingClass = "font-display t-h2 max-w-2xl font-semibold text-ink";
+const headingClass = "font-display t-h2 max-w-2xl text-ink";
 const cardClass =
   "card-shadow card-lift h-full rounded-2xl bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
@@ -175,7 +155,7 @@ export default function Home() {
               <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
-                  className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
+                  className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
                 >
                   Join the waitlist
                   <span aria-hidden="true">→</span>
@@ -192,7 +172,7 @@ export default function Home() {
           </Reveal>
 
           {/* Product view: staged wide with a clear breakout, liquid-glass iPhones behind it */}
-          <Reveal delay={150} className="relative mt-16 pb-12 sm:mt-20 sm:pb-16 lg:-mx-8 xl:-mx-16">
+          <Reveal delay={150} className="relative -mx-2 mt-16 pb-12 sm:-mx-4 sm:mt-20 sm:pb-16 lg:-mx-10 xl:-mx-20">
             {/* Liquid-glass iPhones as the stage behind the demo view (decorative) */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
               <div className="glass-phone animate-float-slow absolute -top-12 left-2 h-72 w-36 -rotate-12 rounded-[2.4rem] lg:-left-6">
@@ -272,54 +252,54 @@ export default function Home() {
           {pricingTiers.map((tier, i) => (
             <Reveal key={tier.name} delay={i * 100} className="h-full">
               {tier.highlighted ? (
-                <div className="glass card-lift relative h-full overflow-hidden rounded-[24px] p-6 sm:p-8">
+                <div className="glass card-lift relative h-full overflow-hidden rounded-[24px] p-5 sm:p-6">
                   {/* Sheen: one soft light reflex across the top of the glass */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_70%_100%_at_30%_0%,rgba(255,255,255,0.16),transparent_70%)]"
                   />
-                  <h3 className="font-display relative text-[15px] font-semibold text-ink">
+                  <h3 className="font-display relative text-sm font-medium text-ink">
                     {tier.name}
                   </h3>
-                  <p className="font-display relative mt-4 text-4xl font-bold tracking-tight text-ink">
+                  <p className="font-display relative mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
                     {tier.price}
                   </p>
-                  <p className="relative mt-1.5 text-sm text-fog">{tier.note}</p>
-                  <ul className="relative mt-6 flex flex-col gap-2.5 leading-relaxed text-mist">
+                  <p className="relative mt-1 text-[13px] text-fog">{tier.note}</p>
+                  <ul className="relative mt-5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
                     {tier.features.map((f) => (
                       <li key={f} className="flex gap-2.5">
-                        <CheckIcon className="mt-1 w-4 shrink-0 text-accent" />
+                        <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                   <Link
                     href="/#warteliste"
-                    className="glass-btn font-display relative mt-8 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold"
+                    className="glass-btn font-display relative mt-6 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
                   >
                     {tier.cta}
                   </Link>
                 </div>
               ) : (
-                <div className="card-shadow card-lift h-full rounded-[24px] bg-panel p-6 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-8">
-                  <h3 className="font-display text-[15px] font-semibold text-ink">
+                <div className="card-shadow card-lift h-full rounded-[24px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-6">
+                  <h3 className="font-display text-sm font-medium text-ink">
                     {tier.name}
                   </h3>
-                  <p className="font-display mt-4 text-4xl font-bold tracking-tight text-ink">
+                  <p className="font-display mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
                     {tier.price}
                   </p>
-                  <p className="mt-1.5 text-sm text-fog">{tier.note}</p>
-                  <ul className="mt-6 flex flex-col gap-2.5 leading-relaxed text-mist">
+                  <p className="mt-1 text-[13px] text-fog">{tier.note}</p>
+                  <ul className="mt-5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
                     {tier.features.map((f) => (
                       <li key={f} className="flex gap-2.5">
-                        <CheckIcon className="mt-1 w-4 shrink-0 text-accent" />
+                        <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                   <Link
                     href="/#warteliste"
-                    className="font-display mt-8 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
+                    className="font-display mt-6 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
                   >
                     {tier.cta}
                   </Link>
@@ -351,23 +331,10 @@ export default function Home() {
           {/* Collect */}
           <Reveal className="h-full">
             <div className={cardClass}>
-              <div className="flex h-32 flex-col items-center justify-center gap-2 sm:h-40" aria-hidden="true">
-                <div className="flex gap-2">
-                  {statementPlatforms.slice(0, 3).map((p) => (
-                    <span key={p.name} className="inline-flex items-center rounded-lg bg-ink/6 px-2.5 py-1.5 ring-1 ring-ink/10">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.logo} alt="" loading="lazy" className="partner-logo-strong h-3.5 w-auto" />
-                    </span>
-                  ))}
-                </div>
-                <svg viewBox="0 0 24 24" className="h-4 w-4 text-fog" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 4v13m0 0l-5-5m5 5l5-5" />
-                </svg>
-                <span className="font-display rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-night">
-                  One inbox
-                </span>
+              <div className="flex h-32 items-center justify-center sm:h-40">
+                <CollectScene />
               </div>
-              <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Collect</h3>
+              <h3 className="font-display mt-6 text-[15px] font-medium text-ink">Collect</h3>
               <p className="mt-2 leading-relaxed text-mist">
                 Every platform&apos;s projects, in one view.
               </p>
@@ -376,22 +343,10 @@ export default function Home() {
           {/* Score */}
           <Reveal delay={100} className="h-full">
             <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center sm:h-40" aria-hidden="true">
-                <span className="relative block h-20 w-20 sm:h-24 sm:w-24">
-                  <svg viewBox="0 0 64 64" className="h-20 w-20 -rotate-90 sm:h-24 sm:w-24">
-                    <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
-                    <circle
-                      cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round"
-                      strokeDasharray={169.6} strokeDashoffset={169.6 * 0.06}
-                      style={{ stroke: "var(--color-accent)" }}
-                    />
-                  </svg>
-                  <span className="font-display absolute inset-0 flex items-center justify-center text-xl font-semibold text-ink">
-                    94&nbsp;%
-                  </span>
-                </span>
+              <div className="flex h-32 items-center justify-center sm:h-40">
+                <ScoreScene />
               </div>
-              <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Score</h3>
+              <h3 className="font-display mt-6 text-[15px] font-medium text-ink">Score</h3>
               <p className="mt-2 leading-relaxed text-mist">
                 A score and a reason for every project.
               </p>
@@ -400,19 +355,10 @@ export default function Home() {
           {/* Draft */}
           <Reveal delay={200} className="h-full">
             <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center sm:h-40" aria-hidden="true">
-                <div className="w-40 rounded-xl bg-ink/[0.04] p-4 ring-1 ring-ink/10">
-                  <div className="h-1.5 w-3/4 rounded-full bg-ink/25" />
-                  <div className="mt-2.5 h-1.5 w-full rounded-full bg-ink/15" />
-                  <div className="mt-2.5 h-1.5 w-5/6 rounded-full bg-ink/15" />
-                  <div className="mt-2.5 h-1.5 w-2/3 rounded-full bg-ink/15" />
-                  <span className="font-display mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-night">
-                    <CheckIcon className="w-3.5" />
-                    Draft ready
-                  </span>
-                </div>
+              <div className="flex h-32 items-center justify-center sm:h-40">
+                <DraftScene />
               </div>
-              <h3 className="font-display mt-6 text-[15px] font-semibold text-ink">Draft</h3>
+              <h3 className="font-display mt-6 text-[15px] font-medium text-ink">Draft</h3>
               <p className="mt-2 leading-relaxed text-mist">
                 Drafted from the job post — ready for your approval.
               </p>
@@ -427,7 +373,7 @@ export default function Home() {
       </Reveal>
 
       {/* ---------- Who it's for (sits flush under the demo surface) ---------- */}
-      <section className="bg-panel">
+      <section>
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Be found, don&apos;t search.</h2>
@@ -445,7 +391,7 @@ export default function Home() {
                     loading="lazy"
                     className="mb-6 h-12 w-12 rounded-full bg-panel-3 object-cover"
                   />
-                  <h3 className="font-display text-[15px] font-semibold text-ink">
+                  <h3 className="font-display text-[15px] font-medium text-ink">
                     {person.role}
                   </h3>
                   <p className="mt-2 leading-relaxed text-mist">
@@ -467,7 +413,7 @@ export default function Home() {
           </p>
           <Link
             href="/login"
-            className="mt-8 inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-semibold text-night transition hover:bg-ink/85"
+            className="mt-8 inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
           >
             See what the web app looks like
           </Link>
@@ -489,7 +435,7 @@ export default function Home() {
             <div className="flex flex-1 flex-col px-5 py-5">
               <div className="flex items-center justify-between gap-4 rounded-xl bg-ink/[0.04] px-4 py-3">
                 <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink/[0.06] text-[11px] font-semibold text-ink">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink/[0.06] text-[11px] font-medium text-ink">
                     PDF
                   </span>
                   <span className="min-w-0">
@@ -526,7 +472,7 @@ export default function Home() {
       </section>
 
       {/* ---------- One profile. Every platform. ---------- */}
-      <section className="bg-panel">
+      <section>
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>One profile. Every platform.</h2>
@@ -575,8 +521,8 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">01</p>
-              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Create your profile once</h3>
+              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">01</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Create your profile once</h3>
               <p className="mt-2 leading-relaxed text-mist">60 seconds, parsed by AI.</p>
             </div>
           </Reveal>
@@ -595,10 +541,10 @@ export default function Home() {
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-fog" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 4v13m0 0l-5-5m5 5l5-5" />
                 </svg>
-                <span className="font-display rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-night">One view</span>
+                <span className="font-display rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-night">One view</span>
               </div>
-              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">02</p>
-              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Connect your platforms</h3>
+              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">02</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Connect your platforms</h3>
               <p className="mt-2 leading-relaxed text-mist">Your alerts flow into one view.</p>
             </div>
           </Reveal>
@@ -611,11 +557,11 @@ export default function Home() {
                     <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
                     <circle cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={169.6} strokeDashoffset={169.6 * 0.11} style={{ stroke: "var(--color-accent)" }} />
                   </svg>
-                  <span className="font-display absolute inset-0 flex items-center justify-center text-base font-semibold text-ink">89&nbsp;%</span>
+                  <span className="font-display absolute inset-0 flex items-center justify-center text-base font-medium text-ink">89&nbsp;%</span>
                 </span>
               </div>
-              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">03</p>
-              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Get scored matches</h3>
+              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">03</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Get scored matches</h3>
               <p className="mt-2 leading-relaxed text-mist">Every project, with a reason you can read.</p>
             </div>
           </Reveal>
@@ -627,14 +573,14 @@ export default function Home() {
                   <div className="h-1.5 w-3/4 rounded-full bg-ink/25" />
                   <div className="mt-2 h-1.5 w-full rounded-full bg-ink/15" />
                   <div className="mt-2 h-1.5 w-5/6 rounded-full bg-ink/15" />
-                  <span className="font-display mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-night">
+                  <span className="font-display mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-night">
                     <CheckIcon className="w-3" />
                     Approve &amp; send
                   </span>
                 </div>
               </div>
-              <p className="font-display mt-6 text-sm font-semibold tracking-widest text-fog">04</p>
-              <h3 className="font-display mt-2 text-[15px] font-semibold text-ink">Approve the draft</h3>
+              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">04</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Approve the draft</h3>
               <p className="mt-2 leading-relaxed text-mist">Nothing is sent without you.</p>
             </div>
           </Reveal>
@@ -642,12 +588,12 @@ export default function Home() {
       </section>
 
       {/* ---------- Quality ---------- */}
-      <section className="bg-panel">
+      <section>
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>Trust over volume.</h2>
             <p className="lead mt-4 max-w-3xl text-mist">
-              At most <strong className="font-semibold text-ink">5</strong>{" "}
+              At most <strong className="font-medium text-ink">5</strong>{" "}
               applications a day, only above your score — every draft from
               the real job post.
             </p>
@@ -662,16 +608,11 @@ export default function Home() {
           <Reveal>
             <h2 className={headingClass}>Questions, honestly answered</h2>
           </Reveal>
-          <div className="mt-10 grid gap-x-14 gap-y-10 sm:mt-12 md:grid-cols-2">
-            {faqs.map((f, i) => (
-              <Reveal key={f.q} delay={(i % 2) * 80}>
-                <h3 className="font-display text-[15px] font-semibold text-ink">
-                  {f.q}
-                </h3>
-                <p className="mt-2.5 leading-relaxed text-mist">{f.a}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={100}>
+            <div className="mt-10 sm:mt-12">
+              <FaqAccordion items={faqs} />
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -696,7 +637,7 @@ export default function Home() {
       {/* ---------- Closing: one big line, one button ---------- */}
       <section className="shell py-20 text-center sm:py-28">
         <Reveal>
-          <h2 className="font-display t-hero mx-auto max-w-3xl font-bold text-ink">
+          <h2 className="font-display t-hero mx-auto max-w-3xl font-medium text-ink">
             Every platform.
             <br />
             One view.
@@ -704,7 +645,7 @@ export default function Home() {
           <div className="mt-9 flex justify-center">
             <Link
               href="/#warteliste"
-              className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
+              className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
             >
               Join the waitlist
               <span aria-hidden="true">→</span>

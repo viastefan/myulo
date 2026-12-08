@@ -47,7 +47,7 @@ function ScoreRing({ score }: { score: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-3xl font-bold text-ink">
+        <span className="font-display text-3xl font-medium text-ink">
           {shown}
         </span>
         <span className="text-[11px] font-medium tracking-wider text-fog uppercase">
@@ -96,9 +96,9 @@ export default function MatchDemo() {
     "w-full rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-[15px] leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
 
   return (
-    <section className="bg-panel">
+    <section>
       <div className="shell py-20 sm:py-24">
-        <h2 className="font-display t-h2 max-w-2xl font-semibold text-ink">
+        <h2 className="font-display t-h2 max-w-2xl font-medium text-ink">
           Scored, not just listed.
         </h2>
         <p className="lead mt-4 max-w-2xl text-mist">
@@ -143,7 +143,7 @@ export default function MatchDemo() {
               </button>
             </div>
 
-            <div className="mt-8 rounded-2xl bg-night p-5 ring-1 ring-ink/8">
+            <div className="mt-8 rounded-2xl bg-panel p-5 ring-1 ring-ink/8">
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -155,7 +155,7 @@ export default function MatchDemo() {
                   className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover ring-1 ring-ink/15"
                 />
                 <p className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-ink">
+                  <span className="block truncate text-sm font-medium text-ink">
                     Jonas Berger
                   </span>
                   <span className="block truncate text-sm text-ink">
@@ -188,16 +188,16 @@ export default function MatchDemo() {
 
           <div aria-live="polite" className="min-w-0">
             {loading && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
-                <p className="font-display text-[15px] font-semibold text-ink">
+              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-panel p-8 text-center ring-1 ring-ink/8">
+                <p className="font-display text-[15px] font-medium text-ink">
                   Claude is reading the job post …
                 </p>
               </div>
             )}
 
             {!loading && error && (
-              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
-                <p className="font-display text-[15px] font-semibold text-ink">
+              <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-panel p-8 text-center ring-1 ring-ink/8">
+                <p className="font-display text-[15px] font-medium text-ink">
                   Not possible right now
                 </p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-mist">
@@ -208,14 +208,14 @@ export default function MatchDemo() {
 
             {!loading && !error && !result && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-ink/15 p-8 text-center">
-                <p className="font-display text-[15px] font-semibold text-ink">
+                <p className="font-display text-[15px] font-medium text-ink">
                   Your score will appear here
                 </p>
               </div>
             )}
 
             {!loading && result && (
-              <div className="rounded-2xl bg-night p-6 ring-1 ring-ink/8 sm:p-7">
+              <div className="rounded-2xl bg-panel p-6 ring-1 ring-ink/8 sm:p-7">
                 <div className="flex flex-wrap items-center gap-6">
                   <ScoreRing score={result.score} />
                   <p className="min-w-48 flex-1 text-[15px] leading-relaxed text-ink">
@@ -225,7 +225,7 @@ export default function MatchDemo() {
 
                 {result.caps.length > 0 && (
                   <div className="mt-6 rounded-2xl bg-ink/5 px-5 py-4 ring-1 ring-ink/10">
-                    <p className="text-sm font-semibold text-ink">
+                    <p className="text-sm font-medium text-ink">
                       Score capped — hard exclusion:
                     </p>
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-mist">
@@ -238,7 +238,7 @@ export default function MatchDemo() {
 
                 <div className="mt-6 grid gap-6 sm:grid-cols-2">
                   <div>
-                    <p className="text-sm font-semibold text-ink">Strengths</p>
+                    <p className="text-sm font-medium text-ink">Strengths</p>
                     <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-mist">
                       {result.strengths.map((s) => (
                         <li key={s}>{s}</li>
@@ -246,7 +246,7 @@ export default function MatchDemo() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-ink">Gaps</p>
+                    <p className="text-sm font-medium text-ink">Gaps</p>
                     <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-mist">
                       {result.gaps.map((g) => (
                         <li key={g}>{g}</li>
