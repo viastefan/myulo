@@ -132,8 +132,8 @@ export default function PreisePage() {
                 href="/login"
                 className={
                   tier.highlighted
-                    ? "mt-8 rounded-xl bg-night px-5 py-3 text-center font-semibold text-white transition hover:bg-night/85"
-                    : "mt-8 rounded-xl bg-white px-5 py-3 text-center font-semibold text-night transition hover:bg-white/85"
+                    ? "mt-8 rounded-xl bg-marine text-white hover:bg-marine-2 px-5 py-3 text-center font-semibold transition"
+                    : "mt-8 rounded-xl bg-marine text-white hover:bg-marine-2 px-5 py-3 text-center font-semibold transition"
                 }
               >
                 {tier.cta}

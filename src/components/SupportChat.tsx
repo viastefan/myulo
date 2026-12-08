@@ -95,7 +95,7 @@ export default function SupportChat() {
             </p>
             <a
               href="mailto:stefandirnberger@viawen.com"
-              className="mt-1 inline-block text-sm font-medium text-sand underline decoration-sand/40 underline-offset-4 transition hover:decoration-sand"
+              className="mt-1 inline-block text-sm font-medium text-steel underline decoration-steel/40 underline-offset-4 transition hover:decoration-steel"
             >
               stefandirnberger@viawen.com
             </a>
@@ -107,7 +107,7 @@ export default function SupportChat() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Support-Chat schließen" : "Support-Chat öffnen"}
-        className="flex items-center gap-2.5 rounded-full bg-white py-3 pr-5 pl-4 text-sm font-medium text-night shadow-[0_16px_35px_-10px_rgba(0,0,0,0.7)] transition hover:bg-sand"
+        className="flex items-center gap-2.5 rounded-full bg-white py-3 pr-5 pl-4 text-sm font-medium text-night shadow-[0_16px_35px_-10px_rgba(0,0,0,0.7)] transition hover:bg-white/85"
       >
         <svg
           viewBox="0 0 24 24"

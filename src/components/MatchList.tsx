@@ -5,7 +5,7 @@ import type { Match } from "@/lib/data";
 import { sampleProfile } from "@/lib/ai";
 
 const statusClass: Record<string, string> = {
-  "Entwurf bereit": "bg-white text-night",
+  "Entwurf bereit": "bg-marine text-white",
   Gesendet: "bg-white/12 text-white",
   "Antwort erhalten": "bg-white/20 text-white",
   Neu: "bg-transparent text-mist ring-1 ring-white/20",
@@ -80,7 +80,7 @@ function MatchCard({ match }: { match: Match }) {
           {match.status}
         </span>
         {match.status === "Entwurf bereit" && (
-          <span className="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-night">
+          <span className="rounded-full bg-marine px-4 py-1.5 text-xs font-semibold text-white">
             Entwurf prüfen &amp; freigeben
           </span>
         )}
@@ -89,7 +89,7 @@ function MatchCard({ match }: { match: Match }) {
             type="button"
             onClick={generateDraft}
             disabled={loading}
-            className="rounded-full px-4 py-1.5 text-xs font-semibold text-white ring-1 ring-white/25 transition hover:ring-sand/60 disabled:opacity-50"
+            className="rounded-full px-4 py-1.5 text-xs font-semibold text-white ring-1 ring-white/25 transition hover:ring-steel/60 disabled:opacity-50"
           >
             {loading
               ? "Claude schreibt …"

@@ -39,7 +39,7 @@ function ScoreRing({ score }: { score: number }) {
           cy="60"
           r={r}
           fill="none"
-          stroke="#f4f4f5"
+          stroke="#4a6fa5"
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -128,7 +128,7 @@ export default function MatchDemo() {
                 type="button"
                 onClick={run}
                 disabled={loading || jobText.trim().length < 60}
-                className="rounded-full bg-white px-6 py-3 font-medium text-night transition hover:bg-white/85 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-marine text-white hover:bg-marine-2 px-6 py-3 font-medium transition disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {loading ? "Claude prüft …" : "Score berechnen"}
               </button>
@@ -251,7 +251,7 @@ export default function MatchDemo() {
                 <p className="mt-7 text-sm text-fog">
                   Gefällt dir das Ergebnis? In der Beta schreibt Myulo dazu
                   gleich den Bewerbungsentwurf.{" "}
-                  <a href="#warteliste" className="font-medium text-white underline underline-offset-4">
+                  <a href="#warteliste" className="font-medium text-steel underline underline-offset-4">
                     Auf die Warteliste
                   </a>
                 </p>

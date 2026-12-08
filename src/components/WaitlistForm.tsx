@@ -71,7 +71,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="shrink-0 rounded-full bg-white px-5 py-2.5 text-base font-medium whitespace-nowrap text-night transition hover:bg-white/85 disabled:opacity-60"
+            className="shrink-0 rounded-full bg-marine text-white hover:bg-marine-2 px-5 py-2.5 text-base font-medium whitespace-nowrap transition disabled:opacity-60"
           >
             {status === "sending" ? "Einen Moment …" : "Platz sichern"}
           </button>
@@ -113,7 +113,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-xl bg-white px-6 py-3 text-base font-medium text-night transition hover:bg-white/85 disabled:opacity-60"
+        className="rounded-xl bg-marine text-white hover:bg-marine-2 px-6 py-3 text-base font-medium transition disabled:opacity-60"
       >
         {status === "sending"
           ? "Wird eingetragen …"

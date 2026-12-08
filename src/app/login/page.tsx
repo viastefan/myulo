@@ -80,7 +80,7 @@ export default function LoginPage() {
               type="button"
               onClick={() => setMode(m)}
               className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
-                mode === m ? "bg-white text-night" : "text-mist hover:text-white"
+                mode === m ? "bg-marine text-white" : "text-mist hover:text-white"
               }`}
             >
               {m === "login" ? "Einloggen" : "Registrieren"}
@@ -122,7 +122,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="mt-1 rounded-xl bg-white px-6 py-3 text-base font-semibold text-night transition hover:bg-white/85 disabled:opacity-60"
+            className="mt-1 rounded-xl bg-marine text-white hover:bg-marine-2 px-6 py-3 text-base font-semibold transition disabled:opacity-60"
           >
             {status === "sending"
               ? "Einen Moment …"

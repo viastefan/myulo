@@ -7,8 +7,9 @@
   --color-panel-3: #1e1e23;
   --color-mist: #a7abb3;
   --color-fog: #6e7278;
-  --color-sand: #e7dbc4;
-  --color-sand-dim: #c9b995;
+  --color-marine: #1d3557;
+  --color-marine-2: #27496e;
+  --color-steel: #4a6fa5;
   --font-display: "Archivo", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
@@ -71,7 +72,7 @@ body {
     ),
     radial-gradient(
       ellipse 38% 30% at 82% 0%,
-      rgba(231, 219, 196, 0.045),
+      rgba(74, 111, 165, 0.055),
       transparent 70%
     );
 }
@@ -120,6 +121,20 @@ body {
   stroke-dashoffset: var(--ring-target, 0);
 }
 
+/* ---------- App-Icon: ruhiges Schweben (Tilt liegt auf dem Kind-Element) ---------- */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
 /* ---------- Support-Chat-Panel ---------- */
 @keyframes pop-in {
   from {
@@ -165,7 +180,8 @@ body {
     transition: none;
   }
   .animate-pop-in,
-  .animate-fade-in {
+  .animate-fade-in,
+  .animate-float-slow {
     animation: none;
   }
 }

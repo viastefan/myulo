@@ -34,7 +34,7 @@ export function AppSidebarNav() {
           >
             {item.label}
             {item.badge && (
-              <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-night">
+              <span className="rounded-full bg-marine px-2 py-0.5 text-xs font-medium text-white">
                 {item.badge}
               </span>
             )}

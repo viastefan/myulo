@@ -2,6 +2,7 @@ import Link from "next/link";
 import WaitlistForm from "@/components/WaitlistForm";
 import DashboardPreview from "@/components/DashboardPreview";
 import MatchDemo from "@/components/MatchDemo";
+import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
@@ -104,7 +105,7 @@ export default function Home() {
           <Reveal>
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
               <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-mist ring-1 ring-white/10">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-steel" />
                 Geschlossene Beta – jetzt Plätze sichern
               </span>
               <h1 className="font-display t-hero mt-7 font-medium text-white">
@@ -154,6 +155,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- App-Abschnitt ---------- */}
+      <AppShowcase />
+
       {/* ---------- Live-Demo: Match-Score mit Claude ---------- */}
       <Reveal>
         <MatchDemo />
@@ -201,7 +205,7 @@ export default function Home() {
           </p>
           <Link
             href="/login"
-            className="mt-8 inline-block rounded-full bg-white px-6 py-3 font-medium text-night transition hover:bg-white/85"
+            className="mt-8 inline-block rounded-full bg-marine text-white hover:bg-marine-2 px-6 py-3 font-medium transition"
           >
             Profil per KI erstellen
           </Link>
@@ -216,7 +220,7 @@ export default function Home() {
               <span className="text-sm font-medium text-white">
                 Profil-Import
               </span>
-              <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-400/20">
+              <span className="rounded-full bg-steel/10 px-2.5 py-1 text-xs font-medium text-steel ring-1 ring-steel/25">
                 Fertig in 48 Sek.
               </span>
             </div>
@@ -235,7 +239,7 @@ export default function Home() {
                     </span>
                   </span>
                 </span>
-                <CheckIcon className="w-5 shrink-0 text-emerald-400" />
+                <CheckIcon className="w-5 shrink-0 text-steel" />
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {["React · 6 J.", "TypeScript · 5 J.", "Next.js · 4 J.", "Node.js · 5 J.", "Remote", "Start: Januar"].map(
@@ -253,7 +257,7 @@ export default function Home() {
                 <span className="min-w-0 flex-1 truncate rounded-lg bg-white/[0.04] px-3.5 py-2.5 text-sm text-white/40 ring-1 ring-white/[0.06]">
                   Oder Profil-Link einfügen …
                 </span>
-                <span className="shrink-0 rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-night">
+                <span className="shrink-0 rounded-lg bg-marine px-4 py-2.5 text-sm font-medium text-white">
                   Profil erstellen
                 </span>
               </div>

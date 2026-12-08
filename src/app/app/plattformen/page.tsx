@@ -52,7 +52,7 @@ function PlatformCard({ platform }: { platform: Platform }) {
           </h3>
         </div>
         {isPriorityA ? (
-          <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-bold text-night">
+          <span className="shrink-0 rounded-full bg-marine px-3 py-1 text-xs font-bold text-white">
             Alert-Anbindung
           </span>
         ) : (

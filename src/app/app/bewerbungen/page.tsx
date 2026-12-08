@@ -4,7 +4,7 @@ import { useState } from "react";
 import { demoApplications } from "@/lib/data";
 
 const statusClass: Record<string, string> = {
-  "Entwurf bereit": "bg-white text-night",
+  "Entwurf bereit": "bg-marine text-white",
   Gesendet: "bg-white/12 text-white",
   "Antwort erhalten": "bg-white/20 text-white",
   Abgelehnt: "bg-transparent text-fog ring-1 ring-white/15",
@@ -72,7 +72,7 @@ export default function BewerbungenPage() {
                           {a.draft}
                         </div>
                         <div className="mt-5 flex flex-wrap gap-3">
-                          <span className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-night">
+                          <span className="rounded-full bg-marine px-4 py-2 text-sm font-semibold text-white">
                             Freigeben &amp; senden
                           </span>
                           <span className="rounded-full px-4 py-2 text-sm font-semibold text-mist ring-1 ring-white/20">

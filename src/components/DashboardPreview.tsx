@@ -7,7 +7,7 @@ const matches = [
     platform: "freelancermap",
     score: 94,
     status: "Entwurf bereit",
-    statusClass: "bg-white text-night",
+    statusClass: "bg-marine text-white",
   },
   {
     title: "Next.js Frontend für E-Commerce",
@@ -55,7 +55,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             cy="32"
             r="27"
             fill="none"
-            stroke="#f4f4f5"
+            stroke="#4a6fa5"
             strokeWidth="4"
             strokeLinecap="round"
             strokeDasharray={RING_C}
@@ -108,7 +108,7 @@ export default function DashboardPreview() {
               >
                 {item.label}
                 {item.badge && (
-                  <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-night">
+                  <span className="rounded-full bg-marine px-2 py-0.5 text-xs font-semibold text-white">
                     {item.badge}
                   </span>
                 )}
@@ -123,7 +123,7 @@ export default function DashboardPreview() {
               {syncPlatforms.map((p) => (
                 <li key={p} className="flex items-center justify-between">
                   {p}
-                  <span className="font-semibold text-emerald-400">✓</span>
+                  <span className="font-semibold text-steel">✓</span>
                 </li>
               ))}
             </ul>
@@ -171,7 +171,7 @@ export default function DashboardPreview() {
               <span className="font-medium text-white">Bewerbung bereit:</span>{" "}
               Senior React Developer – Entwurf aus der Ausschreibung erstellt.
             </p>
-            <span className="ml-4 hidden shrink-0 rounded-full bg-white px-4 py-2 text-sm font-medium text-night sm:inline-block">
+            <span className="ml-4 hidden shrink-0 rounded-full bg-marine px-4 py-2 text-sm font-medium text-white sm:inline-block">
               Prüfen &amp; freigeben
             </span>
           </div>

@@ -36,7 +36,7 @@ export default function SiteHeader() {
           </Link>
           <Link
             href="/#warteliste"
-            className="rounded-full bg-white px-5 py-2 text-sm font-medium text-night transition hover:bg-white/85"
+            className="rounded-full bg-marine text-white hover:bg-marine-2 px-5 py-2 text-sm font-medium transition"
           >
             Auf die Warteliste
           </Link>
