@@ -24,7 +24,7 @@ function ScoreRing({ score }: { score: number }) {
   const offset = c - (shown / 100) * c;
 
   return (
-    <div className="relative h-36 w-36 shrink-0">
+    <div className="relative h-28 w-28 shrink-0">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
         <circle
           cx="60"
@@ -47,7 +47,7 @@ function ScoreRing({ score }: { score: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-4xl font-bold text-ink">
+        <span className="font-display text-3xl font-bold text-ink">
           {shown}
         </span>
         <span className="text-[11px] font-medium tracking-wider text-fog uppercase">
@@ -93,11 +93,11 @@ export default function MatchDemo() {
   }
 
   const inputClass =
-    "w-full rounded-2xl border border-ink/12 bg-ink/5 px-5 py-4 text-base leading-relaxed text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none";
+    "w-full rounded-2xl border border-ink/12 bg-ink/5 px-5 py-4 text-base leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
 
   return (
     <section className="border-y border-ink/[0.06] bg-panel">
-      <div className="shell py-20 sm:py-24">
+      <div className="shell py-16 sm:py-20">
         <h2 className="font-display t-h2 max-w-2xl font-bold text-ink">
           Teste den Match-Score. Live.
         </h2>
@@ -174,7 +174,7 @@ export default function MatchDemo() {
           <div aria-live="polite">
             {loading && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
-                <p className="font-display text-lg font-semibold text-ink">
+                <p className="font-display text-[15px] font-semibold text-ink">
                   Claude liest die Ausschreibung …
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-fog">
@@ -186,7 +186,7 @@ export default function MatchDemo() {
 
             {!loading && error && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl bg-night p-8 text-center ring-1 ring-ink/8">
-                <p className="font-display text-lg font-semibold text-ink">
+                <p className="font-display text-[15px] font-semibold text-ink">
                   Gerade nicht möglich
                 </p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-mist">
@@ -197,7 +197,7 @@ export default function MatchDemo() {
 
             {!loading && !error && !result && (
               <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink/12 p-8 text-center">
-                <p className="font-display text-lg font-semibold text-ink">
+                <p className="font-display text-[15px] font-semibold text-ink">
                   Hier erscheint dein Score
                 </p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-fog">
@@ -211,7 +211,7 @@ export default function MatchDemo() {
               <div className="rounded-2xl bg-night p-7 ring-1 ring-ink/8 sm:p-8">
                 <div className="flex flex-wrap items-center gap-6">
                   <ScoreRing score={result.score} />
-                  <p className="min-w-48 flex-1 text-[17px] leading-relaxed text-ink">
+                  <p className="min-w-48 flex-1 text-[15px] leading-relaxed text-ink">
                     {result.reason}
                   </p>
                 </div>

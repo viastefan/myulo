@@ -114,13 +114,13 @@ export default function ProfilPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none";
+    "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
   const labelClass =
     "font-display text-sm font-bold tracking-wide text-ink uppercase";
 
   return (
     <>
-      <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
         Dein Profil in 60 Sekunden
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
@@ -131,7 +131,7 @@ export default function ProfilPage() {
 
       {/* CV-Upload */}
       <section className="mt-8 rounded-2xl border-2 border-dashed border-ink/15 bg-panel p-6 sm:p-8">
-        <p className="font-display text-lg font-semibold text-ink">
+        <p className="font-display text-[15px] font-semibold text-ink">
           CV hochladen – die KI baut dein Profil
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
@@ -157,7 +157,7 @@ export default function ProfilPage() {
 
       {/* Mit KI ausfüllen */}
       <section className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-ink/8 sm:p-8">
-        <p className="font-display text-lg font-semibold text-ink">
+        <p className="font-display text-[15px] font-semibold text-ink">
           Mit KI ausfüllen
         </p>
         <p className="mt-1 text-sm leading-relaxed text-fog">
@@ -170,7 +170,7 @@ export default function ProfilPage() {
           onChange={(e) => setAiText(e.target.value)}
           rows={7}
           placeholder="z. B. den Text deines Lebenslaufs oder deines freelancermap-Profils hier einfügen …"
-          className="mt-5 w-full resize-y rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none"
+          className="mt-5 w-full resize-y rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none"
         />
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <button

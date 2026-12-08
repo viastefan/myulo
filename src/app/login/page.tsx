@@ -51,7 +51,7 @@ export default function LoginPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink/35 focus:border-ink/40 focus:outline-none";
+    "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
 
   return (
     <main className="flex min-h-screen flex-col">
@@ -65,7 +65,7 @@ export default function LoginPage() {
       </header>
 
       <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 pb-24">
-        <h1 className="font-display text-[2rem] leading-tight font-bold tracking-tight text-ink">
+        <h1 className="font-display text-[1.625rem] leading-tight font-bold tracking-tight text-ink">
           {mode === "login" ? "Willkommen zurück." : "Konto erstellen."}
         </h1>
         <p className="mt-3 leading-relaxed text-mist">

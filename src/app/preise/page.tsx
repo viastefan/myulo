@@ -75,7 +75,7 @@ export default function PreisePage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="shell pt-14 pb-24">
+      <section className="shell pt-14 pb-20">
         <h1 className="font-display t-page max-w-3xl font-bold text-ink">
           Preise.
         </h1>
@@ -96,14 +96,14 @@ export default function PreisePage() {
               }
             >
               <h2
-                className={`font-display text-[17px] font-semibold ${
+                className={`font-display text-[15px] font-semibold ${
                   tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
                 {tier.name}
               </h2>
               <p
-                className={`font-display mt-4 text-4xl font-bold tracking-tight ${
+                className={`font-display mt-4 text-3xl font-bold tracking-tight ${
                   tier.highlighted ? "text-night" : "text-ink"
                 }`}
               >
@@ -111,14 +111,14 @@ export default function PreisePage() {
               </p>
               <p
                 className={`mt-1 text-sm ${
-                  tier.highlighted ? "text-night/50" : "text-fog"
+                  tier.highlighted ? "text-night" : "text-fog"
                 }`}
               >
                 {tier.note}
               </p>
               <ul
                 className={`mt-6 flex flex-1 flex-col gap-2.5 leading-relaxed ${
-                  tier.highlighted ? "text-night/80" : "text-mist"
+                  tier.highlighted ? "text-night" : "text-mist"
                 }`}
               >
                 {tier.features.map((f) => (

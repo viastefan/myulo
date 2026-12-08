@@ -61,7 +61,7 @@ function MatchCard({ match }: { match: Match }) {
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <span className="font-display block text-3xl leading-none font-bold text-ink">
+          <span className="font-display block text-2xl leading-none font-bold text-ink">
             {match.score}&nbsp;%
           </span>
           <span className="mt-1.5 block text-[11px] font-medium tracking-wider text-fog uppercase">

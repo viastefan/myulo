@@ -66,7 +66,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
             placeholder="Deine E-Mail-Adresse"
             autoComplete="email"
             aria-label="E-Mail-Adresse für die Warteliste"
-            className="min-h-12 min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-ink placeholder:text-ink/35 focus:outline-none"
+            className="min-h-12 min-w-0 flex-1 bg-transparent px-4 py-2.5 text-base text-ink placeholder:text-ink focus:outline-none"
           />
           <button
             type="submit"
@@ -86,7 +86,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-ink/15 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink/35 focus:border-ink/45 focus:outline-none";
+    "w-full rounded-xl border border-ink/15 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink focus:border-ink/45 focus:outline-none";
 
   return (
     <form onSubmit={submit} className="flex w-full max-w-xl flex-col gap-3">

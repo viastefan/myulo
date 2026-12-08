@@ -71,7 +71,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
           {score}&nbsp;%
         </span>
       </span>
-      <span className="text-[11px] font-medium tracking-wide text-ink/35 uppercase">
+      <span className="text-[11px] font-medium tracking-wide text-ink uppercase">
         {platform}
       </span>
     </span>
@@ -91,7 +91,7 @@ export default function DashboardPreview() {
           <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
         </span>
-        <span className="rounded-md bg-ink/5 px-3 py-1 text-xs font-medium text-ink/50 ring-1 ring-ink/8">
+        <span className="rounded-md bg-ink/5 px-3 py-1 text-xs font-medium text-ink ring-1 ring-ink/8">
           myulo.de/app
         </span>
       </div>
@@ -107,7 +107,7 @@ export default function DashboardPreview() {
               <span
                 key={item.label}
                 className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium ${
-                  item.active ? "bg-ink/10 text-ink" : "text-ink/45"
+                  item.active ? "bg-ink/10 text-ink" : "text-ink"
                 }`}
               >
                 {item.label}
@@ -120,10 +120,10 @@ export default function DashboardPreview() {
             ))}
           </nav>
           <div className="mt-auto border-t border-ink/8 pt-4">
-            <p className="px-2 text-[11px] font-medium tracking-wider text-ink/35 uppercase">
+            <p className="px-2 text-[11px] font-medium tracking-wider text-ink uppercase">
               Synchronisiert
             </p>
-            <ul className="mt-2 flex flex-col gap-1.5 px-2 text-sm text-ink/70">
+            <ul className="mt-2 flex flex-col gap-1.5 px-2 text-sm text-ink">
               {syncPlatforms.map((p) => (
                 <li key={p} className="flex items-center justify-between">
                   {p}
@@ -137,10 +137,10 @@ export default function DashboardPreview() {
         {/* Hauptbereich */}
         <div className="min-w-0 flex-1 px-5 py-6 sm:px-8 sm:py-7">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
+            <h3 className="font-display text-lg font-semibold text-ink sm:text-xl">
               Deine Matches heute
             </h3>
-            <span className="hidden text-sm text-ink/40 md:block">
+            <span className="hidden text-sm text-ink md:block">
               3 von 128 Projekten passen zu dir
             </span>
           </div>
@@ -156,7 +156,7 @@ export default function DashboardPreview() {
                   <p className="font-display truncate text-base font-semibold text-ink sm:text-lg">
                     {m.title}
                   </p>
-                  <p className="mt-0.5 truncate text-sm text-ink/45">
+                  <p className="mt-0.5 truncate text-sm text-ink">
                     {m.meta}
                   </p>
                 </div>
@@ -171,7 +171,7 @@ export default function DashboardPreview() {
           </div>
 
           <div className="mt-5 flex items-center justify-between rounded-2xl bg-ink/5 px-4 py-3 ring-1 ring-ink/8 sm:px-5">
-            <p className="text-sm text-ink/60">
+            <p className="text-sm text-ink">
               <span className="font-medium text-ink">Bewerbung bereit:</span>{" "}
               Senior React Developer – Entwurf aus der Ausschreibung erstellt.
             </p>

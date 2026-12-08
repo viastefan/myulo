@@ -101,7 +101,7 @@ export default function Home() {
       {/* ---------- Hero: reduziert, Vorschau als Visual ---------- */}
       <section className="relative overflow-hidden">
         <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="shell relative pt-16 pb-20 sm:pt-24">
+        <div className="shell relative pt-14 pb-16 sm:pt-20">
           <Reveal>
             <div className="max-w-3xl">
               <h1 className="font-display t-hero font-extrabold text-ink">
@@ -158,7 +158,7 @@ export default function Home() {
 
       {/* ---------- Für wen ---------- */}
       <section className="border-y border-ink/[0.06] bg-panel">
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Gebaut für Freelancer wie diese.</h2>
             <p className={leadClass}>
@@ -171,7 +171,7 @@ export default function Home() {
             {people.map((person, i) => (
               <Reveal key={person.role} delay={i * 100} className="h-full">
                 <article className={cardClass}>
-                  <h3 className="font-display text-[17px] font-semibold text-ink">
+                  <h3 className="font-display text-[15px] font-semibold text-ink">
                     {person.role}
                   </h3>
                   <p className="mt-2 leading-relaxed text-mist">
@@ -185,7 +185,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Profil-Erstellung per KI ---------- */}
-      <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
+      <section className="shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className={headingClass}>Profil aus CV oder Link.</h2>
           <p className="lead mt-5 max-w-xl text-mist">
@@ -244,7 +244,7 @@ export default function Home() {
                 )}
               </div>
               <div className="mt-5 flex items-center gap-3 border-t border-ink/[0.06] pt-4">
-                <span className="min-w-0 flex-1 truncate rounded-lg bg-ink/[0.04] px-3.5 py-2.5 text-sm text-ink/40 ring-1 ring-ink/[0.06]">
+                <span className="min-w-0 flex-1 truncate rounded-lg bg-ink/[0.04] px-3.5 py-2.5 text-sm text-ink ring-1 ring-ink/[0.06]">
                   Oder Profil-Link einfügen …
                 </span>
                 <span className="shrink-0 rounded-lg bg-ink text-night px-4 py-2.5 text-sm font-medium">
@@ -258,7 +258,7 @@ export default function Home() {
 
       {/* ---------- Ein Profil. Alle Plattformen. ---------- */}
       <section className="border-y border-ink/[0.06] bg-panel">
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Ein Profil für alle Plattformen.</h2>
             <p className="lead mt-5 max-w-3xl text-mist">
@@ -287,7 +287,7 @@ export default function Home() {
       </section>
 
       {/* ---------- So funktioniert's ---------- */}
-      <section className="shell py-20 sm:py-24">
+      <section className="shell py-16 sm:py-20">
         <Reveal>
           <h2 className={headingClass}>So funktioniert&rsquo;s</h2>
         </Reveal>
@@ -297,7 +297,7 @@ export default function Home() {
               <span className="font-display text-sm font-semibold tracking-widest text-fog">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-display mt-3 text-lg font-semibold text-ink">
+              <h3 className="font-display mt-3 text-[15px] font-semibold text-ink">
                 {step.title}
               </h3>
               <p className="mt-2.5 leading-relaxed text-mist">{step.text}</p>
@@ -308,7 +308,7 @@ export default function Home() {
 
       {/* ---------- Qualität ---------- */}
       <section className="border-y border-ink/[0.06] bg-panel">
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Qualität statt Masse.</h2>
             <p className="lead mt-5 max-w-3xl text-mist">
@@ -323,15 +323,15 @@ export default function Home() {
       </section>
 
       {/* ---------- Preise ---------- */}
-      <section className="shell py-20 sm:py-24">
+      <section className="shell py-16 sm:py-20">
         <Reveal>
           <h2 className={headingClass}>Preise</h2>
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           <Reveal className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-[17px] font-semibold text-ink">Free</h3>
-              <p className="font-display mt-4 text-4xl font-bold tracking-tight text-ink">
+              <h3 className="font-display text-[15px] font-semibold text-ink">Free</h3>
+              <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
                 0&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">für immer kostenlos</p>
@@ -342,12 +342,12 @@ export default function Home() {
           </Reveal>
           <Reveal delay={100} className="h-full">
             <div className="card-shadow h-full rounded-2xl bg-ink p-6 text-night sm:p-7 transition duration-300">
-              <h3 className="font-display text-[17px] font-semibold">Basis</h3>
-              <p className="font-display mt-4 text-4xl font-bold tracking-tight">
+              <h3 className="font-display text-[15px] font-semibold">Basis</h3>
+              <p className="font-display mt-4 text-3xl font-bold tracking-tight">
                 29&nbsp;€
               </p>
-              <p className="mt-1.5 text-sm text-night/50">pro Monat</p>
-              <p className="mt-5 leading-relaxed text-night/75">
+              <p className="mt-1.5 text-sm text-night">pro Monat</p>
+              <p className="mt-5 leading-relaxed text-night">
                 Alle Plattformen, Matching mit Begründung und
                 Bewerbungsentwürfe aus der Ausschreibung.
               </p>
@@ -355,8 +355,8 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200} className="h-full">
             <div className={cardClass}>
-              <h3 className="font-display text-[17px] font-semibold text-ink">Pro</h3>
-              <p className="font-display mt-4 text-4xl font-bold tracking-tight text-ink">
+              <h3 className="font-display text-[15px] font-semibold text-ink">Pro</h3>
+              <p className="font-display mt-4 text-3xl font-bold tracking-tight text-ink">
                 59&nbsp;€
               </p>
               <p className="mt-1.5 text-sm text-fog">pro Monat</p>
@@ -371,14 +371,14 @@ export default function Home() {
 
       {/* ---------- FAQ ---------- */}
       <section className="border-y border-ink/[0.06] bg-panel">
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>Fragen, ehrlich beantwortet</h2>
           </Reveal>
           <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
             {faqs.map((f, i) => (
               <Reveal key={f.q} delay={(i % 2) * 80}>
-                <h3 className="font-display text-[17px] font-semibold text-ink">
+                <h3 className="font-display text-[15px] font-semibold text-ink">
                   {f.q}
                 </h3>
                 <p className="mt-2.5 leading-relaxed text-mist">{f.a}</p>
@@ -389,7 +389,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Warteliste unten ---------- */}
-      <section className="shell py-20 sm:py-24">
+      <section className="shell py-16 sm:py-20">
         <Reveal>
           <div className="max-w-2xl">
             <h2 className={headingClass}>Auf die Warteliste.</h2>

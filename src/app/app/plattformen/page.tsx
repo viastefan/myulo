@@ -125,7 +125,7 @@ export default function PlattformenPage() {
   ).length;
   return (
     <>
-      <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
         Deine Plattformen
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
@@ -134,7 +134,7 @@ export default function PlattformenPage() {
         Kein Scraping, keine Passwort-Weitergabe. Alle Angaben auf dieser
         Seite sind Demo-Daten.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink text-night/25 px-4 py-2 text-sm font-semibold ring-1 ring-ink/40">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink text-night px-4 py-2 text-sm font-semibold ring-1 ring-ink/40">
         <span className="h-2 w-2 rounded-full bg-ink" />
         {activeCount} von {platforms.length} Plattformen aktiv angebunden
       </p>
@@ -145,7 +145,7 @@ export default function PlattformenPage() {
         return (
           <section key={group.key} className="mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink">
                 {group.title}
               </h2>
               <span className="text-sm text-fog">

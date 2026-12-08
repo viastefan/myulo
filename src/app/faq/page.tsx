@@ -48,7 +48,7 @@ export default function FaqPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="shell pt-14 pb-24">
+      <section className="shell pt-14 pb-20">
         <h1 className="font-display t-page max-w-3xl font-bold text-ink">
           Fragen, ehrlich beantwortet.
         </h1>
@@ -60,7 +60,7 @@ export default function FaqPage() {
         <div className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h2 className="font-display text-lg font-semibold text-ink">
+              <h2 className="font-display text-[15px] font-semibold text-ink">
                 {f.q}
               </h2>
               <p className="mt-3 leading-relaxed text-mist">{f.a}</p>
