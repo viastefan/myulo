@@ -3,7 +3,6 @@ import WaitlistForm from "@/components/WaitlistForm";
 import InstallButton from "@/components/InstallButton";
 import DashboardPreview from "@/components/DashboardPreview";
 import RotatingHeadline from "@/components/RotatingHeadline";
-import { CollectScene, ScoreScene, DraftScene } from "@/components/CardScenes";
 import MatchDemo from "@/components/MatchDemo";
 import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
@@ -73,13 +72,18 @@ function PlatformLogo({
   name,
   logo,
   h,
+  index = 0,
 }: {
   name: string;
   logo: string;
   h: string;
+  index?: number;
 }) {
   return (
-    <span className="mx-[0.1em] inline-flex items-center [vertical-align:-0.06em]">
+    <span
+      className="stmt-logo mx-[0.1em] inline-flex items-center [vertical-align:-0.06em]"
+      style={{ "--i": index } as React.CSSProperties}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={logo}
@@ -135,6 +139,168 @@ const pricingTiers = [
     ],
   },
 ];
+
+
+/* ---------- “What our app does”: real app views, free-standing ----------
+   No card behind the views — each mockup is the app surface itself
+   (panel background, its own radius, soft shadow) standing free on the
+   page background. Content mirrors the real app: matches with scores,
+   the score detail with its reason, and a written application draft. */
+
+const viewSurface =
+  "card-shadow overflow-hidden rounded-[20px] bg-panel ring-1 ring-ink/10";
+
+const collectRows = [
+  { logo: "/logos/freelancermap.svg", name: "freelancermap", h: "h-[13px]", title: "Senior React Developer", facts: "FinTech · Remote · €780 / day", score: 94 },
+  { logo: "/logos/gulp-wordmark.svg", name: "GULP", h: "h-[12px]", title: "Next.js Frontend for E-Commerce Platform", facts: "Retail group · Remote · €720 / day", score: 89 },
+  { logo: "/logos/malt.svg", name: "Malt", h: "h-[13px]", title: "TypeScript Fullstack — Platform Team", facts: "SaaS · Hybrid Munich · €800 / day", score: 86 },
+  { logo: "/logos/freelance-de-wordmark.svg", name: "freelance.de", h: "h-[14px]", title: "Frontend Developer for Design System", facts: "Insurance · Remote · €750 / day", score: 82 },
+];
+
+function CollectView() {
+  return (
+    <div className={viewSurface} aria-hidden="true">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 pt-6 sm:px-7">
+        <p className="font-display text-lg font-medium text-ink">One view</p>
+        <p className="text-sm text-fog">128 projects today · 4 match you</p>
+      </div>
+      <div className="px-6 pb-3 sm:px-7">
+        {collectRows.map((r) => (
+          <div
+            key={r.title}
+            className="flex items-center gap-4 border-b border-ink/8 py-4 last:border-b-0 sm:gap-5"
+          >
+            <span className="hidden w-28 shrink-0 items-center sm:flex">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={r.logo} alt="" loading="lazy" className={`partner-logo-strong w-auto ${r.h}`} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[15px] font-medium text-ink">
+                {r.title}
+              </span>
+              <span className="mt-0.5 block truncate text-sm text-fog">
+                {r.facts}
+              </span>
+            </span>
+            <span className="font-display shrink-0 text-lg font-medium text-ink">
+              {r.score}&nbsp;%
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ScoreView() {
+  return (
+    <div className={viewSurface} aria-hidden="true">
+      <div className="px-6 py-6 sm:px-7 sm:py-7">
+        <div className="flex flex-wrap items-center gap-6">
+          <span className="relative block h-24 w-24 shrink-0">
+            <svg viewBox="0 0 64 64" className="h-24 w-24 -rotate-90">
+              <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
+              <circle
+                cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round"
+                strokeDasharray={169.6} strokeDashoffset={169.6 * 0.06}
+                style={{ stroke: "var(--color-accent)" }}
+              />
+            </svg>
+            <span className="font-display absolute inset-0 flex items-center justify-center text-xl font-medium text-ink">
+              94&nbsp;%
+            </span>
+          </span>
+          <div className="min-w-48 flex-1">
+            <p className="font-display text-lg font-medium text-ink">
+              Senior React Developer
+            </p>
+            <p className="mt-1 text-sm text-fog">
+              freelancermap · FinTech, Frankfurt · Remote
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-mist">
+              The stack matches your profile 100% (React, TypeScript,
+              Next.js), remote, the start fits your availability.
+            </p>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-6 border-t border-ink/8 pt-5 sm:grid-cols-2">
+          <div>
+            <p className="text-sm font-medium text-ink">Strengths</p>
+            <ul className="mt-2.5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
+              <li className="flex gap-2.5">
+                <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
+                <span>React and TypeScript at the level the post asks for</span>
+              </li>
+              <li className="flex gap-2.5">
+                <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
+                <span>Fully remote — your stored preference</span>
+              </li>
+              <li className="flex gap-2.5">
+                <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
+                <span>Day rate inside your range</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-ink">Gaps</p>
+            <ul className="mt-2.5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
+              <li className="flex gap-2.5">
+                <span aria-hidden="true" className="mt-0.5 shrink-0 text-fog">–</span>
+                <span>GraphQL is mentioned; your profile lists REST only</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DraftView() {
+  return (
+    <div className={viewSurface} aria-hidden="true">
+      <div className="px-6 py-6 sm:px-7 sm:py-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="font-display text-lg font-medium text-ink">
+            Application draft
+          </p>
+          <span className="rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-night">
+            Draft ready
+          </span>
+        </div>
+        <p className="mt-1.5 text-sm text-fog">
+          For “Senior React Developer” · freelancermap
+        </p>
+        <div className="mt-5 text-[15px] leading-relaxed text-mist">
+          <p>Dear Sir or Madam,</p>
+          <p className="mt-3">
+            for your “Senior React Developer” project I bring exactly the
+            experience your job post asks for: for seven years I have been
+            building web applications with React and TypeScript, since
+            2023 as a freelance developer for clients in the DACH region.
+          </p>
+          <p className="mt-3">
+            Most recently I helped build a Next.js platform for a FinTech —
+            including server-side rendering, integrating several payment
+            and KYC providers and a component-based design system.
+          </p>
+          <p className="mt-3">
+            I work fully remote, I am available from January and open to a
+            runtime of six months with an option to extend.
+          </p>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3 border-t border-ink/8 pt-5">
+          <span className="inline-flex min-h-9 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
+            Approve &amp; send
+          </span>
+          <span className="inline-flex min-h-9 items-center rounded-full bg-ink/6 px-4 py-2 text-sm font-medium text-mist">
+            Adjust draft
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -210,12 +376,12 @@ export default function Home() {
             <p className="text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
               <LogoGlyph
                 tone="current"
-                className="mr-[0.14em] inline h-[0.66em] w-auto [vertical-align:-0.03em]"
+                className="mr-[0.14em] inline h-[0.66em] w-auto [vertical-align:-0.09em]"
               />
               Myulo reads every project on{" "}
               {statementPlatforms.map((p, i) => (
                 <span key={p.name}>
-                  <PlatformLogo name={p.name} logo={p.logo} h={p.h} />
+                  <PlatformLogo name={p.name} logo={p.logo} h={p.h} index={i} />
                   {i === statementPlatforms.length - 2
                     ? " and "
                     : i < statementPlatforms.length - 1
@@ -242,66 +408,50 @@ export default function Home() {
             Pricing. Launch prices — cancel monthly, no setup fee.
           </h2>
         </Reveal>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {pricingTiers.map((tier, i) => (
-            <Reveal key={tier.name} delay={i * 100} className="h-full">
-              {tier.highlighted ? (
-                <div className="glass card-lift relative h-full overflow-hidden rounded-[20px] p-5 sm:p-6">
-                  {/* Sheen: one soft light reflex across the top of the glass */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_70%_100%_at_30%_0%,rgba(255,255,255,0.16),transparent_70%)]"
-                  />
-                  <h3 className="font-display relative text-sm font-medium text-ink">
-                    {tier.name}
-                  </h3>
-                  <p className="font-display relative mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
-                    {tier.price}
-                  </p>
-                  <p className="relative mt-1 text-[13px] text-fog">{tier.note}</p>
-                  <ul className="relative mt-5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
-                    {tier.features.map((f) => (
-                      <li key={f} className="flex gap-2.5">
-                        <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/#warteliste"
-                    className="glass-btn font-display relative mt-6 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
-                  >
-                    {tier.cta}
-                  </Link>
-                </div>
-              ) : (
-                <div className="card-shadow card-lift h-full rounded-[20px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-6">
-                  <h3 className="font-display text-sm font-medium text-ink">
-                    {tier.name}
-                  </h3>
-                  <p className="font-display mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
-                    {tier.price}
-                  </p>
-                  <p className="mt-1 text-[13px] text-fog">{tier.note}</p>
-                  <ul className="mt-5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
-                    {tier.features.map((f) => (
-                      <li key={f} className="flex gap-2.5">
-                        <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/#warteliste"
-                    className="font-display mt-6 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
-                  >
-                    {tier.cta}
-                  </Link>
-                </div>
-              )}
-            </Reveal>
-          ))}
-        </div>
+        {/* Editorial index instead of plan cards: name and price as a
+            headline sentence, features as hairline rows (news-index
+            pattern), Basic marked typographically as recommended. */}
+        <Reveal>
+          <div className="mt-10 border-y border-ink/10">
+            {pricingTiers.map((tier) => (
+              <article
+                key={tier.name}
+                className="border-b border-ink/10 py-9 last:border-b-0 sm:py-10"
+              >
+                <h3 className="font-display t-h2 max-w-2xl text-ink">
+                  {tier.name} — {tier.price}{" "}
+                  {tier.note === "free forever"
+                    ? "free forever."
+                    : "per month."}
+                  {tier.highlighted && (
+                    <span className="text-accent"> Recommended.</span>
+                  )}
+                </h3>
+                <ul className="mt-6 max-w-2xl divide-y divide-ink/8">
+                  {tier.features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-center gap-3 py-3 text-mist"
+                    >
+                      <CheckIcon className="w-4 shrink-0 text-accent" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/#warteliste"
+                  className={
+                    tier.highlighted
+                      ? "glass-btn font-display mt-7 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
+                      : "font-display mt-7 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+                  }
+                >
+                  {tier.cta}
+                </Link>
+              </article>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* ---------- Thesis: building is cheap — what gets scarce is overview, finding and trust ---------- */}
@@ -315,46 +465,36 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* ---------- What the app does: collect → score → draft, shown visually ---------- */}
+      {/* ---------- What the app does: real app views, free-standing ---------- */}
       <section className="shell py-20 sm:py-24">
         <Reveal>
           <h2 className={headingClass}>What our app does.</h2>
         </Reveal>
-        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-3">
-          {/* Collect */}
-          <Reveal className="h-full">
-            <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center sm:h-40">
-                <CollectScene />
-              </div>
-              <h3 className="font-display mt-6 text-[15px] font-medium text-ink">Collect</h3>
-              <p className="mt-2 leading-relaxed text-mist">
-                Every platform&apos;s projects, in one view.
-              </p>
+        <div className="mt-14 flex flex-col gap-20 sm:mt-16 sm:gap-24">
+          <Reveal>
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-14">
+              <h3 className="font-display t-h2 text-ink">
+                Collect. Every platform&apos;s projects, in one view.
+              </h3>
+              <CollectView />
             </div>
           </Reveal>
-          {/* Score */}
-          <Reveal delay={100} className="h-full">
-            <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center sm:h-40">
-                <ScoreScene />
+          <Reveal>
+            <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(0,21rem)] lg:gap-14">
+              <div className="order-2 lg:order-1">
+                <ScoreView />
               </div>
-              <h3 className="font-display mt-6 text-[15px] font-medium text-ink">Score</h3>
-              <p className="mt-2 leading-relaxed text-mist">
-                A score and a reason for every project.
-              </p>
+              <h3 className="font-display t-h2 order-1 text-ink lg:order-2">
+                Score. A score and a reason for every project.
+              </h3>
             </div>
           </Reveal>
-          {/* Draft */}
-          <Reveal delay={200} className="h-full">
-            <div className={cardClass}>
-              <div className="flex h-32 items-center justify-center sm:h-40">
-                <DraftScene />
-              </div>
-              <h3 className="font-display mt-6 text-[15px] font-medium text-ink">Draft</h3>
-              <p className="mt-2 leading-relaxed text-mist">
-                Drafted from the job post — ready for your approval.
-              </p>
+          <Reveal>
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-14">
+              <h3 className="font-display t-h2 text-ink">
+                Draft. Drafted from the job post — ready for your approval.
+              </h3>
+              <DraftView />
             </div>
           </Reveal>
         </div>

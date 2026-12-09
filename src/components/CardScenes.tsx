@@ -53,7 +53,7 @@ export function CollectScene() {
 const RING_C = 169.6; // circumference of the score ring (r = 27)
 const SCORE_TARGET = 94;
 
-export function ScoreScene() {
+export function ScoreScene({ size }: { size?: "lg" }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(0);
 
@@ -110,9 +110,14 @@ export function ScoreScene() {
     };
   }, []);
 
+  const lg = size === "lg";
   return (
-    <span ref={ref} className="relative block h-20 w-20 sm:h-24 sm:w-24" aria-hidden="true">
-      <svg viewBox="0 0 64 64" className="h-20 w-20 -rotate-90 sm:h-24 sm:w-24">
+    <span
+      ref={ref}
+      className={`relative block ${lg ? "h-32 w-32 sm:h-36 sm:w-36" : "h-20 w-20 sm:h-24 sm:w-24"}`}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 64 64" className={`${lg ? "h-32 w-32 sm:h-36 sm:w-36" : "h-20 w-20 sm:h-24 sm:w-24"} -rotate-90`}>
         <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
         <circle
           cx="32"
@@ -126,7 +131,7 @@ export function ScoreScene() {
           style={{ stroke: "var(--color-accent)" }}
         />
       </svg>
-      <span className="font-display absolute inset-0 flex items-center justify-center text-xl font-medium text-ink tabular-nums">
+      <span className={`font-display absolute inset-0 flex items-center justify-center font-medium text-ink tabular-nums ${lg ? "text-3xl" : "text-xl"}`}>
         {value}&nbsp;%
       </span>
     </span>
@@ -150,15 +155,19 @@ function CheckGlyph({ className = "" }: { className?: string }) {
   );
 }
 
-export function DraftScene() {
+export function DraftScene({ size }: { size?: "lg" }) {
   const lines = [
     { w: "w-3/4", strong: true, delay: "0s" },
     { w: "w-full", strong: false, delay: "0.45s" },
     { w: "w-5/6", strong: false, delay: "0.9s" },
     { w: "w-2/3", strong: false, delay: "1.35s" },
   ];
+  const lg = size === "lg";
   return (
-    <div className="w-40 rounded-xl bg-ink/[0.04] p-4 ring-1 ring-ink/10" aria-hidden="true">
+    <div
+      className={`${lg ? "w-60 p-5 sm:w-72" : "w-40 p-4"} rounded-xl bg-ink/[0.04] ring-1 ring-ink/10`}
+      aria-hidden="true"
+    >
       {lines.map((l, i) => (
         <div
           key={i}
@@ -170,6 +179,103 @@ export function DraftScene() {
         <CheckGlyph className="w-3.5" />
         Draft ready
       </span>
+    </div>
+  );
+}
+
+/* The six core logos for the wide flow scene — normalised to one optical
+   wordmark height, same ratios as the platforms page logo row. */
+const flowLogos = [
+  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[12px] w-auto" },
+  { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[11px] w-auto" },
+  { name: "Malt", src: "/logos/malt.svg", cls: "h-[12px] w-auto" },
+  { name: "freelance.de", src: "/logos/freelance-de-wordmark.svg", cls: "h-[13px] w-auto" },
+  { name: "Upwork", src: "/logos/upwork.svg", cls: "h-[11px] w-auto" },
+  { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[12px] w-auto" },
+];
+
+function FlowLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="text-[13px] font-medium text-fog">{children}</span>
+  );
+}
+
+function FlowArrow() {
+  return (
+    <span
+      aria-hidden="true"
+      className="hidden shrink-0 text-xl text-fog sm:block"
+    >
+      →
+    </span>
+  );
+}
+
+/**
+ * Die breite Ablauf-Szene der Plattformen-Seite: eine zusammenhängende
+ * Darstellung über die volle Container-Breite — die Logos aller
+ * Kernplattformen fließen in eine Inbox, der Score-Ring zählt groß hoch,
+ * daneben schreibt sich der Entwurf. Ersetzt die frühere Miniatur-Leiste.
+ */
+export function PlatformFlowScene() {
+  return (
+    <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+      {/* Collect: alle Kern-Logos fließen in die eine Inbox */}
+      <div className="flex flex-col items-center gap-3.5">
+        <div className="grid grid-cols-3 gap-2">
+          {flowLogos.map((p, i) => (
+            <span
+              key={p.name}
+              className="scene-chip inline-flex items-center justify-center rounded-lg bg-ink/6 px-3 py-2 ring-1 ring-ink/10"
+              style={{ animationDelay: `${i * 0.45}s` }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.src}
+                alt=""
+                loading="lazy"
+                className={`partner-logo-strong ${p.cls}`}
+              />
+            </span>
+          ))}
+        </div>
+        <svg
+          viewBox="0 0 24 24"
+          className="h-4 w-4 text-fog"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 4v13m0 0l-5-5m5 5l5-5" />
+        </svg>
+        <span className="scene-inbox font-display inline-block rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
+          One inbox
+        </span>
+        <FlowLabel>Collect</FlowLabel>
+      </div>
+
+      <span className="hidden sm:block sm:pt-14">
+        <FlowArrow />
+      </span>
+
+      {/* Score: der Ring in voller Größe */}
+      <div className="flex flex-col items-center gap-3.5">
+        <ScoreScene size="lg" />
+        <FlowLabel>Score</FlowLabel>
+      </div>
+
+      <span className="hidden sm:block sm:pt-14">
+        <FlowArrow />
+      </span>
+
+      {/* Draft: die Entwurf-Karte in voller Breite */}
+      <div className="flex flex-col items-center gap-3.5">
+        <DraftScene size="lg" />
+        <FlowLabel>Draft</FlowLabel>
+      </div>
     </div>
   );
 }

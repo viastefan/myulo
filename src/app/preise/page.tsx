@@ -100,90 +100,66 @@ export default function PreisePage() {
           cancel monthly, no setup fee.
         </h1>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {tiers.map((tier) =>
-            tier.highlighted ? (
-              <div
-                key={tier.name}
-                className="glass card-shadow relative flex flex-col overflow-hidden rounded-[20px] p-6"
+        {/* Editorial index instead of plan cards — same pattern as the
+            homepage: name and price as a headline sentence, features as
+            hairline rows, Basic marked typographically as recommended. */}
+        <div className="mt-12 border-y border-ink/10">
+          {tiers.map((tier) => (
+            <article
+              key={tier.name}
+              className="border-b border-ink/10 py-9 last:border-b-0 sm:py-10"
+            >
+              <h2 className="font-display t-h2 max-w-2xl text-ink">
+                {tier.name} — {tier.price}{" "}
+                {tier.note === "free forever" ? "free forever." : "per month."}
+                {tier.highlighted && (
+                  <span className="text-accent"> Recommended.</span>
+                )}
+              </h2>
+              <ul className="mt-6 max-w-2xl divide-y divide-ink/8">
+                {tier.features.map((f) => (
+                  <li
+                    key={f}
+                    className="flex items-center gap-3 py-3 text-mist"
+                  >
+                    <CheckIcon className="w-4 shrink-0 text-accent" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/#warteliste"
+                className={
+                  tier.highlighted
+                    ? "glass-btn font-display mt-7 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
+                    : "font-display mt-7 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+                }
               >
-                {/* Sheen: one soft light reflex across the top of the glass */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_70%_100%_at_30%_0%,rgba(255,255,255,0.16),transparent_70%)]"
-                />
-                <h2 className="font-display relative text-sm font-medium text-ink">
-                  {tier.name}
-                </h2>
-                <p className="font-display relative mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
-                  {tier.price}
-                </p>
-                <p className="relative mt-1 text-[13px] text-fog">{tier.note}</p>
-                <ul className="relative mt-5 flex flex-1 flex-col gap-2 text-sm leading-relaxed text-mist">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex gap-2.5">
-                      <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/#warteliste"
-                  className="glass-btn font-display relative mt-6 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
-                >
-                  {tier.cta}
-                </Link>
-              </div>
-            ) : (
-              <div
-                key={tier.name}
-                className="card-shadow flex flex-col rounded-[20px] bg-panel p-6 ring-1 ring-ink/10"
-              >
-                <h2 className="font-display text-sm font-medium text-ink">
-                  {tier.name}
-                </h2>
-                <p className="font-display mt-3 text-[28px] leading-none font-medium tracking-tight text-ink">
-                  {tier.price}
-                </p>
-                <p className="mt-1 text-[13px] text-fog">{tier.note}</p>
-                <ul className="mt-5 flex flex-1 flex-col gap-2 text-sm leading-relaxed text-mist">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex gap-2.5">
-                      <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/#warteliste"
-                  className="font-display mt-6 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
-                >
-                  {tier.cta}
-                </Link>
-              </div>
-            ),
-          )}
+                {tier.cta}
+              </Link>
+            </article>
+          ))}
         </div>
 
         <h2 className="font-display t-h2 mt-16 text-ink">
           Side by side
         </h2>
-        <div className="mt-8 overflow-x-auto rounded-[20px] bg-panel ring-1 ring-ink/10">
-          <table className="w-full min-w-[560px] text-left">
+        <div className="mt-8 overflow-x-auto">
+          <table className="w-full min-w-[560px] border-y border-ink/10 text-left">
             <thead>
               <tr className="border-b border-ink/8 text-sm">
-                <th className="px-6 py-3.5 font-medium text-fog">Feature</th>
-                <th className="px-6 py-3.5 font-display font-medium text-ink">Free</th>
-                <th className="px-6 py-3.5 font-display font-medium text-ink">Basic</th>
-                <th className="px-6 py-3.5 font-display font-medium text-ink">Pro</th>
+                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-medium text-fog">Feature</th>
+                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Free</th>
+                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Basic</th>
+                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Pro</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/6">
               {comparison.map((row) => (
                 <tr key={row.label}>
-                  <td className="px-6 py-3.5 font-medium text-ink">{row.label}</td>
+                  <td className="px-6 py-3.5 first:pl-0 last:pr-0 font-medium text-ink">{row.label}</td>
                   {row.values.map((v, i) => (
-                    <td key={i} className="px-6 py-3.5 text-mist">
+                    <td key={i} className="px-6 py-3.5 first:pl-0 last:pr-0 text-mist">
                       {v}
                     </td>
                   ))}

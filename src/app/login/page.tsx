@@ -78,7 +78,7 @@ export default function LoginPage() {
         </Link>
       </header>
 
-      <section className="flex flex-1 items-center justify-center px-6 pt-6 pb-20">
+      <section className="flex flex-1 items-center justify-center px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
         <div className="w-full max-w-[400px]">
           <p className="flex items-center" aria-hidden="true">
             <LogoGlyph tone="current" className="h-[38px] w-auto text-ink" />
@@ -187,16 +187,18 @@ export default function LoginPage() {
         </div>
       </section>
 
-      {/* Breites Stimmungs-Band unter dem Formular: glückliche Kunden unter
-          einem gelb-blauen Himmel (generiertes Foto, Route /login-hero). */}
-      <section className="px-3 pb-14 sm:px-5 sm:pb-20">
-        <div className="mx-auto w-full max-w-[1240px] overflow-hidden rounded-[20px]">
+      {/* Breites Stimmungs-Band als gestaltete Fläche im Fluss der Seite:
+          glückliche Kunden unter einem gelb-blauen Himmel (generiertes
+          Foto, Route /login-hero) — mit Ring und weichem Schatten wie die
+          übrigen Flächen, Ausschnitt leicht nach oben gewichtet. */}
+      <section className="px-3 pb-16 sm:px-5 sm:pb-24">
+        <div className="card-shadow mx-auto w-full max-w-[1240px] overflow-hidden rounded-[20px] ring-1 ring-ink/10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/login-hero"
             alt="Happy freelancers and clients under a yellow-and-blue sky"
             loading="lazy"
-            className="h-52 w-full object-cover sm:h-80"
+            className="h-56 w-full object-cover object-[center_30%] sm:h-[340px]"
           />
         </div>
       </section>

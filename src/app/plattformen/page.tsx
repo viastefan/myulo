@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
-import { CollectScene, ScoreScene, DraftScene } from "@/components/CardScenes";
+import { PlatformFlowScene } from "@/components/CardScenes";
 import { pageMeta } from "@/lib/seo";
 import platformsData from "@/data/platforms.json";
 
@@ -112,23 +111,6 @@ function statusOf(p: PlatformEntry): string {
   return "Planned";
 }
 
-function FlowStep({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <div className="flex h-24 items-center justify-center sm:h-28">
-        <div className="scale-[0.58] sm:scale-90">{children}</div>
-      </div>
-      <span className="text-[13px] font-medium text-fog">{label}</span>
-    </div>
-  );
-}
-
 export default function PlattformenPage() {
   return (
     <main className="min-h-screen bg-night">
@@ -158,36 +140,24 @@ export default function PlattformenPage() {
           </div>
         </Reveal>
 
-        {/* How it works — one compact, fast motion strip: collect → score → draft.
-            The animation IS the explanation; reduced motion shows the end state. */}
+        {/* How it works — one wide, connected scene across the full
+            container width: logos flow into one inbox, the score ring
+            counts up large, the draft writes itself. The animation IS
+            the explanation; reduced motion shows the end state. */}
         <Reveal delay={140}>
           <div
-            className="mt-14 flex items-start justify-center gap-1 sm:gap-6"
+            className="mt-12"
             role="img"
             aria-label="How Myulo works: projects are collected from every platform, scored against your profile, and drafted for your approval."
           >
-            <FlowStep label="Collect">
-              <CollectScene />
-            </FlowStep>
-            <span aria-hidden="true" className="pt-9 text-lg text-fog sm:pt-11">
-              →
-            </span>
-            <FlowStep label="Score">
-              <ScoreScene />
-            </FlowStep>
-            <span aria-hidden="true" className="pt-9 text-lg text-fog sm:pt-11">
-              →
-            </span>
-            <FlowStep label="Draft">
-              <DraftScene />
-            </FlowStep>
+            <PlatformFlowScene />
           </div>
         </Reveal>
 
         {/* One large container in the homepage demo's surface language —
             inside it, everything is editorial: prose, hairlines, quiet lists. */}
         <Reveal>
-          <div className="mt-16 rounded-[20px] bg-panel px-5 py-10 ring-1 ring-ink/10 sm:px-10 sm:py-12">
+          <div className="mt-14 rounded-[20px] bg-panel px-5 py-10 ring-1 ring-ink/10 sm:px-10 sm:py-12">
             <h2 className="font-display t-h2 text-ink">
               Connected first — 19 platforms feed your view from launch,
               the rest follow in waves.
