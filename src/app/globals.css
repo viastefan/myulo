@@ -430,7 +430,14 @@ body {
    nur als Beimischung ganz oben, wo die Fläche an die Hero-Zone
    anschließt. NIEMALS scharfe Kanten: Die Fläche federt oben über
    eine Maske ein und löst sich nach unten über einen langen Alpha-
-   Verlauf in den hellen Grund auf (Referenz: Annnimate-Screens). ---------- */
+   Verlauf in den hellen Grund auf (Referenz: Annnimate-Screens).
+   Nachbesserung (Nutzer, 9. Dez. 2026, 21:40 Uhr): Der untere Auslauf
+   war trotz Verlängerung als Kante/Band lesbar — Ursachen waren die
+   lineare Alpha-Rampe (Reststufe + Banding) und das Glow-Element, das
+   im Ruhezustand auf der Unterkante parkte. Jetzt: asymptotische
+   Multi-Stop-Rampe unten, Glow nur noch während der Enthüllung, und
+   oben franst die Fläche in unregelmäßigen Licht-Schlieren aus statt
+   in einem geraden Fade. ---------- */
 .scroll-flow {
   --reveal: 0;
   --edge-o: 0;
@@ -438,18 +445,42 @@ body {
 .scroll-flow .flow-dark-layer {
   position: absolute;
   inset: 0;
+  /* Unterer Auslauf (Nutzer-Korrektur 9. Dez. 2026, 21:40 Uhr): KEINE
+     lineare Rampe mehr. Die alte Fassung (linear 72 % → 100 %) endete
+     mit einer sichtbaren Reststufe exakt an der Abschnittsgrenze und
+     zeigte Banding-Streifen. Jetzt: lange, asymptotisch auslaufende
+     Multi-Stop-Rampe über ~44 % der Abschnittshöhe — die Änderung pro
+     Pixel wird zum Ende hin immer kleiner, die Fläche löst sich im
+     Creme auf, statt an einer Linie aufzuhören. */
   background: linear-gradient(
     180deg,
     #25241c 0%,
-    #20141a 14%,
-    #170e13 38%,
-    #170e13 72%,
+    #20141a 12%,
+    #170e13 34%,
+    #170e13 56%,
+    rgba(23, 14, 19, 0.94) 66%,
+    rgba(23, 14, 19, 0.84) 75%,
+    rgba(23, 14, 19, 0.68) 82%,
+    rgba(23, 14, 19, 0.51) 87.5%,
+    rgba(23, 14, 19, 0.36) 91.5%,
+    rgba(23, 14, 19, 0.24) 94.5%,
+    rgba(23, 14, 19, 0.14) 97%,
+    rgba(23, 14, 19, 0.07) 98.6%,
+    rgba(23, 14, 19, 0.03) 99.5%,
     rgba(23, 14, 19, 0) 100%
   );
   clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
-  /* Weiche Oberkante (Nutzer-Korrektur 9. Dez. 2026): KEINE harte Kante
-     mehr zum hellen Abschnitt darüber — die dunkle Fläche federt über
-     die ersten ~190 px sanft ein, wie ein Scroll-Gradient. */
+  /* Oberer Übergang (Nutzer-Korrektur 9. Dez. 2026, 21:40 Uhr): KEIN
+     gerader Linear-Fade mehr („muss nicht ganz normal sein"). Die
+     Maske ist ein Bündel weichgezeichneter Vertikal-Streifen
+     unterschiedlicher Höhe (SVG): Die dunkle Fläche franst in Linien
+     unterschiedlich weit nach oben aus — verwaschen und organisch wie
+     das Annnimate-Glow — statt als gleichmäßiges Band zu enden.
+     Zweite Masken-Ebene macht unterhalb von ~178 px alles deckend —
+     die Schlieren modulieren nur die Federzone darüber, damit die
+     ersten Textzeilen des Abschnitts auf ruhigem Grund stehen;
+     die erste Deklaration bleibt als Fallback für Browser ohne
+     Masken-Komposition. */
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0,
@@ -457,6 +488,86 @@ body {
     #000 100%
   );
   mask-image: linear-gradient(180deg, transparent 0, #000 190px, #000 100%);
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 190'%3E%3Cfilter id='b' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='30'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Crect x='0' y='140' width='1200' height='50' fill='%23fff'/%3E%3Cg fill='%238c8c8c'%3E%3Crect x='-10' y='88' width='170' height='88' rx='40'/%3E%3Crect x='140' y='22' width='60' height='154' rx='30'/%3E%3Crect x='238' y='104' width='190' height='72' rx='36'/%3E%3Crect x='408' y='52' width='54' height='124' rx='27'/%3E%3Crect x='492' y='76' width='216' height='100' rx='40'/%3E%3Crect x='676' y='14' width='70' height='162' rx='32'/%3E%3Crect x='782' y='112' width='176' height='64' rx='32'/%3E%3Crect x='936' y='60' width='56' height='116' rx='27'/%3E%3Crect x='1022' y='92' width='188' height='84' rx='40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, transparent 0, transparent 138px, #000 178px);
+  -webkit-mask-size:
+    100% 190px,
+    100% 100%;
+  -webkit-mask-position:
+    top left,
+    top left;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 190'%3E%3Cfilter id='b' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='30'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Crect x='0' y='140' width='1200' height='50' fill='%23fff'/%3E%3Cg fill='%238c8c8c'%3E%3Crect x='-10' y='88' width='170' height='88' rx='40'/%3E%3Crect x='140' y='22' width='60' height='154' rx='30'/%3E%3Crect x='238' y='104' width='190' height='72' rx='36'/%3E%3Crect x='408' y='52' width='54' height='124' rx='27'/%3E%3Crect x='492' y='76' width='216' height='100' rx='40'/%3E%3Crect x='676' y='14' width='70' height='162' rx='32'/%3E%3Crect x='782' y='112' width='176' height='64' rx='32'/%3E%3Crect x='936' y='60' width='56' height='116' rx='27'/%3E%3Crect x='1022' y='92' width='188' height='84' rx='40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, transparent 0, transparent 138px, #000 178px);
+  mask-size:
+    100% 190px,
+    100% 100%;
+  mask-position:
+    top left,
+    top left;
+  mask-repeat: no-repeat;
+  mask-composite: add;
+  pointer-events: none;
+}
+/* Licht-Schlieren am oberen Übergang: weiche vertikale Lichtstreifen
+   unterschiedlicher Höhe und Breite (Beeren-Glow, eine Schliere mit
+   einem Hauch Salbei ganz oben), die aus der dunklen Fläche nach oben
+   ausfransen — das sichtbare Gegenstück zur Schlieren-Maske. Gleiche
+   Clip-Logik wie der Layer, damit die Schlieren mit der Enthüllung
+   mitfahren; Blur nur auf diesem kleinen, statischen Layer. */
+.scroll-flow .flow-streaks {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(207, 130, 150, 0) 12%,
+      rgba(207, 130, 150, 0.21) 58%,
+      rgba(138, 42, 68, 0) 96%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(223, 169, 184, 0) 4%,
+      rgba(223, 169, 184, 0.17) 52%,
+      rgba(138, 42, 68, 0) 92%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(169, 187, 160, 0) 8%,
+      rgba(169, 187, 160, 0.11) 50%,
+      rgba(138, 42, 68, 0) 94%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(207, 130, 150, 0) 18%,
+      rgba(207, 130, 150, 0.15) 62%,
+      rgba(138, 42, 68, 0) 98%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(223, 169, 184, 0) 10%,
+      rgba(223, 169, 184, 0.13) 55%,
+      rgba(138, 42, 68, 0) 95%
+    );
+  background-size:
+    150px 330px,
+    64px 356px,
+    76px 366px,
+    210px 300px,
+    120px 320px;
+  background-position:
+    4% 0,
+    15.5% 0,
+    57.5% 0,
+    44% 0,
+    88% 0;
+  background-repeat: no-repeat;
+  filter: blur(16px);
+  opacity: calc(var(--reveal) * 0.75);
   pointer-events: none;
 }
 .scroll-flow .flow-edge {
@@ -1240,6 +1351,10 @@ body {
   }
   .scroll-flow .flow-dark-layer {
     clip-path: inset(0 0 0% 0);
+  }
+  .scroll-flow .flow-streaks {
+    clip-path: inset(0 0 0% 0);
+    opacity: 0.75;
   }
   .scroll-flow .flow-edge {
     display: none;

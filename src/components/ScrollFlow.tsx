@@ -7,12 +7,16 @@ import { useEffect, useRef, type ReactNode } from "react";
  * der Startseite in die dunkle Fläche mit salbeigrüner Verlaufskante.
  * Die Komponente setzt scroll-gekoppelt die CSS-Variable --reveal
  * (0 = Abschnitt noch hell, 1 = vollständig dunkel enthüllt) und die
- * Kanten-Deckkraft --edge-o auf der Section; Layer, Glow-Kante und der
- * synchrone Farb-Mix der Text-Tokens stehen in globals.css
- * (.scroll-flow). Die Enthüllung läuft, während die Oberkante des
- * Abschnitts von 95 % auf 30 % der Viewport-Höhe wandert — danach steht
- * der dunkle Abschnitt ruhig, seine Unterkante läuft weich ins Creme
- * des Folgeabschnitts aus.
+ * Kanten-Deckkraft --edge-o auf der Section; Layer, Glow-Kante,
+ * Licht-Schlieren und der synchrone Farb-Mix der Text-Tokens stehen
+ * in globals.css (.scroll-flow). Die Enthüllung läuft, während die
+ * Oberkante des Abschnitts von 95 % auf 30 % der Viewport-Höhe
+ * wandert — danach steht der dunkle Abschnitt ruhig: Die Glow-Kante
+ * ist dann ausgeblendet, die Unterkante löst sich über eine lange,
+ * asymptotische Alpha-Rampe im Creme auf und die Oberkante franst in
+ * unregelmäßigen Schlieren aus (Nutzer-Korrektur 9. Dez. 2026,
+ * 21:40 Uhr — keine lineare Rampe, kein parkendes Glow-Band, kein
+ * gerader Fade oben).
  */
 export default function ScrollFlow({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -34,9 +38,16 @@ export default function ScrollFlow({ children }: { children: ReactNode }) {
          (CSS-Regeln zu .stmt-logo in globals.css). */
       const flow = p > 0.55 ? "dark" : "light";
       if (el.dataset.flow !== flow) el.dataset.flow = flow;
+      /* Glow-Kante: nur WÄHREND der Enthüllung sichtbar. Sie fährt mit
+         der Front mit und blendet zum Ende hin wieder aus (Sinus-Rampe)
+         — bei vollständig enthülltem Abschnitt (p = 1) ist sie weg,
+         sonst parkte sie als flaches Band exakt auf der Unterkante des
+         Abschnitts und las sich als Linie (Nutzer-Korrektur 21:40 Uhr). */
       el.style.setProperty(
         "--edge-o",
-        p <= 0 ? "0" : p >= 1 ? "0.38" : "0.9",
+        p <= 0 || p >= 1
+          ? "0"
+          : (0.9 * Math.sin(Math.PI * Math.pow(p, 0.85))).toFixed(3),
       );
     };
     const onScroll = () => {
@@ -55,6 +66,7 @@ export default function ScrollFlow({ children }: { children: ReactNode }) {
   return (
     <section ref={ref} className="scroll-flow relative">
       <div aria-hidden="true" className="flow-dark-layer" />
+      <div aria-hidden="true" className="flow-streaks" />
       <div aria-hidden="true" className="flow-edge" />
       <div className="flow-content">{children}</div>
     </section>
