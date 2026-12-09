@@ -19,7 +19,7 @@ const coreLogos = [
   { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[15px] w-auto" },
   { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[14px] w-auto" },
   { name: "Malt", src: "/logos/malt.svg", cls: "h-[15px] w-auto" },
-  { name: "freelance.de", src: "/logos/freelance-de-wordmark.svg", cls: "h-[16px] w-auto" },
+  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", cls: "h-[16px] w-auto" },
   { name: "Upwork", src: "/logos/upwork.svg", cls: "h-[14px] w-auto" },
   { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[15px] w-auto" },
 ];
@@ -53,7 +53,7 @@ const platformDetails = [
   },
   {
     name: "freelance.de",
-    src: "/logos/freelance-de-wordmark.svg",
+    src: "/logos/freelance-de-wordmark.png",
     logoClass: "h-[20px] w-auto",
     description:
       "German project board with many mid-market projects. Your profile here is fed from your master profile — including every change.",

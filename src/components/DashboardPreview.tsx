@@ -31,7 +31,7 @@ const matches = [
   },
 ];
 
-/* Platform connector logos (monochrome, same files as the statement) — shown under each score ring
+/* Platform connector logos (real brand colours, same files as the statement) — shown under each score ring
    in one fixed column. All wordmarks are normalised to the same optical ink height (~11–12 px):
    freelancermap is a very wide wordmark (149:20), so it is width-capped; GULP is used WITHOUT its
    tagline (gulp-wordmark.svg) — with the tagline it stood far taller than the others. */

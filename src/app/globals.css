@@ -121,24 +121,23 @@ body {
   stroke: rgba(0, 0, 0, 0.09);
 }
 
-/* Plattform-Logos: monochrom – im Darkmode weiss, im Lightmode schwarz */
+/* Plattform-Logos: immer in den echten Markenfarben der Plattformen –
+   keine Filter, keine Einfärbung. */
 .partner-logo {
   opacity: 0.45;
 }
-[data-theme="dark"] .partner-logo {
-  filter: brightness(0) invert(1);
-}
-[data-theme="light"] .partner-logo {
-  filter: brightness(0);
-}
 .partner-logo-strong {
-  opacity: 0.85;
+  opacity: 1;
 }
-[data-theme="dark"] .partner-logo-strong {
-  filter: brightness(0) invert(1);
-}
-[data-theme="light"] .partner-logo-strong {
-  filter: brightness(0);
+/* Dunkle Wortmarken (freelancermap, freelance.de, GULP) bekommen im
+   Darkmode einen dezenten hellen Grund, damit sie lesbar bleiben –
+   die Logofarben selbst bleiben unverändert. */
+[data-theme="dark"] .partner-logo-strong[src*="freelancermap"],
+[data-theme="dark"] .partner-logo-strong[src*="freelance-de"],
+[data-theme="dark"] .partner-logo-strong[src*="gulp"] {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 5px;
+  padding: 2px 5px;
 }
 
 /* Lightmode: Karten tragen einen sehr weichen Schatten plus feinen Ring – so setzen sie sich ruhig, aber klar von der Fläche ab */

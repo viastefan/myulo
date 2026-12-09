@@ -189,7 +189,7 @@ const flowLogos = [
   { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[12px] w-auto" },
   { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[11px] w-auto" },
   { name: "Malt", src: "/logos/malt.svg", cls: "h-[12px] w-auto" },
-  { name: "freelance.de", src: "/logos/freelance-de-wordmark.svg", cls: "h-[13px] w-auto" },
+  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", cls: "h-[13px] w-auto" },
   { name: "Upwork", src: "/logos/upwork.svg", cls: "h-[11px] w-auto" },
   { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[12px] w-auto" },
 ];

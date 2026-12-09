@@ -54,7 +54,7 @@ function CheckIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/* Platform logos embedded directly in the statement's text flow — no chip background, the monochrome logos stand free in the sentence (forma.si pattern).
+/* Platform logos embedded directly in the statement's text flow — no chip background, the logos stand free in the sentence in their real brand colours (forma.si pattern).
    ALL logos are normalised to the SAME optical wordmark height (~0.6 em of ink):
    each height below divides the target ink height by the ink fraction of its file.
    GULP is used WITHOUT its “experts united” tagline (gulp-wordmark.svg, letters only) —
@@ -63,7 +63,7 @@ const statementPlatforms = [
   { name: "freelancermap", logo: "/logos/freelancermap.svg", h: "h-[0.63em]" },
   { name: "GULP", logo: "/logos/gulp-wordmark.svg", h: "h-[0.57em]" },
   { name: "Malt", logo: "/logos/malt.svg", h: "h-[0.64em]" },
-  { name: "freelance.de", logo: "/logos/freelance-de-wordmark.svg", h: "h-[0.7em]" },
+  { name: "freelance.de", logo: "/logos/freelance-de-wordmark.png", h: "h-[0.7em]" },
   { name: "Upwork", logo: "/logos/upwork.svg", h: "h-[0.6em]" },
   { name: "Fiverr", logo: "/logos/fiverr.svg", h: "h-[0.64em]" },
 ];
@@ -158,7 +158,7 @@ const collectRows = [
   { logo: "/logos/freelancermap.svg", name: "freelancermap", h: "h-[13px]", title: "Senior React Developer", facts: "FinTech · Remote · €780 / day", score: 94 },
   { logo: "/logos/gulp-wordmark.svg", name: "GULP", h: "h-[12px]", title: "Next.js Frontend for E-Commerce Platform", facts: "Retail group · Remote · €720 / day", score: 89 },
   { logo: "/logos/malt.svg", name: "Malt", h: "h-[13px]", title: "TypeScript Fullstack — Platform Team", facts: "SaaS · Hybrid Munich · €800 / day", score: 86 },
-  { logo: "/logos/freelance-de-wordmark.svg", name: "freelance.de", h: "h-[14px]", title: "Frontend Developer for Design System", facts: "Insurance · Remote · €750 / day", score: 82 },
+  { logo: "/logos/freelance-de-wordmark.png", name: "freelance.de", h: "h-[14px]", title: "Frontend Developer for Design System", facts: "Insurance · Remote · €750 / day", score: 82 },
 ];
 
 function CollectView() {
