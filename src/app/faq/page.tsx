@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import FaqAccordion from "@/components/FaqAccordion";
+import WaitlistSection from "@/components/WaitlistSection";
 import { faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
 import { getLang } from "@/lib/i18n";
@@ -56,7 +57,30 @@ export default async function FaqPage() {
             <p className="mt-1.5 max-w-md leading-relaxed text-mist">
               {de
                 ? "Die Doku erklärt die Abläufe im Detail — und der Support antwortet persönlich, meist innerhalb eines Werktages."
-                : "The docs explain the workflows in detail — and support answers personally, usually within one working day."}
+                : "The docs explain the workflows in detail — and support answers personally, usually within one working day."}{" "}
+              {de ? (
+                <>
+                  Oder{" "}
+                  <Link
+                    href="#warteliste"
+                    className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+                  >
+                    trag dich auf der Warteliste ein
+                  </Link>{" "}
+                  — wir schreiben dir, sobald die Beta startet.
+                </>
+              ) : (
+                <>
+                  Or{" "}
+                  <Link
+                    href="#warteliste"
+                    className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+                  >
+                    join the waitlist
+                  </Link>{" "}
+                  — we will email you as soon as the beta starts.
+                </>
+              )}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
@@ -74,6 +98,11 @@ export default async function FaqPage() {
             </Link>
           </div>
         </div>
+
+        {/* Wartelisten-Abschluss direkt auf dieser Seite (UX-Fix
+            9. Dez. 2026, zweite Runde) — Ziel des Textlinks oben und
+            des Header-CTAs auf dieser Seite. */}
+        <WaitlistSection />
       </section>
 
       <SiteEnd />

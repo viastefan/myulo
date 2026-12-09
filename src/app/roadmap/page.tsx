@@ -109,8 +109,10 @@ export default async function RoadmapPage() {
         </div>
 
         {/* Abschluss mit nächstem Schritt statt Sackgasse (9. Dez. 2026):
-            Die Roadmap endete bisher kommentarlos im Footer. */}
-        <div className="mt-20 max-w-3xl">
+            Die Roadmap endete bisher kommentarlos im Footer. Der Anker
+            „warteliste" macht den Block zum Ziel des Header-CTAs auf
+            dieser Seite (UX-Fix 9. Dez. 2026, zweite Runde). */}
+        <div id="warteliste" className="mt-20 max-w-3xl scroll-mt-24">
           <h2 className="font-display t-h2 text-ink">
             {de
               ? "Phase 1 startet mit der Beta — auf der Warteliste bist du dabei, sobald die ersten Plätze frei werden."

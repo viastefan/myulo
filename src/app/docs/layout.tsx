@@ -2,6 +2,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import DocsNav from "@/components/DocsNav";
 import DocsEndCta from "@/components/DocsEndCta";
+import WaitlistSection from "@/components/WaitlistSection";
 
 /** Docs-Bereich: ruhige Seitenleiste (Desktop) bzw. Chip-Zeile (Mobil),
  *  gleiches Designsystem, Trennung über Abstände statt Linien. */
@@ -22,6 +23,10 @@ export default function DocsLayout({
           <article className="min-w-0 max-w-3xl">
             {children}
             <DocsEndCta />
+            {/* Wartelisten-Abschluss auch in der Doku (UX-Fix 9. Dez.
+                2026, zweite Runde): Der Header-CTA führt auf Doku-Seiten
+                hierher statt zurück auf die Startseite. */}
+            <WaitlistSection className="mt-14" />
           </article>
         </div>
       </div>

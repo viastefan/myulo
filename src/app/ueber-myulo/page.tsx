@@ -4,6 +4,7 @@ import SiteEnd from "@/components/SiteEnd";
 import { pageMeta } from "@/lib/seo";
 import { getLang } from "@/lib/i18n";
 import { DocSection } from "@/components/DocBlocks";
+import WaitlistSection from "@/components/WaitlistSection";
 
 export const metadata: Metadata = pageMeta({
   title: "About Myulo",
@@ -53,6 +54,10 @@ export default async function UeberMyuloPage() {
                 : "Myulo is built by Stefan Dirnberger, a freelance web developer and designer from Kumhausen near Landshut in Bavaria — and a project of forma.si. He builds the product he needed himself: seven years of freelance work, every platform open in its own tab, every morning the same clicking. Myulo is the one view that replaced the tabs."}
             </p>
           </DocSection>
+
+          {/* Wartelisten-Abschluss direkt auf dieser Seite (UX-Fix
+              9. Dez. 2026, zweite Runde) — Ziel des Header-CTAs hier. */}
+          <WaitlistSection className="mt-16" />
         </div>
       </section>
 

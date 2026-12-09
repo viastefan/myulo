@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/Lang";
+import LogoMark from "@/components/LogoMark";
 import type { Lang } from "@/lib/i18n";
 
-const SUPPORT_AVATAR =
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=128&h=128&fit=crop&crop=faces";
+/* Avatar des Support-Chats ist die lokale Marken-Kachel (LogoMark,
+   Herz-M in Marken-Blau auf Weiß) — KEIN externes Foto mehr (UX-Fix
+   9. Dez. 2026, zweite Runde): Das frühere Unsplash-Gesicht war ein
+   Broken-Image-Risiko und ein fremdes Gesicht für ein FAQ-Postfach. */
 
 function faqsFor(lang: Lang) {
   if (lang === "de") {
@@ -96,16 +99,7 @@ export default function SupportChat() {
         <div className="animate-pop-in flex max-h-[min(640px,82vh)] w-[min(92vw,360px)] flex-col overflow-hidden rounded-3xl bg-panel-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-ink/10">
           <div className="flex shrink-0 items-center justify-between border-b border-ink/8 px-5 py-4">
             <div className="flex items-center gap-3">
-              {/* A real photo instead of a placeholder: the chat has a face */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={SUPPORT_AVATAR}
-                alt=""
-                width={40}
-                height={40}
-                loading="lazy"
-                className="h-10 w-10 shrink-0 rounded-full bg-panel-3 object-cover saturate-[0.65]"
-              />
+              <LogoMark className="h-10 w-10" />
               <div>
                 <p className="font-display text-base font-medium text-ink">
                   {de ? "Fragen? Wir helfen gern." : "Questions? We're happy to help."}
@@ -179,15 +173,7 @@ export default function SupportChat() {
                     </div>
                   ) : (
                     <div key={i} className="animate-fade-in flex max-w-[88%] items-start gap-2.5 self-start">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={SUPPORT_AVATAR}
-                        alt=""
-                        width={28}
-                        height={28}
-                        loading="lazy"
-                        className="mt-0.5 h-7 w-7 shrink-0 rounded-full bg-panel-3 object-cover"
-                      />
+                      <LogoMark className="mt-0.5 h-7 w-7" />
                       <div className="rounded-2xl rounded-tl-md bg-ink/6 px-4 py-2.5 text-sm leading-relaxed text-ink ring-1 ring-ink/8">
                         {m.text}
                       </div>
@@ -256,16 +242,7 @@ export default function SupportChat() {
         aria-label={open ? "Close support chat" : "Open support chat"}
         className="flex min-h-9 items-center gap-2 rounded-full bg-panel py-1.5 pr-3.5 pl-1.5 text-[13px] font-medium text-mist shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] transition hover:text-ink"
       >
-        {/* A real photo on the button too, kept calm: small and slightly desaturated */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={SUPPORT_AVATAR}
-          alt=""
-          width={20}
-          height={20}
-          loading="lazy"
-          className="h-5 w-5 shrink-0 rounded-full bg-panel-3 object-cover opacity-90 saturate-[0.65]"
-        />
+        <LogoMark className="h-5 w-5" />
         Support
       </button>
     </div>

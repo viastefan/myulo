@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
+import WaitlistSection from "@/components/WaitlistSection";
 import { pageMeta } from "@/lib/seo";
 import { getLang } from "@/lib/i18n";
 
@@ -83,6 +84,10 @@ export default async function SupportPage() {
               : "The “Support” button at the bottom right answers the most common questions immediately and takes your message when it can’t. Nothing you write there is lost — it reaches the same inbox as the email above."}
           </p>
         </div>
+
+        {/* Wartelisten-Abschluss direkt auf dieser Seite (UX-Fix
+            9. Dez. 2026, zweite Runde) — Ziel des Header-CTAs hier. */}
+        <WaitlistSection />
       </section>
 
       <SiteEnd />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
+import WaitlistSection from "@/components/WaitlistSection";
 import { PlatformFlowScene } from "@/components/CardScenes";
 import { pageMeta } from "@/lib/seo";
 import { getLang, type Bi, type Lang } from "@/lib/i18n";
@@ -309,6 +310,11 @@ export default async function PlattformenPage() {
             </p>
           </div>
         </Reveal>
+
+        {/* Wartelisten-Abschluss direkt auf dieser Seite (UX-Fix
+            9. Dez. 2026, zweite Runde): Die Seite endete bisher im
+            Fließtext; der Header-CTA sprang zur Startseite zurück. */}
+        <WaitlistSection />
       </section>
 
       <SiteEnd />

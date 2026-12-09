@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LangToggle, useLang } from "@/components/Lang";
 import { ThemeSwitch } from "@/components/ThemeToggle";
 import { LogoGlyph } from "@/components/LogoMark";
@@ -158,6 +159,29 @@ export default function SiteHeader({
 }) {
   const { lang } = useLang();
   const de = lang === "de";
+  /* Wartelisten-CTA kontextuell (UX-Fix 9. Dez. 2026, zweite Runde):
+     Der globale CTA sprang bisher von JEDER Seite auf /#warteliste und
+     schickte Entscheidende zurück auf die Startseite. Jetzt führt er
+     auf Seiten mit eigener Wartelisten-Sektion (Anker „warteliste")
+     direkt dorthin; die Rechtstexte ohne eigene Sektion zeigen auf
+     die Preise-Seite mit ihrem Formular statt auf die Startseite. */
+  const pathname = usePathname() ?? "/";
+  const localWaitlistPages = [
+    "/preise",
+    "/roadmap",
+    "/faq",
+    "/plattformen",
+    "/support",
+    "/ueber-myulo",
+  ];
+  const hasLocalWaitlist =
+    localWaitlistPages.includes(pathname) || pathname.startsWith("/docs");
+  const ctaHref =
+    pathname === "/"
+      ? "/#warteliste"
+      : hasLocalWaitlist
+        ? "#warteliste"
+        : "/preise#warteliste";
   /* Dunkel-Anfangszustand: aktiv, solange die dunkle Startzone der
      Startseite unter dem Header liegt (Schwelle ~ Ende der Zone). */
   const [scrolled, setScrolled] = useState(false);
@@ -251,8 +275,8 @@ export default function SiteHeader({
             {de ? "Anmelden" : "Sign in"}
           </Link>
           <Link
-            href="/#warteliste"
-            className="ml-1 hidden min-h-8 items-center rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-night transition hover:bg-ink/85 md:inline-flex"
+            href={ctaHref}
+            className="ml-1 hidden min-h-[44px] items-center rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-night transition hover:bg-ink/85 md:inline-flex"
           >
             {de ? "Auf die Warteliste" : "Join the waitlist"}
           </Link>
@@ -368,9 +392,9 @@ export default function SiteHeader({
               {/* Panel-Fuß: Wartelisten-CTA, Hell/Dunkel-Schalter, Copyright */}
               <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-9 pb-7">
                 <Link
-                  href="/#warteliste"
+                  href={ctaHref}
                   onClick={closeMenu}
-                  className="inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
                 >
                   {de ? "Auf die Warteliste" : "Join the waitlist"}
                 </Link>
