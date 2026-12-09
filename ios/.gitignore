@@ -1,0 +1,11 @@
+# Von XcodeGen erzeugt — nicht einchecken
+Myulo.xcodeproj/
+*.xcworkspace
+
+# Xcode-Nutzerdaten
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Sonstiges
+.DS_Store
