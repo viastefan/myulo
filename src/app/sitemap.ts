@@ -38,7 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     page("/ueber-myulo", 0.5, "monthly"),
     page("/support", 0.5, "monthly"),
-    page("/login", 0.5, "monthly"),
+    /* /login ist per Layout-Metadaten noindex — noindex-Seiten gehören
+       nicht in die Sitemap (SEO-Fix 10. Dez. 2026). */
     page("/impressum", 0.3, "yearly"),
     page("/datenschutz", 0.3, "yearly"),
     page("/agb", 0.3, "yearly"),

@@ -41,11 +41,15 @@ export async function generateMetadata({
       modifiedTime: p.updated,
       section: p.category,
       tags: p.keywords,
+      /* Wie in pageMeta (SEO-Fix 10. Dez. 2026): ohne explizites Bild
+         kein og:image auf Artikel-Seiten. */
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: SITE_NAME }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description: p.description,
+      images: ["/opengraph-image"],
     },
   };
 }

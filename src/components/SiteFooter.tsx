@@ -33,9 +33,13 @@ const columns: {
     links: [
       { href: "/docs", label: { de: "Dokumentation", en: "Documentation" } },
       { href: "/docs/erste-schritte", label: { de: "Erste Schritte", en: "Getting started" } },
+      { href: "/docs/freelancer", label: { de: "Für Freelancer", en: "For freelancers" } },
       { href: "/docs/clients", label: { de: "Für Clients", en: "For clients" } },
+      { href: "/docs/agent", label: { de: "Agent & Automatik", en: "Agent & automation" } },
       { href: "/docs/trust-record", label: { de: "Trust Record", en: "Trust Record" } },
       { href: "/docs/score", label: { de: "Score & Flow", en: "Score & flow" } },
+      { href: "/docs/claude", label: { de: "Works with Claude", en: "Works with Claude" } },
+      { href: "/docs/plattformen", label: { de: "Plattform-Anbindung", en: "Platform connections" } },
     ],
   },
   {

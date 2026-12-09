@@ -15,8 +15,10 @@ Bewerbungen zu automatisieren klingt nach einer reinen Zeitersparnis, bis man di
 
 ## Die Leitplanken im Einzelnen
 
+Wie der Agent technisch arbeitet — Sitzung, Modi, Freigaben — steht in der [Doku zum Agenten](/docs/agent). Hier die Regeln selbst:
+
 - **Aus, bis du ihn einschaltest:** Der Agent ist standardmäßig deaktiviert. Er wird nur aktiv, wenn du ihn bewusst einschaltest und deine Regeln hinterlegst.
-- **Mindest-Score 80:** Beworben wird nur auf Projekte, deren Match-Score mindestens 80 erreicht. Alles darunter siehst du in deiner Ansicht, aber der Agent fasst es nicht an.
+- **Mindest-Score 80:** Beworben wird nur auf Projekte, deren [Match-Score](/blog/match-score-offengelegt) mindestens 80 erreicht. Alles darunter siehst du in deiner Ansicht, aber der Agent fasst es nicht an.
 - **Höchstens fünf Bewerbungen am Tag:** Das Tageslimit ist fest. Es schützt Auftraggeber vor Flut — und dich davor, wie ein Massenbewerber auszusehen.
 - **Ein Entwurf ist ein Entwurf:** Jede Bewerbung wird aus deinem Profil und dem konkreten Projekt geschrieben und dir gezeigt. Was der Agent in deinem Namen sagen würde, kannst du vorher lesen.
 - **Einmal pro Auftraggeber:** An denselben Auftraggeber geht innerhalb von 30 Tagen nur eine Bewerbung, nach einer Bewerbung gilt eine Sperrfrist von 60 Tagen für denselben Kontakt.
