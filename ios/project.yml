@@ -1,5 +1,7 @@
 # Myulo iOS-App — XcodeGen-Projektdefinition (gleiches Muster wie bei Festag).
 # Auf dem Mac:  cd ios && xcodegen generate  → erzeugt Myulo.xcodeproj
+# Bauen braucht Xcode 26 (Liquid-Glass-APIs im Code, #available-Zweige);
+# die fertige App läuft ab iOS 17 (Glas fällt dort auf Panel-Flächen zurück).
 name: Myulo
 options:
   bundleIdPrefix: de.myulo

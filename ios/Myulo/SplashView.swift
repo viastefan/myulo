@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// Nativer Startbildschirm in der App: Petrol-Herz-M auf Weiß.
+/// Ladebildschirm der Web-Ansicht: blaue Herz-M-Glyphe auf dem App-Grund
+/// (Weiß im Light Mode, neutrales Schwarz im Dark Mode — kein Blaustich,
+/// Blau ist nur die Glyphe).
 struct SplashView: View {
     var body: some View {
         ZStack {
-            Color.white
+            Theme.background
                 .ignoresSafeArea()
             VStack(spacing: 24) {
                 Image("LaunchLogo")
@@ -12,7 +14,7 @@ struct SplashView: View {
                     .scaledToFit()
                     .frame(width: 120, height: 120)
                 ProgressView()
-                    .tint(Color(red: 0.039, green: 0.361, blue: 0.388)) // Petrol #0A5C63
+                    .tint(.secondary)
             }
         }
     }

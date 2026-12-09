@@ -1,18 +1,58 @@
 # Myulo für iOS — Bauanleitung (Mac)
 
-Die native App-Hülle für Myulo: SwiftUI + WKWebView, gleiches Projektmuster
-wie bei Festag (XcodeGen aus `project.yml`). Die App lädt die Live-Web-App
-(`https://myulo-r48e.vercel.app`), bringt aber eigene native Funktionen mit:
-Push-Gerüst, Teilen, Pull-to-Refresh, Offline-Seite, Universal-Link-Platzhalter.
+Die native Myulo-App: SwiftUI mit Liquid Glass, gleiches Projektmuster
+wie bei Festag (XcodeGen aus `project.yml`). Seit dem Ausbau vom
+10. Dez. 2026 ist die App **nativ zuerst**: Welcome-Screen, Heute-Dashboard,
+Matches und Chat-Einstieg sind echte SwiftUI-Screens; die Web-App läuft
+als vierter Tab („App") in derselben Glas-Navigation und trägt die tiefen
+Flows (Profil-Editor, Plattformen, Client-Chat, Bewerbungs-Details).
 
 > **Wichtig:** Bauen, Signieren und Hochladen geht **nur auf deinem Mac** —
 > auf dem Server gibt es kein Xcode. Diese Anleitung führt Schritt für Schritt durch.
+
+## Was nativ ist — und was Web-Fallback
+
+| Bereich | Stand |
+|---|---|
+| Welcome-Screen (erster Start, nur Glyphe + Name + ein Satz) | **nativ** |
+| Heute-Dashboard (modular: Freelancer = Top-Matches, Bewerbungen, Antworten; Client = Aufträge, neuer Auftrag) | **nativ** |
+| Matches (Karten mit nativem Score-Ring) | **nativ** |
+| Chat-Einstieg (Tür mit Vorschlägen) | **nativ**, Chat selbst Web |
+| Einstellungen (API-Token, Wege zu Profil/Plattformen) | **nativ** |
+| Chat-Verlauf, Profil-Editor, Plattformen, Client-Chat, Bewerbungs-Details, Einnahmen | **Web** (Tab „App", gleiche Sitzung) |
+
+**Datenwege (ehrlich):** Das Dashboard liest das Profil über `GET /api/me`
+mit dem Session-Cookie der Web-Ansicht — ein Login gilt für beides.
+Matches und Bewerbungen kommen aus den bestehenden, nur lesenden
+Token-Endpunkten (`/api/claude/matches`, `/api/claude/applications`).
+Dafür hinterlegt der Nutzer einmalig seinen persönlichen API-Token
+(App → Heute → Zahnrad → „Native Daten"; erstellt wird er in der Web-App
+unter Profil → API-Tokens; gespeichert nur in der iOS-Keychain).
+Ohne Token zeigen die Screens **Beispiel-Inhalte mit „Beispiel"-Pille** —
+nie als echte Daten getarnt. Serverseitig getrennte Beispiele
+(`examples` in der API-Antwort) tragen ebenfalls ihr Demo-Kennzeichen.
+
+**Liquid Glass — was ab wann greift:**
+- **iOS 26 + Xcode 26:** echtes Liquid Glass — Glas-Tab-Bar (minimiert
+  sich beim Scrollen), Glas-Karten (`glassEffect`), Glas-Buttons.
+- **iOS 17–25:** gleiche Screens und Inhalte, die Karten/Buttons fallen
+  automatisch auf ruhige Panel-Flächen mit Haarlinie zurück.
+- Der Code nutzt dafür `#available(iOS 26.0, *)`-Zweige in `Theme.swift`;
+  **zum Bauen ist Xcode 26 nötig** (die Glas-APIs existieren in älteren
+  SDKs nicht — das ist eine Bau-Voraussetzung, keine Laufzeit-Grenze;
+  die App läuft danach ab iOS 17).
+
+**Dark Mode:** neutral dunkel — reines Schwarz als Grund, Panels in
+neutralen Graustufen, **kein Blaustich**. Das Marken-Blau #2451E6 ist nur
+die Glyphe (Logo) und die Akzentfarbe. Die Farben liegen als Colorsets
+mit Dark-Variante im Asset-Katalog (`MyuloBackground`, `MyuloPanel`,
+`MyuloPanelElevated`, `MyuloHairline`, `BrandBlue`).
 
 ## Voraussetzungen
 
 1. **Apple Developer Program** (99 $/Jahr) — nötig für TestFlight & App Store.
    Anmeldung: https://developer.apple.com/programs/
-2. **Xcode 15 oder neuer** aus dem Mac App Store.
+2. **Xcode 26 oder neuer** aus dem Mac App Store (für die Liquid-Glass-APIs).
 3. **XcodeGen** (erzeugt die Projektdatei aus `project.yml`).
 
 ## Schritt für Schritt
@@ -81,16 +121,19 @@ open Myulo.xcodeproj
 - [ ] Nach dem Domain-Umzug: Start-URL in `Myulo/AppConfig.swift` auf `https://myulo.de` ändern.
 - [ ] App-Store-Listing: Screenshots, Beschreibung, Datenschutz-Angaben in App Store Connect pflegen.
 
-## Was die Hülle schon kann
+## Was die App schon kann
 
-- Lädt die Live-Web-App, Login bleibt gespeichert (persistente Cookies)
-- Nativer Splash (Petrol-Herz-M auf Weiß) + eigene Offline-Seite statt weißem Bildschirm
-- Pull-to-Refresh, Wisch-zurück/vorwärts-Gesten
+- Native Shell: Welcome (einmalig), Heute-Dashboard, Matches, Chat-Einstieg,
+  Einstellungen — SwiftUI, Liquid Glass ab iOS 26 (siehe oben)
+- Web-Ansicht als Tab: lädt die Live-Web-App, Login bleibt gespeichert
+  (persistente Cookies) und gilt per Cookie-Sharing auch für die nativen Screens
+- Nativer Splash (blaue Herz-M-Glyphe) + eigene Offline-Seite statt weißem Bildschirm
+- Pull-to-Refresh, Wisch-zurück/vorwärts-Gesten in der Web-Ansicht
 - Externe Links (Plattformen, fremde Seiten) öffnen im Safari, `mailto:`/`tel:` im System
-- Teilen-Button mit nativem Share Sheet; Downloads (z. B. PDFs) landen ebenfalls im Share Sheet
+- Teilen-Button (neutral, Glas) mit nativem Share Sheet; Downloads (z. B. PDFs) landen ebenfalls im Share Sheet
 - Datei-Uploads aus der Web-App laufen über die nativen iOS-Dialoge (Foto/Kamera, Berechtigungen gesetzt)
 - Push-Grundgerüst: Berechtigungs-Dialog, Geräte-Registrierung, Token-Übergabe an die API (Platzhalter)
-- Safe Areas beachtet (Notch/Home-Indikator), Accent-Farbe Petrol `#0A5C63`
+- Safe Areas beachtet (Notch/Home-Indikator), Akzent-/Glyphen-Farbe Blau `#2451E6`
 
 ## Bekannte offene Punkte
 
