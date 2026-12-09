@@ -9,7 +9,7 @@ const eur = new Intl.NumberFormat("en-GB", {
 });
 
 const statusClass: Record<string, string> = {
-  Open: "bg-ink/[0.07] text-ink/70",
+  Open: "bg-ink/[0.07] text-mist",
   Paid: "bg-accent/15 text-accent",
 };
 

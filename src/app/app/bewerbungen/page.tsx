@@ -37,11 +37,19 @@ export default async function BewerbungenPage() {
 
   return (
     <>
+      <h1 className="font-display t-h2 font-medium text-ink">
+        {de ? "Bewerbungen" : "Applications"}
+      </h1>
+      <p className="mt-3 max-w-2xl leading-relaxed text-mist">
+        {de
+          ? "Direkt-Anfragen, vorbereitete Entwürfe und deine gesendeten Bewerbungen — alles an einem Ort, mit Status."
+          : "Direct requests, prepared drafts and your sent applications — everything in one place, with status."}
+      </p>
       {requests.length > 0 && (
-        <section className="mb-12">
-          <h1 className="font-display t-h2 font-medium text-ink">
+        <section className="mt-12">
+          <h2 className="font-display text-[22px] font-medium tracking-[-0.01em] text-ink">
             {de ? "Direkt-Anfragen von Auftraggebern" : "Direct requests from clients"}
-          </h1>
+          </h2>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mist">
             {de
               ? "Diese Auftraggeber haben dich über den Client-Chat direkt angefragt — ihre Anfrage ist die umgekehrte Bewerbung."
@@ -83,10 +91,10 @@ export default async function BewerbungenPage() {
       )}
       <AssistantDrafts drafts={assistantDrafts} />
       {own.length > 0 && (
-        <section className="mb-12">
-          <h1 className="font-display t-h2 font-medium text-ink">
+        <section className="mt-12">
+          <h2 className="font-display text-[22px] font-medium tracking-[-0.01em] text-ink">
             {de ? "Direkt-Bewerbungen auf Myulo" : "Direct applications on Myulo"}
-          </h1>
+          </h2>
           <div className="mt-6 flex flex-col gap-3">
             {own.map((a) => (
               <div key={a.id} className="flex flex-wrap items-baseline justify-between gap-2 card p-5 sm:p-6">

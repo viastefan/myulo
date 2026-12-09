@@ -367,7 +367,7 @@ export default function ChatOnboarding({
             {de ? "Zu deinen Matches" : "See your matches"}
           </Link>
           {savedNote && (
-            <span className="text-sm font-medium text-[#1e8e3e]">
+            <span className="text-sm font-medium text-accent">
               {de ? "Gespeichert." : "Saved."}
             </span>
           )}

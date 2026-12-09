@@ -22,7 +22,7 @@ export default async function PostingsPage() {
         <h1 className="font-display t-h2 font-medium text-ink">{de ? "Deine Postings" : "Your postings"}</h1>
         <Link
           href="/app/posten"
-          className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-medium text-night transition hover:bg-ink/85"
+          className="btn btn-primary min-h-[44px] px-5 text-sm"
         >
           {de ? "Job posten" : "Post a job"}
         </Link>

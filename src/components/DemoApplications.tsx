@@ -28,10 +28,10 @@ export default function DemoApplications() {
   );
 
   return (
-    <>
-      <h1 className="font-display t-h2 font-medium text-ink">
-        {de ? "Deine Bewerbungen" : "Your applications"}
-      </h1>
+    <section className="mt-12">
+      <h2 className="font-display text-[22px] font-medium tracking-[-0.01em] text-ink">
+        {de ? "Bewerbungen auf den Plattformen" : "Applications on the platforms"}
+      </h2>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
         {de
           ? "Jede Bewerbung an einem Ort — im Freigabe-Modus warten Entwürfe auf dein Okay. Demo-Daten."
@@ -110,6 +110,6 @@ export default function DemoApplications() {
         </div>
         )}
       </div>
-    </>
+    </section>
   );
 }

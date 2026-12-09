@@ -142,25 +142,30 @@ export default async function PreisePage() {
           {de ? "Im Vergleich" : "Side by side"}
         </h2>
         <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-[560px]  text-left">
+          <table className="w-full min-w-[560px] [border-collapse:separate] [border-spacing:0_6px] text-left">
             <thead>
               <tr className="text-sm">
-                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-medium text-fog">{de ? "Funktion" : "Feature"}</th>
-                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Free</th>
-                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Basic</th>
-                <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Pro</th>
+                <th className="px-5 py-2 font-medium text-fog">{de ? "Funktion" : "Feature"}</th>
+                <th className="px-5 py-2 font-display font-medium text-ink">Free</th>
+                <th className="px-5 py-2 font-display font-medium text-petrol">Basic</th>
+                <th className="px-5 py-2 font-display font-medium text-ink">Pro</th>
               </tr>
             </thead>
-            <tbody className="gap-1.5">
+            <tbody>
               {comparison.map((row) => (
                 <tr key={row.label}>
-                  <td className="px-6 py-3.5 text-[15px] font-medium text-ink first:pl-0 last:pr-0">{row.label}</td>
+                  <td className="rounded-l-[18px] bg-panel px-5 py-4 text-[15px] font-medium text-ink">
+                    {row.label}
+                  </td>
                   {row.values.map((v, i) => (
-                    <td key={i} className="px-6 py-3.5 text-[15px] text-ink first:pl-0 last:pr-0">
+                    <td
+                      key={i}
+                      className={`bg-panel px-5 py-4 text-[15px] text-mist ${i === row.values.length - 1 ? "rounded-r-[18px]" : ""}`}
+                    >
                       {v === (de ? "Ja" : "Yes") ? (
                         <PriceCheck className="h-[22px] w-[22px]" />
                       ) : v === "–" ? (
-                        <span className="text-ink/35">–</span>
+                        <span className="text-fog">–</span>
                       ) : (
                         v
                       )}
@@ -180,7 +185,7 @@ export default async function PreisePage() {
             <h3 className="font-display text-base font-semibold text-ink">
               {de ? "Deine Regeln, immer" : "Your rules, always"}
             </h3>
-            <p className="mt-2 text-base leading-relaxed text-ink/75">
+            <p className="mt-2 text-base leading-relaxed text-mist">
               {de
                 ? "Du setzt Mindest-Score und Tageslimit. Der Agent bewirbt sich innerhalb dieser Grenzen oder wartet auf deine Freigabe. Entwürfe nutzen nur dein hinterlegtes Profil."
                 : "Minimum score, daily limit — your call. Inside them the agent applies, or waits for your approval. Drafts use only your stored profile."}
@@ -190,7 +195,7 @@ export default async function PreisePage() {
             <h3 className="font-display text-base font-semibold text-ink">
               {de ? "Deine Konten bleiben deine" : "Your accounts stay yours"}
             </h3>
-            <p className="mt-2 text-base leading-relaxed text-ink/75">
+            <p className="mt-2 text-base leading-relaxed text-mist">
               {de
                 ? "Der Agent arbeitet in deinen eigenen eingeloggten Sitzungen, gespeist aus deinen Alerts und offiziellen Schnittstellen. Keine gespeicherten Plattform-Passwörter, kein Scraping."
                 : "The agent works in your own signed-in sessions, fed by your alerts and official interfaces. No stored platform passwords, no scraping."}
@@ -200,7 +205,7 @@ export default async function PreisePage() {
             <h3 className="font-display text-base font-semibold text-ink">
               {de ? "Die Obergrenze ist Teil des Produkts" : "The cap is part of the product"}
             </h3>
-            <p className="mt-2 text-base leading-relaxed text-ink/75">
+            <p className="mt-2 text-base leading-relaxed text-mist">
               {de
                 ? "Höchstens 5 Bewerbungen pro Tag, nur über deinem Mindest-Score — in jedem Plan, auch in Pro."
                 : "At most 5 applications a day, only above your minimum score — in every plan, including Pro."}

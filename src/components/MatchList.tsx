@@ -30,7 +30,7 @@ import {
 const statusClass: Record<string, string> = {
   "Draft ready": "bg-ink text-night",
   Sent: "bg-ink/12 text-ink",
-  "Reply received": "bg-[#1e8e3e]/15 text-[#1e8e3e]",
+  "Reply received": "bg-accent/15 text-accent",
   New: "bg-ink/8 text-mist",
 };
 

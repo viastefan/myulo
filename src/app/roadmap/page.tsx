@@ -82,21 +82,30 @@ export default async function RoadmapPage() {
         </div>
 
         <div className="mt-12 flex max-w-3xl flex-col gap-3">
-          {phasesFor(lang).map((phase) => (
-            <article
-              key={phase.title}
-              className="card p-6 sm:p-7"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-display text-lg font-medium text-ink">
-                  {phase.title}
-                </h2>
-                <span className="rounded-full bg-petrol/10 px-3 py-1 text-xs font-medium text-petrol">
-                  {phase.state}
+          {phasesFor(lang).map((phase, i) => (
+            <article key={phase.title} className="card p-6 sm:p-7">
+              <div className="flex items-start gap-5">
+                <span
+                  aria-hidden="true"
+                  className="font-display shrink-0 text-[26px] leading-none font-medium text-petrol"
+                >
+                  {String(i + 1).padStart(2, "0")}
                 </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h2 className="font-display text-lg font-medium text-ink">
+                      {phase.title}
+                    </h2>
+                    <span className="chip-petrol px-3 py-1 text-xs">
+                      {phase.state}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-fog">
+                    {phase.when}
+                  </p>
+                  <p className="mt-3 leading-relaxed text-mist">{phase.text}</p>
+                </div>
               </div>
-              <p className="mt-1 text-sm font-medium text-fog">{phase.when}</p>
-              <p className="mt-3 leading-relaxed text-mist">{phase.text}</p>
             </article>
           ))}
         </div>

@@ -462,7 +462,7 @@ export default function ProfilPage() {
           <button
             type="button"
             onClick={shareProfile}
-            className="press inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-ink px-5 text-[15px] font-semibold text-night transition hover:bg-ink/85"
+            className="btn btn-primary min-h-[48px] flex-1 px-5 text-[15px]"
           >
             {de ? "Profil teilen" : "Share profile"}
           </button>
@@ -470,7 +470,7 @@ export default function ProfilPage() {
             type="button"
             onClick={() => setAvailOpen((o) => !o)}
             aria-expanded={availOpen}
-            className="press inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-ink px-5 text-[15px] font-semibold text-night transition hover:bg-ink/85"
+            className="btn btn-primary min-h-[48px] flex-1 px-5 text-[15px]"
           >
             {de ? "Verfügbarkeit" : "Availability"}: {availabilityLabel}
           </button>

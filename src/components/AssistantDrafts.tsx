@@ -65,10 +65,10 @@ export default function AssistantDrafts({
   }
 
   return (
-    <section className="mb-12">
-      <h1 className="font-display t-h2 font-medium text-ink">
+    <section className="mt-12">
+      <h2 className="font-display text-[22px] font-medium tracking-[-0.01em] text-ink">
         {de ? "Vom Assistenten vorbereitet" : "Prepared by your assistant"}
-      </h1>
+      </h2>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mist">
         {de
           ? "Entwürfe, die Claude über deine Works-with-Claude-Schnittstelle erstellt hat. Nichts geht ohne deine Freigabe raus — und jede gesendete Aktion steht hier mit Kanal-Vermerk."
@@ -100,7 +100,7 @@ export default function AssistantDrafts({
                       : "Waiting for your approval"}
                 </span>
               </div>
-              <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink/80">
+              <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-mist">
                 {d.message}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-3">

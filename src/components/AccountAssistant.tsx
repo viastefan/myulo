@@ -90,7 +90,7 @@ export default function AccountAssistant({
     switch (status) {
       case "connected":
         return (
-          <span className="rounded-full bg-[#1e8e3e]/15 px-3 py-1 text-xs font-medium text-[#1e8e3e]">
+          <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
             {de ? "Verbunden" : "Connected"}
           </span>
         );
@@ -196,7 +196,7 @@ export default function AccountAssistant({
               {isActive && status !== "connected" && (
                 <div className="mt-4 flex flex-col gap-3 pb-1">
                   <p className="flex items-start gap-2.5 text-sm leading-relaxed text-mist">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1e8e3e]/15 text-[11px] font-semibold text-[#1e8e3e]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[11px] font-semibold text-accent">
                       ✓
                     </span>
                     {de

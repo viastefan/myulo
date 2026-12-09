@@ -174,7 +174,7 @@ export default function AgentSettings({
             ? `Deine Sitzungen — ${connectedCount} von ${corePlatforms.length} verbunden`
             : `Your sessions — ${connectedCount} of ${corePlatforms.length} connected`}
         </h2>
-        <p className="mt-1 text-sm text-ink/70">
+        <p className="mt-1 text-sm text-mist">
           {de
             ? "Der Agent arbeitet auf jeder Plattform in deiner eigenen eingeloggten Sitzung. Es werden keine Plattform-Passwörter gespeichert."
             : "The agent works in your own signed-in session on each platform. No platform passwords are stored."}

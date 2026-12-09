@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import FaqAccordion from "@/components/FaqAccordion";
-import { faqs, faqsFor } from "@/lib/faqs";
+import { faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
 import { getLang } from "@/lib/i18n";
 
@@ -13,18 +14,19 @@ export const metadata: Metadata = pageMeta({
   path: "/faq",
 });
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
-
 export default async function FaqPage() {
   const lang = await getLang();
+  const de = lang === "de";
+  const items = faqsFor(lang);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
   return (
     <main className="min-h-screen bg-night">
       <script
@@ -35,13 +37,42 @@ export default async function FaqPage() {
 
       <section className="shell pt-20 pb-20 sm:pt-32 sm:pb-24">
         <h1 className="font-display t-page max-w-3xl text-ink">
-          {lang === "de"
+          {de
             ? "Fragen, ehrlich beantwortet — wie Myulo funktioniert, was es kostet und was es bewusst nicht tut."
             : "Questions, honestly answered — how Myulo works, what it costs, and what it deliberately does not do."}
         </h1>
 
         <div className="mt-12 max-w-4xl">
-          <FaqAccordion items={faqsFor(lang)} />
+          <FaqAccordion items={items} />
+        </div>
+
+        <div className="card mt-6 flex max-w-4xl flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div>
+            <p className="font-display text-lg font-medium text-ink">
+              {de
+                ? "Deine Frage ist nicht dabei?"
+                : "Your question is not listed?"}
+            </p>
+            <p className="mt-1.5 max-w-md leading-relaxed text-mist">
+              {de
+                ? "Die Doku erklärt die Abläufe im Detail — und der Support antwortet persönlich, meist innerhalb eines Werktages."
+                : "The docs explain the workflows in detail — and support answers personally, usually within one working day."}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Link
+              href="/docs"
+              className="btn btn-soft min-h-[44px] px-5 text-[15px]"
+            >
+              {de ? "Zur Doku" : "Read the docs"}
+            </Link>
+            <Link
+              href="/support"
+              className="btn btn-primary min-h-[44px] px-5 text-[15px]"
+            >
+              Support
+            </Link>
+          </div>
         </div>
       </section>
 

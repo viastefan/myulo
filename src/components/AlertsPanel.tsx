@@ -119,13 +119,13 @@ export default function AlertsPanel({
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         {steps.map((step) => (
           <article key={step.n} className="card p-5 sm:p-6">
-            <span className="font-display text-xl font-medium text-ink/40">
+            <span className="font-display text-xl font-medium text-fog">
               {step.n}
             </span>
             <h2 className="font-display mt-2.5 text-base font-medium text-ink">
               {step.title}
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink/70">{step.text}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-mist">{step.text}</p>
           </article>
         ))}
       </div>

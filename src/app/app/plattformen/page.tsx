@@ -71,7 +71,7 @@ function PlatformRow({
           {platform.name}
         </h3>
       ) : null}
-      <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
+      <p className="mt-1.5 text-sm leading-relaxed text-mist">
         {platform.description}
       </p>
       <p className="mt-1.5 text-[13px] text-fog">

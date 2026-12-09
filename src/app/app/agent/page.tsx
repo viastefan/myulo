@@ -113,7 +113,7 @@ export default async function AgentPage() {
             style={{ width: `${guaranteePct}%` }}
           />
         </div>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist">
           {de
             ? "Endet ein bezahlter Monat unter dem Ziel, ist dieser Monat frei — er verlängert sich, bis die Matches da sind. Nur Matches, niemals Antworten oder Aufträge."
             : "If a paid month ends below the target, that month is free — it extends until the matches are there. Matches only, never replies or contracts."}

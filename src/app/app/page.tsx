@@ -47,8 +47,10 @@ function Tile({
   return (
     <Link
       href={href}
-      className={`press flex flex-col rounded-[28px] p-5 sm:p-6 ${
-        petrol ? "bg-petrol text-white" : "bg-panel"
+      className={`press flex flex-col p-5 sm:p-6 ${
+        petrol
+          ? "rounded-[24px] bg-petrol text-white shadow-[var(--shadow-lift)]"
+          : "card"
       } ${className}`}
     >
       {children}
@@ -190,7 +192,7 @@ export default async function OverviewPage() {
                       <span
                         className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
                           j.status === "open"
-                            ? "bg-[#1e8e3e]/15 text-[#1e8e3e]"
+                            ? "bg-accent/15 text-accent"
                             : "bg-ink/8 text-mist"
                         }`}
                       >
@@ -293,7 +295,7 @@ export default async function OverviewPage() {
         <Tile href="/app/agent" className="min-h-[150px]">
           <span
             aria-hidden="true"
-            className={`h-3 w-3 rounded-full ${agentSettings?.enabled ? "bg-[#1e8e3e]" : "bg-ink/25"}`}
+            className={`h-3 w-3 rounded-full ${agentSettings?.enabled ? "bg-accent" : "bg-ink/25"}`}
           />
           <p className="font-display mt-3 text-[19px] leading-snug font-semibold text-ink">
             {agentSettings?.enabled
