@@ -317,17 +317,47 @@ export default async function OverviewPage() {
           </TileLabel>
         </Tile>
 
-        {/* Plattformen: große Logos, frei stehend */}
+        {/* Plattformen als Kachel-Mosaik (Design-Paket, Nutzer-Vorbild):
+            quadratische Kacheln — Portraits, Plattform-Logos auf Weiß,
+            Petrol-Zähler-Kachel „+48". Das sachliche Raster passt zur
+            Bento-Übersicht; das emotionale Netzwerk-Mosaik steht auf
+            der Startseite (eine Bildsprache je Fläche). */}
         <Tile href="/app/plattformen" className="col-span-2 min-h-[150px]">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-            {platformLogoFiles.map((l) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+          <div className="grid grid-cols-3 gap-2.5 pt-1 sm:grid-cols-6" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&h=160&fit=crop&crop=faces"
+              alt=""
+              loading="lazy"
+              className="aspect-square w-full rounded-[20px] object-cover"
+            />
+            {[platformLogoFiles[0], platformLogoFiles[2]].map((l) => (
+              <span
                 key={l.name}
-                src={l.src}
-                alt={l.name}
-                className={`${l.cls} w-auto object-contain`}
-              />
+                className="flex aspect-square items-center justify-center rounded-[20px] bg-white p-3 ring-1 ring-ink/8"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.src} alt="" loading="lazy" className="max-h-6 w-auto max-w-full object-contain" />
+              </span>
+            ))}
+            <span className="flex aspect-square items-center justify-center rounded-[20px] bg-[#0a5c63] font-display text-lg font-semibold text-white">
+              +48
+            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&h=160&fit=crop&crop=faces"
+              alt=""
+              loading="lazy"
+              className="aspect-square w-full rounded-[20px] object-cover"
+            />
+            {[platformLogoFiles[4]].map((l) => (
+              <span
+                key={l.name}
+                className="flex aspect-square items-center justify-center rounded-[20px] bg-white p-3 ring-1 ring-ink/8"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.src} alt="" loading="lazy" className="max-h-6 w-auto max-w-full object-contain" />
+              </span>
             ))}
           </div>
           <TileLabel>

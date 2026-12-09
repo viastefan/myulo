@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ScoreBars, ScoreRing } from "@/components/ScoreRing";
 import { LangToggle, useLang } from "@/components/Lang";
 import ChatOnboarding from "@/components/ChatOnboarding";
-import TrustRecordList from "@/components/TrustRecord";
+import TrustExperience from "@/components/TrustExperience";
 import ApiTokens from "@/components/ApiTokens";
 import { demoTrustRecord, trustSummary } from "@/lib/trust-record";
 import {
@@ -31,11 +31,35 @@ const emptyProfile: Profile = {
   exclusions: "",
 };
 
+/** Anzeige-Werte der Demo-Persona, solange kein eigenes Profil
+ *  gespeichert ist — dieselbe Persona, von der auch Score und
+ *  Trust Record auf dieser Seite ausgehen (MVP-Stand). */
+const demoViewProfile: Profile = {
+  skills: "React, TypeScript, Next.js, Node.js, Tailwind CSS",
+  rate: "720",
+  start: "sofort",
+  remote: "Remote only",
+  industries: "FinTech, SaaS",
+  exclusions: "",
+};
+
+const DEMO_PORTRAIT =
+  "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&h=256&fit=crop&crop=faces";
+
 const STORAGE_KEY = "myulo-profile";
+const AVAIL_KEY = "myulo-availability";
+
+type Availability = "now" | "date" | "full";
 
 export default function ProfilPage() {
   const { lang } = useLang();
+  const de = lang === "de";
   const [profile, setProfile] = useState<Profile>(emptyProfile);
+  const [hasStored, setHasStored] = useState(false);
+  const [me, setMe] = useState<{ name: string; email: string } | null>(null);
+  const [availability, setAvailability] = useState<Availability>("now");
+  const [availOpen, setAvailOpen] = useState(false);
+  const [shareNote, setShareNote] = useState("");
   const [cvName, setCvName] = useState("");
   const [saved, setSaved] = useState(false);
   const [aiText, setAiText] = useState("");
@@ -46,16 +70,99 @@ export default function ProfilPage() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setProfile({ ...emptyProfile, ...JSON.parse(raw) });
+      if (raw) {
+        setProfile({ ...emptyProfile, ...JSON.parse(raw) });
+        setHasStored(true);
+      }
+      const av = localStorage.getItem(AVAIL_KEY);
+      if (av === "now" || av === "date" || av === "full") {
+        setAvailability(av);
+      }
     } catch {
       // leer starten
     }
+    fetch("/api/me")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok) setMe({ name: d.name, email: d.email });
+      })
+      .catch(() => {});
   }, []);
 
   function set(field: keyof Profile, value: string) {
     setProfile((p) => ({ ...p, [field]: value }));
     setSaved(false);
   }
+
+  const view = hasStored ? profile : demoViewProfile;
+  const isDemoUser = !me || me.email === "demo@myulo.de";
+  const displayName = me?.name ?? "Demo-Freelancer";
+  const viewSkills = view.skills
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const roleLine = !hasStored
+    ? de
+      ? "Senior Frontend Developer"
+      : "Senior frontend developer"
+    : viewSkills.slice(0, 3).join(" · ") || "Freelancer";
+  const years = demoTrustRecord.yearsActive;
+
+  const availabilityLabel =
+    availability === "now"
+      ? de
+        ? "Sofort verfügbar"
+        : "Available now"
+      : availability === "date"
+        ? de
+          ? `Verfügbar ab ${hasStored && profile.start ? profile.start : "Absprache"}`
+          : `Available from ${hasStored && profile.start ? profile.start : "arrangement"}`
+        : de
+          ? "Aktuell ausgelastet"
+          : "Fully booked";
+
+  function chooseAvailability(a: Availability) {
+    setAvailability(a);
+    setAvailOpen(false);
+    try {
+      localStorage.setItem(AVAIL_KEY, a);
+    } catch {
+      // nur Anzeige
+    }
+  }
+
+  async function shareProfile() {
+    const text = `${displayName} — ${roleLine}. ${de ? "Skills" : "Skills"}: ${view.skills}. ${de ? "Tagessatz" : "Day rate"}: €${view.rate}. ${de ? "Profil auf Myulo" : "Profile on Myulo"}: ${window.location.origin}/app/profil`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Myulo", text });
+        return;
+      }
+      throw new Error("no-share");
+    } catch {
+      try {
+        await navigator.clipboard.writeText(text);
+        setShareNote(de ? "Profil-Text kopiert." : "Profile text copied.");
+      } catch {
+        setShareNote(
+          de
+            ? "Teilen ist hier gerade nicht möglich."
+            : "Sharing isn't available here right now.",
+        );
+      }
+      window.setTimeout(() => setShareNote(""), 2600);
+    }
+  }
+
+  function scrollToEdit() {
+    document
+      .getElementById("profil-bearbeiten")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const aboutText = de
+    ? `Ich arbeite mit ${view.skills}. ${view.industries ? `Branchen: ${view.industries}. ` : ""}${view.remote === "Remote only" ? "Ich arbeite remote." : view.remote === "Remote preferred, hybrid possible" ? "Remote bevorzugt, hybrid möglich." : "Auch vor Ort möglich."} Tagessatz: €${view.rate}. Mein Trust Record zeigt ${demoTrustRecord.verifiedTotal} verifizierte Projekte.`
+    : `I work with ${view.skills}. ${view.industries ? `Industries: ${view.industries}. ` : ""}${view.remote === "Remote only" ? "I work remotely." : view.remote === "Remote preferred, hybrid possible" ? "Remote preferred, hybrid possible." : "On-site also possible."} Day rate: €${view.rate}. My trust record shows ${demoTrustRecord.verifiedTotal} verified projects.`;
 
   // Profil-Score: dieselbe Engine wie überall (lib/score.ts). Er
   // reagiert live auf das Formular — Hebel zeigen, was ihn hebt.
@@ -88,6 +195,7 @@ export default function ProfilPage() {
     e.preventDefault();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      setHasStored(true);
     } catch {
       // Speichern ist im MVP lokal – Fehler ignorieren
     }
@@ -163,28 +271,173 @@ export default function ProfilPage() {
   const labelClass =
     "font-display text-sm font-medium tracking-wide text-ink uppercase";
 
+  const initials = displayName
+    .split(" ")
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
   return (
     <>
       <h1 className="font-display t-h2 font-medium text-ink">
-        {lang === "de" ? "Dein Profil in 60 Sekunden" : "Your profile in 60 seconds"}
+        {de ? "Dein Profil." : "Your profile."}
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        {lang === "de"
-          ? "Lade deinen Lebenslauf hoch oder fülle die wenigen Felder aus, die das Matching braucht — dein Master-Profil für alle Plattformen."
-          : "Upload your CV or fill in the few fields matching needs — your master profile for all platforms."}
+        {de
+          ? "So sehen Clients dich: Foto, Erfahrung und dein verifizierter Trust Record. Bearbeiten geht weiter unten — per Chat in 60 Sekunden oder klassisch im Formular."
+          : "This is how clients see you: photo, experience and your verified trust record. Edit further down — by chat in 60 seconds or the classic form."}
       </p>
       <div className="mt-4 flex justify-end">
         <LangToggle />
       </div>
 
-      {/* Standard-Weg: Profil per Chat (unter einer Minute). Das
-          klassische Formular darunter bleibt der Fallback. */}
-      <ChatOnboarding
-        onSaved={(p) => {
-          setProfile((prev) => ({ ...prev, ...p }));
-          setSaved(true);
-        }}
-      />
+      {/* Kopf-Karte nach dem Vorbild: großes Portrait, Name,
+          Erfahrungs-Angabe, Verfügbarkeits-Status, zwei schwarze
+          Pill-Buttons mit echten Aktionen, Bearbeiten-Knopf oben rechts. */}
+      <section className="relative mt-6 rounded-[28px] bg-panel p-6 sm:p-8">
+        <button
+          type="button"
+          onClick={scrollToEdit}
+          aria-label={de ? "Profil bearbeiten" : "Edit profile"}
+          className="press absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-ink/[0.05] text-ink transition hover:bg-ink/[0.09]"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]" aria-hidden="true">
+            <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+          </svg>
+        </button>
+        <div className="flex flex-wrap items-center gap-5 sm:gap-6">
+          {isDemoUser ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={DEMO_PORTRAIT}
+              alt={displayName}
+              width={128}
+              height={128}
+              className="h-20 w-20 shrink-0 rounded-[20px] bg-panel-3 object-cover sm:h-32 sm:w-32 sm:rounded-[24px]"
+            />
+          ) : (
+            <span className="font-display flex h-20 w-20 shrink-0 items-center justify-center rounded-[20px] bg-ink text-2xl font-semibold text-night sm:h-32 sm:w-32 sm:rounded-[24px] sm:text-3xl">
+              {initials}
+            </span>
+          )}
+          <div className="min-w-0 flex-1 pr-6 sm:pr-10">
+            <p className="font-display truncate text-lg font-semibold text-ink sm:text-[28px]">
+              {displayName}
+            </p>
+            <p className="mt-1 truncate text-[15px] text-mist">{roleLine}</p>
+            <p className="mt-1.5 text-[15px] text-mist">
+              {de
+                ? `${years} Jahre Erfahrung`
+                : `${years} years of experience`}
+            </p>
+            <p className="mt-2.5 flex items-center gap-2 text-sm font-medium text-ink">
+              <span
+                className={`h-2 w-2 shrink-0 rounded-full ${availability === "full" ? "bg-ink/30" : "bg-[#0a5c63]"}`}
+                aria-hidden="true"
+              />
+              {availabilityLabel}
+            </p>
+          </div>
+        </div>
+        <div className="relative mt-6 flex flex-col gap-2.5 sm:flex-row">
+          <button
+            type="button"
+            onClick={shareProfile}
+            className="press inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-ink px-5 text-[15px] font-semibold text-night transition hover:bg-ink/85"
+          >
+            {de ? "Profil teilen" : "Share profile"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setAvailOpen((o) => !o)}
+            aria-expanded={availOpen}
+            className="press inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-ink px-5 text-[15px] font-semibold text-night transition hover:bg-ink/85"
+          >
+            {de ? "Verfügbarkeit" : "Availability"}: {availabilityLabel}
+          </button>
+          {availOpen && (
+            <div className="absolute right-0 -bottom-2 z-10 w-full translate-y-full rounded-2xl bg-panel p-2 shadow-xl ring-1 ring-ink/10 sm:w-[calc(50%-5px)]">
+              {(
+                [
+                  ["now", de ? "Sofort verfügbar" : "Available now"],
+                  ["date", de ? "Ab einem Datum" : "From a date"],
+                  ["full", de ? "Aktuell ausgelastet" : "Fully booked"],
+                ] as Array<[Availability, string]>
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => chooseAvailability(value)}
+                  className={`press block w-full rounded-xl px-4 py-2.5 text-left text-[15px] transition ${
+                    availability === value
+                      ? "bg-[#0a5c63]/10 font-semibold text-[#0a5c63]"
+                      : "text-ink hover:bg-ink/[0.04]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        {shareNote && (
+          <p className="mt-3 text-sm font-medium text-ink" role="status">
+            {shareNote}
+          </p>
+        )}
+      </section>
+
+      {/* Über mich — aus dem Master-Profil zusammengesetzt. */}
+      <section className="mt-6 rounded-[24px] bg-panel p-5 sm:p-6">
+        <h2 className="font-display text-lg font-semibold text-ink">
+          {de ? "Über mich" : "About"}
+        </h2>
+        <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-mist">
+          {aboutText}
+        </p>
+        {viewSkills.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {viewSkills.map((s) => (
+              <span
+                key={s}
+                className="rounded-full bg-ink/[0.05] px-3 py-1.5 text-[13px] font-medium text-ink"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Erfahrung: Trust-Record-Liste mit Plattform-Logo-Chips
+          (Vorbild: Work-experience-Zeilen mit Firmen-Chips). */}
+      <section className="mt-6 rounded-[24px] bg-panel p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-ink">
+              {de ? "Erfahrung — Trust Record" : "Experience — trust record"}
+            </h2>
+            <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-ink/65">
+              {de
+                ? `${summary.verified} verifizierte Projekte aus ${summary.sources.length} Quellen — Auftraggeber sehen genau diese Historie bei deiner Bewerbung.`
+                : `${summary.verified} verified projects from ${summary.sources.length} sources — clients see exactly this history with your application.`}
+            </p>
+          </div>
+          <span className="rounded-full bg-[#0a5c63] px-3.5 py-1.5 text-[13px] font-semibold text-white">
+            {de ? `${summary.verified} verifiziert` : `${summary.verified} verified`}
+          </span>
+        </div>
+        <div className="mt-5">
+          <TrustExperience projects={demoTrustRecord.projects} de={de} />
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-ink/55">
+          {de
+            ? "„Verifiziert“ steht nur, wo ein Nachweis hinterlegt ist — Nachweise entstehen aus abgeschlossenen Aufträgen über Myulo oder bestätigten Abschlüssen auf den Plattformen und lassen sich nicht kaufen."
+            : "“Verified” only appears where proof is on file — proof comes from jobs completed through Myulo or confirmed completions on the platforms and cannot be bought."}
+        </p>
+      </section>
 
       {/* Profil-Score: Wo stehe ich — und was hebt mich konkret? */}
       <section className="mt-6 rounded-[24px] bg-panel p-5 sm:p-6">
@@ -192,11 +445,11 @@ export default function ProfilPage() {
           <ScoreRing score={profileScore.breakdown.total} size={104} />
           <div className="min-w-0 flex-1">
             <p className="font-display text-lg font-semibold text-ink">
-              {lang === "de" ? "Dein Myulo-Score" : "Your Myulo score"} ·{" "}
+              {de ? "Dein Myulo-Score" : "Your Myulo score"} ·{" "}
               {pickBi(lang, profileScore.level.label)}
             </p>
             <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-mist">
-              {lang === "de"
+              {de
                 ? `So sehen Clients deine Passung, bevor sie anfragen. Anfragen diese Woche: ${profileScore.flowRequests} — der konstante Flow verteilt unter Gleichauf-Liegenden fair.`
                 : `This is how clients see your fit before they reach out. Requests this week: ${profileScore.flowRequests} — the constant flow shares fairly among equals.`}
             </p>
@@ -219,57 +472,52 @@ export default function ProfilPage() {
         </div>
       </section>
 
-      {/* Trust Record (Stufe A): verifizierte Projekt-Historie.
-          „Verifiziert" nur mit Nachweis, sonst „selbst angegeben". */}
-      <section className="mt-6 rounded-3xl bg-panel p-6 sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-semibold text-ink">
-              Trust Record
-            </h2>
-            <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-ink/65">
-              {lang === "de"
-                ? `${summary.verified} verifizierte Projekte aus ${summary.sources.length} Quellen — Auftraggeber sehen genau diese Historie bei deiner Bewerbung. „Verifiziert“ steht nur, wo ein Nachweis hinterlegt ist.`
-                : `${summary.verified} verified projects from ${summary.sources.length} sources — clients see exactly this history with your application. “Verified” only appears where proof is on file.`}
-            </p>
-          </div>
-          <span className="rounded-full bg-[#0a5c63] px-3.5 py-1.5 text-[13px] font-semibold text-white">
-            {lang === "de"
-              ? `${summary.verified} verifiziert`
-              : `${summary.verified} verified`}
-          </span>
-        </div>
-        <div className="mt-5">
-          <TrustRecordList projects={demoTrustRecord.projects} de={lang === "de"} />
-        </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/55">
-          {lang === "de"
-            ? "Nachweise entstehen aus abgeschlossenen Aufträgen über Myulo oder bestätigten Abschlüssen auf den Plattformen — sie lassen sich nicht kaufen und nicht nachtragen ohne Quelle."
-            : "Proof comes from jobs completed through Myulo or confirmed completions on the platforms — it cannot be bought or added without a source."}
-        </p>
-      </section>
-
       {/* Works with Claude (Stufe B): API-Tokens verwalten */}
       <ApiTokens />
 
-      <h2 className="font-display mt-12 text-lg font-medium text-ink">
-        {lang === "de"
+      {/* ---------- Bearbeiten: Chat + klassischer Weg ---------- */}
+      <h2
+        id="profil-bearbeiten"
+        className="font-display mt-14 scroll-mt-24 text-lg font-medium text-ink"
+      >
+        {de ? "Profil bearbeiten" : "Edit profile"}
+      </h2>
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mist">
+        {de
+          ? "Dein Profil in 60 Sekunden: Lade deinen Lebenslauf hoch oder fülle die wenigen Felder aus, die das Matching braucht — dein Master-Profil für alle Plattformen."
+          : "Your profile in 60 seconds: upload your CV or fill in the few fields matching needs — your master profile for all platforms."}
+      </p>
+
+      {/* Standard-Weg: Profil per Chat (unter einer Minute). Das
+          klassische Formular darunter bleibt der Fallback. */}
+      <div className="mt-5">
+        <ChatOnboarding
+          onSaved={(p) => {
+            setProfile((prev) => ({ ...prev, ...p }));
+            setHasStored(true);
+            setSaved(true);
+          }}
+        />
+      </div>
+
+      <h3 className="font-display mt-12 text-lg font-medium text-ink">
+        {de
           ? "Oder der klassische Weg — Upload & Formular"
           : "Or the classic way — upload & form"}
-      </h2>
+      </h3>
 
       {/* CV-Upload */}
       <section className="mt-5 rounded-2xl border-2 border-dashed border-ink/15 p-6 sm:p-8">
         <p className="font-display text-[15px] font-medium text-ink">
-          {lang === "de" ? "Lebenslauf hochladen — die KI baut dein Profil" : "Upload your CV — the AI builds your profile"}
+          {de ? "Lebenslauf hochladen — die KI baut dein Profil" : "Upload your CV — the AI builds your profile"}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-ink/60">
-          {lang === "de"
+          {de
             ? "PDF oder Word — oder füge deinen Lebenslauf-Text unten ein und lass die KI die Felder ausfüllen."
             : "PDF or Word — or paste your CV text below and let the AI fill in the fields."}
         </p>
         <label className="glass-btn mt-5 inline-flex min-h-9 cursor-pointer items-center rounded-full px-4 py-2 text-sm font-medium">
-          {lang === "de" ? "Datei wählen" : "Choose file"}
+          {de ? "Datei wählen" : "Choose file"}
           <input
             type="file"
             accept=".pdf,.doc,.docx,.txt,.md"
@@ -285,13 +533,13 @@ export default function ProfilPage() {
                 const text = await file.text();
                 setAiText(text.slice(0, 20000));
                 setAiNote(
-                  lang === "de"
+                  de
                     ? "Datei unten geladen — lass jetzt die KI die Felder ausfüllen."
                     : "File loaded below — now let the AI fill in the fields.",
                 );
               } else {
                 setAiNote(
-                  lang === "de"
+                  de
                     ? "Diese Datei kann hier noch nicht gelesen werden — bitte füge den Lebenslauf-Text stattdessen in das Feld unten ein."
                     : "This file can't be read here yet — please paste the CV text into the field below instead.",
                 );
@@ -301,7 +549,7 @@ export default function ProfilPage() {
         </label>
         {cvName && (
           <p className="mt-3 text-sm text-mist">
-            {lang === "de" ? "Ausgewählt" : "Selected"}: <span className="font-medium text-ink">{cvName}</span>
+            {de ? "Ausgewählt" : "Selected"}: <span className="font-medium text-ink">{cvName}</span>
           </p>
         )}
       </section>
@@ -309,10 +557,10 @@ export default function ProfilPage() {
       {/* Fill in with AI */}
       <section className="mt-10 pt-2">
         <p className="font-display text-[15px] font-medium text-ink">
-          {lang === "de" ? "Mit KI ausfüllen" : "Fill in with AI"}
+          {de ? "Mit KI ausfüllen" : "Fill in with AI"}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-ink/60">
-          {lang === "de"
+          {de
             ? "Füge deinen Lebenslauf oder dein Plattform-Profil ein — Claude liest Skills, Satz, Standort und Verfügbarkeit und füllt die Felder unten aus."
             : "Paste your CV or platform profile — Claude reads skills, rate, location and availability and fills in the fields below."}
         </p>
@@ -320,7 +568,7 @@ export default function ProfilPage() {
           value={aiText}
           onChange={(e) => setAiText(e.target.value)}
           rows={7}
-          placeholder={lang === "de" ? "z. B. den Text deines Lebenslaufs oder deines freelancermap-Profils hier einfügen …" : "e.g. paste the text of your CV or your freelancermap profile here …"}
+          placeholder={de ? "z. B. den Text deines Lebenslaufs oder deines freelancermap-Profils hier einfügen …" : "e.g. paste the text of your CV or your freelancermap profile here …"}
           className="mt-5 w-full resize-y rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none"
         />
         <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -330,7 +578,7 @@ export default function ProfilPage() {
             disabled={aiLoading || aiText.trim().length < 40}
             className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {aiLoading ? (lang === "de" ? "Claude liest …" : "Claude is reading …") : lang === "de" ? "Felder mit KI ausfüllen" : "Fill fields with AI"}
+            {aiLoading ? (de ? "Claude liest …" : "Claude is reading …") : de ? "Felder mit KI ausfüllen" : "Fill fields with AI"}
           </button>
           {aiNote && (
             <p className="max-w-xl text-sm font-medium text-ink">{aiNote}</p>
@@ -354,7 +602,7 @@ export default function ProfilPage() {
             type="text"
             value={profile.skills}
             onChange={(e) => set("skills", e.target.value)}
-            placeholder={lang === "de" ? "z. B. React, TypeScript, Next.js, Node.js, UI-Design" : "e.g. React, TypeScript, Next.js, Node.js, UI design"}
+            placeholder={de ? "z. B. React, TypeScript, Next.js, Node.js, UI-Design" : "e.g. React, TypeScript, Next.js, Node.js, UI design"}
             className={`mt-2 ${inputClass}`}
           />
         </div>
@@ -362,7 +610,7 @@ export default function ProfilPage() {
         <div className="grid gap-6 sm:grid-cols-3">
           <div>
             <label htmlFor="rate" className={labelClass}>
-              {lang === "de" ? "Tagessatz (EUR)" : "Day rate (EUR)"}
+              {de ? "Tagessatz (EUR)" : "Day rate (EUR)"}
             </label>
             <input
               id="rate"
@@ -370,26 +618,26 @@ export default function ProfilPage() {
               inputMode="numeric"
               value={profile.rate}
               onChange={(e) => set("rate", e.target.value)}
-              placeholder={lang === "de" ? "z. B. 800" : "e.g. 800"}
+              placeholder={de ? "z. B. 800" : "e.g. 800"}
               className={`mt-2 ${inputClass}`}
             />
           </div>
           <div>
             <label htmlFor="start" className={labelClass}>
-              {lang === "de" ? "Verfügbar ab" : "Available from"}
+              {de ? "Verfügbar ab" : "Available from"}
             </label>
             <input
               id="start"
               type="text"
               value={profile.start}
               onChange={(e) => set("start", e.target.value)}
-              placeholder={lang === "de" ? "z. B. sofort / 1. Februar" : "e.g. now / February 1"}
+              placeholder={de ? "z. B. sofort / 1. Februar" : "e.g. now / February 1"}
               className={`mt-2 ${inputClass}`}
             />
           </div>
           <div>
             <label htmlFor="remote" className={labelClass}>
-              {lang === "de" ? "Arbeitsort" : "Work location"}
+              {de ? "Arbeitsort" : "Work location"}
             </label>
             <select
               id="remote"
@@ -406,32 +654,32 @@ export default function ProfilPage() {
 
         <div>
           <label htmlFor="industries" className={labelClass}>
-            {lang === "de" ? "Branchen, die du magst" : "Industries you like"}
+            {de ? "Branchen, die du magst" : "Industries you like"}
           </label>
           <input
             id="industries"
             type="text"
             value={profile.industries}
             onChange={(e) => set("industries", e.target.value)}
-            placeholder={lang === "de" ? "z. B. FinTech, E-Commerce, SaaS" : "e.g. FinTech, E-Commerce, SaaS"}
+            placeholder={de ? "z. B. FinTech, E-Commerce, SaaS" : "e.g. FinTech, E-Commerce, SaaS"}
             className={`mt-2 ${inputClass}`}
           />
         </div>
 
         <div>
           <label htmlFor="exclusions" className={labelClass}>
-            {lang === "de" ? "Harte Ausschlüsse" : "Hard exclusions"}
+            {de ? "Harte Ausschlüsse" : "Hard exclusions"}
           </label>
           <input
             id="exclusions"
             type="text"
             value={profile.exclusions}
             onChange={(e) => set("exclusions", e.target.value)}
-            placeholder={lang === "de" ? "z. B. keine Festanstellung, keine Projekte unter 3 Monaten, kein Angular" : "e.g. no permanent employment, no projects under 3 months, no Angular"}
+            placeholder={de ? "z. B. keine Festanstellung, keine Projekte unter 3 Monaten, kein Angular" : "e.g. no permanent employment, no projects under 3 months, no Angular"}
             className={`mt-2 ${inputClass}`}
           />
           <p className="mt-2 text-sm text-fog">
-            {lang === "de" ? "Was hier steht, beendet ein Projekt sofort — kein Score kann es retten." : "Whatever is written here kills a project instantly — no score can save it."}
+            {de ? "Was hier steht, beendet ein Projekt sofort — kein Score kann es retten." : "Whatever is written here kills a project instantly — no score can save it."}
           </p>
         </div>
 
@@ -440,11 +688,11 @@ export default function ProfilPage() {
             type="submit"
             className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium"
           >
-            {lang === "de" ? "Profil speichern" : "Save profile"}
+            {de ? "Profil speichern" : "Save profile"}
           </button>
           {saved && (
             <p className="text-sm font-medium text-ink">
-              {lang === "de" ? "Gespeichert — vorerst lokal in deinem Browser (MVP)." : "Saved — for now locally in your browser (MVP)."}
+              {de ? "Gespeichert — vorerst lokal in deinem Browser (MVP)." : "Saved — for now locally in your browser (MVP)."}
             </p>
           )}
         </div>

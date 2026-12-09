@@ -2,6 +2,7 @@ import Link from "next/link";
 import WaitlistForm from "@/components/WaitlistForm";
 import InstallButton from "@/components/InstallButton";
 import DashboardPreview from "@/components/DashboardPreview";
+import NetworkMosaic from "@/components/NetworkMosaic";
 import RotatingHeadline from "@/components/RotatingHeadline";
 import MatchDemo from "@/components/MatchDemo";
 import PricingCards from "@/components/PricingCards";
@@ -393,6 +394,13 @@ export default async function Home() {
             >
               <DashboardPreview />
             </Link>
+          </Reveal>
+
+          {/* Netzwerk-Mosaik: Portraits + Plattform-Blasen, fein
+              verbunden — die Bildsprache des Netzwerks unter der
+              Produkt-Ansicht (Nutzer-Vorbild, in Myulo-Farben). */}
+          <Reveal delay={220} className="relative mt-8 sm:mt-10">
+            <NetworkMosaic />
           </Reveal>
         </div>
       </section>
