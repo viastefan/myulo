@@ -5,8 +5,10 @@ import { LogoGlyph } from "@/components/LogoMark";
 
 /**
  * Netzwerk-Mosaik (Design-Paket nach Nutzer-Vorbild, Dez. 2026):
- * Kreisförmige Portrait-Fotos, dazwischen runde Logo-Blasen der
- * Plattformen, eine Akzent-„+48"-Blase und die schwarze Myulo-Blase.
+ * Kreisförmige Portrait-Fotos, dazwischen die Plattform-Logos —
+ * seit der Nutzer-Korrektur vom 9. Dez. 2026 (22:56 Uhr) stehen sie
+ * FREI auf der Fläche, ohne Blase/Container/Hintergrund — dazu die
+ * Akzent-„+48"-Blase und die Myulo-Glyphe, ebenfalls frei.
  * Die Bildsprache erzählt Myulos Kern: Menschen und Plattformen in
  * einer Ansicht.
  *
@@ -38,7 +40,7 @@ type FloatSpec = { amp: number; dur: number; delay: number };
 type Node =
   | { kind: "portrait"; img: string; x: number; y: number; size: number; f: FloatSpec }
   | { kind: "mini"; img: string; x: number; y: number; size: number; f: FloatSpec }
-  | { kind: "logo"; logo: string; name: string; x: number; y: number; size: number; f: FloatSpec }
+  | { kind: "logo"; logo: string; logoLight?: string; name: string; x: number; y: number; size: number; f: FloatSpec }
   | { kind: "counter"; x: number; y: number; size: number; f: FloatSpec }
   | { kind: "myulo"; x: number; y: number; size: number; f: FloatSpec };
 
@@ -53,11 +55,11 @@ const desktopNodes: Node[] = [
   { kind: "portrait", img: face("photo-1573496359142-b8d87734a5a2"), x: 54.7, y: 87.9, size: 76, f: { amp: 6, dur: 7.3, delay: -5.4 } },
   { kind: "portrait", img: face("photo-1560250097-0b93528c311a"), x: 18.8, y: 88, size: 72, f: { amp: 5, dur: 6.9, delay: -2.3 } },
   { kind: "portrait", img: face("photo-1507003211169-0a1dd7228f2d"), x: 86.2, y: 89.1, size: 68, f: { amp: 5, dur: 6.5, delay: -5.2 } },
-  { kind: "logo", logo: "/logos/freelancermap.svg", name: "freelancermap", x: 27.7, y: 12.9, size: 92, f: { amp: 4, dur: 6.1, delay: -2.1 } },
+  { kind: "logo", logo: "/logos/freelancermap.svg", logoLight: "/logos/freelancermap-light.svg", name: "freelancermap", x: 27.7, y: 12.9, size: 92, f: { amp: 4, dur: 6.1, delay: -2.1 } },
   { kind: "logo", logo: "/logos/upwork.svg", name: "Upwork", x: 72.2, y: 12.6, size: 88, f: { amp: 5, dur: 5.7, delay: -5 } },
-  { kind: "logo", logo: "/logos/gulp-wordmark.svg", name: "GULP", x: 36.8, y: 87.6, size: 88, f: { amp: 4, dur: 9.4, delay: -1.9 } },
+  { kind: "logo", logo: "/logos/gulp-wordmark.svg", logoLight: "/logos/gulp-wordmark-light.svg", name: "GULP", x: 36.8, y: 87.6, size: 88, f: { amp: 4, dur: 9.4, delay: -1.9 } },
   { kind: "logo", logo: "/logos/malt.svg", name: "Malt", x: 86.3, y: 38.7, size: 84, f: { amp: 5, dur: 9, delay: -4.8 } },
-  { kind: "logo", logo: "/logos/freelance-de-wordmark.png", name: "freelance.de", x: 72.1, y: 63.1, size: 84, f: { amp: 4, dur: 8.6, delay: -1.7 } },
+  { kind: "logo", logo: "/logos/freelance-de-wordmark.png", logoLight: "/logos/freelance-de-wordmark-light.png", name: "freelance.de", x: 72.1, y: 63.1, size: 84, f: { amp: 4, dur: 8.6, delay: -1.7 } },
   { kind: "logo", logo: "/logos/fiverr.svg", name: "Fiverr", x: 30.4, y: 38.2, size: 80, f: { amp: 5, dur: 8.2, delay: -4.6 } },
   { kind: "counter", x: 29.5, y: 63.7, size: 88, f: { amp: 6, dur: 7.8, delay: -1.5 } },
   { kind: "myulo", x: 70.5, y: 88, size: 64, f: { amp: 5, dur: 7.4, delay: -4.4 } },
@@ -82,9 +84,9 @@ const mobileNodes: Node[] = [
   { kind: "portrait", img: face("photo-1438761681033-6461ffad8d80"), x: 14.2, y: 44.6, size: 72, f: { amp: 5, dur: 8.9, delay: -5.8 } },
   { kind: "portrait", img: face("photo-1544005313-94ddf0286df2"), x: 51.1, y: 87.2, size: 68, f: { amp: 5, dur: 8.5, delay: -2.7 } },
   { kind: "portrait", img: face("photo-1506794778202-cad84cf45f1d"), x: 86.2, y: 88.1, size: 64, f: { amp: 4, dur: 8.1, delay: -5.6 } },
-  { kind: "logo", logo: "/logos/freelancermap.svg", name: "freelancermap", x: 53, y: 13.4, size: 80, f: { amp: 4, dur: 7.7, delay: -2.5 } },
+  { kind: "logo", logo: "/logos/freelancermap.svg", logoLight: "/logos/freelancermap-light.svg", name: "freelancermap", x: 53, y: 13.4, size: 80, f: { amp: 4, dur: 7.7, delay: -2.5 } },
   { kind: "logo", logo: "/logos/malt.svg", name: "Malt", x: 85.2, y: 39.6, size: 76, f: { amp: 4, dur: 7.3, delay: -5.4 } },
-  { kind: "logo", logo: "/logos/gulp-wordmark.svg", name: "GULP", x: 34.4, y: 65, size: 76, f: { amp: 5, dur: 6.9, delay: -2.3 } },
+  { kind: "logo", logo: "/logos/gulp-wordmark.svg", logoLight: "/logos/gulp-wordmark-light.svg", name: "GULP", x: 34.4, y: 65, size: 76, f: { amp: 5, dur: 6.9, delay: -2.3 } },
   { kind: "logo", logo: "/logos/upwork.svg", name: "Upwork", x: 85.8, y: 13.1, size: 72, f: { amp: 4, dur: 6.5, delay: -5.2 } },
   { kind: "counter", x: 48.9, y: 40.9, size: 78, f: { amp: 5, dur: 6.1, delay: -2.1 } },
   { kind: "myulo", x: 23.4, y: 90.4, size: 56, f: { amp: 4, dur: 5.7, delay: -5 } },
@@ -154,12 +156,31 @@ function NodeInner({ n }: { n: Node }) {
   }
   if (n.kind === "logo") {
     return (
+      /* Logos stehen FREI auf der Fläche — kein Container, kein
+         Hintergrund, kein Ring (Nutzer-Regel 9. Dez. 2026, 22:56 Uhr).
+         Dunkle Wortmarken tauschen im Darkmode gegen ihre helle
+         Fassung (.logo-swap in globals.css). */
       <span
         style={style}
-        className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-white ring-1 ring-ink/10"
+        className="mosaic-float logo-swap flex h-full w-full items-center justify-center"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={n.logo} alt="" loading="lazy" className="partner-logo-strong h-auto w-[62%]" />
+        <img
+          src={n.logo}
+          alt=""
+          loading="lazy"
+          className={`partner-logo-strong h-auto w-full ${n.logoLight ? "logo-dark-v" : ""}`}
+        />
+        {n.logoLight && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={n.logoLight}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="partner-logo-strong logo-light-v h-auto w-full"
+          />
+        )}
       </span>
     );
   }
@@ -174,11 +195,12 @@ function NodeInner({ n }: { n: Node }) {
     );
   }
   return (
+    /* Auch die Myulo-Glyphe steht frei — keine weiße Blase dahinter. */
     <span
       style={style}
-      className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-white ring-1 ring-ink/10"
+      className="mosaic-float flex h-full w-full items-center justify-center"
     >
-      <LogoGlyph tone="blue" className="w-[54%]" />
+      <LogoGlyph tone="blue" className="w-[62%]" />
     </span>
   );
 }

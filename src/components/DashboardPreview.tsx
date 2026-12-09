@@ -43,23 +43,38 @@ const matches: {
    in one fixed column. All wordmarks are normalised to the same optical ink height (~11–12 px):
    freelancermap is a very wide wordmark (149:20), so it is width-capped; GULP is used WITHOUT its
    tagline (gulp-wordmark.svg) — with the tagline it stood far taller than the others. */
-const platformLogos: Record<string, { src: string; cls: string }> = {
-  freelancermap: { src: "/logos/freelancermap.svg", cls: "h-auto w-[84px] max-w-full" },
-  GULP: { src: "/logos/gulp-wordmark.svg", cls: "h-[12px] w-auto max-w-full" },
+const platformLogos: Record<string, { src: string; lightSrc?: string; cls: string }> = {
+  freelancermap: { src: "/logos/freelancermap.svg", lightSrc: "/logos/freelancermap-light.svg", cls: "h-auto w-[84px] max-w-full" },
+  GULP: { src: "/logos/gulp-wordmark.svg", lightSrc: "/logos/gulp-wordmark-light.svg", cls: "h-[12px] w-auto max-w-full" },
   Malt: { src: "/logos/malt.svg", cls: "h-[12px] w-auto max-w-full" },
 };
 
 function ScoreRing({ score, platform }: { score: number; platform: string }) {
+  const logo = platformLogos[platform];
   return (
     <span className="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-24">
       <SharedScoreRing score={score} size={56} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={platformLogos[platform].src}
-        alt={platform}
-        loading="lazy"
-        className={`partner-logo-strong object-contain ${platformLogos[platform].cls}`}
-      />
+      {/* Logo frei stehend — dunkle Wortmarken tauschen im Darkmode
+          gegen ihre helle Fassung (.logo-swap), nie ein Container. */}
+      <span className="logo-swap inline-flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={logo.src}
+          alt={platform}
+          loading="lazy"
+          className={`partner-logo-strong object-contain ${logo.cls} ${logo.lightSrc ? "logo-dark-v" : ""}`}
+        />
+        {logo.lightSrc && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={logo.lightSrc}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className={`partner-logo-strong logo-light-v object-contain ${logo.cls}`}
+          />
+        )}
+      </span>
     </span>
   );
 }

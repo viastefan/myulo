@@ -11,23 +11,57 @@ import { useEffect, useRef, useState } from "react";
  */
 
 const collectLogos = [
-  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[10px] w-auto" },
-  { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[10px] w-auto" },
-  { name: "Malt", src: "/logos/malt.svg", cls: "h-[10px] w-auto" },
+  { name: "freelancermap", src: "/logos/freelancermap.svg", lightSrc: "/logos/freelancermap-light.svg", cls: "h-[10px] w-auto" },
+  { name: "GULP", src: "/logos/gulp-wordmark.svg", lightSrc: "/logos/gulp-wordmark-light.svg", cls: "h-[10px] w-auto" },
+  { name: "Malt", src: "/logos/malt.svg", lightSrc: undefined, cls: "h-[10px] w-auto" },
 ];
+
+/* Szenen-Logos stehen FREI — kein Chip, kein Hintergrund, kein Ring
+   (Nutzer-Regel 9. Dez. 2026, 22:56 Uhr). Dunkle Wortmarken tauschen
+   im Darkmode gegen ihre helle Fassung (.logo-swap in globals.css). */
+function SceneLogo({
+  src,
+  lightSrc,
+  cls,
+}: {
+  src: string;
+  lightSrc?: string;
+  cls: string;
+}) {
+  return (
+    <span className="logo-swap inline-flex items-center justify-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        className={`partner-logo-strong ${cls} ${lightSrc ? "logo-dark-v" : ""}`}
+      />
+      {lightSrc && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={lightSrc}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className={`partner-logo-strong logo-light-v ${cls}`}
+        />
+      )}
+    </span>
+  );
+}
 
 export function CollectScene() {
   return (
     <div className="flex flex-col items-center gap-2.5" aria-hidden="true">
-      <div className="flex items-start gap-2">
+      <div className="flex items-start gap-3.5">
         {collectLogos.map((p, i) => (
           <span
             key={p.name}
-            className="scene-chip inline-flex items-center rounded-lg bg-ink/6 px-2.5 py-1.5 ring-1 ring-ink/10"
+            className="scene-chip inline-flex items-center px-1 py-1"
             style={{ animationDelay: `${i * 0.6}s` }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.src} alt="" loading="lazy" className={`partner-logo-strong ${p.cls}`} />
+            <SceneLogo src={p.src} lightSrc={p.lightSrc} cls={p.cls} />
           </span>
         ))}
       </div>
@@ -186,12 +220,12 @@ export function DraftScene({ size }: { size?: "lg" }) {
 /* The six core logos for the wide flow scene — normalised to one optical
    wordmark height, same ratios as the platforms page logo row. */
 const flowLogos = [
-  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[12px] w-auto" },
-  { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[11px] w-auto" },
-  { name: "Malt", src: "/logos/malt.svg", cls: "h-[12px] w-auto" },
-  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", cls: "h-[13px] w-auto" },
-  { name: "Upwork", src: "/logos/upwork.svg", cls: "h-[11px] w-auto" },
-  { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[12px] w-auto" },
+  { name: "freelancermap", src: "/logos/freelancermap.svg", lightSrc: "/logos/freelancermap-light.svg", cls: "h-[12px] w-auto" },
+  { name: "GULP", src: "/logos/gulp-wordmark.svg", lightSrc: "/logos/gulp-wordmark-light.svg", cls: "h-[11px] w-auto" },
+  { name: "Malt", src: "/logos/malt.svg", lightSrc: undefined, cls: "h-[12px] w-auto" },
+  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", lightSrc: "/logos/freelance-de-wordmark-light.png", cls: "h-[13px] w-auto" },
+  { name: "Upwork", src: "/logos/upwork.svg", lightSrc: undefined, cls: "h-[11px] w-auto" },
+  { name: "Fiverr", src: "/logos/fiverr.svg", lightSrc: undefined, cls: "h-[12px] w-auto" },
 ];
 
 function FlowLabel({ children }: { children: React.ReactNode }) {
@@ -222,20 +256,14 @@ export function PlatformFlowScene() {
     <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
       {/* Collect: alle Kern-Logos fließen in die eine Inbox */}
       <div className="flex flex-col items-center gap-3.5">
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-x-4 gap-y-3">
           {flowLogos.map((p, i) => (
             <span
               key={p.name}
-              className="scene-chip inline-flex items-center justify-center rounded-lg bg-ink/6 px-3 py-2 ring-1 ring-ink/10"
+              className="scene-chip inline-flex items-center justify-center px-1 py-1"
               style={{ animationDelay: `${i * 0.45}s` }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={p.src}
-                alt=""
-                loading="lazy"
-                className={`partner-logo-strong ${p.cls}`}
-              />
+              <SceneLogo src={p.src} lightSrc={p.lightSrc} cls={p.cls} />
             </span>
           ))}
         </div>

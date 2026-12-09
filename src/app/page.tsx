@@ -82,7 +82,7 @@ function CheckIcon({ className = "" }: { className?: string }) {
    with the tagline it stood roughly twice as tall as every other wordmark. */
 const statementPlatforms = [
   { name: "freelancermap", logo: "/logos/freelancermap.svg", logoLight: "/logos/freelancermap-light.svg", h: "h-[0.76em]" },
-  { name: "GULP", logo: "/logos/gulp-wordmark.svg", h: "h-[0.68em]" },
+  { name: "GULP", logo: "/logos/gulp-wordmark.svg", logoLight: "/logos/gulp-wordmark-light.svg", h: "h-[0.68em]" },
   { name: "Malt", logo: "/logos/malt.svg", h: "h-[0.76em]" },
   { name: "freelance.de", logo: "/logos/freelance-de-wordmark.png", logoLight: "/logos/freelance-de-wordmark-light.png", h: "h-[0.84em]" },
   { name: "Upwork", logo: "/logos/upwork.svg", h: "h-[0.72em]" },
@@ -122,6 +122,44 @@ function PlatformLogo({
           aria-hidden="true"
           loading="lazy"
           className={`partner-logo-strong logo-light-v w-auto ${h}`}
+        />
+      )}
+    </span>
+  );
+}
+
+/* Free-standing platform logo with a dark-mode swap: dark wordmarks
+   trade places with their light variant on dark surfaces — never a
+   container behind them (user rule, 9 Dec 2026). Used by the product
+   views below (collect rows, score view, step cards). */
+function FreeLogo({
+  src,
+  lightSrc,
+  cls,
+  alt = "",
+}: {
+  src: string;
+  lightSrc?: string;
+  cls: string;
+  alt?: string;
+}) {
+  return (
+    <span className="logo-swap inline-flex items-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className={`partner-logo-strong ${cls} ${lightSrc ? "logo-dark-v" : ""}`}
+      />
+      {lightSrc && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={lightSrc}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className={`partner-logo-strong logo-light-v ${cls}`}
         />
       )}
     </span>
@@ -216,10 +254,10 @@ const viewSurface =
   "card-shadow view-lift overflow-hidden rounded-[20px] bg-panel ring-1 ring-ink/10 hover:ring-ink/20";
 
 const collectRows = [
-  { logo: "/logos/freelancermap.svg", name: "freelancermap", h: "h-[21px]", title: "Senior React Developer", facts: "FinTech · Remote · €780 / day", score: 94 },
-  { logo: "/logos/gulp-wordmark.svg", name: "GULP", h: "h-[20px]", title: "Next.js Frontend for E-Commerce Platform", facts: "Retail group · Remote · €720 / day", score: 89 },
-  { logo: "/logos/malt.svg", name: "Malt", h: "h-[21px]", title: "TypeScript Fullstack — Platform Team", facts: "SaaS · Hybrid Munich · €800 / day", score: 86 },
-  { logo: "/logos/freelance-de-wordmark.png", name: "freelance.de", h: "h-[22px]", title: "Frontend Developer for Design System", facts: "Insurance · Remote · €750 / day", score: 82 },
+  { logo: "/logos/freelancermap.svg", logoLight: "/logos/freelancermap-light.svg", name: "freelancermap", h: "h-[21px] w-auto", title: "Senior React Developer", facts: "FinTech · Remote · €780 / day", score: 94 },
+  { logo: "/logos/gulp-wordmark.svg", logoLight: "/logos/gulp-wordmark-light.svg", name: "GULP", h: "h-[20px] w-auto", title: "Next.js Frontend for E-Commerce Platform", facts: "Retail group · Remote · €720 / day", score: 89 },
+  { logo: "/logos/malt.svg", logoLight: undefined, name: "Malt", h: "h-[21px] w-auto", title: "TypeScript Fullstack — Platform Team", facts: "SaaS · Hybrid Munich · €800 / day", score: 86 },
+  { logo: "/logos/freelance-de-wordmark.png", logoLight: "/logos/freelance-de-wordmark-light.png", name: "freelance.de", h: "h-[22px] w-auto", title: "Frontend Developer for Design System", facts: "Insurance · Remote · €750 / day", score: 82 },
 ];
 
 function CollectView() {
@@ -236,8 +274,7 @@ function CollectView() {
             className="hover-row -mx-3 flex items-center gap-4 rounded-xl px-3 py-4 sm:gap-5"
           >
             <span className="hidden w-40 shrink-0 items-center sm:flex">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.logo} alt="" loading="lazy" className={`partner-logo-strong w-auto ${r.h}`} />
+              <FreeLogo src={r.logo} lightSrc={r.logoLight} cls={r.h} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[15px] font-medium text-ink">
@@ -283,14 +320,15 @@ function ScoreView() {
       <div className="px-6 py-6 sm:px-7 sm:py-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           {/* Plattform-Logo FREI stehend und groß — nie in einem weißen
-              Container (Nutzer-Korrektur 9. Dez. 2026). */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logos/freelancermap.svg"
-            alt=""
-            loading="lazy"
-            className="partner-logo-strong mt-1 h-[30px] w-auto"
-          />
+              Container (Nutzer-Korrektur 9. Dez. 2026); im Darkmode
+              tauscht die Wortmarke gegen ihre helle Fassung. */}
+          <span className="mt-1">
+            <FreeLogo
+              src="/logos/freelancermap.svg"
+              lightSrc="/logos/freelancermap-light.svg"
+              cls="h-[30px] w-auto"
+            />
+          </span>
           <ScoreRing score={example.score} size={84} />
         </div>
         <p className="font-display mt-5 text-[22px] leading-tight font-medium text-ink">
@@ -479,11 +517,14 @@ export default async function Home() {
             </div>
           </Reveal>
 
-          {/* Product view: Cursor-Muster — die echte App-Ansicht steht ruhig
-              und exakt in der Container-Breite unter dem Hero-Text, als eine
-              sauber gerahmte Fläche (Ring + weicher Schatten der Karte selbst).
-              Keine Deko-Elemente dahinter, kein Breakout, keine Verzerrung. */}
-          <Reveal delay={150} className="relative mt-14 sm:mt-16 lg:-mx-3 xl:-mx-6">
+          {/* Product view: Die echte App-Ansicht steht im ÄUSSEREN
+              Container — sichtbar BREITER als die eingerückte
+              Überschrift-Spalte darüber (Nutzer-Vorgabe 9. Dez. 2026,
+              22:56 Uhr): gestufter Breakout, mobil ohne, ab sm leicht,
+              auf Desktop läuft die Ansicht fast bis an die
+              Viewport-Kanten. Die Sektion clippt per overflow-hidden,
+              es entsteht kein horizontaler Scrollbalken. */}
+          <Reveal delay={150} className="relative mt-14 sm:mt-16 sm:-mx-2 lg:-mx-10 xl:-mx-12">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
@@ -969,10 +1010,7 @@ export default async function Home() {
               <div className="flex h-28 flex-col items-center justify-center gap-2 sm:h-32" aria-hidden="true">
                 <div className="flex items-center gap-3.5">
                   {statementPlatforms.slice(0, 4).map((p) => (
-                    <span key={p.name} className="inline-flex items-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.logo} alt="" loading="lazy" className="partner-logo-strong h-[15px] w-auto" />
-                    </span>
+                    <FreeLogo key={p.name} src={p.logo} lightSrc={p.logoLight} cls="h-[15px] w-auto" />
                   ))}
                 </div>
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-fog" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -16,21 +16,49 @@ export const metadata: Metadata = pageMeta({
 });
 
 /* The six core logos, normalised to one optical wordmark height (~14 px of
-   ink) — same maths as the homepage statement. GULP without its tagline. */
+   ink) — same maths as the homepage statement. GULP without its tagline.
+   They stand FREE on the page — no tile, no background (user rule,
+   9 Dec 2026); dark wordmarks swap to their light variant in dark mode
+   (.logo-swap in globals.css). */
 const coreLogos = [
-  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[15px] w-auto" },
-  { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[14px] w-auto" },
-  { name: "Malt", src: "/logos/malt.svg", cls: "h-[15px] w-auto" },
-  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", cls: "h-[16px] w-auto" },
-  { name: "Upwork", src: "/logos/upwork.svg", cls: "h-[14px] w-auto" },
-  { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[15px] w-auto" },
+  { name: "freelancermap", src: "/logos/freelancermap.svg", lightSrc: "/logos/freelancermap-light.svg", cls: "h-[15px] w-auto" },
+  { name: "GULP", src: "/logos/gulp-wordmark.svg", lightSrc: "/logos/gulp-wordmark-light.svg", cls: "h-[14px] w-auto" },
+  { name: "Malt", src: "/logos/malt.svg", lightSrc: undefined, cls: "h-[15px] w-auto" },
+  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", lightSrc: "/logos/freelance-de-wordmark-light.png", cls: "h-[16px] w-auto" },
+  { name: "Upwork", src: "/logos/upwork.svg", lightSrc: undefined, cls: "h-[14px] w-auto" },
+  { name: "Fiverr", src: "/logos/fiverr.svg", lightSrc: undefined, cls: "h-[15px] w-auto" },
 ];
+
+function CoreLogo({ p }: { p: (typeof coreLogos)[number] }) {
+  return (
+    <span className="logo-swap inline-flex items-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={p.src}
+        alt={p.name}
+        loading="lazy"
+        className={`partner-logo-strong ${p.cls} ${p.lightSrc ? "logo-dark-v" : ""}`}
+      />
+      {p.lightSrc && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={p.lightSrc}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className={`partner-logo-strong logo-light-v ${p.cls}`}
+        />
+      )}
+    </span>
+  );
+}
 
 /* The six first-wave platforms in detail — editorial entries, no cards.
    Logo heights normalised to one optical wordmark height (~17 px of ink). */
 const platformDetails: {
   name: string;
   src: string;
+  lightSrc?: string;
   logoClass: string;
   description: Bi;
   volume: Bi;
@@ -38,6 +66,7 @@ const platformDetails: {
   {
     name: "GULP",
     src: "/logos/gulp-wordmark.svg",
+    lightSrc: "/logos/gulp-wordmark-light.svg",
     logoClass: "h-[17px] w-auto",
     description: {
       en: "IT projects from large companies, brokered by Randstad Professional — often long runtimes of 6 to 12 months.",
@@ -48,6 +77,7 @@ const platformDetails: {
   {
     name: "freelancermap",
     src: "/logos/freelancermap.svg",
+    lightSrc: "/logos/freelancermap-light.svg",
     logoClass: "h-[18px] w-auto",
     description: {
       en: "The largest project board in the DACH region. Many postings — all the more reason for a score that filters.",
@@ -68,6 +98,7 @@ const platformDetails: {
   {
     name: "freelance.de",
     src: "/logos/freelance-de-wordmark.png",
+    lightSrc: "/logos/freelance-de-wordmark-light.png",
     logoClass: "h-[20px] w-auto",
     description: {
       en: "German project board with many mid-market projects. Your profile here is fed from your master profile.",
@@ -169,14 +200,7 @@ export default async function PlattformenPage() {
         <Reveal delay={80}>
           <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-5">
             {coreLogos.map((p) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={p.name}
-                src={p.src}
-                alt={p.name}
-                loading="lazy"
-                className={`partner-logo-strong ${p.cls}`}
-              />
+              <CoreLogo key={p.name} p={p} />
             ))}
           </div>
         </Reveal>
@@ -205,20 +229,35 @@ export default async function PlattformenPage() {
                 : "Connected first — 19 platforms feed your view from launch, the rest follow in waves."}
             </h2>
 
-            <div className="mt-8 flex flex-col gap-3">
+            {/* Editoriale Zeilen statt Karten: Die Logos stehen frei
+                auf der Seite, Haarlinien trennen die Einträge —
+                kein Container um die Logos (Nutzer-Regel 9. Dez. 2026). */}
+            <div className="mt-8 flex flex-col">
               {platformDetails.map((p) => (
                 <article
                   key={p.name}
-                  className="card p-5 sm:p-6"
+                  className="border-t border-ink/10 py-6 first:border-t-0 first:pt-0 sm:py-7"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.src}
-                      alt={p.name}
-                      loading="lazy"
-                      className={`${p.logoClass} partner-logo-strong max-w-[55%] object-contain object-left`}
-                    />
+                    <span className="logo-swap inline-flex max-w-[55%] items-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={p.src}
+                        alt={p.name}
+                        loading="lazy"
+                        className={`${p.logoClass} partner-logo-strong max-w-full object-contain object-left ${p.lightSrc ? "logo-dark-v" : ""}`}
+                      />
+                      {p.lightSrc && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={p.lightSrc}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className={`${p.logoClass} partner-logo-strong logo-light-v max-w-full object-contain object-left`}
+                        />
+                      )}
+                    </span>
                     <span className="text-sm whitespace-nowrap text-fog">
                       {p.volume[lang]}
                     </span>
