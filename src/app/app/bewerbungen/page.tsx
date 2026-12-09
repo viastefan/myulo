@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
-import { allApplications, loadMarketStore } from "@/lib/market";
+import { allApplications, allRequests, loadMarketStore } from "@/lib/market";
+import { categoryLabel, type CategoryKey } from "@/lib/categories";
 import DemoApplications from "@/components/DemoApplications";
 import { getLang } from "@/lib/i18n";
 
@@ -27,9 +28,49 @@ export default async function BewerbungenPage() {
   const own = allApplications(store).filter(
     (a) => a.freelancerEmail === email,
   );
+  const requests = allRequests(store).filter(
+    (r) => r.freelancerEmail === email,
+  );
 
   return (
     <>
+      {requests.length > 0 && (
+        <section className="mb-12">
+          <h1 className="font-display t-h2 font-medium text-ink">
+            {de ? "Direkt-Anfragen von Auftraggebern" : "Direct requests from clients"}
+          </h1>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/65">
+            {de
+              ? "Diese Auftraggeber haben dich über den Client-Chat direkt angefragt — ihre Anfrage ist die umgekehrte Bewerbung."
+              : "These clients requested you directly through the client chat — their request is the reversed application."}
+          </p>
+          <div className="mt-6 flex flex-col gap-3">
+            {requests.map((r) => (
+              <div key={r.id} className="rounded-[24px] bg-panel p-5 sm:p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-display text-[15px] font-medium text-ink">
+                    {r.clientName}
+                    <span className="ml-2 text-sm font-normal text-ink/55">
+                      {de ? "gesendet am" : "sent"} {formatDate(r.createdAt)}
+                    </span>
+                  </p>
+                  <span className="rounded-full bg-[#0a5c63] px-3 py-1.5 text-xs font-semibold text-white">
+                    {de ? "Neue Anfrage" : "New request"}
+                  </span>
+                </div>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink">{r.need}</p>
+                <p className="mt-1.5 text-sm text-ink/55">
+                  {de
+                    ? categoryLabel(r.category as CategoryKey).de
+                    : categoryLabel(r.category as CategoryKey).en}
+                  {r.budgetMax > 0 ? ` · ${de ? "Budget bis" : "budget up to"} €${r.budgetMax} ${de ? "/ Tag" : "/ day"}` : ""}
+                  {r.start ? ` · ${de ? "Start" : "start"}: ${r.start}` : ""}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       {own.length > 0 && (
         <section className="mb-12">
           <h1 className="font-display t-h2 font-medium text-ink">

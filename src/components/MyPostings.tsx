@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import type { DirectApplication, DirectJob } from "@/lib/market";
 import { LogoGlyph } from "@/components/LogoMark";
 import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
+import TrustRecordList from "@/components/TrustRecord";
+import { trustRecordFor, trustSummary } from "@/lib/trust-record";
 import { ScoreDetail } from "@/components/ScoreDetail";
 import { useLang } from "@/components/Lang";
 import {
@@ -51,6 +53,7 @@ function PostingBlock({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sheetApp, setSheetApp] = useState<ScoredApplication | null>(null);
+  const [trustOpen, setTrustOpen] = useState<string | null>(null);
   const [detailApp, setDetailApp] = useState<ScoredApplication | null>(null);
 
   // Freelancer-Score je Bewerbung (dieselbe Engine, gespiegelt) und
@@ -159,6 +162,31 @@ function PostingBlock({
                   </span>
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-mist">{a.message}</p>
+                {(() => {
+                  const record = trustRecordFor(a.freelancerEmail);
+                  const sum = trustSummary(record);
+                  if (record.projects.length === 0) return null;
+                  const expanded = trustOpen === a.id;
+                  return (
+                    <div className="mt-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setTrustOpen(expanded ? null : a.id)}
+                        className="inline-flex min-h-[36px] items-center gap-2 rounded-full bg-[#0a5c63]/[0.08] px-3.5 text-[13px] font-semibold text-[#0a5c63] transition hover:bg-[#0a5c63]/[0.14]"
+                      >
+                        {lang === "de"
+                          ? `Trust Record · ${sum.verified} verifiziert`
+                          : `Trust Record · ${sum.verified} verified`}
+                        <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>
+                      </button>
+                      {expanded && (
+                        <div className="mt-3">
+                          <TrustRecordList projects={record.projects} de={lang === "de"} compact />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
               <span className="flex shrink-0 flex-col items-center gap-1">
                 <ScoreRing

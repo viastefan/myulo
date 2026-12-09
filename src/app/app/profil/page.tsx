@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { ScoreBars, ScoreRing } from "@/components/ScoreRing";
 import { LangToggle, useLang } from "@/components/Lang";
 import ChatOnboarding from "@/components/ChatOnboarding";
+import TrustRecordList from "@/components/TrustRecord";
+import ApiTokens from "@/components/ApiTokens";
+import { demoTrustRecord, trustSummary } from "@/lib/trust-record";
 import {
   computeProfileScore,
   demoMarketFreelancer,
@@ -61,6 +64,7 @@ export default function ProfilPage() {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
+
     return computeProfileScore({
       skills,
       hasRate: profile.rate.trim() !== "",
@@ -77,6 +81,8 @@ export default function ProfilPage() {
       hasReferences: false,
     });
   }, [profile]);
+
+  const summary = trustSummary(demoTrustRecord);
 
   function save(e: React.FormEvent) {
     e.preventDefault();
@@ -212,6 +218,39 @@ export default function ProfilPage() {
           <ScoreBars breakdown={profileScore.breakdown} shown />
         </div>
       </section>
+
+      {/* Trust Record (Stufe A): verifizierte Projekt-Historie.
+          „Verifiziert" nur mit Nachweis, sonst „selbst angegeben". */}
+      <section className="mt-6 rounded-3xl bg-panel p-6 sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-ink">
+              Trust Record
+            </h2>
+            <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-ink/65">
+              {lang === "de"
+                ? `${summary.verified} verifizierte Projekte aus ${summary.sources.length} Quellen — Auftraggeber sehen genau diese Historie bei deiner Bewerbung. „Verifiziert“ steht nur, wo ein Nachweis hinterlegt ist.`
+                : `${summary.verified} verified projects from ${summary.sources.length} sources — clients see exactly this history with your application. “Verified” only appears where proof is on file.`}
+            </p>
+          </div>
+          <span className="rounded-full bg-[#0a5c63] px-3.5 py-1.5 text-[13px] font-semibold text-white">
+            {lang === "de"
+              ? `${summary.verified} verifiziert`
+              : `${summary.verified} verified`}
+          </span>
+        </div>
+        <div className="mt-5">
+          <TrustRecordList projects={demoTrustRecord.projects} de={lang === "de"} />
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-ink/55">
+          {lang === "de"
+            ? "Nachweise entstehen aus abgeschlossenen Aufträgen über Myulo oder bestätigten Abschlüssen auf den Plattformen — sie lassen sich nicht kaufen und nicht nachtragen ohne Quelle."
+            : "Proof comes from jobs completed through Myulo or confirmed completions on the platforms — it cannot be bought or added without a source."}
+        </p>
+      </section>
+
+      {/* Works with Claude (Stufe B): API-Tokens verwalten */}
+      <ApiTokens />
 
       <h2 className="font-display mt-12 text-lg font-medium text-ink">
         {lang === "de"

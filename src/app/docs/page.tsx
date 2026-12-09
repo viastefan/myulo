@@ -63,6 +63,14 @@ function cardsFor(lang: Lang): { href: string; title: string; text: string }[] {
       }),
     },
     {
+      href: "/docs/claude",
+      title: L({ de: "Works with Claude", en: "Works with Claude" }),
+      text: L({
+        de: "Dein Assistent liest deine Matches und Bewerbungs-Status per persönlichem Token — nur lesend, widerrufbar, mit denselben Leitplanken wie in der App.",
+        en: "Your assistant reads your matches and application status via a personal token — read-only, revocable, with the same guardrails as in the app.",
+      }),
+    },
+    {
       href: "/docs/plattformen",
       title: L({ de: "Plattform-Verbindungen", en: "Platform connections" }),
       text: L({

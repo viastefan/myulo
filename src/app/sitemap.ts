@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/docs/agent", 0.6, "monthly"),
     page("/docs/trust-record", 0.6, "monthly"),
     page("/docs/score", 0.6, "monthly"),
+    page("/docs/claude", 0.6, "monthly"),
     page("/docs/plattformen", 0.6, "monthly"),
     page("/roadmap", 0.5, "monthly"),
     page("/ueber-myulo", 0.5, "monthly"),

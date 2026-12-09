@@ -58,6 +58,27 @@ export type DirectApplication = {
 export type MarketStore = {
   jobs: DirectJob[];
   applications: DirectApplication[];
+  requests: ClientRequest[];
+};
+
+/**
+ * Direkt-Anfrage eines Clients an einen Freelancer (Client-Chat,
+ * Stufe C): die umgekehrte Bewerbung — sie landet im Postfach des
+ * Freelancers wie eine eingehende Anfrage.
+ */
+export type ClientRequest = {
+  id: string;
+  clientEmail: string;
+  clientName: string;
+  freelancerEmail: string;
+  freelancerName: string;
+  /** Der Bedarf in den Worten des Clients (aus dem Chat). */
+  need: string;
+  category: string;
+  budgetMax: number;
+  start: string;
+  status: "Sent";
+  createdAt: string;
 };
 
 /* ---------- Seed-Daten: realistische Beispiel-Direktjobs ---------- */
@@ -333,8 +354,10 @@ export function directJobToMatch(
 
 const JOBS_PREFIX = "market/jobs/";
 const APPS_PREFIX = "market/applications/";
+const REQUESTS_PREFIX = "market/requests/";
 const jobKey = (id: string) => `${JOBS_PREFIX}${id}.json`;
 const appKey = (id: string) => `${APPS_PREFIX}${id}.json`;
+const requestKey = (id: string) => `${REQUESTS_PREFIX}${id}.json`;
 
 function tmpFile(): string {
   return path.join(os.tmpdir(), "myulo-market-store.json");
@@ -345,7 +368,7 @@ function blobAvailable(): boolean {
 }
 
 function emptyStore(): MarketStore {
-  return { jobs: [], applications: [] };
+  return { jobs: [], applications: [], requests: [] };
 }
 
 async function readBlobJson<T>(key: string): Promise<T | null> {
@@ -379,6 +402,7 @@ async function loadTmpStore(): Promise<MarketStore> {
     return {
       jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
       applications: Array.isArray(parsed.applications) ? parsed.applications : [],
+      requests: Array.isArray(parsed.requests) ? parsed.requests : [],
     };
   } catch {
     return emptyStore();
@@ -393,9 +417,10 @@ export async function loadMarketStore(): Promise<MarketStore> {
   if (!blobAvailable()) return loadTmpStore();
   try {
     const { list } = await import("@vercel/blob");
-    const [jobList, appList] = await Promise.all([
+    const [jobList, appList, requestList] = await Promise.all([
       list({ prefix: JOBS_PREFIX, limit: 1000 }),
       list({ prefix: APPS_PREFIX, limit: 1000 }),
+      list({ prefix: REQUESTS_PREFIX, limit: 1000 }),
     ]);
     const jobs = (
       await Promise.all(
@@ -407,7 +432,12 @@ export async function loadMarketStore(): Promise<MarketStore> {
         appList.blobs.map((b) => readBlobJson<DirectApplication>(b.pathname)),
       )
     ).filter((a): a is DirectApplication => a !== null);
-    return { jobs, applications };
+    const requests = (
+      await Promise.all(
+        requestList.blobs.map((b) => readBlobJson<ClientRequest>(b.pathname)),
+      )
+    ).filter((r): r is ClientRequest => r !== null);
+    return { jobs, applications, requests };
   } catch {
     return emptyStore();
   }
@@ -497,4 +527,31 @@ export async function createApplication(
   store.applications.push(application);
   await saveTmpStore(store);
   return application;
+}
+
+/** Alle Direkt-Anfragen, neueste zuerst. */
+export function allRequests(store: MarketStore): ClientRequest[] {
+  return [...(store.requests ?? [])].sort((a, b) =>
+    b.createdAt.localeCompare(a.createdAt),
+  );
+}
+
+export async function createClientRequest(
+  input: Omit<ClientRequest, "id" | "createdAt" | "status">,
+): Promise<ClientRequest> {
+  const request: ClientRequest = {
+    ...input,
+    freelancerEmail: input.freelancerEmail.trim().toLowerCase(),
+    id: randomUUID(),
+    status: "Sent",
+    createdAt: new Date().toISOString(),
+  };
+  if (blobAvailable()) {
+    await writeBlobJson(requestKey(request.id), request);
+    return request;
+  }
+  const store = await loadTmpStore();
+  store.requests = [...(store.requests ?? []), request];
+  await saveTmpStore(store);
+  return request;
 }
