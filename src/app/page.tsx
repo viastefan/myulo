@@ -10,6 +10,7 @@ import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
+import ScrollFlow from "@/components/ScrollFlow";
 import { LogoGlyph } from "@/components/LogoMark";
 import FaqAccordion from "@/components/FaqAccordion";
 import { faqsFor } from "@/lib/faqs";
@@ -420,11 +421,12 @@ export default async function Home() {
       <SiteHeader />
 
       {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below.
-          Feinschliff (Vercel-Sprache): feines Haarlinien-Raster hinter dem
-          Hero, zu den Rändern auslaufend; extrem ruhige Typo, viel Luft,
-          die Produkt-Ansicht als einzige, präzise Produkt-Andeutung. ---------- */}
+          Gradient-Reveal-Sprache (Nutzer-Vorgabe 9. Dez. 2026): kein
+          Haarlinien-Raster mehr — nur ein weicher Salbei-Schimmer über
+          dem Hero; extrem ruhige Typo, viel Luft, die Produkt-Ansicht
+          als einzige, präzise Produkt-Andeutung. ---------- */}
       <section className="relative overflow-hidden">
-        <div aria-hidden="true" className="hero-grid absolute inset-0" />
+        <div aria-hidden="true" className="hero-glow" />
         <div className="shell relative pt-20 sm:pt-32">
           <Reveal>
             <div className="max-w-4xl">
@@ -471,8 +473,12 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------- Statement: its own section right under the hero — platform logos free in the text flow, no chip backgrounds, generous space above and below ---------- */}
-      <section className="shell pt-20 pb-28 sm:pt-28 sm:pb-36">
+      {/* ---------- Statement: its own section right under the hero — platform logos free in the text flow, no chip backgrounds, generous space above and below.
+          Gradient Reveal: Beim Scrollen zieht die dunkle Fläche mit
+          salbeigrüner Verlaufskante über diesen Abschnitt (ScrollFlow);
+          der Folgeabschnitt (Preise) ist wieder hell. ---------- */}
+      <ScrollFlow>
+        <div className="shell pt-20 pb-28 sm:pt-28 sm:pb-36">
         <Reveal>
           <div className="max-w-4xl">
             <p className="font-display t-h2 t-statement text-ink">
@@ -506,7 +512,8 @@ export default async function Home() {
             </p>
           </div>
         </Reveal>
-      </section>
+        </div>
+      </ScrollFlow>
 
       {/* ---------- Pricing: section 3 — three quiet cards, Basic in liquid glass ---------- */}
       <section className="shell pb-20 sm:pb-24">

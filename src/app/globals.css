@@ -8,15 +8,17 @@
   --color-panel-2: #0d0d0d;
   --color-panel-3: #171717;
   /* Sparsamer Farb-Akzent: nur Grün für Scores, positive Status und Haken. Kein Lila, kein Braun. */
-  --color-accent: #45b76a;
-  /* Akzent-Token (Name aus dem Bestand): Auf der WEBSITE ist das seit dem
-     Farbwechsel (9. Dez. 2026) ein kräftiges GRÜN — Petrol/Blau ist auf der
-     Website komplett gestrichen (Preise, Score, Highlights, Links).
+  --color-accent: #7fa36b;
+  /* Akzent-Token (Name aus dem Bestand): Auf der WEBSITE gelten seit dem
+     Theme-Wechsel (9. Dez. 2026, 20:08 Uhr) die Farben der Gradient-Reveal-
+     Referenz: gedecktes Salbei-/Olivgrün auf Creme und grünlichem
+     Fast-Schwarz — Petrol/Blau und das frühere Signalgrün sind auf der
+     Website gestrichen (Preise, Score, Highlights, Links).
      Die Web-App (/app) behält das echte Petrol: Ihr Layout setzt die
      beiden Werte über .app-scope (unten) auf die Petrol-Werte zurück.
      Darkmode trägt die hellere Stufe, Lightmode die tiefere. */
-  --color-petrol: #34c26e;
-  --color-petrol-light: #5fd68d;
+  --color-petrol: #8a9b7e;
+  --color-petrol-light: #a9bba0;
   /* Radius-System: Karten 24, Kacheln 20, Pills voll rund. */
   --radius-card: 24px;
   --radius-tile: 20px;
@@ -40,19 +42,21 @@
 
 /* ---------- Lightmode: Vercel-Light, kein bloßes Invertieren ---------- */
 [data-theme="light"] {
-  --color-night: #ffffff;
-  --color-panel: #f4f4f5;
-  --color-panel-2: #eaeaeb;
-  --color-panel-3: #ebebec;
-  --color-accent: #1e8e3e;
-  /* Website-Grün, Lightmode-Stufe (tiefer für Kontrast auf Weiß). */
-  --color-petrol: #0b8a44;
-  --color-petrol-light: #2cae5f;
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 36px -20px rgba(0, 0, 0, 0.14);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.05), 0 28px 48px -22px rgba(0, 0, 0, 0.2);
-  --color-ink: #0a0a0a;
-  --color-mist: #3d3d42;
-  --color-fog: #6e6e76;
+  /* Neue Theme-Farben (Referenz-Screenshots 9. Dez. 2026): Creme als
+     Grundfläche, grünliches Fast-Schwarz als Schrift, Salbei als Akzent. */
+  --color-night: #f2f3ee;
+  --color-panel: #eaece3;
+  --color-panel-2: #e1e4d7;
+  --color-panel-3: #e5e8dc;
+  --color-accent: #4c5e43;
+  /* Website-Salbei, Lightmode-Stufe (tiefes Wald-Salbei für Kontrast auf Creme). */
+  --color-petrol: #43553d;
+  --color-petrol-light: #73806c;
+  --shadow-card: 0 1px 2px rgba(20, 23, 17, 0.05), 0 16px 36px -20px rgba(20, 23, 17, 0.16);
+  --shadow-lift: 0 2px 4px rgba(20, 23, 17, 0.06), 0 28px 48px -22px rgba(20, 23, 17, 0.22);
+  --color-ink: #141711;
+  --color-mist: #40453b;
+  --color-fog: #707464;
 }
 
 /* Web-App-Scope (/app): Hier gilt weiter das echte Marken-Petrol —
@@ -257,16 +261,119 @@ body {
   font-weight: 400;
 }
 
-/* ---------- Hero-Raster (Vercel-Sprache): feine Haarlinien als ruhiges
-   Gitter hinter dem Hero, zu den Rändern hin auslaufend. Nur Linien in
-   5 % ink — keine Flächen, keine Farbe. ---------- */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+/* ---------- Hero-Glow (Gradient-Reveal-Sprache, Nutzer-Vorgabe
+   9. Dez. 2026, 20:08 Uhr): Das frühere Haarlinien-Gitter ist ersetzt
+   durch einen einzigen, sehr weichen Salbei-Schimmer über dem Hero —
+   sparsam, langsam driftend, keine Linien, keine harten Kanten. ---------- */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -340px;
+  width: min(1150px, 130vw);
+  height: 580px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 62% 100% at 50% 0%,
+    color-mix(in srgb, var(--color-petrol-light) 30%, transparent),
+    transparent 70%
+  );
+  filter: blur(12px);
+  animation: hero-glow-drift 16s ease-in-out infinite alternate;
+}
+@keyframes hero-glow-drift {
+  from {
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    transform: translateX(-50%) translateY(38px);
+  }
+}
+
+/* ---------- Gradient Reveal (Scroll-Flow): Eine dunkle Fläche mit
+   weicher salbeigrüner Verlaufskante zieht beim Scrollen vom Hero in
+   den zweiten Abschnitt — der Abschnitt wird dunkel (grünliches
+   Fast-Schwarz), seine Unterkante läuft weich ins Creme des dritten
+   Abschnitts aus. --reveal (0..1) setzt die ScrollFlow-Komponente
+   scroll-gekoppelt; die Text-Tokens des Inhalts mischen synchron von
+   dunkel nach hell, damit nie Text auf gleichfarbigem Grund steht.
+   Im Darkmode ist die Fläche nur eine Nuance tiefer als der Grund —
+   der Effekt bleibt als ruhiger Glow lesbar. ---------- */
+.scroll-flow {
+  --reveal: 0;
+  --edge-o: 0;
+}
+.scroll-flow .flow-dark-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #242b1f 0%,
+    #161a13 16%,
+    #11140e 52%,
+    #11140e 80%,
+    rgba(17, 20, 14, 0) 100%
+  );
+  clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
+  pointer-events: none;
+}
+.scroll-flow .flow-edge {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: calc(var(--reveal) * 100%);
+  height: 190px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse 55% 100% at 50% 50%,
+    rgba(115, 128, 108, 0.55),
+    rgba(88, 107, 79, 0.26) 45%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  opacity: var(--edge-o);
+  pointer-events: none;
+}
+.scroll-flow .flow-content {
+  position: relative;
+}
+[data-theme="light"] .scroll-flow .flow-content {
+  --color-ink: color-mix(
+    in srgb,
+    #141711 calc((1 - var(--reveal)) * 100%),
+    #f2f3ee calc(var(--reveal) * 100%)
+  );
+  --color-mist: color-mix(
+    in srgb,
+    #40453b calc((1 - var(--reveal)) * 100%),
+    #c9ccc0 calc(var(--reveal) * 100%)
+  );
+  --color-fog: color-mix(
+    in srgb,
+    #707464 calc((1 - var(--reveal)) * 100%),
+    #969a86 calc(var(--reveal) * 100%)
+  );
+  --color-petrol: color-mix(
+    in srgb,
+    #43553d calc((1 - var(--reveal)) * 100%),
+    #8a9b7e calc(var(--reveal) * 100%)
+  );
+  --color-petrol-light: color-mix(
+    in srgb,
+    #73806c calc((1 - var(--reveal)) * 100%),
+    #a9bba0 calc(var(--reveal) * 100%)
+  );
+  --color-panel: color-mix(
+    in srgb,
+    #eaece3 calc((1 - var(--reveal)) * 100%),
+    #1b1f18 calc(var(--reveal) * 100%)
+  );
 }
 
 /* (Früher: .lead-Einleitungsabsätze unter Headlines — per Text-Regel
@@ -394,6 +501,7 @@ body {
 
 /* ---------- Produkt-Vorschau: die Karte trägt allein, ohne Bühne/Glow ---------- */
 .preview-card {
+  position: relative;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05) inset,
     0 48px 100px -32px rgba(0, 0, 0, 0.85);
@@ -415,7 +523,31 @@ body {
 [data-theme="light"] .group:hover .preview-card {
   box-shadow:
     0 2px 3px rgba(0, 0, 0, 0.04),
-    0 32px 56px -28px rgba(0, 0, 0, 0.2);
+    0 32px 56px -28px rgba(20, 23, 17, 0.22);
+}
+
+/* Einmaliger, ruhiger Lichtlauf in Salbei über die Produkt-Karte, sobald
+   sie eingeblendet wird — danach steht die Karte still. */
+.preview-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    color-mix(in srgb, var(--color-petrol-light) 16%, transparent) 50%,
+    transparent 58%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.reveal.is-visible .preview-card::after {
+  animation: preview-sheen 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+@keyframes preview-sheen {
+  to {
+    transform: translateX(110%);
+  }
 }
 
 /* ---------- Dashboard-Vorschau: Zeilen + Score-Ringe ---------- */
@@ -880,6 +1012,27 @@ body {
     transform: none;
   }
   .scene-inbox {
+    animation: none;
+  }
+  /* Gradient Reveal: ohne Bewegung steht der dunkle Abschnitt fertig da */
+  .hero-glow::before {
+    animation: none;
+  }
+  .scroll-flow .flow-dark-layer {
+    clip-path: inset(0 0 0% 0);
+  }
+  .scroll-flow .flow-edge {
+    display: none;
+  }
+  [data-theme="light"] .scroll-flow .flow-content {
+    --color-ink: #f2f3ee;
+    --color-mist: #c9ccc0;
+    --color-fog: #969a86;
+    --color-petrol: #8a9b7e;
+    --color-petrol-light: #a9bba0;
+    --color-panel: #1b1f18;
+  }
+  .reveal.is-visible .preview-card::after {
     animation: none;
   }
 }
