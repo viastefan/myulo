@@ -5,12 +5,13 @@ import {
   createUser,
   findUser,
   sessionCookieOptions,
+  type UserRole,
 } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  let payload: { name?: string; email?: string; password?: string };
+  let payload: { name?: string; email?: string; password?: string; role?: string };
   try {
     payload = await req.json();
   } catch {
@@ -20,6 +21,7 @@ export async function POST(req: Request) {
   const name = (payload.name ?? "").trim();
   const email = (payload.email ?? "").trim().toLowerCase();
   const password = payload.password ?? "";
+  const role: UserRole = payload.role === "client" ? "client" : "freelancer";
 
   if (!name || name.length > 120) {
     return NextResponse.json({ ok: false, error: "Please enter a name." }, { status: 400 });
@@ -42,11 +44,15 @@ export async function POST(req: Request) {
   }
 
   try {
-    const user = await createUser(name, email, password);
+    const user = await createUser(name, email, password, role);
     const res = NextResponse.json({ ok: true });
     res.cookies.set(
       SESSION_COOKIE,
-      createSessionToken({ email: user.email, name: user.name }),
+      createSessionToken({
+        email: user.email,
+        name: user.name,
+        role: user.role === "client" ? "client" : "freelancer",
+      }),
       sessionCookieOptions(),
     );
     return res;

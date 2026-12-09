@@ -141,9 +141,27 @@ export default function ProfilPage() {
           Choose file
           <input
             type="file"
-            accept=".pdf,.doc,.docx"
+            accept=".pdf,.doc,.docx,.txt,.md"
             className="hidden"
-            onChange={(e) => setCvName(e.target.files?.[0]?.name ?? "")}
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              setCvName(file?.name ?? "");
+              setAiError("");
+              if (!file) return;
+              // Text-Dateien direkt in das KI-Feld laden; PDF/Word kann der
+              // Browser nicht lesen — dann ehrlich auf das Einfügen verweisen.
+              if (file.type.startsWith("text/") || /\.(txt|md)$/i.test(file.name)) {
+                const text = await file.text();
+                setAiText(text.slice(0, 20000));
+                setAiNote(
+                  "File loaded below — now let the AI fill in the fields.",
+                );
+              } else {
+                setAiNote(
+                  "This file can't be read here yet — please paste the CV text into the field below instead.",
+                );
+              }
+            }}
           />
         </label>
         {cvName && (

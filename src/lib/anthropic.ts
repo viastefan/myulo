@@ -21,7 +21,7 @@ export class ClaudeError extends Error {
 }
 
 const NOT_CONFIGURED =
-  "Die KI-Funktion ist noch nicht aktiv: Es fehlt der Anthropic-API-Key auf dem Server.";
+  "The AI features are not active yet: the Anthropic API key is missing on the server.";
 
 /** Ruft Claude auf und gibt den reinen Antworttext zurück. */
 export async function callClaude(opts: {

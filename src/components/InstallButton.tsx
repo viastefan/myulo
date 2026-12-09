@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 /* The browser's install event (Chrome/Edge/Android). */
@@ -32,6 +32,7 @@ export function AppleGlyph({ className = "" }: { className?: string }) {
  */
 export default function InstallButton({ className = "" }: { className?: string }) {
   const promptRef = useRef<InstallPromptEvent | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -50,17 +51,46 @@ export default function InstallButton({ className = "" }: { className?: string }
       await deferred.prompt();
       return;
     }
+    // Bereits installiert (Standalone): direkt in die App.
+    if (window.matchMedia("(display-mode: standalone)").matches) {
+      router.push("/app");
+      return;
+    }
+    // iOS kennt keinen Install-Prompt — dort die echte Anleitung zeigen.
+    const isIos =
+      /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIos) {
+      setShowHelp((v) => !v);
+      return;
+    }
     router.push("/login");
   }
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-ink/5 px-4 py-2 text-sm font-medium text-ink/65 transition hover:bg-ink/10 hover:text-ink ${className}`}
-    >
-      <AppleGlyph className="h-[14px] w-[14px] shrink-0" />
-      Install web app
-    </button>
+    <span className="relative inline-flex">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-expanded={showHelp}
+        className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-ink/5 px-4 py-2 text-sm font-medium text-ink/65 transition hover:bg-ink/10 hover:text-ink ${className}`}
+      >
+        <AppleGlyph className="h-[14px] w-[14px] shrink-0" />
+        Install web app
+      </button>
+      {showHelp && (
+        <span className="absolute top-full left-0 z-30 mt-2 block w-72 rounded-2xl bg-panel p-4 text-left shadow-[0_24px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-ink/10">
+          <span className="block text-sm leading-relaxed text-mist">
+            On iPhone, tap{" "}
+            <span className="font-medium text-ink">Share</span> in Safari,
+            then{" "}
+            <span className="font-medium text-ink">
+              “Add to Home Screen”
+            </span>{" "}
+            — Myulo then sits on your home screen and opens like an app.
+          </span>
+        </span>
+      )}
+    </span>
   );
 }

@@ -2,6 +2,12 @@ import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import { loadAlertStore } from "@/lib/alerts";
 import { demoMatches } from "@/lib/data";
+import {
+  allApplications,
+  allJobs,
+  directJobToMatch,
+  loadMarketStore,
+} from "@/lib/market";
 import MatchList from "@/components/MatchList";
 
 export default async function MatchesPage() {
@@ -11,7 +17,21 @@ export default async function MatchesPage() {
     ? await loadAlertStore(user.email)
     : { consent: { active: false, at: null }, matches: [] };
   const ownMatches = store.matches;
-  const allMatches = [...ownMatches, ...demoMatches];
+
+  // Direkt-Jobs des Marktplatzes (Phase 2) in derselben Ansicht,
+  // mit „Direct on Myulo" gekennzeichnet.
+  const market = await loadMarketStore();
+  const email = user?.email.trim().toLowerCase() ?? "";
+  const appliedJobIds = new Set(
+    allApplications(market)
+      .filter((a) => a.freelancerEmail === email)
+      .map((a) => a.jobId),
+  );
+  const directMatches = allJobs(market)
+    .filter((j) => j.status === "open" && j.clientEmail !== email)
+    .map((j) => directJobToMatch(j, appliedJobIds));
+
+  const allMatches = [...ownMatches, ...directMatches, ...demoMatches];
 
   return (
     <>
@@ -22,7 +42,7 @@ export default async function MatchesPage() {
         <p className="text-sm text-fog">
           {ownMatches.length > 0
             ? `${ownMatches.length} from your alerts · plus demo data`
-            : "4 of 128 projects match you"}
+            : `${allMatches.length} of 128 projects match you`}
         </p>
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">

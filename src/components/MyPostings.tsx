@@ -1,0 +1,150 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { DirectApplication, DirectJob } from "@/lib/market";
+
+function formatDate(iso: string): string {
+  const d = new Date(iso);
+  return d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function PostingBlock({
+  job,
+  applications,
+}: {
+  job: DirectJob;
+  applications: DirectApplication[];
+}) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function toggleStatus() {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/market/jobs", {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          id: job.id,
+          status: job.status === "open" ? "closed" : "open",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "That didn't work.");
+      }
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "That didn't work.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <article className="border-t border-ink/10 py-6 first:border-t-0 first:pt-2">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="font-display text-lg font-medium text-ink sm:text-xl">
+            {job.title}
+          </h2>
+          <p className="mt-1 text-sm text-ink/55">
+            {job.remote} · {job.duration} · €{job.budgetMin}–€{job.budgetMax} / day
+            {job.category === "quick" ? " · Quick job" : ""}
+          </p>
+        </div>
+        <span
+          className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+            job.status === "open"
+              ? "bg-accent/15 text-accent"
+              : "bg-ink/8 text-mist"
+          }`}
+        >
+          {job.status === "open" ? "Open" : "Closed"}
+        </span>
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-medium text-night transition hover:bg-ink/85"
+        >
+          {applications.length}{" "}
+          {applications.length === 1 ? "application" : "applications"}
+        </button>
+        <button
+          type="button"
+          onClick={toggleStatus}
+          disabled={busy}
+          className="inline-flex min-h-[44px] items-center rounded-full bg-ink/6 px-5 text-sm font-medium text-ink transition hover:bg-ink/10 disabled:opacity-50"
+        >
+          {busy ? "One moment …" : job.status === "open" ? "Close posting" : "Reopen posting"}
+        </button>
+      </div>
+      {error && (
+        <p className="mt-3 text-sm text-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {open && (
+        <div className="mt-5 flex flex-col divide-y divide-ink/[0.07] rounded-xl bg-panel px-5">
+          {applications.length === 0 && (
+            <p className="py-5 text-[15px] text-mist">
+              No applications yet.
+            </p>
+          )}
+          {applications.map((a) => (
+            <div key={a.id} className="py-4">
+              <p className="font-display text-[15px] font-medium text-ink">
+                {a.freelancerName}
+                <span className="ml-2 text-sm font-normal text-fog">
+                  {formatDate(a.createdAt)}
+                </span>
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-mist">{a.message}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function MyPostings({
+  jobs,
+  applications,
+}: {
+  jobs: DirectJob[];
+  applications: DirectApplication[];
+}) {
+  if (jobs.length === 0) {
+    return (
+      <p className="mt-8 text-mist">
+        Nothing posted yet — your first job takes a minute.
+      </p>
+    );
+  }
+  return (
+    <div className="mt-6 flex flex-col">
+      {jobs.map((job) => (
+        <PostingBlock
+          key={job.id}
+          job={job}
+          applications={applications.filter((a) => a.jobId === job.id)}
+        />
+      ))}
+    </div>
+  );
+}

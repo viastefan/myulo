@@ -57,12 +57,12 @@ function PlatformRow({ platform }: { platform: Platform }) {
               {isApiPlatform ? "API connection" : "Alert connection"}
             </span>
             {isApiPlatform ? (
-              <button
-                type="button"
+              <Link
+                href="/app/agent"
                 className="glass-btn inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
               >
                 Connect via API
-              </button>
+              </Link>
             ) : (
               <Link
                 href="/app/alerts"

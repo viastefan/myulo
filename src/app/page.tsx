@@ -761,8 +761,10 @@ export default function Home() {
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>
-              Trust over volume. At most 5 applications a day, only above
-              your score — every draft from the real job post.
+              Trust over volume. Clients across the EU post directly on
+              Myulo — even a two-day fix — and freelancers apply in one
+              click: at most 5 applications a day, only above your score,
+              every draft from the real job post.
             </h2>
           </Reveal>
         </div>

@@ -11,6 +11,11 @@ import {
   demoProfileStrength,
   type Match,
 } from "@/lib/data";
+import {
+  allApplications,
+  allJobs,
+  loadMarketStore,
+} from "@/lib/market";
 import DemoBadge from "@/components/DemoBadge";
 
 const eur = new Intl.NumberFormat("en-GB", {
@@ -106,6 +111,51 @@ function SectionHead({
 export default async function OverviewPage() {
   const cookieStore = await cookies();
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
+
+  // Client-Sicht (Phase 2): ruhige Übersicht über die eigenen Postings —
+  // ein klares Element pro Ansicht statt voller Listen.
+  if (user?.role === "client") {
+    const market = await loadMarketStore();
+    const email = user.email.trim().toLowerCase();
+    const ownJobs = allJobs(market).filter((j) => j.clientEmail === email);
+    const ownIds = new Set(ownJobs.map((j) => j.id));
+    const received = allApplications(market).filter((a) => ownIds.has(a.jobId));
+    const openCount = ownJobs.filter((j) => j.status === "open").length;
+    return (
+      <>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-display t-h2 font-medium text-ink">Overview</h1>
+          <DemoBadge />
+        </div>
+        <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-2 sm:divide-x sm:divide-ink/10">
+          <KpiStat
+            label="Open postings"
+            value={openCount}
+            sub={`${ownJobs.length} in total`}
+          />
+          <KpiStat
+            label="Applications received"
+            value={received.length}
+            sub="From verified Myulo profiles"
+          />
+        </div>
+        <div className="mt-10">
+          <Link
+            href="/app/posten"
+            className="inline-flex min-h-[52px] items-center rounded-full bg-ink px-6 text-base font-medium text-night transition hover:bg-ink/85"
+          >
+            Post a job
+          </Link>
+          <Link
+            href="/app/postings"
+            className="ml-3 inline-flex min-h-[52px] items-center rounded-full bg-ink/6 px-6 text-base font-medium text-ink transition hover:bg-ink/10"
+          >
+            Your postings
+          </Link>
+        </div>
+      </>
+    );
+  }
   const store = user
     ? await loadAlertStore(user.email)
     : { consent: { active: false, at: null }, matches: [] };

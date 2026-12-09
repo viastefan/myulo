@@ -37,7 +37,11 @@ export async function POST(req: Request) {
   const res = NextResponse.json({ ok: true });
   res.cookies.set(
     SESSION_COOKIE,
-    createSessionToken({ email: user.email, name: user.name }),
+    createSessionToken({
+      email: user.email,
+      name: user.name,
+      role: user.role === "client" ? "client" : "freelancer",
+    }),
     sessionCookieOptions(),
   );
   return res;

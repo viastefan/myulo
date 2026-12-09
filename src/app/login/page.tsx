@@ -7,6 +7,7 @@ import SupportChat from "@/components/SupportChat";
 import { LogoLockup, LogoGlyph } from "@/components/LogoMark";
 
 type Mode = "login" | "register";
+type Role = "freelancer" | "client";
 type Status = "idle" | "sending" | "error";
 
 /**
@@ -18,6 +19,7 @@ type Status = "idle" | "sending" | "error";
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
+  const [role, setRole] = useState<Role>("freelancer");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,7 +37,7 @@ export default function LoginPage() {
         {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ name, email, password }),
+          body: JSON.stringify({ name, email, password, role }),
         },
       );
       const data = await res.json().catch(() => ({}));
@@ -54,6 +56,14 @@ export default function LoginPage() {
     setMode("login");
     setEmail("demo@myulo.de");
     setPassword("myulo-demo");
+    setStatus("idle");
+    setError("");
+  }
+
+  function fillClientDemo() {
+    setMode("login");
+    setEmail("client@myulo.de");
+    setPassword("myulo-client");
     setStatus("idle");
     setError("");
   }
@@ -94,15 +104,43 @@ export default function LoginPage() {
 
           <form onSubmit={submit} className="mt-7 flex flex-col gap-2.5">
             {mode === "register" && (
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
-                autoComplete="name"
-                className={inputClass}
-              />
+              <>
+                <div
+                  className="grid grid-cols-2 gap-1 rounded-full bg-ink/[0.04] p-1 ring-1 ring-ink/10"
+                  role="group"
+                  aria-label="I am joining as"
+                >
+                  {(
+                    [
+                      { value: "freelancer", label: "Freelancer" },
+                      { value: "client", label: "Client" },
+                    ] as { value: Role; label: string }[]
+                  ).map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setRole(opt.value)}
+                      aria-pressed={role === opt.value}
+                      className={`inline-flex h-[38px] items-center justify-center rounded-full text-sm font-medium transition ${
+                        role === opt.value
+                          ? "bg-ink text-night"
+                          : "text-mist hover:text-ink"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  autoComplete="name"
+                  className={inputClass}
+                />
+              </>
             )}
             <input
               type="email"
@@ -172,17 +210,27 @@ export default function LoginPage() {
               Demo access
             </p>
             <p className="mt-2 text-sm leading-relaxed text-mist">
-              Look around with the demo account — email{" "}
-              <span className="font-medium text-ink">demo@myulo.de</span>,
-              password <span className="font-medium text-ink">myulo-demo</span>.
+              Freelancer demo — <span className="font-medium text-ink">demo@myulo.de</span>{" "}
+              / <span className="font-medium text-ink">myulo-demo</span>.
+              Client demo — <span className="font-medium text-ink">client@myulo.de</span>{" "}
+              / <span className="font-medium text-ink">myulo-client</span>.
             </p>
-            <button
-              type="button"
-              onClick={fillDemo}
-              className="mt-4 inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
-            >
-              Use the demo access
-            </button>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={fillDemo}
+                className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
+              >
+                Use the freelancer demo
+              </button>
+              <button
+                type="button"
+                onClick={fillClientDemo}
+                className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
+              >
+                Use the client demo
+              </button>
+            </div>
           </div>
         </div>
       </section>

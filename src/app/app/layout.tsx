@@ -22,6 +22,7 @@ export default async function AppLayout({
     redirect("/login");
   }
   const admin = isAdminEmail(user.email);
+  const role = user.role === "client" ? "client" : "freelancer";
 
   return (
     <div className="flex min-h-screen">
@@ -45,7 +46,7 @@ export default async function AppLayout({
             <ThemeToggle />
           </div>
         </div>
-        <AppSidebarNav admin={admin} />
+        <AppSidebarNav admin={admin} role={role} />
         <div className="mt-auto border-t border-ink/8 pt-4">
           <p className="truncate px-2 text-sm font-medium text-ink">{user.name}</p>
           <p className="truncate px-2 text-xs text-fog">{user.email}</p>
@@ -70,7 +71,7 @@ export default async function AppLayout({
             </Link>
             <ThemeToggle />
           </div>
-          <AppMobileNav admin={admin} />
+          <AppMobileNav admin={admin} role={role} />
         </header>
         <main className="mx-auto w-full max-w-[60rem] px-5 pt-8 pb-32 sm:px-8 sm:pt-10">
           {children}

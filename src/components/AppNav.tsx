@@ -7,11 +7,15 @@ import { demoMatches } from "@/lib/data";
 /**
  * App navigation — one logical information architecture:
  * Overview → Matches → Applications → Earnings → Platforms → Alerts → Profile.
+ * Clients (Phase 2 marketplace) get the posting side instead:
+ * Overview → Post a job → Your postings → Profile.
  * The Admin entry only appears for Stefan's account.
  */
-const navItems = [
-  { href: "/app", label: "Overview", badge: null as string | null },
-  { href: "/app/agent", label: "Agent", badge: null as string | null },
+type NavItem = { href: string; label: string; badge: string | null };
+
+const freelancerItems: NavItem[] = [
+  { href: "/app", label: "Overview", badge: null },
+  { href: "/app/agent", label: "Agent", badge: null },
   {
     href: "/app/matches",
     label: "Matches",
@@ -24,10 +28,18 @@ const navItems = [
   { href: "/app/profil", label: "Profile", badge: null },
 ];
 
-function itemsFor(admin: boolean) {
+const clientItems: NavItem[] = [
+  { href: "/app", label: "Overview", badge: null },
+  { href: "/app/posten", label: "Post a job", badge: null },
+  { href: "/app/postings", label: "Your postings", badge: null },
+  { href: "/app/profil", label: "Profile", badge: null },
+];
+
+function itemsFor(admin: boolean, role: "freelancer" | "client" = "freelancer") {
+  const base = role === "client" ? clientItems : freelancerItems;
   return admin
-    ? [...navItems, { href: "/app/admin", label: "Admin", badge: null as string | null }]
-    : navItems;
+    ? [...base, { href: "/app/admin", label: "Admin", badge: null as string | null }]
+    : base;
 }
 
 function isActive(pathname: string, href: string): boolean {
@@ -35,11 +47,17 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function AppSidebarNav({ admin = false }: { admin?: boolean }) {
+export function AppSidebarNav({
+  admin = false,
+  role = "freelancer",
+}: {
+  admin?: boolean;
+  role?: "freelancer" | "client";
+}) {
   const pathname = usePathname();
   return (
     <nav className="mt-10 flex flex-col gap-1" aria-label="App navigation">
-      {itemsFor(admin).map((item) => {
+      {itemsFor(admin, role).map((item) => {
         const active = isActive(pathname, item.href);
         return (
           <Link
@@ -65,14 +83,20 @@ export function AppSidebarNav({ admin = false }: { admin?: boolean }) {
   );
 }
 
-export function AppMobileNav({ admin = false }: { admin?: boolean }) {
+export function AppMobileNav({
+  admin = false,
+  role = "freelancer",
+}: {
+  admin?: boolean;
+  role?: "freelancer" | "client";
+}) {
   const pathname = usePathname();
   return (
     <nav
       className="flex gap-1.5 overflow-x-auto px-4 pb-3 text-sm font-medium [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       aria-label="App navigation"
     >
-      {itemsFor(admin).map((item) => {
+      {itemsFor(admin, role).map((item) => {
         const active = isActive(pathname, item.href);
         return (
           <Link

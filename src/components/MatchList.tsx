@@ -16,6 +16,32 @@ function MatchCard({ match }: { match: Match }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
+  const isDirect = match.origin === "direct";
+  const [applied, setApplied] = useState(isDirect && match.status === "Sent");
+  const [applying, setApplying] = useState(false);
+  const [applyError, setApplyError] = useState("");
+
+  async function applyDirect() {
+    if (applying || applied || !match.directJobId) return;
+    setApplying(true);
+    setApplyError("");
+    try {
+      const res = await fetch("/api/market/apply", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jobId: match.directJobId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "That didn't work.");
+      }
+      setApplied(true);
+    } catch (err) {
+      setApplyError(err instanceof Error ? err.message : "That didn't work.");
+    } finally {
+      setApplying(false);
+    }
+  }
 
   async function generateDraft() {
     if (draft) {
@@ -73,6 +99,18 @@ function MatchCard({ match }: { match: Match }) {
         <span className="font-medium text-ink">Why it fits: </span>
         {match.reason}
       </p>
+      {isDirect && (
+        <p className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1 text-xs font-medium text-[#0a5c63] ring-1 ring-[#0a5c63]/25">
+            Direct on Myulo
+          </span>
+          {match.quick && (
+            <span className="rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-mist">
+              Quick job
+            </span>
+          )}
+        </p>
+      )}
       {match.origin === "alert" && (
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
           <span className="rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-mist">
@@ -98,16 +136,31 @@ function MatchCard({ match }: { match: Match }) {
       )}
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <span
-          className={`rounded-full px-3 py-1.5 text-xs font-medium ${statusClass[match.status]}`}
+          className={`rounded-full px-3 py-1.5 text-xs font-medium ${statusClass[isDirect && applied ? "Sent" : match.status]}`}
         >
-          {match.status}
+          {isDirect && applied ? "Sent" : match.status}
         </span>
-        {match.status === "Draft ready" && (
+        {isDirect && !applied && (
+          <button
+            type="button"
+            onClick={applyDirect}
+            disabled={applying}
+            className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-medium text-night transition hover:bg-ink/85 disabled:opacity-50"
+          >
+            {applying ? "One moment …" : "Apply with one click"}
+          </button>
+        )}
+        {isDirect && applied && (
+          <span className="text-sm text-mist">
+            Applied — the client has your profile.
+          </span>
+        )}
+        {!isDirect && match.status === "Draft ready" && (
           <span className="rounded-full bg-ink text-night px-4 py-1.5 text-xs font-medium">
             Review draft
           </span>
         )}
-        {match.status === "New" && (
+        {!isDirect && match.status === "New" && (
           <button
             type="button"
             onClick={generateDraft}
@@ -125,6 +178,11 @@ function MatchCard({ match }: { match: Match }) {
         )}
       </div>
 
+      {applyError && (
+        <p className="mt-4 text-sm text-error" role="alert">
+          {applyError}
+        </p>
+      )}
       {error && (
         <p className="mt-4 rounded-xl bg-ink/[0.05] px-4 py-3 text-sm leading-relaxed text-mist">
           {error}

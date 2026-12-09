@@ -9,13 +9,17 @@ const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 Tage
 const SECRET =
   process.env.AUTH_SECRET || "myulo-mvp-secret-in-vercel-ersetzen";
 
-export type SessionUser = { email: string; name: string };
+export type UserRole = "freelancer" | "client";
+
+export type SessionUser = { email: string; name: string; role: UserRole };
 
 export type StoredUser = {
   name: string;
   email: string;
   passwordHash: string;
   createdAt: string;
+  /** Rolle im Marktplatz; fehlt sie (Alt-Konten), gilt „freelancer". */
+  role?: UserRole;
 };
 
 /** Demo-Konto – wird auf der Login-Seite offen ausgewiesen. */
@@ -25,8 +29,19 @@ export const DEMO_USER: StoredUser = {
   // Passwort: myulo-demo (nur gehasht hinterlegt, Hash wird zur Laufzeit geprüft)
   passwordHash: "",
   createdAt: "2026-12-08T00:00:00.000Z",
+  role: "freelancer",
 };
 export const DEMO_PASSWORD = "myulo-demo";
+
+/** Client-Demo – zeigt die Auftraggeber-Seite des Marktplatzes (Phase 2). */
+export const CLIENT_DEMO_USER: StoredUser = {
+  name: "Demo-Client",
+  email: "client@myulo.de",
+  passwordHash: "",
+  createdAt: "2026-12-09T00:00:00.000Z",
+  role: "client",
+};
+export const CLIENT_DEMO_PASSWORD = "myulo-client";
 
 /**
  * Stefan's personal test account — built in like the demo account, so it
@@ -38,6 +53,7 @@ export const TEST_USER: StoredUser = {
   email: "stefan@myulo.de",
   passwordHash: "",
   createdAt: "2026-12-08T00:00:00.000Z",
+  role: "freelancer",
 };
 export const TEST_PASSWORD = "Myulo-Stefan-2026!";
 
@@ -83,6 +99,7 @@ export function createSessionToken(user: SessionUser): string {
     JSON.stringify({
       email: user.email,
       name: user.name,
+      role: user.role,
       exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
     }),
   ).toString("base64url");
@@ -102,7 +119,11 @@ export function verifySessionToken(
   try {
     const data = JSON.parse(Buffer.from(payload, "base64url").toString());
     if (!data.email || !data.exp || data.exp < Date.now() / 1000) return null;
-    return { email: data.email, name: data.name || data.email };
+    return {
+      email: data.email,
+      name: data.name || data.email,
+      role: data.role === "client" ? "client" : "freelancer",
+    };
   } catch {
     return null;
   }
@@ -145,6 +166,12 @@ export async function findUser(email: string): Promise<StoredUser | null> {
     }
     return TEST_USER;
   }
+  if (normalized === CLIENT_DEMO_USER.email) {
+    if (!CLIENT_DEMO_USER.passwordHash) {
+      CLIENT_DEMO_USER.passwordHash = await hashPassword(CLIENT_DEMO_PASSWORD);
+    }
+    return CLIENT_DEMO_USER;
+  }
   if (!blobAvailable()) return null;
   try {
     const { get } = await import("@vercel/blob");
@@ -161,12 +188,14 @@ export async function createUser(
   name: string,
   email: string,
   password: string,
+  role: UserRole = "freelancer",
 ): Promise<StoredUser> {
   const user: StoredUser = {
     name,
     email: email.trim().toLowerCase(),
     passwordHash: await hashPassword(password),
     createdAt: new Date().toISOString(),
+    role,
   };
   if (!blobAvailable()) {
     throw new Error("blob-unavailable");

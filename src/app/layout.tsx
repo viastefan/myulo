@@ -7,6 +7,7 @@ import {
   organizationJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
+import SwRegister from "@/components/SwRegister";
 import "./globals.css";
 
 /* Eine Schrift für alles: Inter Tight – wie in den Instagram-Posts.
@@ -118,7 +119,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SwRegister />
+      </body>
     </html>
   );
 }
