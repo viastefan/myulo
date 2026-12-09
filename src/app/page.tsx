@@ -33,7 +33,7 @@ const people = [
   },
 ];
 
-const headingClass = "font-display t-h2 max-w-2xl text-ink";
+const headingClass = "font-display t-h2 max-w-3xl text-ink";
 const cardClass =
   "card-shadow card-lift h-full rounded-[20px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
@@ -320,11 +320,11 @@ export default function Home() {
 
       {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below ---------- */}
       <section className="relative overflow-hidden">
-        <div className="shell relative pt-24 sm:pt-36">
+        <div className="shell relative pt-14 sm:pt-24">
           <Reveal>
-            <div className="max-w-3xl">
+            <div className="max-w-4xl">
               <RotatingHeadline />
-              <div className="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-3">
+              <div className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
                   className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
@@ -343,25 +343,11 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Product view: staged wide with a clear breakout, liquid-glass iPhones behind it */}
-          <Reveal delay={150} className="relative -mx-2 mt-16 pb-12 sm:-mx-4 sm:mt-20 sm:pb-16 lg:-mx-10 xl:-mx-20">
-            {/* Liquid-glass iPhones as the stage behind the demo view (decorative) */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
-              <div className="glass-phone absolute -top-12 left-2 h-72 w-36 -rotate-12 rounded-[2.4rem] lg:-left-6">
-                <div className="absolute top-3 left-1/2 h-4 w-14 -translate-x-1/2 rounded-full bg-ink/15" />
-                <div className="absolute right-4 bottom-5 left-4 flex items-center justify-end">
-                  <div className="h-11 w-11 rounded-full ring-2 ring-ink/25" />
-                </div>
-              </div>
-              <div className="glass-phone absolute -right-2 -bottom-8 h-80 w-40 rotate-12 rounded-[2.6rem] lg:-right-6">
-                <div className="absolute top-3 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-ink/15" />
-                <div className="absolute right-4 bottom-5 left-4">
-                  <div className="flex items-center justify-center rounded-full bg-ink/12 py-2">
-                    <div className="h-2 w-14 rounded-full bg-ink/25" />
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Product view: Cursor-Muster — die echte App-Ansicht steht ruhig
+              und exakt in der Container-Breite unter dem Hero-Text, als eine
+              sauber gerahmte Fläche (Ring + weicher Schatten der Karte selbst).
+              Keine Deko-Elemente dahinter, kein Breakout, keine Verzerrung. */}
+          <Reveal delay={150} className="relative mt-14 sm:mt-16">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
@@ -374,10 +360,10 @@ export default function Home() {
       </section>
 
       {/* ---------- Statement: its own section right under the hero — platform logos free in the text flow, no chip backgrounds, generous space above and below ---------- */}
-      <section className="shell pt-14 pb-28 sm:pt-20 sm:pb-36">
+      <section className="shell pt-20 pb-28 sm:pt-28 sm:pb-36">
         <Reveal>
-          <div className="max-w-3xl">
-            <p className="text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
+          <div className="max-w-4xl">
+            <p className="font-display t-h2 t-statement text-ink">
               <LogoGlyph
                 tone="petrol"
                 className="mr-[0.14em] inline h-[0.66em] w-auto [vertical-align:-0.09em]"
@@ -397,7 +383,7 @@ export default function Home() {
               that fit into one view. The agent applies for you — inside
               the guardrails you set.
             </p>
-            <p className="mt-8 text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
+            <p className="font-display t-h2 t-statement mt-10 text-ink">
               A web app for experienced IT and design freelancers in the
               DACH region — 48 platforms, one scored view.
             </p>
@@ -422,7 +408,7 @@ export default function Home() {
                 key={tier.name}
                 className="border-b border-ink/10 py-9 last:border-b-0 sm:py-10"
               >
-                <h3 className="font-display t-h2 max-w-2xl text-ink">
+                <h3 className="font-display t-h2 max-w-3xl text-ink">
                   {tier.name} — {tier.price}{" "}
                   {tier.note === "free forever"
                     ? "free forever."
@@ -741,7 +727,7 @@ export default function Home() {
 
         <Reveal>
           <div className="mt-16 sm:mt-20">
-            <h3 className="font-display t-h2 max-w-2xl text-ink">
+            <h3 className="font-display t-h2 max-w-3xl text-ink">
               Or just say what you need. The agent turns it into matches
               and applications.
             </h3>

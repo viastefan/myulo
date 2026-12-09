@@ -58,10 +58,13 @@ body {
   color: #c62f3b;
 }
 
-/* ---------- Layout: ein Container-System für alle Seiten ---------- */
+/* ---------- Layout: ein Container-System für alle Seiten ----------
+   Desktop-Umbau (Cursor-Maßstab): breiterer Container (1200 px), damit die
+   Seiten auf großen Bildschirmen nicht als schmale Spalte in leerem Raum
+   stehen; großzügige, ruhige Seitenränder. */
 .shell {
   width: 100%;
-  max-width: 1024px;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -70,27 +73,41 @@ body {
     padding-inline: 2rem;
   }
 }
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
 
-/* ---------- Typo-Skala: H2/Page eine Größe, Hero-H1 eine Stufe größer ----------
+/* ---------- Typo-Skala: H2/Page eine Größe, Hero-H1 deutlich darüber ----------
    Verbindliches Weight-System (Nutzer-Vorgabe): Headlines immer font-weight 500,
-   Fließtext 400, Betonungen im Text ebenfalls 500 — keine weiteren Stärken. */
+   Fließtext 400, Betonungen im Text ebenfalls 500 — keine weiteren Stärken.
+   Desktop-Umbau: Die Skala wächst jetzt mit der Viewport-Breite bis auf
+   Cursor-Niveau (H2 ≈ 40 px, Hero ≈ 72 px auf 1440 px Breite), mobil bleibt
+   sie kompakt. */
 .t-page,
 .t-h2 {
-  font-size: clamp(1.3rem, 1.05rem + 1.3vw, 1.7rem);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 1.2rem + 1.55vw, 2.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
   font-weight: 500;
 }
 
-/* Hero-H1: eine Stufe größer als die Abschnitts-Größe — weiterhin exakt
-   2 Zeilen (die Rotations-Zeilen sind nowrap; die Skala ist so gewählt,
-   dass die längste Zeile „Matched. Properly organized." ab 360 px
-   Viewport-Breite in die Shell passt). */
+/* Hero-H1: große, ruhige Desktop-Typo — weiterhin exakt 2 Zeilen (die
+   Rotations-Zeilen sind nowrap; die Untergrenze der Skala ist so gewählt,
+   dass die längste Zeile „You set the rules." ab ~360 px Viewport-Breite
+   in die Shell passt). */
 .t-hero {
-  font-size: clamp(1.5rem, 1.08rem + 1.65vw, 2.05rem);
-  line-height: 1.16;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.35rem, 1.2rem + 3.6vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   font-weight: 500;
+}
+
+/* Statement-Absätze auf der Startseite: H2-Größe, aber mit ruhigerer
+   Zeilenhöhe für mehrzeilige Aussagen. */
+.t-statement {
+  line-height: 1.34;
 }
 
 /* (Früher: .lead-Einleitungsabsätze unter Headlines — per Text-Regel

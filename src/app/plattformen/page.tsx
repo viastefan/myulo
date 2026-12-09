@@ -116,10 +116,10 @@ export default function PlattformenPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="shell pt-14 pb-20 sm:pb-24">
+      <section className="shell pt-14 pb-20 sm:pt-20 sm:pb-24">
         {/* Minimal header, one step larger — the logos stand right below it */}
         <Reveal>
-          <h1 className="font-display t-hero max-w-3xl text-ink">
+          <h1 className="font-display t-hero max-w-4xl text-ink">
             48 platforms. One view — every project scored against your
             profile.
           </h1>

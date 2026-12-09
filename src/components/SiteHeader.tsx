@@ -55,33 +55,53 @@ export default function SiteHeader() {
   }, [mounted]);
 
   return (
-    <header className="sticky top-0 z-40 bg-night/75 backdrop-blur-md">
-      <div className="relative z-40 flex h-10 w-full items-center justify-between px-3 sm:px-4">
-        {/* Logo ganz links am Rand */}
-        <Link
-          href="/"
-          className="flex shrink-0 items-center"
-          aria-label="Myulo – back to the homepage"
-          onClick={() => {
-            if (mounted) closeMenu();
-          }}
-        >
-          <LogoLockup />
-        </Link>
+    <header className="sticky top-0 z-40 border-b border-ink/8 bg-night/75 backdrop-blur-md">
+      <div className="relative z-40 mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-5 sm:h-16 sm:px-8 lg:px-10">
+        {/* Logo links, daneben die Desktop-Navigation (Cursor-Muster:
+            ruhige Text-Links in der Kopfzeile statt Burger auf Desktop) */}
+        <div className="flex items-center gap-10">
+          <Link
+            href="/"
+            className="flex shrink-0 items-center"
+            aria-label="Myulo – back to the homepage"
+            onClick={() => {
+              if (mounted) closeMenu();
+            }}
+          >
+            <LogoLockup />
+          </Link>
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-mist transition hover:text-ink/60"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
 
-        {/* Rechts, minimal: nur Anmelden + Burger */}
-        <div className="flex shrink-0 items-center gap-1">
+        {/* Rechts: Anmelden + Primär-CTA (Desktop), Burger nur mobil */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             href="/login"
-            className="px-2 py-1.5 text-xs font-medium text-ink transition hover:opacity-60"
+            className="px-2 py-1.5 text-sm font-medium text-ink transition hover:opacity-60"
           >
             Sign in
           </Link>
+          <Link
+            href="/#warteliste"
+            className="ml-1 hidden min-h-9 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night transition hover:bg-ink/85 md:inline-flex"
+          >
+            Join the waitlist
+          </Link>
 
-          {/* Burger: feine, dünne Striche, kleines Ziel */}
+          {/* Burger: feine, dünne Striche, kleines Ziel — nur mobil */}
           <button
             type="button"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-ink transition hover:bg-ink/5 md:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={toggleMenu}
@@ -122,7 +142,7 @@ export default function SiteHeader() {
             }`}
             aria-label="Main navigation"
           >
-            <div className="w-full px-3 pt-2 pb-6 sm:px-4">
+            <div className="w-full px-5 pt-2 pb-6 sm:px-8">
               <div>
                 {navLinks.map((link) => (
                   <Link

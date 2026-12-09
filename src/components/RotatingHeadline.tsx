@@ -40,7 +40,7 @@ export default function RotatingHeadline() {
 
   return (
     <h1
-      className="font-display t-hero min-h-[2.36em] text-ink"
+      className="font-display t-hero min-h-[2.12em] text-ink"
       aria-label="Every platform. One view."
     >
       <span className="grid" aria-hidden="true">
