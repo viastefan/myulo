@@ -118,8 +118,16 @@ r = await call("POST", "/api/account/delete", { body: { password: PASSWORD } });
 check("Konto löschen", r.status === 200 && r.data.ok === true, r.data.error ?? "");
 
 cookie = "";
-r = await call("POST", "/api/auth/login", { body: { email: EMAIL, password: PASSWORD }, useCookie: false });
-check("Login nach Löschung scheitert", r.status === 401);
+// Blob-Löschungen sind eventual-konsistent: bis zu ~10 s nachhaken,
+// bevor der Schritt als fehlgeschlagen gilt.
+let loginAfterDelete = 0;
+for (const wait of [0, 2000, 4000, 4000]) {
+  if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+  r = await call("POST", "/api/auth/login", { body: { email: EMAIL, password: PASSWORD }, useCookie: false });
+  loginAfterDelete = r.status;
+  if (loginAfterDelete === 401) break;
+}
+check("Login nach Löschung scheitert", loginAfterDelete === 401);
 
 console.log(failures === 0 ? "\nAlle Smoke-Tests bestanden." : `\n${failures} Schritt(e) fehlgeschlagen.`);
 process.exit(failures === 0 ? 0 : 1);
