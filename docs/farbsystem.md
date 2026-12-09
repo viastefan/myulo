@@ -1,0 +1,75 @@
+# Myulo Farbsystem — Blau × Schwarz
+
+Stand: 9. Dezember 2026 (Nutzer-Auftrag 22:40 Uhr: Blau und Schwarz
+sollen sichtbar einer Familie angehören — überall einheitlich, auch
+im Dark Mode und mit dem Logo auf Instagram).
+
+## Das Problem vorher
+
+Das Royal-Blau `#2451E6` der Glyphe stand unvermittelt neben einem
+rein neutralen Schwarz (`#000000`, Panels `#0a0a0a`–`#171717`).
+Auf dunklem Grund war das Blau nur 3.3:1 lesbar und hatte keine
+definierte Stufe; die Mail nutzte ein fremdes Hellblau (`#8CA9F9`)
+auf warmem Schwarz (`#0f0e0d`). Drei Schwarztöne, zwei Blautöne,
+keine Familie.
+
+## Die Familie (eine Hue: 226°)
+
+Alle Blau- und Schwarzwerte sind aus dem Logo-Blau `#2451E6`
+abgeleitet — gleiche Farbfamilie, definierte Stufen:
+
+| Token | Hex | Rolle |
+|---|---|---|
+| `--color-brand` | `#2451E6` | **Kern-Blau**: Glyphe auf Weiß/Creme, Icons, Profilbild, Links auf Hell. Kontrast 6.2:1 auf Weiß, 5.6:1 auf Creme (AA Text). |
+| `--color-brand-bright` | `#6F8DF1` | **Dark-Mode-Blau**: Glyphe, Links und Fokus auf dunklen Flächen. 6.5:1 auf Blau-Schwarz (AA Text). Auf hellen Flächen fällt der Token auf das Kern-Blau zurück. |
+| `--color-brand-deep` | `#13245C` (hell: `#1B41BE`) | Tiefes Blau für Verläufe und Hover in Blau-Kontexten. |
+| `--color-brand-black` | `#05070D` | **Blau-Schwarz**: das Schwarz der dunklen Flächen — minimal Richtung Blau getönt, aus dem Kern-Blau abgeleitet. |
+| Panel-Stufen dunkel | `#0A0E1B` / `#0D1324` / `#16203A` | Karten/Panels im Dark Mode (vorher neutrale Graus). |
+| Creme | `#F2F3EE` | Heller Grund der Website (unverändert, „top im Live"). |
+| Burgund | `#8A2A44` | Zweite Akzentfarbe der Marketing-Welt (unverändert, sparsam). |
+| Salbei | `#43553D` / `#73806C` | Marketing-Verläufe (unverändert, nur Beimischung oben im Gradient). |
+
+## Logo-Regel (verbindlich)
+
+- Glyphe auf **hellen** Flächen: Kern-Blau `#2451E6` (auf Weiß oder
+  als weiße Kachel mit blauer Glyphe, z. B. App-Icons, Mail-Kopf,
+  Instagram-Profilbild).
+- Glyphe auf **dunklen** Flächen: entweder auf weißer Kachel
+  (Kern-Blau) oder direkt in der Dark-Mode-Stufe `#6F8DF1` —
+  nie Kern-Blau roh auf Schwarz, nie eine undefinierte Stufe.
+- Das Instagram-Profilbild bleibt das blaue Icon auf Weiß
+  (Kern-Blau) — vom System unberührt.
+
+## Anwendung
+
+- **Website hell**: unveränderte Creme-Welt; Marken-Blau nur als
+  Glyphe/Link im Kern-Blau. Buttons bleiben schwarz (hell) bzw.
+  weiß (dunkel) — nie Blau, nie Grün.
+- **Website dunkel**: Grund ist jetzt Blau-Schwarz `#05070D`,
+  Panels die blauen Stufen; die Glyphe trägt `brand-bright`.
+  Die Burgund/Salbei-Verlaufswelt (Scroll-Gradient, dunkle Zone
+  `#150F13`-Familie) bleibt als eigene Marketing-Sprache
+  unangetastet — harmonisiert wurde die Blau-Schwarz-Beziehung.
+- **App (/app)**: Flächen monochrom wie beschlossen — im Dark Mode
+  jetzt auf dem Blau-Schwarz statt Neutral-Schwarz. Blau erscheint
+  nur funktional: Glyphe (bright auf dunkel, Kern auf hell),
+  Fokus-Ring und Textauswahl in der jeweils lesbaren Stufe.
+  Links/Chips bleiben bewusst monochrom (App-Regel 20:22 Uhr).
+- **Mails**: Grund `#06080F` (Blau-Schwarz-Stufe), Panels
+  `#0B0F1C`/`#101830`, Haarlinien `#1C2745`, Textstufen kühl-neutral,
+  Linkfarbe = Dark-Mode-Blau `#6F8DF1` (6.4:1), Button weiß mit
+  Blau-Schwarz-Schrift. Kopf: blaue Glyphe auf weißer Kachel.
+- **OG-/Social-Assets**: weiße Kachel, Glyphe Kern-Blau — unverändert
+  systemkonform.
+
+## Kontraste (WCAG, gemessen)
+
+| Paar | Wert |
+|---|---|
+| Kern-Blau auf Weiß | 6.19:1 |
+| Kern-Blau auf Creme | 5.55:1 |
+| Dark-Mode-Blau auf Blau-Schwarz | 6.48:1 |
+| Dark-Mode-Blau auf Panel `#0A0E1B` | 6.19:1 |
+| Mail-Link `#6F8DF1` auf `#06080F` | 6.44:1 |
+| Weiß auf Blau-Schwarz | 20.14:1 |
+| Kern-Blau auf Blau-Schwarz (nur Grafik, nicht Text) | 3.26:1 |

@@ -1,12 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Monochrom: Darkmode = nahezu Schwarz (reines Neutral, Masterbrand-Neuaufsetzung),
-     Lightmode = Weiss. Kein Blau, kein Warmton in der Fläche. */
-  --color-night: #000000;
-  --color-panel: #0a0a0a;
-  --color-panel-2: #0d0d0d;
-  --color-panel-3: #171717;
+  /* Monochrom: Darkmode = Blau-Schwarz (seit dem Farbsystem-Ausbau
+     9. Dez. 2026, 22:40 Uhr minimal in Richtung des Marken-Blaus
+     getönt, siehe docs/farbsystem.md), Lightmode = Weiss. */
+  --color-night: #05070d;
+  --color-panel: #0a0e1b;
+  --color-panel-2: #0d1324;
+  --color-panel-3: #16203a;
+  /* ---------- Marken-Blau-System (docs/farbsystem.md) ----------
+     Eine Familie, abgeleitet aus dem Logo-Blau #2451E6 (Hue 226°):
+     brand        = Kern-Blau der Glyphe (auf Weiß/Creme, AA-Text 6.2/5.6),
+     brand-bright = Dark-Mode-Stufe (auf Blau-Schwarz lesbar, AA-Text 6.5),
+     brand-deep   = tiefes Blau für Verläufe/Hover in Blau-Kontexten,
+     brand-black  = das Blau-Schwarz der dunklen Flächen (= night dunkel).
+     Auf hellen Flächen fällt brand-bright auf das Kern-Blau zurück
+     (Überschreibung im Lightmode-Block unten). */
+  --color-brand: #2451e6;
+  --color-brand-bright: #6f8df1;
+  --color-brand-deep: #13245c;
+  --color-brand-black: #05070d;
   /* Hauptfarbe der Website (Nutzer-Korrekturen 9. Dez. 2026, 20:58 +
      21:21 Uhr): Das Salbei ist als Akzent gestrichen — KEIN Button
      trägt jemals Grün (Buttons laufen über ink/night: schwarz/weiß),
@@ -73,6 +86,11 @@
   --color-ink: #141711;
   --color-mist: #40453b;
   --color-fog: #707464;
+  /* Marken-Blau auf hellen Flächen: Die helle Dark-Mode-Stufe wäre auf
+     Creme zu blass — bright fällt hier auf das Kern-Blau zurück, deep
+     ist die Hover-/Tiefenstufe auf Hell. */
+  --color-brand-bright: #2451e6;
+  --color-brand-deep: #1b41be;
 }
 
 /* Web-App-Scope (/app): NUR Schwarz, Weiß und Graustufen (Nutzer-
@@ -705,16 +723,29 @@ body {
   stroke: rgba(0, 0, 0, 0.09);
 }
 
-/* Herz-M als Marke auf der Seitenfläche („brand"): seit der Icon-Wende
-   (9. Dez. 2026, 21:44 Uhr) in beiden Modi das Marken-Blau Royal
-   (#2451E6) — das Logo-Zeichen ist jetzt blau auf der Fläche, die
-   übrige Farbwelt (Creme/Burgund/Schwarz) bleibt unberührt. Auf weißen
-   Kacheln/Chips gilt tone="blue" (LogoMark), ebenfalls Marken-Blau. */
+/* Herz-M als Marke auf der Seitenfläche („brand"): Logo-Regel des
+   Farbsystems (docs/farbsystem.md) — auf hellen Flächen das Kern-Blau
+   (#2451E6), auf dunklen Flächen die definierte Dark-Mode-Stufe
+   (brand-bright, #6F8DF1, gleiche Familie, AA-lesbar auf Blau-Schwarz).
+   Auf weißen Kacheln/Chips gilt weiterhin tone="blue" (LogoMark) mit
+   dem Kern-Blau — nie eine undefinierte Stufe. */
 .glyph-brand {
-  color: #2451e6;
+  color: var(--color-brand);
 }
 [data-theme="dark"] .glyph-brand {
-  color: #2451e6;
+  color: var(--color-brand-bright);
+}
+
+/* Fokus + Auswahl in der App laufen über das Blau-System (Funktions-
+   akzent, keine Fläche): Ring in der jeweils lesbaren Stufe —
+   Hellmodus Kern-Blau, Darkmode brand-bright (per Token gelöst). */
+.app-scope :focus-visible {
+  outline: 2px solid var(--color-brand-bright);
+  outline-offset: 2px;
+}
+.app-scope ::selection {
+  background: var(--color-brand);
+  color: #ffffff;
 }
 
 /* ---------- App-Schrift einen Schritt größer (Masterbrand) ----------

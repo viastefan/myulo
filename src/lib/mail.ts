@@ -4,8 +4,11 @@
  * Aufbau wie das Festag Email Design System: eine ruhige Seite, Wortmarke
  * als Text, große Headline, Lead in gedämpftem Ton, Meta-Zeilen ohne
  * Linien, eine helle Taste als einzige Aktion, ein leiser Footer.
- * Farben wie die Website: warmes Fast-Schwarz (#0f0e0d), Panels
- * #161514–#232120, Weiß als einzige Aktionsfarbe.
+ * Farben aus dem Farbsystem (docs/farbsystem.md): Blau-Schwarz
+ * #06080F als Grund, Panels #0B0F1C–#1C2745, Weiß als einzige
+ * Aktionsfarbe, dazu die Dark-Mode-Stufe des Marken-Blaus
+ * (#6F8DF1) als einzige Linkfarbe — dieselbe Familie wie Logo,
+ * Website-Darkmode und App.
  *
  * Versand immer über Resend; Absender siehe MAIL_FROM (per Env
  * überschreibbar). Kopf jeder Mail: das Myulo-Icon (Herz-M, Marken-
@@ -72,18 +75,24 @@ export async function sendMail(opts: {
 }
 
 const C = {
-  canvas: "#0f0e0d",
-  panel: "#161514",
+  /* Blau-Schwarz-Familie des Farbsystems (docs/farbsystem.md):
+     Grund und Panels sind die dunklen Stufen des Marken-Blaus,
+     Textstufen kühl-neutral statt warm — Mail, Website-Darkmode
+     und App teilen damit denselben Schwarz-Ton. */
+  canvas: "#06080F",
+  panel: "#0B0F1C",
   text: "#FFFFFF",
-  body: "#D9D4CA",
-  muted: "#A8A195",
-  soft: "#857E72",
-  chip: "#1B1A18",
-  hairline: "#232120",
+  body: "#D9DBE4",
+  muted: "#A3A8BC",
+  soft: "#7C8299",
+  chip: "#101830",
+  hairline: "#1C2745",
   btnBg: "#FFFFFF",
-  btnFg: "#111110",
-  /** Das einzige Blau der Mail (Nutzer-Vorgabe 9. Dez. 2026): dezente Linkfarbe im Footer — nie eine Fläche. */
-  link: "#8CA9F9",
+  btnFg: "#05070D",
+  /** Das einzige Blau der Mail: die Dark-Mode-Stufe des System-Blaus
+   *  (brand-bright, #6F8DF1, 6.4:1 auf dem Mail-Grund) als dezente
+   *  Linkfarbe im Footer — nie eine Fläche. */
+  link: "#6F8DF1",
 } as const;
 
 const FONT =
