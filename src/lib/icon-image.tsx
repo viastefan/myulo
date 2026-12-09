@@ -51,9 +51,9 @@ export function tileIcon(
           position: "relative",
           background: "#ffffff",
           borderRadius: opts?.square || opts?.maskable ? 0 : Math.round(size * 0.24),
-          boxShadow: opts?.maskable
-            ? undefined
-            : `inset 0 0 0 ${ring}px rgba(10,10,10,0.10)`,
+          ...(opts?.maskable
+            ? {}
+            : { boxShadow: `inset 0 0 0 ${ring}px rgba(10,10,10,0.10)` }),
         }}
       >
         {glyphImg("#0A5C63", glyphH)}
