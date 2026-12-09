@@ -758,7 +758,7 @@ export default async function Home() {
                   <span className="font-display block text-[17px] font-medium text-ink">
                     {step.title}
                   </span>
-                  <span className="mt-1 block max-w-md text-[15px] leading-relaxed text-fog">
+                  <span className="mt-1 block max-w-md text-[15px] leading-relaxed text-mist">
                     {step.text}
                   </span>
                 </span>
@@ -776,7 +776,7 @@ export default async function Home() {
           </p>
           <Link
             href="/login"
-            className="mt-8 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+            className="btn btn-primary mt-8 min-h-[44px] gap-2 px-5 text-[15px]"
           >
             {de ? "Profil in der App erstellen" : "Create your profile in the app"}
             <span aria-hidden="true">→</span>

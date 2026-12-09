@@ -92,14 +92,14 @@ function PlatformRow({
             {isApiPlatform ? (
               <Link
                 href="/app/agent"
-                className="glass-btn inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
+                className="glass-btn inline-flex min-h-[44px] items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
               >
                 {de ? "Per API verbinden" : "Connect via API"}
               </Link>
             ) : (
               <Link
                 href="/app/alerts"
-                className="glass-btn inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
+                className="glass-btn inline-flex min-h-[44px] items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
               >
                 {de ? "Per Alert verbinden" : "Connect via alert"}
               </Link>
