@@ -7,10 +7,18 @@
  * Farben wie die Website: warmes Fast-Schwarz (#0f0e0d), Panels
  * #161514–#232120, Weiß als einzige Aktionsfarbe.
  *
- * Versand immer über Resend von noreply@festag.app (siehe MAIL_FROM).
+ * Versand immer über Resend; Absender siehe MAIL_FROM (per Env
+ * überschreibbar). Kopf jeder Mail: das Myulo-Icon (Herz-M, Marken-
+ * Blau auf Weiß) neben der Wortmarke. Kein Reply-To (Nutzer-Regel
+ * 9. Dez. 2026), keine E-Mail-Adresse im Mail-Inhalt.
  */
 
-export const MAIL_FROM = "Myulo <noreply@festag.app>";
+// Ziel-Absender ist noreply@myulo.de — umstellbar per Env MAIL_FROM,
+// sobald myulo.de in Resend verifiziert ist. Aktuell ist das noch
+// nicht der Fall: Für myulo.de existieren keine Resend-DNS-Einträge
+// (DKIM/SPF), und die DNS-Verwaltung bei one.com hängt an Stefans
+// Verifizierungs-Schritt. Bis dahin bleibt der bewährte Absender.
+export const MAIL_FROM = process.env.MAIL_FROM || "Myulo <noreply@festag.app>";
 
 const APP = "https://myulo-r48e.vercel.app";
 
@@ -96,6 +104,11 @@ function wordmark(size = 15): string {
   return `<span style="font-family:${FONT};font-size:${size}px;font-weight:600;letter-spacing:0;line-height:1;color:${C.text};">Myulo</span>`;
 }
 
+/** Das Myulo-Icon (Herz-M, Marken-Blau auf Weiß, wie im Produkt) — steht oben in jeder Mail. */
+function logoMark(): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="vertical-align:middle;padding-right:10px;"><img src="${appBase()}/brand/mail-logo.png" width="38" height="38" alt="Myulo" style="display:block;border:0;border-radius:9px;"></td><td style="vertical-align:middle;">${wordmark(17)}</td></tr></table>`;
+}
+
 /** Das kleine Label in seinem dezenten Chip — die einzige Form in der Mail. */
 export function chip(text: string): string {
   return `<span style="display:inline-block;padding:6px 11px;border-radius:999px;background:${C.chip};font-family:${FONT};font-size:12.5px;font-weight:500;letter-spacing:0;line-height:1;color:${C.muted};">${esc(text)}</span>`;
@@ -178,7 +191,7 @@ ${opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;font-s
         <tr>
           <td style="padding:0;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-              <tr><td style="padding:0 0 22px;">${wordmark(15)}</td></tr>
+              <tr><td style="padding:0 0 22px;">${logoMark()}</td></tr>
               ${opts.chip ? `<tr><td style="padding:0 0 14px;">${chip(opts.chip)}</td></tr>` : ""}
               <tr><td class="my-title" style="padding:0 0 12px;font-family:${FONT};font-size:30px;font-weight:600;letter-spacing:0;line-height:1.15;color:${C.text};">${esc(opts.title)}</td></tr>
               ${opts.subtitle
