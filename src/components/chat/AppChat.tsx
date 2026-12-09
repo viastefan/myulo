@@ -50,7 +50,6 @@ export default function AppChat({
     () => [...matches].sort((a, b) => b.score - a.score),
     [matches],
   );
-  const top = sorted[0];
   const hasEntries = entries.length > 0;
 
   /* Bei neuen Einträgen ans Ende scrollen (nur innerhalb der Seite). */
@@ -72,36 +71,25 @@ export default function AppChat({
         "React projects from €800 a day",
       ];
 
-  const introText = de
-    ? `Du hast ${summary.newCount} neue Matches${top ? ` — dein Top-Match ist „${top.title}" mit ${top.score} %` : ""}. Tippe ein Projekt an, dann erkläre ich dir hier, warum es passt und was gefragt ist. Oder frag mich einfach unten im Eingabefeld.`
-    : `You have ${summary.newCount} new matches${top ? ` — your top match is “${top.title}” at ${top.score}%` : ""}. Tap a project and I will explain right here why it fits and what is asked for. Or just ask me in the field below.`;
-
   return (
     <div className="mx-auto w-full max-w-3xl">
-      {/* Ruhiger Kopf: kleine animierte Marke statt großem Logo. */}
-      <header className="flex items-center gap-3">
-        <LogoGlyphAnimated className="h-7 w-auto" />
-        <div className="min-w-0">
-          <h1 className="font-display text-[22px] leading-tight font-semibold tracking-[-0.01em] text-ink">
+      {/* Ruhiger Kopf (Korrektur 9. Dez. 2026): EINE große Zeile,
+          linksbündig, darunter höchstens eine kurze Zeile — kein Logo
+          neben der Überschrift, keine Status-/Meta-Texte. Man sieht
+          sofort, wo man ist: Chat-Start, darunter die Projekte. */}
+      <header>
+        <h1 className="font-display text-[30px] leading-[1.12] font-semibold tracking-[-0.02em] text-ink sm:text-[34px]">
+          {de
+            ? `Hallo${first ? `, ${first}` : ""}.`
+            : `Hi${first ? `, ${first}` : ""}.`}
+        </h1>
+        {summary.newCount > 0 && (
+          <p className="mt-2.5 text-[15px] text-mist">
             {de
-              ? `Hallo${first ? `, ${first}` : ""}. Was steht an?`
-              : `Hi${first ? `, ${first}` : ""}. What is on?`}
-          </h1>
-          <p className="text-[13px] text-fog">
-            {summary.agentEnabled
-              ? de
-                ? `Agent aktiv · ab ${summary.agentMinScore} % · max. ${summary.agentDailyLimit} Bewerbungen pro Tag`
-                : `Agent active · from ${summary.agentMinScore}% · max. ${summary.agentDailyLimit} applications per day`
-              : de
-                ? "Agent pausiert — Bewerbungen laufen über deine Freigabe"
-                : "Agent paused — applications run through your approval"}
-            {summary.openApplications > 0
-              ? de
-                ? ` · ${summary.openApplications} offene Bewerbungen`
-                : ` · ${summary.openApplications} open applications`
-              : ""}
+              ? `${summary.newCount} neue Matches für dich.`
+              : `${summary.newCount} new matches for you.`}
           </p>
-        </div>
+        )}
       </header>
 
       {/* Projekt-Reiter: wie Tabs über dem Verlauf. */}
@@ -142,14 +130,11 @@ export default function AppChat({
         </div>
       )}
 
-      {/* Der Verlauf */}
-      <div className="mt-6 flex flex-col gap-5">
-        {/* Einstieg: Begrüßung + Projekt-Karten direkt im Verlauf */}
-        <AssistantBlock>
-          <p className="text-[15px] leading-relaxed text-ink">{introText}</p>
-        </AssistantBlock>
+      {/* Der Verlauf: direkt die Projekt-Karten, kein Erklär-Absatz
+          davor — antippen erklärt das Projekt hier im Verlauf. */}
+      <div className="mt-7 flex flex-col gap-5">
         {sorted.length > 0 && (
-          <div className="flex flex-col gap-2.5 pl-0 sm:pl-11">
+          <div className="flex flex-col gap-2.5">
             {sorted.slice(0, 4).map((m) => (
               <ProjectCard key={m.id} match={m} />
             ))}
@@ -157,7 +142,7 @@ export default function AppChat({
         )}
 
         {!hasEntries && (
-          <div className="flex flex-wrap gap-2 pl-0 sm:pl-11">
+          <div className="flex flex-wrap gap-2">
             {suggestions.map((s) => (
               <button
                 key={s}

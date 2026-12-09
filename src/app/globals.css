@@ -14,8 +14,8 @@
      Referenz: gedecktes Salbei-/Olivgrün auf Creme und grünlichem
      Fast-Schwarz — Petrol/Blau und das frühere Signalgrün sind auf der
      Website gestrichen (Preise, Score, Highlights, Links).
-     Die Web-App (/app) behält das echte Petrol: Ihr Layout setzt die
-     beiden Werte über .app-scope (unten) auf die Petrol-Werte zurück.
+     Die Web-App (/app) setzt die beiden Werte über .app-scope (unten)
+     auf reine Monochrom-Werte — dort gibt es gar keine Farbe mehr.
      Darkmode trägt die hellere Stufe, Lightmode die tiefere. */
   --color-petrol: #8a9b7e;
   --color-petrol-light: #a9bba0;
@@ -59,13 +59,31 @@
   --color-fog: #707464;
 }
 
-/* Web-App-Scope (/app): Hier gilt weiter das echte Marken-Petrol —
-   der Grün-Wechsel betrifft nur die Website. Das App-Layout trägt
-   diese Klasse an seiner Wurzel; alle Akzent-Utilities und die
-   Score-Ring-Verläufe lesen die Token von hier. */
+/* Web-App-Scope (/app): NUR Schwarz, Weiß und Graustufen (Nutzer-
+   Korrektur 9. Dez. 2026, 20:22 Uhr — „dieses Blau endlich wegmachen").
+   Das Petrol/Teal fliegt aus der gesamten App-Oberfläche: Die Akzent-
+   Token zeigen hier auf die Monochrom-Werte, damit Score-Ringe,
+   Buttons, Chips, Avatare und Zahlen in der App farblos laufen —
+   Darkmode: Weiß auf dunklem Grund, Lightmode: Fast-Schwarz auf
+   hellem Grund. Die Website außerhalb von .app-scope bleibt davon
+   unberührt (dort gelten weiter die Salbei-Token oben). */
 .app-scope {
-  --color-petrol: #0a5c63;
-  --color-petrol-light: #2e8b94;
+  --color-petrol: #ffffff;
+  --color-petrol-light: #a6a6a6;
+  --color-accent: #d8d8d8;
+}
+[data-theme="light"] .app-scope {
+  --color-petrol: #16171a;
+  --color-petrol-light: #717278;
+  --color-accent: #3c3d41;
+}
+/* Volle Akzent-Flächen (bg-petrol: Buttons, Nutzer-Blase, Avatar- und
+   M-Kacheln, Badges) tragen ihren Inhalt in der Grundfläche-Farbe
+   (night): Darkmode schwarze Schrift auf Weiß, Lightmode helle
+   Schrift auf Fast-Schwarz — wie die Primär-Buttons des Systems. */
+.app-scope .bg-petrol,
+.app-scope .btn-petrol {
+  color: var(--color-night);
 }
 
 html {

@@ -15,7 +15,6 @@ import {
   directJobToMatch,
   loadMarketStore,
 } from "@/lib/market";
-import DemoBadge from "@/components/DemoBadge";
 import AppChat from "@/components/chat/AppChat";
 import { LogoGlyphAnimated } from "@/components/LogoMark";
 
@@ -101,7 +100,7 @@ export default async function OverviewPage() {
           </h1>
           <Link
             href="/app/posten"
-            className="press mt-9 inline-flex items-center gap-2.5 rounded-full bg-petrol px-7 py-3.5 text-base font-medium text-white shadow-[0_10px_24px_-10px_rgba(10,92,99,0.7)] transition hover:opacity-90"
+            className="press mt-9 inline-flex items-center gap-2.5 rounded-full bg-petrol px-7 py-3.5 text-base font-medium text-white shadow-[var(--shadow-lift)] transition hover:opacity-90"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
@@ -111,9 +110,6 @@ export default async function OverviewPage() {
           <p className="mt-4 text-sm text-mist">
             {de ? "In einer Minute live — auch kleine, schnelle Jobs" : "Live in a minute — also small, quick jobs"}
           </p>
-          <div className="mt-6 flex justify-center">
-            <DemoBadge />
-          </div>
         </section>
 
         <div className="mt-14 grid grid-cols-2 gap-4">
@@ -203,10 +199,10 @@ export default async function OverviewPage() {
     <>
       {/* Die Chat-Startseite (Orchestration-Umbau): EIN Verlauf als
           Zentrale — Projekte als Reiter und Karten im Chat, Erklärungen
-          und Aktionen direkt darunter. Kein Bento-Raster mehr. */}
-      <div className="mx-auto mb-5 flex w-full max-w-3xl justify-center">
-        <DemoBadge />
-      </div>
+          und Aktionen direkt darunter. Kein Bento-Raster mehr.
+          Die Demo-Kennzeichnung steht NICHT mehr auf der Startfläche
+          (Nutzer-Korrektur 9. Dez. 2026) — sie bleibt nur auf den
+          Seiten, die reine Beispiel-Zahlen zeigen (Einnahmen, Agent). */}
       <AppChat
         name={user?.name ?? ""}
         matches={allMatches}

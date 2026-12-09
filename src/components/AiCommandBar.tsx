@@ -120,7 +120,7 @@ export default function AiCommandBar() {
                 {[0, 1, 2].map((i) => (
                   <span
                     key={i}
-                    className="thinking-dot h-1.5 w-1.5 rounded-full bg-white"
+                    className="thinking-dot h-1.5 w-1.5 rounded-full bg-current"
                     style={{ animationDelay: `${i * 0.18}s` }}
                   />
                 ))}

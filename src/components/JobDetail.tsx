@@ -32,7 +32,7 @@ function BigLogoChip({ match }: { match: Match }) {
   if (match.origin === "direct") {
     return (
       <span className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-petrol">
-        <LogoGlyph tone="white" className="w-[52%]" />
+        <LogoGlyph tone="current" className="w-[52%]" />
       </span>
     );
   }
@@ -54,7 +54,7 @@ function BigLogoChip({ match }: { match: Match }) {
 function CheckChip() {
   return (
     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-petrol">
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
         <path d="M4.5 12.5 L 10 18 L 19.5 6.5" />
       </svg>
     </span>

@@ -365,7 +365,7 @@ export default function ClientChat() {
                   type="button"
                   disabled={posting || posted}
                   onClick={postBriefing}
-                  className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:bg-petrol disabled:text-white"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:opacity-55"
                 >
                   {posted
                     ? de ? "Als Projekt gepostet ✓" : "Posted as a project ✓"
@@ -439,7 +439,7 @@ export default function ClientChat() {
                   type="button"
                   disabled={sentTo[f.id]}
                   onClick={() => sendRequest(f)}
-                  className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-ink px-4 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:bg-petrol disabled:text-white"
+                  className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-ink px-4 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:opacity-55"
                 >
                   {sentTo[f.id]
                     ? de ? "Anfrage gesendet ✓" : "Request sent ✓"

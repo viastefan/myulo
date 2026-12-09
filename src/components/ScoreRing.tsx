@@ -17,7 +17,8 @@ import { useLang } from "@/components/Lang";
 /* Der Score-Ton läuft über die zentralen Token (--color-petrol /
    --color-petrol-light in globals.css, per style gesetzt, weil
    SVG-Attribute keine var()-Werte lesen): auf der Website das neue
-   Grün, in der App (.app-scope) weiter Petrol. */
+   Grün, in der App (.app-scope) reines Monochrom — Weiß auf dunklem
+   Grund, Fast-Schwarz auf hellem (Nutzer-Korrektur 9. Dez. 2026). */
 const R = 19;
 const CIRC = 2 * Math.PI * R;
 

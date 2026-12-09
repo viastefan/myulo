@@ -47,7 +47,7 @@ function LogoChip({ match }: { match: Match }) {
   if (match.origin === "direct") {
     return (
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-petrol">
-        <LogoGlyph tone="white" className="w-[52%]" />
+        <LogoGlyph tone="current" className="w-[52%]" />
       </span>
     );
   }
