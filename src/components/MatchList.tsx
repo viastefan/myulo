@@ -201,7 +201,7 @@ function MatchCard({
 
   return (
     <article
-      className="animate-row-in rounded-[24px] bg-panel p-5"
+      className="animate-row-in card p-5"
       style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
     >
       <div className="flex items-center gap-3">

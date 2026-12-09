@@ -23,7 +23,7 @@ export default function FaqAccordion({
       {items.map((f, i) => {
         const isOpen = open === i;
         return (
-          <div key={f.q} className="rounded-[22px] bg-panel px-5 sm:px-6">
+          <div key={f.q} className="card px-5 sm:px-6">
             <h3>
               <button
                 type="button"

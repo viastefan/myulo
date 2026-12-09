@@ -72,7 +72,7 @@ export default function PostJobForm() {
 
   if (status === "done") {
     return (
-      <div className="mt-8 flex max-w-xl flex-col items-center rounded-[28px] bg-panel px-6 py-14 text-center">
+      <div className="mt-8 flex max-w-xl flex-col items-center card px-6 py-14 text-center">
         <svg viewBox="0 0 52 52" className="h-16 w-16 text-petrol" aria-hidden="true">
           <circle
             cx="26"

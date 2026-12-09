@@ -71,7 +71,7 @@ export default function ApiTokens() {
   }
 
   return (
-    <section className="mt-6 rounded-3xl bg-panel p-6 sm:p-7">
+    <section className="mt-6 card p-6 sm:p-7">
       <h2 className="font-display text-lg font-semibold text-ink">
         Works with Claude
       </h2>

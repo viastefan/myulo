@@ -306,7 +306,7 @@ export default function ClientChat() {
       ];
 
   return (
-    <section className="rounded-3xl bg-panel p-5 sm:p-7">
+    <section className="card p-5 sm:p-7">
       <h2 className="font-display text-lg font-semibold text-ink">
         {de ? "Per Chat zum passenden Freelancer" : "Find your freelancer by chat"}
       </h2>

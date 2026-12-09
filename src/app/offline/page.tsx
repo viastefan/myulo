@@ -25,7 +25,7 @@ export default function OfflinePage() {
           </p>
           <a
             href="/app"
-            className="mt-7 inline-flex h-[46px] items-center justify-center rounded-full bg-ink px-6 text-[15px] font-medium text-night transition hover:bg-ink/85"
+            className="btn btn-primary mt-7 h-[46px] px-6 text-[15px]"
           >
             Try again
           </a>

@@ -180,7 +180,7 @@ export function JobDetail({
 
         {/* Fakten-Zeile: Budget · Dauer · Ort */}
         {factItems.length > 0 && (
-          <section className="mt-3 grid grid-cols-3 gap-2 rounded-[24px] bg-panel p-5">
+          <section className="mt-3 grid grid-cols-3 gap-2 card p-5">
             {factItems.map((f) => (
               <div key={f.label} className="text-center">
                 <p className="text-xs font-medium tracking-wide text-fog uppercase">

@@ -116,7 +116,7 @@ export default function AccountAssistant({
   };
 
   return (
-    <section className="mt-8 rounded-[28px] bg-panel p-5 sm:p-7">
+    <section className="mt-8 card p-5 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-display text-xl font-semibold text-ink">
           {de
