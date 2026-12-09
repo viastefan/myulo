@@ -11,9 +11,9 @@ export const runtime = "nodejs";
 
 /**
  * DSGVO-Datenexport (Auskunftsrecht): Alle serverseitig gespeicherten
- * Daten des eigenen Kontos als JSON-Download. Das Passwort wird
- * NIEMALS exportiert (nur vermerkt, dass ein Hash existiert) — Token-
- * Klartexte existieren serverseitig nicht (nur Hashes), exportiert
+ * Daten des eigenen Kontos als JSON-Download. Ein Passwort existiert
+ * nicht (passwortloser Login per E-Mail-Code) — Token-Klartexte
+ * existieren serverseitig ebenfalls nicht (nur Hashes), exportiert
  * werden ihre Metadaten.
  */
 export async function GET(req: Request) {
@@ -45,7 +45,7 @@ export async function GET(req: Request) {
           role: user.role ?? "freelancer",
           createdAt: user.createdAt,
           emailVerifiedAt: user.emailVerifiedAt ?? null,
-          password: "stored as a scrypt hash — never exported",
+          password: "none — passwordless sign-in via one-time email code",
         }
       : { email, note: "Built-in account — no stored user record." },
     apiTokens: tokens,

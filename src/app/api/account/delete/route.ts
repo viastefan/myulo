@@ -7,7 +7,6 @@ import {
   findUser,
   isBuiltInEmail,
   sessionCookieOptions,
-  verifyPassword,
   verifySessionToken,
 } from "@/lib/auth";
 import { deleteAllApiTokens } from "@/lib/api-tokens";
@@ -19,10 +18,12 @@ export const runtime = "nodejs";
 
 /**
  * Konto endgültig löschen (DSGVO, Recht auf Löschung). Ablauf:
- * Session + Passwort-Bestätigung → Nutzer-Datensatz, API-Tokens,
- * Alert-Daten, Agent-Einstellungen und alle Marktplatz-Daten des
- * Kontos werden gelöscht, die Session wird beendet. Eingebaute
- * Demo-/Test-Konten können nicht gelöscht werden.
+ * Session + Bestätigung durch Eingabe der eigenen E-Mail-Adresse
+ * (ein Passwort gibt es seit dem passwortlosen Login nicht mehr) →
+ * Nutzer-Datensatz, API-Tokens, Alert-Daten, Agent-Einstellungen
+ * und alle Marktplatz-Daten des Kontos werden gelöscht, die Session
+ * wird beendet. Eingebaute Demo-/Test-Konten können nicht gelöscht
+ * werden.
  */
 export async function POST(req: Request) {
   if (!rateLimit("account-delete:" + clientIp(req), 5, 10 * 60_000)) {
@@ -42,16 +43,17 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
-  let payload: { password?: string };
+  let payload: { confirmEmail?: string };
   try {
     payload = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
   const user = await findUser(session.email);
-  if (!user || !(await verifyPassword(payload.password ?? "", user.passwordHash))) {
+  const confirm = (payload.confirmEmail ?? "").trim().toLowerCase();
+  if (!user || confirm !== user.email.trim().toLowerCase()) {
     return NextResponse.json(
-      { ok: false, error: "Password is incorrect — nothing was deleted." },
+      { ok: false, error: "Please enter your own email address to confirm — nothing was deleted." },
       { status: 401 },
     );
   }

@@ -1,46 +1,35 @@
 import { NextResponse } from "next/server";
 import { clientIp, rateLimit } from "@/lib/anthropic";
 import {
+  CLIENT_DEMO_USER,
+  DEMO_USER,
   SESSION_COOKIE,
   createSessionToken,
-  findUser,
   sessionCookieOptions,
-  verifyPassword,
 } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
+/**
+ * 1-Klick-Demo-Zugang. Die Demo-Konten waren schon immer öffentlich
+ * (ihre Zugangsdaten standen früher auf der Login-Seite) — seit dem
+ * passwortlosen Login gibt es dafür diesen Endpunkt statt eines
+ * Passworts. Er kennt ausschließlich die zwei eingebauten Demo-Konten.
+ */
 export async function POST(req: Request) {
-  if (!rateLimit("login:" + clientIp(req), 10, 10 * 60_000)) {
+  if (!rateLimit("demo-login:ip:" + clientIp(req), 20, 10 * 60_000)) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please wait a moment." },
       { status: 429 },
     );
   }
-  let payload: { email?: string; password?: string };
+  let payload: { account?: string };
   try {
     payload = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
-
-  const email = (payload.email ?? "").trim().toLowerCase();
-  const password = payload.password ?? "";
-  if (!email || !password) {
-    return NextResponse.json(
-      { ok: false, error: "Please enter your email and password." },
-      { status: 400 },
-    );
-  }
-
-  const user = await findUser(email);
-  if (!user || !(await verifyPassword(password, user.passwordHash))) {
-    return NextResponse.json(
-      { ok: false, error: "Email or password is incorrect." },
-      { status: 401 },
-    );
-  }
-
+  const user = payload.account === "client" ? CLIENT_DEMO_USER : DEMO_USER;
   const res = NextResponse.json({ ok: true });
   res.cookies.set(
     SESSION_COOKIE,

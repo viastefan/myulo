@@ -54,7 +54,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Is my data safe with Myulo?",
-    a: "Passwords are stored only as hashes, and profile data lives in a private, non-public store. Your alert emails are evaluated only to extract the projects in them. We do not sell data and do not pass it to third parties. Details are in the privacy policy.",
+    a: "There are no passwords at Myulo: you sign in with a one-time code sent to your email (only its hash is stored), and profile data lives in a private, non-public store. Your alert emails are evaluated only to extract the projects in them. We do not sell data and do not pass it to third parties. Details are in the privacy policy.",
   },
   {
     q: "Who is Myulo for — and who is it not for?",

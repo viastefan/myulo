@@ -269,36 +269,35 @@ Myulo · A forma.si project`;
   return { subject: "Confirm your Myulo email address", html, text };
 }
 
-/** Passwort-Reset-Mail (Link 60 Minuten gültig, einmal verwendbar). */
-export function resetMail(
-  firstName: string,
-  link: string,
+/** Login-Code-Mail (passwortloser Login): 6-stelliger Code, 10 Minuten gültig, einmal verwendbar. */
+export function loginCodeMail(
+  code: string,
 ): { subject: string; html: string; text: string } {
+  const spaced = code.split("").join(" ");
   const body = `
-    ${p(`Hi ${esc(firstName)},`)}
-    ${p("you asked to reset your Myulo password. Use the button below to set a new one — the link is valid for 60 minutes and works exactly once.")}
-    <div style="margin:4px 0 24px;">${button(link, "Set a new password")}</div>
-    ${p("If you did not ask for this, you can ignore this email — your password stays unchanged.")}
+    ${p("Your Myulo sign-in code — enter it on the sign-in page to continue. There is no password; this code is your key.")}
+    <div style="margin:8px 0 26px;">
+      <span style="display:inline-block;padding:16px 26px;border-radius:16px;background:${C.chip};font-family:${FONT};font-size:34px;font-weight:600;letter-spacing:10px;line-height:1;color:${C.text};">${esc(code)}</span>
+    </div>
+    ${p("The code is valid for 10 minutes and works exactly once. If you did not request it, you can ignore this email — nobody can sign in without it.")}
     ${p("Your Myulo team", "0")}
   `;
   const html = layout({
-    preheader: "Reset your Myulo password — the link is valid for 60 minutes.",
-    chip: "Account",
-    title: "Reset your password",
-    subtitle: "The link works once and expires in 60 minutes.",
+    preheader: `Your Myulo sign-in code is ${spaced} — valid for 10 minutes.`,
+    chip: "Sign in",
+    title: "Your sign-in code",
+    subtitle: "Valid for 10 minutes, works once.",
     body,
   });
-  const text = `Hi ${firstName},
+  const text = `Your Myulo sign-in code is: ${code}
 
-you asked to reset your Myulo password. Open this link to set a new one — it is valid for 60 minutes and works exactly once:
+Enter it on the sign-in page to continue. There is no password; this code is your key.
 
-${link}
-
-If you did not ask for this, you can ignore this email — your password stays unchanged.
+The code is valid for 10 minutes and works exactly once. If you did not request it, you can ignore this email — nobody can sign in without it.
 
 Your Myulo team
 
 Please do not reply to this email — it was sent automatically.
 Myulo · A forma.si project`;
-  return { subject: "Reset your Myulo password", html, text };
+  return { subject: `Dein Myulo-Code: ${code}`, html, text };
 }

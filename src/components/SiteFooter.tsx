@@ -71,13 +71,13 @@ export default async function SiteFooter() {
         "Myulo befindet sich in der Beta-Phase. Die Anmeldung zur Warteliste ist kostenlos und unverbindlich; die gezeigten Preise sind Startpreise, monatlich kündbar, ohne Einrichtungsgebühr. Verfügbarkeit und Funktionsumfang können sich bis zum Start noch ändern.",
         "Alle genannten Plattformen und ihre Logos — darunter GULP, freelancermap, Malt, freelance.de, Upwork und Fiverr — sind Marken ihrer jeweiligen Inhaber. Myulo steht mit keiner dieser Plattformen in Verbindung und wird von ihnen weder betrieben noch empfohlen; der Myulo-Agent arbeitet ausschließlich in deiner eigenen, von dir angemeldeten Sitzung.",
         "Der Match-Score ist eine Entscheidungshilfe mit offengelegter Begründung, kein Versprechen. Die Match-Garantie der bezahlten Pläne gilt für Matches über deiner persönlichen Schwelle — nicht für Antworten, Interviews oder Aufträge. Es gelten die AGB.",
-        "Datenschutz in Kürze: Dein Profil liegt in einem privaten, nicht öffentlichen Speicher, Passwörter werden nur als Hash gespeichert. Wir verkaufen keine Daten und geben sie nicht an Dritte weiter. Die vollständige Fassung steht in der Datenschutzerklärung.",
+        "Datenschutz in Kürze: Dein Profil liegt in einem privaten, nicht öffentlichen Speicher; es gibt keine Passwörter — die Anmeldung läuft über einen Einmal-Code per E-Mail. Wir verkaufen keine Daten und geben sie nicht an Dritte weiter. Die vollständige Fassung steht in der Datenschutzerklärung.",
       ]
     : [
         "Myulo is currently in beta. Joining the waitlist is free and non-binding; the prices shown are launch prices, cancellable monthly, with no setup fee. Availability and features may still change before launch.",
         "All platforms named and their logos — including GULP, freelancermap, Malt, freelance.de, Upwork and Fiverr — are trademarks of their respective owners. Myulo is not affiliated with, operated by or endorsed by any of these platforms; the Myulo agent works exclusively inside your own signed-in session.",
         "The match score is a decision aid with its reasoning shown, not a promise. The match guarantee on paid plans covers matches above your personal threshold — not replies, interviews or contracts. The Terms apply.",
-        "Privacy in short: your profile lives in a private, non-public store and passwords are stored only as hashes. We do not sell data and do not pass it to third parties. The full version is in the Privacy Policy.",
+        "Privacy in short: your profile lives in a private, non-public store, and there are no passwords — you sign in with a one-time code sent to your email. We do not sell data and do not pass it to third parties. The full version is in the Privacy Policy.",
       ];
 
   return (

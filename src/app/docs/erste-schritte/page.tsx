@@ -45,19 +45,17 @@ export default async function ErsteSchrittePage() {
         <p>
           {de ? (
             <>
-              Registriere dich mit Name, E-Mail und Passwort und wähle deine
-              Rolle: <strong className="font-medium text-ink">Freelancer</strong> oder{" "}
-              <strong className="font-medium text-ink">Client</strong>. Du kannst
-              Myulo später auch von der anderen Seite nutzen — die Rolle
-              entscheidet nur, welchen Startbildschirm du zuerst siehst.
+              Melde dich einfach mit deiner E-Mail-Adresse an — wir schicken
+              dir einen 6-stelligen Code, ein Passwort gibt es nicht. Beim
+              ersten Login wird dein Konto automatisch angelegt, danach
+              baust du dein Profil im 60-Sekunden-Chat.
             </>
           ) : (
             <>
-              Register with your name, email and a password, and choose your
-              role: <strong className="font-medium text-ink">Freelancer</strong> or{" "}
-              <strong className="font-medium text-ink">Client</strong>. You can use
-              Myulo from the other side later as well — the role decides which
-              home screen you see first.
+              Just sign in with your email address — we send you a 6-digit
+              code, there is no password. Your account is created
+              automatically at your first sign-in, and afterwards you build
+              your profile in the 60-second chat.
             </>
           )}
         </p>

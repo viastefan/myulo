@@ -26,8 +26,8 @@ export default async function ClaudeDocsPage() {
       <DocSection title={de ? "So verbindest du dich" : "How to connect"}>
         <p>
           {de
-            ? "Erstelle im Profil (Abschnitt „Works with Claude“) ein persönliches Token und übergib es deinem Assistenten. Das Token wird nur einmal angezeigt; Myulo speichert ausschließlich einen Hash davon — wie bei einem Passwort. Widerrufen kannst du es jederzeit im Profil, der Zugriff endet sofort."
-            : "Create a personal token in your profile (the “Works with Claude” section) and hand it to your assistant. The token is shown once; Myulo stores only a hash of it — like a password. You can revoke it at any time in your profile, and access ends immediately."}
+            ? "Erstelle im Profil (Abschnitt „Works with Claude“) ein persönliches Token und übergib es deinem Assistenten. Das Token wird nur einmal angezeigt; Myulo speichert ausschließlich einen Hash davon. Widerrufen kannst du es jederzeit im Profil, der Zugriff endet sofort."
+            : "Create a personal token in your profile (the “Works with Claude” section) and hand it to your assistant. The token is shown once; Myulo stores only a hash of it. You can revoke it at any time in your profile, and access ends immediately."}
         </p>
       </DocSection>
 

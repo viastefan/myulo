@@ -66,7 +66,7 @@ export default function ProfilPage() {
     "idle" | "sending" | "sent" | "pending" | "error"
   >("idle");
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteEmail, setDeleteEmail] = useState("");
   const [deleteError, setDeleteError] = useState("");
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [availability, setAvailability] = useState<Availability>("now");
@@ -192,14 +192,14 @@ export default function ProfilPage() {
   }
 
   async function deleteAccount() {
-    if (deleteBusy || deletePassword.length === 0) return;
+    if (deleteBusy || deleteEmail.trim().length === 0) return;
     setDeleteBusy(true);
     setDeleteError("");
     try {
       const res = await fetch("/api/account/delete", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ password: deletePassword }),
+        body: JSON.stringify({ confirmEmail: deleteEmail }),
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok || d.ok === false) {
@@ -816,7 +816,7 @@ export default function ProfilPage() {
       </form>
 
       {/* Konto & Daten: Export als JSON, Löschen nur nach Inline-
-          Bestätigung mit Passwort (kein window.confirm). */}
+          Bestätigung mit der eigenen E-Mail-Adresse (kein window.confirm). */}
       <h2 className="font-display mt-14 text-lg font-medium text-ink">
         {de ? "Konto & Daten" : "Account & data"}
       </h2>
@@ -844,23 +844,23 @@ export default function ProfilPage() {
             <div className="flex flex-col gap-3">
               <p className="max-w-md text-[15px] leading-relaxed text-mist">
                 {de
-                  ? "Das löscht dein Konto und alle deine Daten endgültig. Bitte gib zur Bestätigung dein Passwort ein."
-                  : "This permanently deletes your account and all your data. Please enter your password to confirm."}
+                  ? "Das löscht dein Konto und alle deine Daten endgültig. Bitte gib zur Bestätigung deine E-Mail-Adresse ein."
+                  : "This permanently deletes your account and all your data. Please enter your email address to confirm."}
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
                 <input
-                  type="password"
-                  value={deletePassword}
-                  onChange={(e) => setDeletePassword(e.target.value)}
-                  placeholder={de ? "Passwort" : "Password"}
-                  autoComplete="current-password"
-                  aria-label={de ? "Passwort zur Bestätigung" : "Password to confirm"}
+                  type="email"
+                  value={deleteEmail}
+                  onChange={(e) => setDeleteEmail(e.target.value)}
+                  placeholder={de ? "E-Mail-Adresse" : "Email address"}
+                  autoComplete="email"
+                  aria-label={de ? "E-Mail-Adresse zur Bestätigung" : "Email address to confirm"}
                   className="field h-[46px] max-w-xs text-base"
                 />
                 <button
                   type="button"
                   onClick={deleteAccount}
-                  disabled={deleteBusy || deletePassword.length === 0}
+                  disabled={deleteBusy || deleteEmail.trim().length === 0}
                   className="btn press min-h-[46px] bg-[#c62f3b] px-5 text-[15px] text-white disabled:opacity-50"
                 >
                   {deleteBusy
@@ -875,7 +875,7 @@ export default function ProfilPage() {
                   variant="soft"
                   onClick={() => {
                     setDeleteOpen(false);
-                    setDeletePassword("");
+                    setDeleteEmail("");
                     setDeleteError("");
                   }}
                   className="min-h-[46px]"

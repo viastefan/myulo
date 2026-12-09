@@ -1,49 +1,80 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
 import { LogoLockup, LogoGlyph } from "@/components/LogoMark";
 import { LangToggle, useLang } from "@/components/Lang";
 
-type Mode = "login" | "register";
-type Role = "freelancer" | "client";
+type Step = "email" | "code";
 type Status = "idle" | "sending" | "error";
 
 /**
- * Login/Register in der ruhigen Festag-Komposition, auf das Myulo-System
- * übertragen: eine schmale, optisch zentrierte Spalte (400 px), Wortmarke
- * über einer ruhigen H1 (29 px), alle Controls in einer Höhe (46 px) und
- * einer Breite, Moduswechsel als ruhige Textzeile unter dem Formular.
+ * Anmeldung ohne Passwort (9. Dez. 2026): E-Mail eingeben, 6-stelligen
+ * Code aus der Mail eintippen, fertig — beim ersten Mal wird das Konto
+ * dabei angelegt. Die Seite ist bewusst schlank: Logo, eine
+ * Überschrift, ein Feld, ein Button. Der Demo-Zugang bleibt als
+ * 1-Klick-Einstieg darunter (die Demo-Konten waren immer öffentlich).
  */
 export default function LoginPage() {
   const router = useRouter();
   const { lang } = useLang();
   const de = lang === "de";
-  const [mode, setMode] = useState<Mode>("login");
-  const [role, setRole] = useState<Role>("freelancer");
-  const [name, setName] = useState("");
+  const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [digits, setDigits] = useState<string[]>(["", "", "", "", "", ""]);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const [forgotNote, setForgotNote] = useState("");
+  const [mailPending, setMailPending] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
+  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  const code = digits.join("");
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const t = setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
+
+  async function requestCode(e?: React.FormEvent) {
+    e?.preventDefault();
     if (status === "sending") return;
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch(
-        mode === "login" ? "/api/auth/login" : "/api/auth/register",
-        {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ name, email, password, role }),
-        },
-      );
+      const res = await fetch("/api/auth/code/request", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "That didn't work.");
+      }
+      setMailPending(data.mailStatus === "pending");
+      setStep("code");
+      setResendIn(60);
+      setStatus("idle");
+      setTimeout(() => inputRefs.current[0]?.focus(), 60);
+    } catch (err) {
+      setStatus("error");
+      setError(err instanceof Error ? err.message : "That didn't work.");
+    }
+  }
+
+  async function verifyCode(e?: React.FormEvent) {
+    e?.preventDefault();
+    if (status === "sending" || code.length !== 6) return;
+    setStatus("sending");
+    setError("");
+    try {
+      const res = await fetch("/api/auth/code/verify", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, code }),
+      });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "That didn't work.");
@@ -56,53 +87,56 @@ export default function LoginPage() {
     }
   }
 
-  function fillDemo() {
-    setMode("login");
-    setEmail("demo@myulo.de");
-    setPassword("myulo-demo");
-    setStatus("idle");
+  async function startDemo(account: "freelancer" | "client") {
+    if (status === "sending") return;
+    setStatus("sending");
     setError("");
-  }
-
-  function fillClientDemo() {
-    setMode("login");
-    setEmail("client@myulo.de");
-    setPassword("myulo-client");
-    setStatus("idle");
-    setError("");
-  }
-
-  function switchMode(m: Mode) {
-    setMode(m);
-    setStatus("idle");
-    setError("");
-    setForgotNote("");
-  }
-
-  async function forgotPassword() {
-    if (!email.trim()) {
-      setForgotNote(
-        de
-          ? "Bitte zuerst deine E-Mail-Adresse eintragen."
-          : "Please enter your email address first.",
-      );
-      return;
-    }
-    setForgotNote(de ? "Einen Moment …" : "One moment …");
     try {
-      await fetch("/api/auth/forgot", {
+      const res = await fetch("/api/auth/demo", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ account }),
       });
-    } catch {
-      // Die Antwort ist bewusst immer gleich — auch hier nichts verraten.
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "That didn't work.");
+      router.push("/app");
+      router.refresh();
+    } catch (err) {
+      setStatus("error");
+      setError(err instanceof Error ? err.message : "That didn't work.");
     }
-    setForgotNote(
-      de
-        ? "Falls ein Konto mit dieser Adresse existiert, ist ein Link zum Zurücksetzen unterwegs."
-        : "If an account exists for this address, a reset link is on its way.",
-    );
+  }
+
+  function setDigit(i: number, value: string) {
+    const clean = value.replace(/\D/g, "");
+    setDigits((prev) => {
+      const next = [...prev];
+      if (clean.length > 1) {
+        // Einfügen eines ganzen Codes: Ziffern verteilen.
+        clean
+          .slice(0, 6)
+          .split("")
+          .forEach((d, j) => {
+            if (i + j < 6) next[i + j] = d;
+          });
+        const target = Math.min(i + clean.length, 5);
+        setTimeout(() => inputRefs.current[target]?.focus(), 0);
+      } else {
+        next[i] = clean;
+        if (clean && i < 5) {
+          setTimeout(() => inputRefs.current[i + 1]?.focus(), 0);
+        }
+      }
+      return next;
+    });
+    setError("");
+    if (status === "error") setStatus("idle");
+  }
+
+  function onDigitKey(i: number, e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Backspace" && !digits[i] && i > 0) {
+      inputRefs.current[i - 1]?.focus();
+    }
   }
 
   const inputClass = "field h-[46px] text-base";
@@ -127,198 +161,153 @@ export default function LoginPage() {
             <LogoGlyph tone="brand" className="h-[38px] w-auto" />
           </p>
           <h1 className="font-display mt-5 text-[29px] leading-[36px] font-medium tracking-[-0.01em] text-ink">
-            {mode === "login"
-              ? de
-                ? "Willkommen zurück."
-                : "Welcome back."
-              : de
-                ? "Erstelle dein Konto."
-                : "Create your account."}
+            {de ? "Willkommen bei Myulo." : "Welcome to Myulo."}
           </h1>
-          <p className="mt-2.5 text-[15px] leading-relaxed text-mist">
-            {mode === "login"
-              ? de
-                ? "Melde dich in der Web-App an. Sie zeigt den aktuellen Stand von Myulo, mit Demo-Daten."
-                : "Sign in to the web app. It shows the current state of Myulo, with demo data."
-              : de
-                ? "Erstelle ein Konto, um den aktuellen Stand der Web-App zu sehen, mit Demo-Daten."
-                : "Create an account to see the current state of the web app, with demo data."}
-          </p>
 
-          <form onSubmit={submit} className="mt-7 flex flex-col gap-2.5">
-            {mode === "register" && (
-              <>
-                <div
-                  className="grid grid-cols-2 gap-1 rounded-full bg-ink/[0.04] p-1 ring-1 ring-ink/10"
-                  role="group"
-                  aria-label="I am joining as"
-                >
-                  {(
-                    [
-                      { value: "freelancer", label: "Freelancer" },
-                      { value: "client", label: de ? "Auftraggeber" : "Client" },
-                    ] as { value: Role; label: string }[]
-                  ).map((opt) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => setRole(opt.value)}
-                      aria-pressed={role === opt.value}
-                      className={`inline-flex h-[38px] items-center justify-center rounded-full text-sm font-medium transition ${
-                        role === opt.value
-                          ? "bg-ink text-night"
-                          : "text-mist hover:text-ink"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={de ? "Dein Name" : "Your name"}
-                  autoComplete="name"
-                  className={inputClass}
-                />
-              </>
-            )}
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={de ? "E-Mail-Adresse" : "Email address"}
-              autoComplete="email"
-              className={inputClass}
-            />
-            <input
-              type="password"
-              required
-              minLength={mode === "register" ? 8 : undefined}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={de ? "Passwort" : "Password"}
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              className={inputClass}
-            />
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="btn btn-primary mt-1.5 h-[46px] w-full px-5 text-[15px]"
-            >
-              {status === "sending"
-                ? de
-                  ? "Einen Moment …"
-                  : "One moment …"
-                : mode === "login"
+          {step === "email" && (
+            <form onSubmit={requestCode} className="mt-7 flex flex-col gap-2.5">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={de ? "E-Mail-Adresse" : "Email address"}
+                autoComplete="email"
+                autoFocus
+                className={inputClass}
+              />
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="btn btn-primary mt-1.5 h-[46px] w-full px-5 text-[15px]"
+              >
+                {status === "sending"
                   ? de
-                    ? "Anmelden"
-                    : "Sign in"
+                    ? "Einen Moment …"
+                    : "One moment …"
                   : de
-                    ? "Konto erstellen"
-                    : "Create account"}
-            </button>
-            {status === "error" && (
-              <p className="pt-1 text-sm text-error" role="alert">
-                {error}
-              </p>
-            )}
-            {mode === "login" && (
-              <p className="pt-1 text-sm text-mist">
-                <button
-                  type="button"
-                  onClick={forgotPassword}
-                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
-                >
-                  {de ? "Passwort vergessen?" : "Forgot your password?"}
-                </button>
-                {forgotNote && (
-                  <span className="block pt-1.5 text-mist">{forgotNote}</span>
-                )}
-              </p>
-            )}
-          </form>
-
-          <p className="mt-6 text-sm text-mist">
-            {mode === "login" ? (
-              <>
-                {de ? "Neu bei Myulo?" : "New to Myulo?"}{" "}
-                <button
-                  type="button"
-                  onClick={() => switchMode("register")}
-                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
-                >
-                  {de ? "Konto erstellen" : "Create an account"}
-                </button>
-              </>
-            ) : (
-              <>
-                {de ? "Hast du schon ein Konto?" : "Already have an account?"}{" "}
-                <button
-                  type="button"
-                  onClick={() => switchMode("login")}
-                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
-                >
-                  {de ? "Anmelden" : "Sign in"}
-                </button>
-              </>
-            )}
-          </p>
-
-          {mode === "register" && (
-            <p className="mt-5 rounded-2xl bg-ink/[0.04] px-4 py-3 text-sm leading-relaxed text-mist">
-              {de
-                ? "Danach baust du dein Profil in einem 60-Sekunden-Chat — keine Formular-Batterie, einfach antworten wie in einer Nachricht."
-                : "Afterwards you build your profile in a 60-second chat — no form battery, just answer like in a message."}
-            </p>
+                    ? "Code senden"
+                    : "Send code"}
+              </button>
+              {status === "error" && (
+                <p className="pt-1 text-sm text-error" role="alert">
+                  {error}
+                </p>
+              )}
+            </form>
           )}
 
-          <div className="mt-10 pt-2">
+          {step === "code" && (
+            <>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-mist">
+                {de
+                  ? `Code an ${email} gesendet.`
+                  : `Code sent to ${email}.`}
+              </p>
+              <form onSubmit={verifyCode} className="mt-6 flex flex-col gap-2.5">
+                <div className="flex gap-2" role="group" aria-label={de ? "6-stelliger Code" : "6-digit code"}>
+                  {digits.map((d, i) => (
+                    <input
+                      key={i}
+                      ref={(el) => {
+                        inputRefs.current[i] = el;
+                      }}
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete={i === 0 ? "one-time-code" : "off"}
+                      maxLength={i === 0 ? 6 : 1}
+                      value={d}
+                      onChange={(e) => setDigit(i, e.target.value)}
+                      onKeyDown={(e) => onDigitKey(i, e)}
+                      onPaste={(e) => {
+                        e.preventDefault();
+                        setDigit(i, e.clipboardData.getData("text"));
+                      }}
+                      aria-label={`${de ? "Ziffer" : "Digit"} ${i + 1}`}
+                      className="field h-[52px] w-full min-w-0 flex-1 text-center text-xl font-semibold"
+                    />
+                  ))}
+                </div>
+                <button
+                  type="submit"
+                  disabled={status === "sending" || code.length !== 6}
+                  className="btn btn-primary mt-1.5 h-[46px] w-full px-5 text-[15px]"
+                >
+                  {status === "sending"
+                    ? de
+                      ? "Einen Moment …"
+                      : "One moment …"
+                    : de
+                      ? "Anmelden"
+                      : "Sign in"}
+                </button>
+                {status === "error" && (
+                  <p className="pt-1 text-sm text-error" role="alert">
+                    {error}
+                  </p>
+                )}
+                {mailPending && (
+                  <p className="pt-1 text-sm text-mist">
+                    {de
+                      ? "Hinweis: Der E-Mail-Versand ist auf dem Server noch nicht aktiv — der Code kann noch nicht ankommen."
+                      : "Note: email delivery is not active on the server yet — the code can't arrive until it is set up."}
+                  </p>
+                )}
+              </form>
+              <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-mist">
+                <button
+                  type="button"
+                  onClick={() => requestCode()}
+                  disabled={resendIn > 0 || status === "sending"}
+                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink disabled:font-normal disabled:text-mist disabled:no-underline"
+                >
+                  {resendIn > 0
+                    ? de
+                      ? `Code erneut senden (${resendIn})`
+                      : `Resend code (${resendIn})`
+                    : de
+                      ? "Code erneut senden"
+                      : "Resend code"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStep("email");
+                    setDigits(["", "", "", "", "", ""]);
+                    setStatus("idle");
+                    setError("");
+                  }}
+                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+                >
+                  {de ? "E-Mail korrigieren" : "Use a different email"}
+                </button>
+              </p>
+            </>
+          )}
+
+          <div className="mt-12">
             <p className="text-xs font-medium tracking-wider text-fog uppercase">
               {de ? "Demo-Zugang" : "Demo access"}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-mist">
-              {de ? "Freelancer-Demo" : "Freelancer demo"} — <span className="font-medium text-ink">demo@myulo.de</span>{" "}
-              / <span className="font-medium text-ink">myulo-demo</span>.
-              {de ? " Client-Demo" : " Client demo"} — <span className="font-medium text-ink">client@myulo.de</span>{" "}
-              / <span className="font-medium text-ink">myulo-client</span>.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={fillDemo}
+                onClick={() => startDemo("freelancer")}
+                disabled={status === "sending"}
                 className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
               >
-                {de ? "Freelancer-Demo nutzen" : "Use the freelancer demo"}
+                {de ? "Freelancer-Demo öffnen" : "Open the freelancer demo"}
               </button>
               <button
                 type="button"
-                onClick={fillClientDemo}
+                onClick={() => startDemo("client")}
+                disabled={status === "sending"}
                 className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
               >
-                {de ? "Client-Demo nutzen" : "Use the client demo"}
+                {de ? "Client-Demo öffnen" : "Open the client demo"}
               </button>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Breites Stimmungs-Band als gestaltete Fläche im Fluss der Seite:
-          glückliche Kunden unter einem gelb-blauen Himmel (generiertes
-          Foto, Route /login-hero) — mit Ring und weichem Schatten wie die
-          übrigen Flächen, Ausschnitt leicht nach oben gewichtet. */}
-      <section className="px-3 pb-16 sm:px-5 sm:pb-24">
-        <div className="card-shadow mx-auto w-full max-w-[1240px] overflow-hidden rounded-[20px] ring-1 ring-ink/10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/login-hero"
-            alt="Happy freelancers and clients under a yellow-and-blue sky"
-            loading="lazy"
-            className="h-56 w-full object-cover object-[center_30%] sm:h-[340px]"
-          />
         </div>
       </section>
       <SupportChat />

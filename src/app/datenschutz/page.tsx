@@ -54,13 +54,15 @@ export default function DatenschutzPage() {
 
           <LegalSection title="Account and login">
             <p>
-              Bei der Registrierung speichern wir deinen Namen, deine
-              E-Mail-Adresse und dein Passwort – das Passwort ausschließlich
-              als kryptografischen Hash (scrypt mit individuellem Salz), nie
-              im Klartext. Die Daten liegen in einem privaten Vercel-Blob-
-              Speicher. Für den Login setzen wir ein technisch notwendiges
-              Session-Cookie (httpOnly), das nach 7 Tagen abläuft. Es gibt
-              keine Tracking- oder Werbe-Cookies.
+              Myulo kennt keine Passwörter: Die Anmeldung läuft über einen
+              6-stelligen Einmal-Code, den wir dir per E-Mail schicken. Wir
+              speichern deinen Namen und deine E-Mail-Adresse; vom Code
+              speichern wir ausschließlich einen kryptografischen Hash
+              (SHA-256), nie den Klartext. Der Code ist 10 Minuten gültig
+              und nur einmal verwendbar. Die Daten liegen in einem privaten
+              Vercel-Blob-Speicher. Für den Login setzen wir ein technisch
+              notwendiges Session-Cookie (httpOnly), das nach 7 Tagen
+              abläuft. Es gibt keine Tracking- oder Werbe-Cookies.
             </p>
           </LegalSection>
 

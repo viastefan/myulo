@@ -1,21 +1,21 @@
-import { createHash, randomBytes } from "crypto";
+import { createHash, randomBytes, randomInt, timingSafeEqual } from "crypto";
 import { promises as fs } from "fs";
 import os from "os";
 import path from "path";
 
 /**
- * Einmal-Tokens für E-Mail-Bestätigung und Passwort-Reset
- * (Masterbrand-Backend-Update). Sicherheits-Regeln wie bei den
- * API-Tokens (lib/api-tokens.ts):
+ * Einmal-Tokens für die E-Mail-Bestätigung (Masterbrand-Backend-Update)
+ * und die Login-Codes des passwortlosen Logins. Sicherheits-Regeln wie
+ * bei den API-Tokens (lib/api-tokens.ts):
  * - Das Klartext-Token steht nur im Link der Mail.
  * - Gespeichert wird nur der SHA-256-Hash als Dateiname + Metadaten.
  * - Einlösen = verbrauchen: Der Eintrag wird beim ersten gültigen
  *   Zugriff gelöscht (Einmal-Verwendung), Ablauf steht im Datensatz
- *   (Bestätigung 7 Tage, Reset 60 Minuten — setzt der Aufrufer).
+ *   (Bestätigung 7 Tage — setzt der Aufrufer).
  * - Speicher: privater Vercel Blob; lokal (ohne Token) Temp-Datei.
  */
 
-export type AuthTokenPurpose = "verify" | "reset";
+export type AuthTokenPurpose = "verify";
 
 type StoredAuthToken = {
   email: string;
@@ -115,4 +115,88 @@ export async function consumeAuthToken(
   }
   await deleteKey(key);
   return stored.email;
+}
+
+/* ---------- Login-Codes (passwortloser Login, 9. Dez. 2026) ---------- */
+
+/**
+ * 6-stellige Einmal-Codes statt Passwort. Regeln:
+ * - Pro E-Mail ist genau EIN Code aktiv — eine neue Anforderung
+ *   ersetzt den alten (Schlüssel = Hash der E-Mail).
+ * - Gespeichert wird nur der SHA-256-Hash des Codes (an die E-Mail
+ *   gebunden), nie der Klartext; der Code steht ausschließlich in
+ *   der Mail — keine Ausgabe in Logs oder API-Antworten.
+ * - 10 Minuten gültig, Einmal-Verwendung, max. 5 Eingabe-Versuche —
+ *   danach ist der Datensatz gelöscht und ein neuer Code nötig.
+ */
+
+export const LOGIN_CODE_TTL_MS = 10 * 60_000;
+const LOGIN_CODE_MAX_ATTEMPTS = 5;
+
+type StoredLoginCode = {
+  email: string;
+  codeHash: string;
+  exp: number; // Unix-ms
+  attempts: number;
+};
+
+function loginCodeKey(email: string): string {
+  const digest = createHash("sha256")
+    .update(email.trim().toLowerCase())
+    .digest("hex");
+  return `logincodes/${digest}.json`;
+}
+
+function hashLoginCode(email: string, code: string): string {
+  return createHash("sha256")
+    .update(`myulo-login-code:${email.trim().toLowerCase()}:${code}`)
+    .digest("hex");
+}
+
+/** Neuen Code erzeugen; Klartext geht ausschließlich in die Mail. */
+export async function createLoginCode(email: string): Promise<string> {
+  const normalized = email.trim().toLowerCase();
+  const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+  const stored: StoredLoginCode = {
+    email: normalized,
+    codeHash: hashLoginCode(normalized, code),
+    exp: Date.now() + LOGIN_CODE_TTL_MS,
+    attempts: 0,
+  };
+  await writeJson(loginCodeKey(normalized), stored);
+  return code;
+}
+
+/**
+ * Code prüfen: gültig + nicht abgelaufen + Versuche übrig →
+ * Datensatz wird gelöscht (Einmal-Verwendung) und `true` geliefert.
+ * Jeder Fehlversuch zählt mit; nach 5 Fehlversuchen ist der Code tot.
+ */
+export async function verifyLoginCode(
+  email: string,
+  code: string,
+): Promise<boolean> {
+  const normalized = email.trim().toLowerCase();
+  const clean = (code ?? "").replace(/\s/g, "");
+  if (!/^\d{6}$/.test(clean)) return false;
+  const key = loginCodeKey(normalized);
+  const stored = await readJson<StoredLoginCode>(key);
+  if (!stored || stored.email !== normalized) return false;
+  if (stored.exp < Date.now() || stored.attempts >= LOGIN_CODE_MAX_ATTEMPTS) {
+    await deleteKey(key);
+    return false;
+  }
+  const expected = Buffer.from(stored.codeHash, "hex");
+  const actual = Buffer.from(hashLoginCode(normalized, clean), "hex");
+  if (expected.length === actual.length && timingSafeEqual(expected, actual)) {
+    await deleteKey(key);
+    return true;
+  }
+  stored.attempts += 1;
+  if (stored.attempts >= LOGIN_CODE_MAX_ATTEMPTS) {
+    await deleteKey(key);
+  } else {
+    await writeJson(key, stored);
+  }
+  return false;
 }

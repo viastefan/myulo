@@ -1,7 +1,7 @@
-import { createHmac, createHash, randomBytes, scrypt, timingSafeEqual } from "crypto";
-import { promisify } from "util";
-
-const scryptAsync = promisify(scrypt);
+import { createHmac, createHash, randomBytes, timingSafeEqual } from "crypto";
+import { promises as fs } from "fs";
+import os from "os";
+import path from "path";
 
 export const SESSION_COOKIE = "myulo_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 Tage
@@ -39,7 +39,13 @@ export type SessionUser = { email: string; name: string; role: UserRole };
 export type StoredUser = {
   name: string;
   email: string;
-  passwordHash: string;
+  /**
+   * Altbestand aus der Passwort-Ära: Wird seit dem passwortlosen
+   * Login (9. Dez. 2026) weder gesetzt noch geprüft — der Login läuft
+   * ausschließlich über Einmal-Codes per E-Mail. Das Feld bleibt im
+   * Typ, damit alte Datensätze weiter lesbar sind.
+   */
+  passwordHash?: string;
   createdAt: string;
   /** Rolle im Marktplatz; fehlt sie (Alt-Konten), gilt „freelancer". */
   role?: UserRole;
@@ -51,7 +57,7 @@ export type StoredUser = {
    */
   emailVerifiedAt?: string | null;
   /**
-   * Versandstatus der letzten Konto-Mail (Bestätigung/Reset):
+   * Versandstatus der letzten Konto-Mail (Bestätigung/Login-Code):
    * „sent" = Resend hat angenommen, „pending" = Versand steht aus
    * (kein gültiger RESEND_API_KEY) — der Link wurde erzeugt, der
    * Zustand wird ehrlich geführt statt Erfolg vorzutäuschen.
@@ -65,40 +71,38 @@ export function isEmailVerified(user: StoredUser | null): boolean {
   return user.emailVerifiedAt !== null;
 }
 
-/** Demo-Konto – wird auf der Login-Seite offen ausgewiesen. */
+/**
+ * Demo-Konto – wird auf der Login-Seite offen ausgewiesen und ist per
+ * 1-Klick-Demo-Zugang (/api/auth/demo) erreichbar; ein Passwort gibt
+ * es nicht mehr.
+ */
 export const DEMO_USER: StoredUser = {
   name: "Demo-Freelancer",
   email: "demo@myulo.de",
-  // Passwort: myulo-demo (nur gehasht hinterlegt, Hash wird zur Laufzeit geprüft)
-  passwordHash: "",
   createdAt: "2026-12-08T00:00:00.000Z",
   role: "freelancer",
 };
-export const DEMO_PASSWORD = "myulo-demo";
 
 /** Client-Demo – zeigt die Auftraggeber-Seite des Marktplatzes (Phase 2). */
 export const CLIENT_DEMO_USER: StoredUser = {
   name: "Demo-Client",
   email: "client@myulo.de",
-  passwordHash: "",
   createdAt: "2026-12-09T00:00:00.000Z",
   role: "client",
 };
-export const CLIENT_DEMO_PASSWORD = "myulo-client";
 
 /**
- * Stefan's personal test account — built in like the demo account, so it
- * works without the Blob store. Only he gets the password (via the report);
- * it is also the admin account for /app/admin.
+ * Stefan's personal test account — built in like the demo account, so
+ * it works without the Blob store; it is also the admin account for
+ * /app/admin. Der Zugang läuft wie überall über den E-Mail-Code auf
+ * die hinterlegte Adresse bzw. die Admin-Adresse unten.
  */
 export const TEST_USER: StoredUser = {
   name: "Stefan Dirnberger",
   email: "stefan@myulo.de",
-  passwordHash: "",
   createdAt: "2026-12-08T00:00:00.000Z",
   role: "freelancer",
 };
-export const TEST_PASSWORD = "Myulo-Stefan-2026!";
 
 /** Accounts that may open the admin area (Stefan only). */
 const ADMIN_EMAILS = new Set([
@@ -108,27 +112,6 @@ const ADMIN_EMAILS = new Set([
 
 export function isAdminEmail(email: string): boolean {
   return ADMIN_EMAILS.has(email.trim().toLowerCase());
-}
-
-/* ---------- Passwort-Hashing (scrypt, Salz pro Nutzer) ---------- */
-
-export async function hashPassword(password: string): Promise<string> {
-  const salt = randomBytes(16).toString("hex");
-  const derived = (await scryptAsync(password, salt, 64)) as Buffer;
-  return `${salt}:${derived.toString("hex")}`;
-}
-
-export async function verifyPassword(
-  password: string,
-  stored: string,
-): Promise<boolean> {
-  const [salt, hash] = stored.split(":");
-  if (!salt || !hash) return false;
-  const derived = (await scryptAsync(password, salt, 64)) as Buffer;
-  const expected = Buffer.from(hash, "hex");
-  return (
-    derived.length === expected.length && timingSafeEqual(derived, expected)
-  );
 }
 
 /* ---------- Session-Token (HMAC-signiert, kein Fremd-Paket nötig) ---------- */
@@ -182,7 +165,7 @@ export function sessionCookieOptions() {
   };
 }
 
-/* ---------- Nutzer-Speicher: privater Vercel Blob ---------- */
+/* ---------- Nutzer-Speicher: privater Vercel Blob (lokal: Temp-Datei) ---------- */
 
 function userKey(email: string): string {
   const digest = createHash("sha256")
@@ -195,74 +178,72 @@ function blobAvailable(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
+function userTmpPath(email: string): string {
+  return path.join(os.tmpdir(), `myulo-${userKey(email).replace(/\//g, "-")}`);
+}
+
 export async function findUser(email: string): Promise<StoredUser | null> {
   const normalized = email.trim().toLowerCase();
-  if (normalized === DEMO_USER.email) {
-    if (!DEMO_USER.passwordHash) {
-      DEMO_USER.passwordHash = await hashPassword(DEMO_PASSWORD);
-    }
-    return DEMO_USER;
-  }
-  if (normalized === TEST_USER.email) {
-    if (!TEST_USER.passwordHash) {
-      TEST_USER.passwordHash = await hashPassword(TEST_PASSWORD);
-    }
-    return TEST_USER;
-  }
-  if (normalized === CLIENT_DEMO_USER.email) {
-    if (!CLIENT_DEMO_USER.passwordHash) {
-      CLIENT_DEMO_USER.passwordHash = await hashPassword(CLIENT_DEMO_PASSWORD);
-    }
-    return CLIENT_DEMO_USER;
-  }
-  if (!blobAvailable()) return null;
+  if (normalized === DEMO_USER.email) return DEMO_USER;
+  if (normalized === TEST_USER.email) return TEST_USER;
+  if (normalized === CLIENT_DEMO_USER.email) return CLIENT_DEMO_USER;
   try {
-    const { get } = await import("@vercel/blob");
-    const result = await get(userKey(normalized), { access: "private" });
-    if (!result || result.statusCode !== 200 || !result.stream) return null;
-    const text = await new Response(result.stream).text();
-    return JSON.parse(text) as StoredUser;
+    if (blobAvailable()) {
+      const { get } = await import("@vercel/blob");
+      const result = await get(userKey(normalized), { access: "private" });
+      if (!result || result.statusCode !== 200 || !result.stream) return null;
+      const text = await new Response(result.stream).text();
+      return JSON.parse(text) as StoredUser;
+    }
+    // Lokaler Fallback ohne Blob (wie lib/auth-tokens.ts): Temp-Datei.
+    return JSON.parse(
+      await fs.readFile(userTmpPath(normalized), "utf8"),
+    ) as StoredUser;
   } catch {
     return null;
   }
 }
 
+/** Nutzer-Datensatz schreiben (Blob; lokal Temp-Datei). */
+async function writeUser(user: StoredUser): Promise<void> {
+  const body = JSON.stringify(user, null, 2);
+  if (blobAvailable()) {
+    const { put } = await import("@vercel/blob");
+    await put(userKey(user.email), body, {
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+    });
+    return;
+  }
+  await fs.writeFile(userTmpPath(user.email), body, "utf8");
+}
+
+/**
+ * Konto anlegen (passwortlos): Der erste erfolgreiche Code-Login mit
+ * einer neuen E-Mail legt das Konto an. Die Adresse gilt damit als
+ * bestätigt — der Code beweist den Postfach-Zugriff.
+ */
 export async function createUser(
   name: string,
   email: string,
-  password: string,
   role: UserRole = "freelancer",
 ): Promise<StoredUser> {
   const user: StoredUser = {
     name,
     email: email.trim().toLowerCase(),
-    passwordHash: await hashPassword(password),
     createdAt: new Date().toISOString(),
     role,
-    emailVerifiedAt: null,
+    emailVerifiedAt: new Date().toISOString(),
   };
-  if (!blobAvailable()) {
-    throw new Error("blob-unavailable");
-  }
-  const { put } = await import("@vercel/blob");
-  await put(userKey(user.email), JSON.stringify(user, null, 2), {
-    access: "private",
-    contentType: "application/json",
-    addRandomSuffix: false,
-  });
+  await writeUser(user);
   return user;
 }
 
-/** Nutzer-Datensatz zurückschreiben (Bestätigung, Passwort, Mail-Status). */
+/** Nutzer-Datensatz zurückschreiben (Bestätigung, Mail-Status). */
 export async function saveUser(user: StoredUser): Promise<void> {
-  if (!blobAvailable()) throw new Error("blob-unavailable");
-  const { put } = await import("@vercel/blob");
-  await put(userKey(user.email), JSON.stringify(user, null, 2), {
-    access: "private",
-    contentType: "application/json",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-  });
+  await writeUser(user);
 }
 
 /** E-Mail als bestätigt markieren (Verifizierungs-Link wurde eingelöst). */
@@ -274,21 +255,15 @@ export async function markEmailVerified(email: string): Promise<boolean> {
   return true;
 }
 
-/** Neues Passwort setzen (Reset-Flow) — Hash frisch mit neuem Salz. */
-export async function updateUserPassword(
-  email: string,
-  newPassword: string,
-): Promise<boolean> {
-  const user = await findUser(email);
-  if (!user) return false;
-  user.passwordHash = await hashPassword(newPassword);
-  // Ein erfolgreicher Reset beweist den Postfach-Zugriff — eine noch
-  // offene Bestätigung gilt damit als erledigt.
-  if (!isEmailVerified(user)) {
-    user.emailVerifiedAt = new Date().toISOString();
-  }
-  await saveUser(user);
-  return true;
+/**
+ * Code-Login beweist den Postfach-Zugriff: Eine noch offene
+ * E-Mail-Bestätigung eines Bestandskontos gilt damit als erledigt
+ * (Migration der Passwort-Konten in den passwortlosen Login).
+ */
+export async function markVerifiedViaCodeLogin(user: StoredUser): Promise<void> {
+  if (isEmailVerified(user) || isBuiltInEmail(user.email)) return;
+  user.emailVerifiedAt = new Date().toISOString();
+  await saveUser(user).catch(() => undefined);
 }
 
 /** Versandstatus der letzten Konto-Mail vermerken (ehrliche Führung). */
@@ -312,7 +287,11 @@ export function isBuiltInEmail(email: string): boolean {
 
 /** Nutzer-Datensatz endgültig löschen (Konto-Löschung, DSGVO). */
 export async function deleteUserRecord(email: string): Promise<void> {
-  if (!blobAvailable()) return;
-  const { del } = await import("@vercel/blob");
-  await del(userKey(email)).catch(() => undefined);
+  const normalized = email.trim().toLowerCase();
+  if (blobAvailable()) {
+    const { del } = await import("@vercel/blob");
+    await del(userKey(normalized)).catch(() => undefined);
+    return;
+  }
+  await fs.unlink(userTmpPath(normalized)).catch(() => undefined);
 }
