@@ -439,13 +439,18 @@ export default async function Home() {
           Haarlinien-Raster mehr — nur ein weicher Salbei-Schimmer über
           dem Hero; extrem ruhige Typo, viel Luft, die Produkt-Ansicht
           als einzige, präzise Produkt-Andeutung. ---------- */}
-      <section className="relative overflow-hidden">
+      <section className="relative -mt-11 overflow-hidden sm:-mt-12">
         {/* Dunkle Startzone: Die Seite beginnt oben dunkel und läuft
             weich ins Creme aus (Verlauf in globals.css, .hero-dark-bg)
-            — Header und Hero-Text stehen anfangs weiß darauf. */}
+            — Header und Hero-Text stehen anfangs weiß darauf. Die
+            Sektion ist um die Header-Höhe nach oben gezogen, damit
+            die dunkle Zone auch HINTER dem (transparenten) Header
+            liegt und die Seite wirklich ab dem ersten Pixel dunkel
+            startet; der Innenabstand oben wächst um denselben Betrag,
+            damit der Inhalt exakt an seiner Position bleibt. */}
         <div aria-hidden="true" className="hero-dark-bg" />
         <div aria-hidden="true" className="hero-glow" />
-        <div className="shell relative pt-20 sm:pt-32">
+        <div className="shell relative pt-[124px] sm:pt-[176px]">
           <Reveal>
             <div className="on-dark-zone tx-inset max-w-4xl">
               <RotatingHeadline />
