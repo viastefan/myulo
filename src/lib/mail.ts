@@ -158,7 +158,7 @@ export function waitlistMail(firstName: string): { html: string; text: string } 
   const body = `
     ${p(`Hi ${esc(firstName)},`)}
     ${p("you are on the Myulo waitlist. We will let you know as soon as your beta spot opens up.")}
-    ${p("Myulo finds the projects that truly fit you — and writes the application along with them. You just approve.")}
+    ${p("Myulo finds the projects that truly fit you — and its agent applies inside the guardrails you set.")}
     <div style="margin:4px 0 24px;">${button(APP, "Discover Myulo")}</div>
     ${p("See you soon<br>Your Myulo team", "0")}
   `;
@@ -173,7 +173,7 @@ export function waitlistMail(firstName: string): { html: string; text: string } 
 
 you are on the Myulo waitlist. We will let you know as soon as your beta spot opens up.
 
-Myulo finds the projects that truly fit you — and writes the application along with them. You just approve.
+Myulo finds the projects that truly fit you — and its agent applies inside the guardrails you set.
 
 Discover Myulo: ${APP}
 

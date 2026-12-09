@@ -6,7 +6,7 @@ import { demoApplications } from "@/lib/data";
 const statusClass: Record<string, string> = {
   "Draft ready": "bg-ink text-night",
   Sent: "bg-ink/10 text-ink",
-  "Reply received": "bg-ink/10 text-ink",
+  "Reply received": "bg-accent/15 text-accent",
   Rejected: "bg-ink/8 text-error",
 };
 
@@ -21,10 +21,9 @@ export default function BewerbungenPage() {
         Your applications
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Demo data: every application in one place — no matter which platform
-        the project came from. Nothing goes out without your approval. The first
-        draft is expanded so you can see what a Myulo draft
-        looks like.
+        Demo data: every application in one place — the agent sends
+        inside your guardrails; in approval mode, drafts wait for you.
+        The first draft is expanded below.
       </p>
 
       <div className="mt-8 overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/8">

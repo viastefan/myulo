@@ -90,7 +90,8 @@ export default function SiteFooter() {
               (forma.si), Lindenstr. 15, 84036 Kumhausen, Germany. Myulo
               gathers freelance projects from the platforms listed on this
               website, scores each project against your profile, and
-              prepares application drafts for your approval. Myulo is
+              and its agent applies inside the guardrails you set
+              (minimum score, daily limit). Myulo is
               currently in a pre-launch phase: the waitlist is open, and
               the features, platform connections and prices shown on this
               website describe the planned launch state. Joining the
@@ -105,8 +106,8 @@ export default function SiteFooter() {
               platforms. Projects reach Myulo exclusively through the
               project alerts you subscribe to yourself or through official
               interfaces provided by the platforms; Myulo does not scrape
-              platform websites and does not access your platform accounts
-              without your confirmation.
+              platform websites and accesses your platform accounts only
+              in your own session, after you switch the agent on.
             </p>
             <p className="mt-2.5">
               A match score is a decision aid based on your stored

@@ -124,9 +124,8 @@ export default function ProfilPage() {
         Your profile in 60 seconds
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        No form marathon: upload your CV or fill in only the few
-        fields that matching really needs. That becomes your
-        master profile for all platforms.
+        Upload your CV or fill in only the few fields matching really
+        needs — that becomes your master profile for all platforms.
       </p>
 
       {/* CV-Upload */}

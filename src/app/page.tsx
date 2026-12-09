@@ -112,6 +112,8 @@ const pricingTiers = [
   },
   {
     name: "Basic",
+    guarantee:
+      "At least 3 matches above your threshold every month — or that month is free.",
     price: "€29",
     note: "per month",
     cta: "Reserve Basic",
@@ -126,6 +128,8 @@ const pricingTiers = [
   },
   {
     name: "Pro",
+    guarantee:
+      "At least 5 matches above your threshold every month — and the agent's applications count towards it — or that month is free.",
     price: "€59",
     note: "per month",
     cta: "Reserve Pro",
@@ -291,7 +295,7 @@ function DraftView() {
         </div>
         <div className="mt-6 flex flex-wrap gap-3 border-t border-ink/8 pt-5">
           <span className="inline-flex min-h-9 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
-            Approve &amp; send
+            Sent by your agent
           </span>
           <span className="inline-flex min-h-9 items-center rounded-full bg-ink/6 px-4 py-2 text-sm font-medium text-mist">
             Adjust draft
@@ -390,8 +394,8 @@ export default function Home() {
                 </span>
               ))}{" "}
               — scores each one against your profile, and brings the ones
-              that fit into one view. You approve every application —
-              nothing is sent without you.
+              that fit into one view. The agent applies for you — inside
+              the guardrails you set.
             </p>
             <p className="mt-8 text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
               A web app for experienced IT and design freelancers in the
@@ -438,6 +442,18 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+                {"guarantee" in tier && tier.guarantee && (
+                  <p className="mt-6 flex max-w-2xl items-start gap-2.5 leading-relaxed text-mist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent" aria-hidden="true">
+                      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span>
+                      <span className="font-medium text-ink">Guaranteed.</span>{" "}
+                      {tier.guarantee}
+                    </span>
+                  </p>
+                )}
                 <Link
                   href="/#warteliste"
                   className={
@@ -492,7 +508,7 @@ export default function Home() {
           <Reveal>
             <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-14">
               <h3 className="font-display t-h2 text-ink">
-                Draft. Drafted from the job post — ready for your approval.
+                Draft. Drafted from the job post — sent inside your guardrails.
               </h3>
               <DraftView />
             </div>
@@ -682,7 +698,7 @@ export default function Home() {
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">02</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Connect your platforms</h3>
-              <p className="mt-2 leading-relaxed text-mist">Your alerts flow into one view.</p>
+              <p className="mt-2 leading-relaxed text-mist">The agent works in your own session.</p>
             </div>
           </Reveal>
           {/* Step 3: scored matches */}
@@ -702,7 +718,7 @@ export default function Home() {
               <p className="mt-2 leading-relaxed text-mist">Every project, with a reason you can read.</p>
             </div>
           </Reveal>
-          {/* Step 4: approve */}
+          {/* Step 4: the agent applies */}
           <Reveal delay={240} className="h-full">
             <div className={cardClass}>
               <div className="flex h-28 items-center justify-center sm:h-32" aria-hidden="true">
@@ -712,16 +728,46 @@ export default function Home() {
                   <div className="mt-2 h-1.5 w-5/6 rounded-full bg-ink/15" />
                   <span className="font-display mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-night">
                     <CheckIcon className="w-3" />
-                    Approve &amp; send
+                    Agent applies
                   </span>
                 </div>
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">04</p>
-              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Approve the draft</h3>
-              <p className="mt-2 leading-relaxed text-mist">Nothing is sent without you.</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">The agent applies</h3>
+              <p className="mt-2 leading-relaxed text-mist">Inside your guardrails: minimum score, daily limit.</p>
             </div>
           </Reveal>
         </div>
+
+        <Reveal>
+          <div className="mt-16 sm:mt-20">
+            <h3 className="font-display t-h2 max-w-2xl text-ink">
+              Or just say what you need. The agent turns it into matches
+              and applications.
+            </h3>
+            <div
+              aria-hidden="true"
+              className="card-shadow mt-9 flex max-w-2xl items-center gap-2 rounded-full bg-panel py-1.5 pr-1.5 pl-5 ring-1 ring-ink/10"
+            >
+              <span className="min-w-0 flex-1 truncate text-sm text-fog">
+                Find me React projects — remote, from €700 a day …
+              </span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-night">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+                  <path d="M12 19V5" />
+                  <path d="m5 12 7-7 7 7" />
+                </svg>
+              </span>
+            </div>
+            <p className="mt-5 flex max-w-2xl items-center gap-2.5 text-mist">
+              <CheckIcon />
+              <span>
+                3 matches found — applications run inside your guardrails:
+                from 80%, at most 5 a day.
+              </span>
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       {/* ---------- Quality ---------- */}

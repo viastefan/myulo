@@ -11,6 +11,7 @@ import { demoMatches } from "@/lib/data";
  */
 const navItems = [
   { href: "/app", label: "Overview", badge: null as string | null },
+  { href: "/app/agent", label: "Agent", badge: null as string | null },
   {
     href: "/app/matches",
     label: "Matches",

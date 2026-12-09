@@ -28,15 +28,13 @@ export default async function MatchesPage() {
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
         {ownMatches.length > 0 ? (
           <>
-            At the top are the projects from your own alerts (badge “From
-            your alert”), below them demo data as an example of what your one
-            view looks like.
+            Projects from your own alerts first (badge “From your alert”),
+            demo data below — every project scored, with a reason.
           </>
         ) : (
           <>
-            Demo data: this is what your one view looks like. Later, the real
-            projects from your platform alerts will arrive here — filtered,
-            scored and with a reason.{" "}
+            Demo data: your one view — every project scored, with a
+            reason. Later, your real projects arrive here.{" "}
             <a
               href="/app/alerts"
               className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"

@@ -40,7 +40,7 @@ export default function AppShowcase() {
             <div className="max-w-2xl">
               <h2 className="font-display t-h2 font-medium text-ink">
                 Not placement. Infrastructure — one profile, every
-                platform, scored matches with a reason. You approve.
+                platform, scored matches with a reason. The agent applies.
               </h2>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>

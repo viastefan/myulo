@@ -14,10 +14,10 @@ import { useEffect, useState } from "react";
  * Buttons darunter bei jedem Wechsel gleich bleibt.
  */
 const LINES: Array<[string, string]> = [
-  ["Clients & developers.", "Matched. Properly organized."],
   ["Every platform.", "One view."],
   ["Your next project", "finds you."],
-  ["Building is for everyone.", "Matching is the craft."],
+  ["Stop searching.", "Start matching."],
+  ["You set the rules.", "The agent applies."],
 ];
 
 const HOLD_MS = 4600;
@@ -41,7 +41,7 @@ export default function RotatingHeadline() {
   return (
     <h1
       className="font-display t-hero min-h-[2.36em] text-ink"
-      aria-label="Clients & developers. Matched. Properly organized."
+      aria-label="Every platform. One view."
     >
       <span className="grid" aria-hidden="true">
         {LINES.map(([line1, line2], i) => {

@@ -8,27 +8,31 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "Is this spam?",
-    a: "No. Myulo applies you only to concrete, publicly posted projects, and only when the score is above your threshold. At most 5 applications a day, each one approved by you. There are no mass applications unrelated to a job post.",
+    a: "No. Myulo applies you only to concrete, publicly posted projects, and only when the score is above your threshold. At most 5 applications a day — your daily limit. There are no mass applications unrelated to a job post.",
   },
   {
     q: "Where do the projects come from?",
-    a: "From the project alerts you have subscribed to on the platforms anyway. You set up your normal alert on a platform and forward the alert emails to your personal Myulo address. Where a platform offers an official interface, Myulo uses it. We do not scrape platform websites.",
+    a: "From the platforms themselves: the agent works in your own signed-in sessions and collects new projects live. Your project alerts and official interfaces feed in as additional channels. We do not scrape platform websites.",
   },
   {
     q: "Which platforms are included?",
-    a: "The directory lists 48 platforms — project platforms, marketplaces and job boards in the DACH region and internationally. 19 are connected first, including freelancermap, GULP, Malt, freelance.de, Upwork and Fiverr, via project alerts or official interfaces. The remaining platforms follow in waves; the full list is on the platforms page.",
+    a: "The directory lists 48 platforms — project platforms, marketplaces and job boards in the DACH region and internationally. 19 are connected first, including freelancermap, GULP, Malt, freelance.de, Upwork and Fiverr — the agent works in your own session on each of them. The remaining platforms follow in waves; the full list is on the platforms page.",
   },
   {
     q: "Is this allowed?",
-    a: "Yes, because Myulo works through the front door. It evaluates only the project alerts from your own inbox, and only with your explicit consent, which you can revoke at any time. Where official interfaces exist, we use them. Myulo never syncs your profile in secret: it prepares the transfer, and you confirm it yourself. No application goes out without your approval.",
+    a: "Yes, because Myulo works through the front door: the agent runs in your own signed-in session, only after you switch it on yourself, and you can pause or revoke it at any time. It never asks for your platform passwords, and your guardrails — minimum score and daily limit — always apply. Where official interfaces exist, we use them too.",
   },
   {
     q: "How does the scoring work?",
     a: "Every project receives a score against your profile, with the reasoning written out: matching strengths, gaps, and hard exclusions — for example a mandatory on-site presence when you work remotely — which cap the score. You set the minimum score; projects below it are not applied to.",
   },
   {
-    q: "Do I have to approve every application?",
-    a: "Yes. The principle is fixed: Myulo drafts, you review and send. Nothing goes out without your approval, and a draft only uses the profile you stored — it never invents references or experience.",
+    q: "Does the agent apply on its own?",
+    a: "Yes — that is the point. You set the guardrails once: minimum score, daily limit (5 by default). Inside them, the agent applies directly in your session. If you prefer to check first, switch to approval mode — then every draft waits for your go-ahead. Either way, a draft only uses the profile you stored; it never invents references or experience.",
+  },
+  {
+    q: "How does the match guarantee work?",
+    a: "It is tied to your own threshold — the minimum score you set for your agent. In a paid month, Basic guarantees at least 3 matches above that threshold, Pro at least 5, and on Pro the applications your agent sends count towards the number. If we deliver fewer, the month is free: it is not charged, or it extends free of charge until the matches are there. The guarantee covers matches above your threshold — not replies, interviews or contracts; those always depend on the client.",
   },
   {
     q: "How does my profile get onto the platforms?",
@@ -52,7 +56,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Who is Myulo for — and who is it not for?",
-    a: "Myulo is for experienced freelancers in IT and design in the DACH region who are active on several platforms and want to spend their limited applications on the right projects. It is not built for mass applications or for fully automated applying without review — the approval step and the daily cap are deliberate.",
+    a: "Myulo is for experienced freelancers in IT and design in the DACH region who are active on several platforms and want to spend their limited applications on the right projects. It is not built for mass applications — the minimum score and the daily cap are deliberate, and approval mode is there if you want to review every draft first.",
   },
   {
     q: "What happens when every freelancer uses Myulo?",

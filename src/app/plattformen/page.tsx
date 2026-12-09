@@ -148,7 +148,7 @@ export default function PlattformenPage() {
           <div
             className="mt-12"
             role="img"
-            aria-label="How Myulo works: projects are collected from every platform, scored against your profile, and drafted for your approval."
+            aria-label="How Myulo works: projects are collected from every platform, scored against your profile, and applied inside your guardrails."
           >
             <PlatformFlowScene />
           </div>
@@ -233,28 +233,29 @@ export default function PlattformenPage() {
               platform passwords.
             </h2>
             <p className="mt-5 max-w-3xl leading-relaxed text-mist">
-              You set up your normal project alert on each platform and
-              forward the alert emails to your personal Myulo address.
-              Myulo reads the projects from those emails, scores them
-              against your profile, and prepares the application drafts —
-              you approve every one before anything is sent.
+              You connect each platform once, in your own signed-in
+              session. The agent then collects new projects live, scores
+              them against your profile, and applies inside your
+              guardrails — minimum score and daily limit, set by you.
+              Your project alerts and official interfaces feed in as
+              additional channels.
             </p>
             <ol className="mt-6 flex max-w-3xl flex-col gap-3 leading-relaxed text-mist">
               <li className="flex gap-3">
                 <span className="font-display font-medium text-ink">1.</span>
-                <span>You activate the project alert on the platform, as you would anyway.</span>
+                <span>You connect the platform once, in your own session — no password ever leaves your browser.</span>
               </li>
               <li className="flex gap-3">
                 <span className="font-display font-medium text-ink">2.</span>
-                <span>The alert emails reach Myulo and are read as structured projects — nothing else is evaluated.</span>
+                <span>The agent collects new projects live and reads them as structured projects — nothing else is evaluated.</span>
               </li>
               <li className="flex gap-3">
                 <span className="font-display font-medium text-ink">3.</span>
-                <span>Every project appears in your view with a score and a reason. Where a platform offers an official API, the connection runs through it instead.</span>
+                <span>Every project appears in your view with a score and a reason; above your threshold, the agent applies directly. Where a platform offers an official API, the connection runs through it as well.</span>
               </li>
             </ol>
             <p className="mt-6 max-w-3xl leading-relaxed text-mist">
-              Your consent covers exactly this evaluation, and you can
+              You switch the agent on yourself, and you can pause or
               revoke it at any time. Myulo does not scrape platform
               websites, does not store platform passwords, and does not
               work around platform rules.

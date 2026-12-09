@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import { loadAlertStore } from "@/lib/alerts";
+import { loadAgentSettings } from "@/lib/agent";
 import {
   demoApplications,
   demoEarnings,
@@ -83,7 +84,7 @@ function MatchRow({ match }: { match: Match }) {
             {match.origin === "alert" ? " · From your alert" : ""}
           </span>
         </span>
-        <span className="shrink-0 rounded-full bg-ink/10 px-2.5 py-1 text-xs font-medium text-ink">
+        <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
           {match.score}&nbsp;%
         </span>
       </Link>
@@ -97,6 +98,7 @@ export default async function OverviewPage() {
   const store = user
     ? await loadAlertStore(user.email)
     : { consent: { active: false, at: null }, matches: [] };
+  const agentSettings = user ? await loadAgentSettings(user.email) : null;
   const allMatches = [...store.matches, ...demoMatches];
   const matchesByPlatform = new Map<string, number>();
   for (const m of allMatches) {
@@ -129,10 +131,29 @@ export default async function OverviewPage() {
         <DemoBadge />
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Everything in one place: your earnings, your pipeline and your
-        platforms. The numbers below are demo data — they show what
-        your platform looks like with real projects.
+        Your earnings, your pipeline, your platforms — in one view.
       </p>
+      {agentSettings && (
+        <Link
+          href="/app/agent"
+          className="mt-6 flex max-w-xl items-center gap-3 rounded-full bg-panel py-2.5 pr-5 pl-4 ring-1 ring-ink/8 transition hover:ring-ink/20"
+        >
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 shrink-0 rounded-full ${
+              agentSettings.enabled ? "bg-accent" : "bg-ink/25"
+            }`}
+          />
+          <span className="min-w-0 flex-1 truncate text-sm text-ink">
+            {agentSettings.enabled
+              ? `Agent active — applies from ${agentSettings.minScore}% · max. ${agentSettings.dailyLimit} per day`
+              : "Agent paused — switch it on and set your guardrails"}
+          </span>
+          <span aria-hidden="true" className="shrink-0 text-sm text-mist">
+            →
+          </span>
+        </Link>
+      )}
 
       {/* Kennzahlen */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -274,7 +295,7 @@ export default async function OverviewPage() {
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
                     store.consent.active
-                      ? "bg-ink text-night"
+                      ? "bg-accent/15 text-accent"
                       : "bg-ink/8 text-mist"
                   }`}
                 >
@@ -314,7 +335,9 @@ export default async function OverviewPage() {
                 aria-label={`${band.count} matches with a score of ${band.label}`}
               >
                 <span
-                  className="block h-full rounded-full bg-ink"
+                  className={`block h-full rounded-full ${
+                    band.label === "90–100" ? "bg-accent" : "bg-ink/25"
+                  }`}
                   style={{ width: `${Math.round((band.count / maxBand) * 100)}%` }}
                 />
               </span>

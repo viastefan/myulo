@@ -113,15 +113,9 @@ export default function DashboardPreview() {
           {matches.map((m, i) => (
             <article
               key={m.title}
-              className="match-row flex items-start gap-4 py-6 sm:gap-6"
+              className="match-row flex items-start gap-4 py-7 sm:gap-6"
               style={{ "--i": i } as React.CSSProperties}
             >
-              <span
-                className="font-display hidden w-8 shrink-0 pt-1 text-sm font-medium tracking-widest text-fog sm:block"
-                aria-hidden="true"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={m.img}
@@ -146,14 +140,14 @@ export default function DashboardPreview() {
         </div>
 
         {/* Editorial callout: the application is already drafted */}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl bg-ink/[0.03] px-5 py-4 sm:px-6">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink/8 px-1 pt-6">
           <p className="min-w-0 text-[15px] leading-relaxed text-ink">
             <span className="font-display font-medium">
               Application ready.
             </span>
           </p>
           <span className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
-            Review &amp; approve
+            Agent applies for you
           </span>
         </div>
       </div>

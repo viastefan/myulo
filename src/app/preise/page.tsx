@@ -34,6 +34,7 @@ type Tier = {
   note: string;
   cta: string;
   highlighted?: boolean;
+  guarantee?: string;
   features: string[];
 };
 
@@ -56,6 +57,8 @@ const tiers: Tier[] = [
     note: "per month",
     cta: "Reserve Basic",
     highlighted: true,
+    guarantee:
+      "At least 3 matches above your threshold every month — or that month is free.",
     features: [
       "All platforms in one view",
       "Matching score with a reason",
@@ -69,6 +72,8 @@ const tiers: Tier[] = [
     price: "€59",
     note: "per month",
     cta: "Reserve Pro",
+    guarantee:
+      "At least 5 matches above your threshold every month — and the agent's applications count towards it — or that month is free.",
     features: [
       "Everything in Basic",
       "New matches first in your view",
@@ -85,6 +90,14 @@ const comparison: { label: string; values: [string, string, string] }[] = [
   { label: "Application drafts", values: ["–", "Yes", "Yes"] },
   { label: "Master profile & sync", values: ["–", "Yes", "Yes"] },
   { label: "Applications per day", values: ["1", "5", "5"] },
+  {
+    label: "Match guarantee",
+    values: [
+      "–",
+      "3+ matches above your threshold",
+      "5+ matches, agent applications count",
+    ],
+  },
   { label: "Follow-up automation", values: ["–", "–", "Yes"] },
   { label: "Reply-rate analytics", values: ["–", "–", "Yes"] },
 ];
@@ -127,6 +140,18 @@ export default function PreisePage() {
                   </li>
                 ))}
               </ul>
+              {tier.guarantee && (
+                <p className="mt-6 flex max-w-2xl items-start gap-2.5 leading-relaxed text-mist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>
+                    <span className="font-medium text-ink">Guaranteed.</span>{" "}
+                    {tier.guarantee}
+                  </span>
+                </p>
+              )}
               <Link
                 href="/#warteliste"
                 className={
@@ -175,12 +200,13 @@ export default function PreisePage() {
         <div className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-3">
           <div>
             <h3 className="font-display text-[15px] font-medium text-ink">
-              Approval, always
+              Your rules, always
             </h3>
             <p className="mt-2 leading-relaxed text-mist">
-              Myulo drafts; you review and send. No plan removes the
-              approval step, and no draft uses anything beyond your stored
-              profile.
+              You set the guardrails — minimum score and daily limit. The
+              agent applies inside them, or waits for your approval if you
+              choose approval mode. No draft ever uses anything beyond
+              your stored profile.
             </p>
           </div>
           <div>
@@ -188,8 +214,9 @@ export default function PreisePage() {
               Your accounts stay yours
             </h3>
             <p className="mt-2 leading-relaxed text-mist">
-              Projects arrive via your own alerts or official interfaces.
-              Myulo stores no platform passwords and does not scrape.
+              The agent works in your own signed-in sessions, fed by your
+              alerts and official interfaces. Myulo stores no platform
+              passwords and does not scrape.
             </p>
           </div>
           <div>

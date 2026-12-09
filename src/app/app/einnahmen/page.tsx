@@ -30,8 +30,8 @@ export default function EinnahmenPage() {
         <DemoBadge />
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Your revenue from all projects — no matter which platform they
-        came from. All numbers on this page are demo data.
+        Your revenue from all projects — whichever platform they came
+        from. Demo data.
       </p>
 
       {/* Kennzahlen */}
@@ -105,7 +105,7 @@ export default function EinnahmenPage() {
                     title={`${m.label}: ${eur.format(m.amount)}`}
                     className={`w-full max-w-16 rounded-t-lg transition ${
                       isCurrent
-                        ? "bg-ink"
+                        ? "bg-accent"
                         : "bg-ink/20 hover:bg-ink/35"
                     }`}
                     style={{ height: `${Math.round((m.amount / max) * 100)}%` }}

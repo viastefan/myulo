@@ -139,10 +139,8 @@ export default function PlattformenPage() {
         Your platforms
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        This is how the connection is meant to work: you connect your platforms
-        once, new projects come from your own project alerts.
-        No scraping, no sharing passwords. Everything on this page is
-        demo data.
+        Connect your platforms once — new projects come from your own
+        alerts. No scraping, no passwords. Demo data.
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
         <span className="h-2 w-2 rounded-full bg-accent" />

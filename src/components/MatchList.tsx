@@ -7,7 +7,7 @@ import { sampleProfile } from "@/lib/ai";
 const statusClass: Record<string, string> = {
   "Draft ready": "bg-ink text-night",
   Sent: "bg-ink/12 text-ink",
-  "Reply received": "bg-ink/20 text-ink",
+  "Reply received": "bg-accent/15 text-accent",
   New: "bg-ink/8 text-mist",
 };
 
@@ -104,7 +104,7 @@ function MatchCard({ match }: { match: Match }) {
         </span>
         {match.status === "Draft ready" && (
           <span className="rounded-full bg-ink text-night px-4 py-1.5 text-xs font-medium">
-            Review &amp; approve draft
+            Review draft
           </span>
         )}
         {match.status === "New" && (

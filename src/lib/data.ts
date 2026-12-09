@@ -95,7 +95,7 @@ export const demoApplications: Application[] = [
     platform: "freelancermap",
     sentAt: "–",
     status: "Draft ready",
-    note: "Draft created from the job post — waiting for your approval.",
+    note: "Draft created from the job post — the agent sends it inside your guardrails.",
     draft: `Dear Sir or Madam,
 
 for your “Senior React Developer” project I bring exactly the experience your job post asks for: for seven years I have been building web applications with React and TypeScript, since 2023 as a freelance developer for clients in the DACH region.

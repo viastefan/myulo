@@ -8,7 +8,7 @@ const SUPPORT_AVATAR =
 const faqs = [
   {
     q: "What is Myulo?",
-    a: "Myulo collects the projects of all major freelancer platforms in one view, scores them against your profile and writes the application along with them. You just review and approve with one click.",
+    a: "Myulo collects the projects of all major freelancer platforms in one view, scores them against your profile and writes the application along with them. The agent applies inside the guardrails you set — minimum score and daily limit.",
   },
   {
     q: "What does it cost?",

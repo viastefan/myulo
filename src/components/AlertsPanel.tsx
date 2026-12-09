@@ -22,7 +22,7 @@ const steps = [
   {
     n: "3",
     title: "The projects land in your one view",
-    text: "Every project appears as a match card with a score and a reason — marked “From your alert”. You write drafts by click as usual; sending only happens after your approval.",
+    text: "Every project appears as a match card with a score and a reason — marked “From your alert”. From there the agent works as everywhere: scoring first, then applying inside your guardrails.",
   },
 ];
 
