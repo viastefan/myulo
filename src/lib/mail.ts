@@ -74,6 +74,8 @@ const C = {
   hairline: "#232120",
   btnBg: "#FFFFFF",
   btnFg: "#111110",
+  /** Das einzige Blau der Mail (Nutzer-Vorgabe 9. Dez. 2026): dezente Linkfarbe im Footer — nie eine Fläche. */
+  link: "#8CA9F9",
 } as const;
 
 const FONT =
@@ -117,7 +119,7 @@ export function p(text: string, margin = "0 0 16px"): string {
 
 function footer(): string {
   const link = (href: string, label: string) =>
-    `<a href="${href}" style="color:${C.soft};text-decoration:none;font-size:12px;font-family:${FONT};">${esc(label)}</a>`;
+    `<a href="${href}" style="color:${C.link};text-decoration:none;font-size:12px;font-family:${FONT};">${esc(label)}</a>`;
   const dot = `<span style="padding:0 7px;"></span>`;
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
