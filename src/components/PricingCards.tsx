@@ -49,9 +49,14 @@ export function PriceCheck({ className = "h-[22px] w-[22px]" }: { className?: st
 export default function PricingCards({
   tiers,
   de,
+  ctaHref = "/#warteliste",
 }: {
   tiers: PriceTier[];
   de: boolean;
+  /** Ziel der Karten-CTAs. Standard: Wartelisten-Anker der Startseite.
+   *  Die Preise-Seite übergibt ihren eigenen Anker ("#warteliste"),
+   *  damit der Klick die Seite nicht verlässt (Bounce-Fix 9. Dez. 2026). */
+  ctaHref?: string;
 }) {
   return (
     <div className="grid items-stretch gap-5 lg:grid-cols-3">
@@ -116,7 +121,7 @@ export default function PricingCards({
 
           <div className="mt-auto pt-8">
             <Link
-              href="/#warteliste"
+              href={ctaHref}
               className={
                 tier.highlighted
                   ? "font-display flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-5 py-3 text-base font-medium text-night transition hover:bg-ink/85"

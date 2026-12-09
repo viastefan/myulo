@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import SupportChat from "@/components/SupportChat";
+import LazySupportChat from "@/components/LazySupportChat";
 import { LogoLockup, LogoGlyph } from "@/components/LogoMark";
 import { LangToggle, useLang } from "@/components/Lang";
 
@@ -294,7 +294,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => startDemo("freelancer")}
                 disabled={status === "sending"}
-                className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
               >
                 {de ? "Freelancer-Demo öffnen" : "Open the freelancer demo"}
               </button>
@@ -302,7 +302,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => startDemo("client")}
                 disabled={status === "sending"}
-                className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
               >
                 {de ? "Client-Demo öffnen" : "Open the client demo"}
               </button>
@@ -310,7 +310,7 @@ export default function LoginPage() {
           </div>
         </div>
       </section>
-      <SupportChat />
+      <LazySupportChat />
     </main>
   );
 }

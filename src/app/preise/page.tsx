@@ -5,6 +5,7 @@ import SiteEnd from "@/components/SiteEnd";
 import { pageMeta } from "@/lib/seo";
 import { getLang, type Lang } from "@/lib/i18n";
 import PricingCards, { PriceCheck } from "@/components/PricingCards";
+import WaitlistForm from "@/components/WaitlistForm";
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing",
@@ -135,7 +136,21 @@ export default async function PreisePage() {
         </h1>
 
         <div className="mt-12">
-          <PricingCards tiers={tiers} de={de} />
+          <PricingCards tiers={tiers} de={de} ctaHref="#warteliste" />
+        </div>
+
+        {/* Warteliste direkt auf dieser Seite (Bounce-Fix 9. Dez. 2026):
+            Die Karten-CTAs sprangen bisher auf die Startseite zurück —
+            jetzt endet der Klick hier im Formular, ohne Seitenwechsel. */}
+        <div id="warteliste" className="mt-20 max-w-3xl scroll-mt-24">
+          <h2 className="font-display t-h2 text-ink">
+            {de
+              ? "Sichere dir deinen Plan zum Launch — der Eintrag ist kostenlos und verpflichtet zu nichts."
+              : "Reserve your plan for launch — joining is free and commits you to nothing."}
+          </h2>
+          <div className="mt-8">
+            <WaitlistForm />
+          </div>
         </div>
 
         <h2 className="font-display t-h2 mt-16 text-ink">

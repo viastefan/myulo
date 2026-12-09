@@ -3,6 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import { pageMeta } from "@/lib/seo";
 import { getLang, type Bi, type Lang } from "@/lib/i18n";
+import WaitlistForm from "@/components/WaitlistForm";
 
 export const metadata: Metadata = pageMeta({
   title: "Roadmap",
@@ -72,13 +73,10 @@ export default async function RoadmapPage() {
       <section className="shell pt-20 pb-24 sm:pt-32">
         <div className="max-w-3xl">
           <h1 className="font-display t-page font-medium text-ink">
-            Roadmap
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist">
             {de
-              ? "Zuerst schlank, dann breiter — und ehrlich darüber, was noch nicht gebaut ist. Diese Seite folgt derselben Reihenfolge, in der wir bauen."
-              : "Lean first, then wider — and honest about what is not built yet. This page follows the same order we build in."}
-          </p>
+              ? "Roadmap. Zuerst der schlanke Launch-Kern — danach der Marktplatz, die Plattform-Vereinbarungen und Works with Claude."
+              : "Roadmap. The lean launch core first — then the marketplace, platform agreements and Works with Claude."}
+          </h1>
         </div>
 
         <div className="mt-12 flex max-w-3xl flex-col gap-3">
@@ -108,6 +106,19 @@ export default async function RoadmapPage() {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Abschluss mit nächstem Schritt statt Sackgasse (9. Dez. 2026):
+            Die Roadmap endete bisher kommentarlos im Footer. */}
+        <div className="mt-20 max-w-3xl">
+          <h2 className="font-display t-h2 text-ink">
+            {de
+              ? "Phase 1 startet mit der Beta — auf der Warteliste bist du dabei, sobald die ersten Plätze frei werden."
+              : "Phase 1 starts with the beta — join the waitlist and you are in as soon as the first spots open up."}
+          </h2>
+          <div className="mt-8">
+            <WaitlistForm />
+          </div>
         </div>
       </section>
 
