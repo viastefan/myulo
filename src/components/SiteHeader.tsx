@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LangToggle, useLang } from "@/components/Lang";
+import { useLang } from "@/components/Lang";
 import { ThemeSwitch } from "@/components/ThemeToggle";
 import { LogoGlyph } from "@/components/LogoMark";
 import type { Bi } from "@/lib/i18n";
@@ -244,7 +244,7 @@ export default function SiteHeader({
     <header
       className={`sticky top-0 z-40 bg-night/75 backdrop-blur-md transition-colors duration-500 ${
         onDark ? "header-on-dark" : ""
-      }`}
+      } ${mounted ? "header-menu-open" : ""}`}
     >
       <div className="relative z-40 flex h-11 w-full items-center justify-between px-4 sm:h-12 sm:px-6 lg:px-8">
         {/* Logo OHNE Container: nur Glyphe (Marken-Blau) + Schriftzug.
@@ -265,9 +265,10 @@ export default function SiteHeader({
           </span>
         </Link>
 
-        {/* Rechts: Sprache, Anmelden, Primär-CTA und der Menü-Knopf */}
+        {/* Rechts: Anmelden, Primär-CTA und der Menü-Knopf.
+            Der Sprachumschalter sitzt seit Paket 2 (9. Dez. 2026)
+            im Footer (mit Weltkugel) — oben bleibt der Header ruhig. */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <LangToggle />
           <Link
             href="/login"
             className="px-1.5 py-1.5 text-[13px] font-medium text-ink transition hover:opacity-60"
@@ -320,7 +321,7 @@ export default function SiteHeader({
               fährt ruhig nach unten auf. Keine Trennlinien — nur eine
               einzige Linie ganz unten am Panel-Ende. */}
           <nav
-            className={`absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-night shadow-[0_40px_64px_-24px_rgba(0,0,0,0.55)] transition-all duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`menu-glass absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto transition-all duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               open
                 ? "translate-y-0 opacity-100"
                 : "pointer-events-none -translate-y-3 opacity-0"
@@ -368,7 +369,7 @@ export default function SiteHeader({
                               <a
                                 href={link.href}
                                 onClick={closeMenu}
-                                className="inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
+                                className="link-sweep inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
                               >
                                 {link.label[lang]}
                               </a>
@@ -376,7 +377,7 @@ export default function SiteHeader({
                               <Link
                                 href={link.href}
                                 onClick={closeMenu}
-                                className="inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
+                                className="link-sweep inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
                               >
                                 {link.label[lang]}
                               </Link>

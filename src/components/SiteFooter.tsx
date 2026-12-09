@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getLang } from "@/lib/i18n";
+import { LangFooterSwitch } from "@/components/Lang";
 
 /**
  * Großer Footer im Apple-Stil (Nutzer-Vorgabe 9. Dez. 2026 — der am
@@ -86,8 +87,11 @@ export default async function SiteFooter() {
       <div className="shell">
         <div aria-hidden="true" className="h-px w-full bg-ink/10" />
 
-        {/* Kleingedrucktes: ehrliche Hinweise, fein und grau wie bei Apple */}
-        <div className="max-w-4xl pt-10">
+        {/* Kleingedrucktes: ehrliche Hinweise, fein und grau wie bei
+            Apple — seit Paket 2 (9. Dez. 2026) über die VOLLE Shell-
+            Breite bis an den rechten Rand (Nutzer-Foto: der Block
+            endete vorher zu früh links). */}
+        <div className="pt-10">
           {notes.map((note, i) => (
             <p
               key={i}
@@ -117,14 +121,14 @@ export default async function SiteFooter() {
                     {link.external ? (
                       <a
                         href={link.href}
-                        className="text-[13px] text-fog transition hover:text-ink"
+                        className="link-sweep text-[13px] text-fog transition hover:text-ink"
                       >
                         {link.label[lang]}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-[13px] text-fog transition hover:text-ink"
+                        className="link-sweep text-[13px] text-fog transition hover:text-ink"
                       >
                         {link.label[lang]}
                       </Link>
@@ -148,15 +152,15 @@ export default async function SiteFooter() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[12.5px] text-fog transition hover:text-ink"
+                className="link-sweep text-[12.5px] text-fog transition hover:text-ink"
               >
                 {link.label[lang]}
               </Link>
             ))}
           </div>
-          <p className="text-[12.5px] text-fog sm:ml-auto">
-            {de ? "Deutschland · Deutsch" : "Germany · English"}
-          </p>
+          {/* Sprachumschalter mit Weltkugel (Paket 2): aus dem Header
+              in den Footer gewandert — hier sitzt er ruhig am Rand. */}
+          <LangFooterSwitch className="sm:ml-auto" />
         </div>
       </div>
     </footer>

@@ -8,6 +8,7 @@ import {
   websiteJsonLd,
 } from "@/lib/seo";
 import SwRegister from "@/components/SwRegister";
+import CookieBanner from "@/components/CookieBanner";
 import { LangProvider } from "@/components/Lang";
 import { getLang } from "@/lib/i18n";
 import "./globals.css";
@@ -123,7 +124,10 @@ export default async function RootLayout({
         />
       </head>
       <body>
-        <LangProvider initial={lang}>{children}</LangProvider>
+        <LangProvider initial={lang}>
+          {children}
+          <CookieBanner />
+        </LangProvider>
         <SwRegister />
       </body>
     </html>

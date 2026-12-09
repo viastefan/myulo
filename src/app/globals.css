@@ -1442,3 +1442,229 @@ body {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   PAKET 2 (Nutzer-Feedback 9. Dez. 2026, 22:05 Uhr)
+   1) Durchgängige, ruhige Hover-Sprache (Karten, Zeilen, Links, Chips)
+   2) Menü-Liquid-Glass: Header + aufgeklapptes Menü als EINE Glasfläche
+   3) Gradient im LIGHTMODE komplett neu: helle, weiche Burgund-Wäsche
+      statt dunkler Fläche auf Weiß — die dunkle Scroll-Flow-Fläche, die
+      dunkle Hero-Startzone und die Text-Token-Kippung gelten nur noch
+      im Darkmode. Das Schlieren-Muster (Masken des Gradient-Strangs)
+      bleibt in beiden Modi identisch.
+   ========================================================================== */
+
+/* ---------- Hover-System: Karten bekommen zum Anheben den Lift-Schatten ---------- */
+.card-lift:hover {
+  box-shadow: var(--shadow-lift);
+}
+[data-theme="dark"] .card-lift:hover {
+  box-shadow:
+    var(--shadow-lift),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+/* Ansichts-Flächen (Collect/Score/Draft auf der Startseite): ruhiges
+   Anheben + tieferer Schatten bei Hover, wie bei den Karten. */
+.view-lift {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+.view-lift:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.05),
+    0 30px 56px -24px rgba(0, 0, 0, 0.28);
+}
+[data-theme="light"] .view-lift:hover {
+  box-shadow:
+    0 2px 3px rgba(20, 23, 17, 0.05),
+    0 30px 56px -26px rgba(20, 23, 17, 0.3);
+}
+
+/* Zeilen-Hover: Listen- und Sammel-Zeilen bekommen eine ruhige Fläche */
+.hover-row {
+  transition: background-color 0.3s ease;
+}
+.hover-row:hover {
+  background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+
+/* Link-Sweep: feine Linie läuft bei Hover unter dem Link ein —
+   für Footer-, Menü- und Text-Links (Farbwechsel bleibt bestehen). */
+.link-sweep {
+  position: relative;
+}
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+/* Mosaik-Knoten: bei Hover minimal größer (das Schweben läuft weiter
+   auf dem inneren Element — getrennte Transform-Quelle). */
+.mosaic-node .mosaic-hover {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mosaic-node:hover .mosaic-hover {
+  transform: scale(1.07);
+}
+
+/* ---------- Menü: Liquid Glass für Header + Panel als eine Fläche ----------
+   Geschlossen ist der Header nur Glas (bg-night/75 + Blur im Markup).
+   Ist das Menü offen, verdichtet sich der Header (mehr Hintergrund,
+   stärkerer Blur) und das Panel trägt dieselbe Glas-Mischung — Header
+   und Panel lesen sich als eine zusammenhängende Glasfläche. */
+.header-menu-open {
+  background: color-mix(in srgb, var(--color-night) 86%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+.menu-glass {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-ink) 6%, transparent),
+      color-mix(in srgb, var(--color-ink) 1.5%, transparent) 55%
+    ),
+    color-mix(in srgb, var(--color-night) 86%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 40px 64px -24px rgba(0, 0, 0, 0.5);
+}
+[data-theme="light"] .menu-glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 40px 64px -28px rgba(20, 23, 17, 0.28);
+}
+
+/* ---------- Gradient LIGHTMODE: helle, weiche Variante ----------
+   Keine dunklen Flecken auf Weiß: Die Hero-Startzone ist im hellen
+   Modus eine zarte Burgund-Wäsche über dem Creme, die Scroll-Flow-
+   Fläche eine weiche, helle Tönung mit denselben Schlieren — und die
+   Inhalte behalten durchgehend ihre dunkle Schrift. */
+/* Hero-Startzone hell: zarter Burgund-Schimmer statt Fast-Schwarz.
+   Die Schlieren-Maske des Gradient-Strangs (Auflösung nach unten)
+   wirkt unverändert weiter — nur die Füllung ist hell. */
+[data-theme="light"] .hero-dark-bg {
+  background: linear-gradient(
+    180deg,
+    rgba(184, 95, 120, 0.22) 0%,
+    rgba(184, 95, 120, 0.15) 34%,
+    rgba(184, 95, 120, 0.08) 58%,
+    rgba(138, 42, 68, 0.035) 78%,
+    rgba(138, 42, 68, 0) 100%
+  );
+}
+/* Inhalte auf der (hellen) Startzone behalten im Lightmode ihre
+   normalen dunklen Tokens — die Dunkel-Token-Kippung gilt nur noch
+   für den Darkmode-Verlauf. */
+[data-theme="light"] .on-dark-zone {
+  --color-ink: #141711;
+  --color-mist: #40453b;
+  --color-fog: #707464;
+  --color-night: #f2f3ee;
+  --color-panel: #eaece3;
+  --color-panel-2: #e1e4d7;
+  --color-panel-3: #e5e8dc;
+  --color-accent: #4e6248;
+  --color-accent-light: #73806c;
+  --color-berry: #8a2a44;
+  --color-berry-light: #b45a72;
+}
+/* Header über der hellen Startzone: dunkle Inhalte auf transluzentem
+   Creme statt Creme-Schrift auf transparent. */
+[data-theme="light"] .header-on-dark {
+  --color-ink: #141711;
+  --color-mist: #40453b;
+  --color-fog: #707464;
+  --color-night: #f2f3ee;
+  --color-panel: #eaece3;
+  --color-panel-2: #e1e4d7;
+  --color-panel-3: #e5e8dc;
+  --color-accent: #4e6248;
+  --color-accent-light: #73806c;
+  --color-berry: #8a2a44;
+  --color-berry-light: #b45a72;
+  background: color-mix(in srgb, #f2f3ee 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+/* Scroll-Flow-Fläche hell: weiche Burgund-Tönung mit asymptotischem
+   Auslauf — dieselbe Kurvenform wie dunkel, nur als helle Wäsche.
+   Die Wrap-Maske (Schlieren nach unten, Gradient-Strang Runde 3)
+   sitzt auf der Hülle und wirkt in beiden Modi gleich. */
+[data-theme="light"] .scroll-flow .flow-dark-layer {
+  background: linear-gradient(
+    180deg,
+    rgba(184, 95, 120, 0.13) 0%,
+    rgba(184, 95, 120, 0.19) 26%,
+    rgba(138, 42, 68, 0.17) 52%,
+    rgba(138, 42, 68, 0.13) 66%,
+    rgba(138, 42, 68, 0.095) 76%,
+    rgba(138, 42, 68, 0.06) 84%,
+    rgba(138, 42, 68, 0.033) 90%,
+    rgba(138, 42, 68, 0.015) 95%,
+    rgba(138, 42, 68, 0.005) 98%,
+    rgba(138, 42, 68, 0) 100%
+  );
+}
+/* Licht-Schlieren hell: deutlich leiser, sonst läsen sie sich als Flecken */
+[data-theme="light"] .scroll-flow .flow-streaks {
+  opacity: calc(var(--reveal) * 0.4);
+}
+/* Glow-Kante hell: nur ein Hauch — kein rosa Band auf dem Creme */
+[data-theme="light"] .scroll-flow .flow-edge {
+  opacity: calc(var(--edge-o) * 0.3);
+}
+/* Inhalte der Scroll-Flow-Sektion behalten im Lightmode in JEDEM
+   Enthüllungszustand ihre dunklen Tokens (kein Weiß-auf-Weiß, kein
+   Kipp-Moment mehr) — die Fläche dahinter ist hell. */
+[data-theme="light"] .scroll-flow .flow-content {
+  --color-ink: #141711;
+  --color-mist: #40453b;
+  --color-fog: #707464;
+  --color-petrol: #43553d;
+  --color-petrol-light: #73806c;
+  --color-panel: #eaece3;
+}
+/* Statement-Logos im Lightmode immer in der dunklen Fassung — die
+   Fläche wird hier nie dunkel, helle Wortmarken wären unsichtbar. */
+[data-theme="light"]
+  .scroll-flow[data-flow="dark"]
+  .stmt-logo
+  .logo-dark-v {
+  display: block;
+}
+[data-theme="light"]
+  .scroll-flow[data-flow="dark"]
+  .stmt-logo
+  .logo-light-v {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-sweep::after,
+  .view-lift,
+  .mosaic-node .mosaic-hover {
+    transition: none;
+  }
+  .view-lift:hover,
+  .mosaic-node:hover .mosaic-hover {
+    transform: none;
+  }
+}

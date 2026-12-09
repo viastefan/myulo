@@ -9,6 +9,7 @@ import PricingCards from "@/components/PricingCards";
 import AppShowcase from "@/components/AppShowcase";
 import AppDoesText from "@/components/AppDoesText";
 import ComparisonSection from "@/components/ComparisonSection";
+import TutorialVideos from "@/components/TutorialVideos";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
@@ -50,7 +51,10 @@ const people = [
   },
 ];
 
-const headingClass = "font-display t-h2 tx-inset max-w-3xl text-ink";
+/* Paket 2 (9. Dez. 2026): Abschnitts-Überschriften laufen BREITER
+   (max-w-5xl statt 3xl) — Abschnitte, deren Inhalt nicht weiter nach
+   rechts kann, nutzen die Shell-Breite aus, statt links zu enden. */
+const headingClass = "font-display t-h2 tx-inset max-w-5xl text-ink";
 const cardClass =
   "card-shadow card-lift h-full rounded-[20px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
@@ -209,7 +213,7 @@ function pricingTiersFor(lang: Lang) {
    the score detail with its reason, and a written application draft. */
 
 const viewSurface =
-  "card-shadow overflow-hidden rounded-[20px] bg-panel ring-1 ring-ink/10";
+  "card-shadow view-lift overflow-hidden rounded-[20px] bg-panel ring-1 ring-ink/10 hover:ring-ink/20";
 
 const collectRows = [
   { logo: "/logos/freelancermap.svg", name: "freelancermap", h: "h-[21px]", title: "Senior React Developer", facts: "FinTech · Remote · €780 / day", score: 94 },
@@ -229,7 +233,7 @@ function CollectView() {
         {collectRows.map((r) => (
           <div
             key={r.title}
-            className="flex items-center gap-4 py-4 sm:gap-5"
+            className="hover-row -mx-3 flex items-center gap-4 rounded-xl px-3 py-4 sm:gap-5"
           >
             <span className="hidden w-40 shrink-0 items-center sm:flex">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -452,7 +456,9 @@ export default async function Home() {
         <div aria-hidden="true" className="hero-glow" />
         <div className="shell relative pt-[124px] sm:pt-[176px]">
           <Reveal>
-            <div className="on-dark-zone tx-inset max-w-4xl">
+            {/* Paket 2: Der erste Container (Hero-Text) ist etwas
+                SCHMALER als bisher (max-w-3xl statt 4xl). */}
+            <div className="on-dark-zone tx-inset max-w-3xl">
               <RotatingHeadline />
               <div className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
@@ -477,7 +483,7 @@ export default async function Home() {
               und exakt in der Container-Breite unter dem Hero-Text, als eine
               sauber gerahmte Fläche (Ring + weicher Schatten der Karte selbst).
               Keine Deko-Elemente dahinter, kein Breakout, keine Verzerrung. */}
-          <Reveal delay={150} className="relative mt-14 sm:mt-16 lg:-mx-6 xl:-mx-12">
+          <Reveal delay={150} className="relative mt-14 sm:mt-16 lg:-mx-3 xl:-mx-6">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
@@ -500,10 +506,28 @@ export default async function Home() {
           Gradient Reveal: Beim Scrollen zieht die dunkle Fläche mit
           salbeigrüner Verlaufskante über diesen Abschnitt (ScrollFlow);
           der Folgeabschnitt (Preise) ist wieder hell. ---------- */}
+      {/* ---------- Tutorials: drei kleine Video-Container direkt unter
+          dem Hero (Paket 2, Nutzer-Vorgabe 9. Dez. 2026) — echte
+          Menschen als Poster, Klick spielt im Container. ---------- */}
+      <section className="shell pt-20 sm:pt-24">
+        <Reveal>
+          <h2 className={headingClass}>
+            {de
+              ? "Drei kurze Videos. Echte Menschen, die echte App."
+              : "Three short videos. Real people, the real app."}
+          </h2>
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="mt-10 sm:mt-12">
+            <TutorialVideos />
+          </div>
+        </Reveal>
+      </section>
+
       <ScrollFlow>
         <div className="shell pt-20 pb-40 sm:pt-28 sm:pb-48">
         <Reveal>
-          <div className="tx-inset max-w-4xl">
+          <div className="tx-inset max-w-6xl">
             <p className="font-display t-h2 t-statement text-ink">
               <LogoGlyph
                 tone="brand"
@@ -722,7 +746,7 @@ export default async function Home() {
             {people.map((person, i) => (
               <article
                 key={person.role.en}
-                className={`grid items-center gap-x-10 gap-y-2 py-7 sm:py-9 lg:grid-cols-2 ${
+                className={`group grid items-center gap-x-10 gap-y-2 py-7 sm:py-9 lg:grid-cols-2 ${
                   i > 0 ? "border-t border-ink/10" : ""
                 }`}
               >
@@ -734,7 +758,7 @@ export default async function Home() {
                     width={64}
                     height={64}
                     loading="lazy"
-                    className="h-14 w-14 shrink-0 rounded-full bg-panel-3 object-cover sm:h-16 sm:w-16"
+                    className="h-14 w-14 shrink-0 rounded-full bg-panel-3 object-cover transition duration-500 group-hover:scale-105 sm:h-16 sm:w-16"
                   />
                   <h3 className="font-display t-h2 text-ink">
                     {person.role[lang]}
@@ -995,14 +1019,14 @@ export default async function Home() {
 
         <Reveal>
           <div className="mt-16 sm:mt-20">
-            <h3 className="font-display t-h2 max-w-3xl text-ink">
+            <h3 className="font-display t-h2 max-w-4xl text-ink">
               {de
                 ? "Oder sag einfach, was du brauchst. Der Agent macht daraus Matches und Bewerbungen."
                 : "Or just say what you need. The agent turns it into matches and applications."}
             </h3>
             <div
               aria-hidden="true"
-              className="card-shadow mt-9 flex max-w-2xl items-center gap-2 rounded-full bg-panel py-1.5 pr-1.5 pl-5 ring-1 ring-ink/10"
+              className="card-shadow mt-9 flex max-w-3xl items-center gap-2 rounded-full bg-panel py-1.5 pr-1.5 pl-5 ring-1 ring-ink/10"
             >
               <span className="min-w-0 flex-1 truncate text-sm text-fog">
                 Find me React projects — remote, from €700 a day …
@@ -1014,7 +1038,7 @@ export default async function Home() {
                 </svg>
               </span>
             </div>
-            <p className="mt-5 flex max-w-2xl items-center gap-2.5 text-mist">
+            <p className="mt-5 flex max-w-3xl items-center gap-2.5 text-mist">
               <CheckIcon className="w-5 shrink-0 text-berry" />
               <span>
                 3 matches found — applications run inside your guardrails:

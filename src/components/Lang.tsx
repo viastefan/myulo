@@ -78,7 +78,59 @@ export function LangProvider({
   );
 }
 
-/** Sichtbarer DE/EN-Umschalter (Header, App-Kopf, Profil). */
+/**
+ * Sprachumschalter für den FOOTER (Paket 2, 9. Dez. 2026): kleine
+ * Weltkugel + „Deutsch / English" als ruhiges Text-Element — der
+ * Umschalter ist aus dem Header hierher gewandert, damit der Kopf
+ * der Seite ruhig bleibt. Die aktive Sprache steht in ink, die
+ * andere in fog mit Hover.
+ */
+export function LangFooterSwitch({ className = "" }: { className?: string }) {
+  const { lang, setLang } = useLang();
+  const option = (value: Lang, label: string) => (
+    <button
+      key={value}
+      type="button"
+      onClick={() => setLang(value)}
+      aria-pressed={lang === value}
+      className={`transition ${
+        lang === value ? "font-medium text-ink" : "text-fog hover:text-ink"
+      }`}
+    >
+      {label}
+    </button>
+  );
+  return (
+    <span
+      className={`inline-flex items-center gap-2 text-[12.5px] text-fog ${className}`}
+      role="group"
+      aria-label={lang === "de" ? "Sprache" : "Language"}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-[15px] w-[15px] shrink-0"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18" />
+        <path d="M12 3a15 15 0 0 1 0 18" />
+        <path d="M12 3a15 15 0 0 0 0 18" />
+      </svg>
+      {option("de", "Deutsch")}
+      <span aria-hidden="true" className="text-fog/60">
+        ·
+      </span>
+      {option("en", "English")}
+    </span>
+  );
+}
+
+/** Sichtbarer DE/EN-Umschalter (App-Kopf, Profil). */
 export function LangToggle({ className = "" }: { className?: string }) {
   const { lang, setLang } = useLang();
   const option = (value: Lang, label: string) => (

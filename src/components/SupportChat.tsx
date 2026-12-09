@@ -5,10 +5,47 @@ import { useLang } from "@/components/Lang";
 import LogoMark from "@/components/LogoMark";
 import type { Lang } from "@/lib/i18n";
 
-/* Avatar des Support-Chats ist die lokale Marken-Kachel (LogoMark,
-   Herz-M in Marken-Blau auf Weiß) — KEIN externes Foto mehr (UX-Fix
-   9. Dez. 2026, zweite Runde): Das frühere Unsplash-Gesicht war ein
-   Broken-Image-Risiko und ein fremdes Gesicht für ein FAQ-Postfach. */
+/**
+ * Support-Chat (Ausbau Paket 2, Nutzer-Vorgabe 9. Dez. 2026): Der
+ * Button war viel zu klein und ohne Status — jetzt eine große,
+ * hochwertige Pille mit Marken-Kachel, GRÜNEM Verfügbarkeits-Punkt
+ * und „Jetzt verfügbar". Das Fenster ist breiter, mit Status-Zeile
+ * im Kopf, einer Begrüßungs-Nachricht, ordentlichem Verlauf und
+ * ausgebauter Eingabefläche. Der Avatar ist die lokale Marken-
+ * Kachel (LogoMark) — kein externes Foto (Broken-Image-Risiko).
+ */
+
+/** Apple-Grün für den Verfügbarkeits-Status — der einzige bewusst
+ *  grüne Punkt der Website (Status, keine Fläche, kein Button). */
+const AVAILABLE_GREEN = "#34c759";
+
+function AvailabilityDot({
+  size = 9,
+  pulse = false,
+}: {
+  size?: number;
+  /** Puls nur im geöffneten Panel — auf dem Button steht der Punkt ruhiger. */
+  pulse?: boolean;
+}) {
+  return (
+    <span
+      className="relative inline-flex shrink-0"
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    >
+      {pulse && (
+        <span
+          className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
+          style={{ background: AVAILABLE_GREEN }}
+        />
+      )}
+      <span
+        className="relative inline-flex rounded-full"
+        style={{ width: size, height: size, background: AVAILABLE_GREEN }}
+      />
+    </span>
+  );
+}
 
 function faqsFor(lang: Lang) {
   if (lang === "de") {
@@ -96,16 +133,25 @@ export default function SupportChat() {
   return (
     <div className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       {open && (
-        <div className="animate-pop-in flex max-h-[min(640px,82vh)] w-[min(92vw,360px)] flex-col overflow-hidden rounded-3xl bg-panel-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-ink/10">
+        <div className="animate-pop-in flex max-h-[min(660px,84vh)] w-[min(94vw,384px)] flex-col overflow-hidden rounded-[24px] bg-panel-2 shadow-[0_28px_56px_-20px_rgba(0,0,0,0.4)] ring-1 ring-ink/10">
+          {/* Kopf: Marke, Name und Verfügbarkeits-Status */}
           <div className="flex shrink-0 items-center justify-between border-b border-ink/8 px-5 py-4">
             <div className="flex items-center gap-3">
-              <LogoMark className="h-10 w-10" />
+              <span className="relative shrink-0">
+                <LogoMark className="h-11 w-11" />
+                <span className="absolute -right-0.5 -bottom-0.5 flex rounded-full bg-panel-2 p-[2px]">
+                  <AvailabilityDot size={8} pulse />
+                </span>
+              </span>
               <div>
                 <p className="font-display text-base font-medium text-ink">
-                  {de ? "Fragen? Wir helfen gern." : "Questions? We're happy to help."}
+                  {de ? "Myulo Support" : "Myulo support"}
                 </p>
-                <p className="mt-0.5 text-xs text-fog">
-                  {de ? "Die häufigsten Antworten auf einen Blick." : "The most common answers at a glance."}
+                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-fog">
+                  <AvailabilityDot size={7} />
+                  {de
+                    ? "Jetzt verfügbar — Antwort meist am selben Tag."
+                    : "Available now — replies usually the same day."}
                 </p>
               </div>
             </div>
@@ -129,7 +175,17 @@ export default function SupportChat() {
           </div>
 
           <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-5">
-            <div className="gap-1.5">
+            {/* Begrüßung als Support-Nachricht — der Verlauf beginnt nie leer */}
+            <div className="flex max-w-[88%] items-start gap-2.5 pt-4">
+              <LogoMark className="mt-0.5 h-7 w-7 shrink-0" />
+              <div className="rounded-2xl rounded-tl-md bg-ink/6 px-4 py-2.5 text-sm leading-relaxed text-ink ring-1 ring-ink/8">
+                {de
+                  ? "Hallo — wie können wir helfen? Die häufigsten Fragen stehen direkt hier, oder schreib uns unten deine Nachricht."
+                  : "Hi — how can we help? The most common questions are right here, or write us your message below."}
+              </div>
+            </div>
+
+            <div className="gap-1.5 pt-2">
               {faqs.map((f, i) => (
                 <div key={f.q} className="py-1.5">
                   <button
@@ -173,7 +229,7 @@ export default function SupportChat() {
                     </div>
                   ) : (
                     <div key={i} className="animate-fade-in flex max-w-[88%] items-start gap-2.5 self-start">
-                      <LogoMark className="mt-0.5 h-7 w-7" />
+                      <LogoMark className="mt-0.5 h-7 w-7 shrink-0" />
                       <div className="rounded-2xl rounded-tl-md bg-ink/6 px-4 py-2.5 text-sm leading-relaxed text-ink ring-1 ring-ink/8">
                         {m.text}
                       </div>
@@ -184,7 +240,7 @@ export default function SupportChat() {
             )}
           </div>
 
-          {/* Input: growing textarea + a clean send button */}
+          {/* Eingabe: wachsendes Textfeld + Sende-Knopf, ruhige Fläche */}
           <div className="shrink-0 border-t border-ink/8 px-4 py-3.5">
             <div className="flex items-end gap-2">
               <textarea
@@ -200,18 +256,18 @@ export default function SupportChat() {
                 rows={1}
                 placeholder={de ? "Schreib deine Nachricht …" : "Write your message …"}
                 aria-label={de ? "Deine Nachricht an den Support" : "Your message to support"}
-                className="max-h-[132px] min-h-10 min-w-0 flex-1 resize-none rounded-2xl bg-ink/5 px-4 py-2.5 text-sm leading-relaxed text-ink ring-1 ring-ink/10 outline-none placeholder:text-fog focus:ring-ink/35"
+                className="max-h-[132px] min-h-11 min-w-0 flex-1 resize-none rounded-2xl bg-ink/5 px-4 py-3 text-sm leading-relaxed text-ink ring-1 ring-ink/10 outline-none placeholder:text-fog focus:ring-ink/35"
               />
               <button
                 type="button"
                 onClick={send}
                 disabled={!draft.trim()}
                 aria-label="Send message"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-night transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-35"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-night transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-[18px] w-[18px]"
+                  className="h-[19px] w-[19px]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth={2}
@@ -236,14 +292,23 @@ export default function SupportChat() {
         </div>
       )}
 
+      {/* Button: groß und hochwertig — Marke, „Support" und der
+          Verfügbarkeits-Status mit grünem Punkt in einer Pille. */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close support chat" : "Open support chat"}
-        className="flex min-h-9 items-center gap-2 rounded-full bg-panel py-1.5 pr-3.5 pl-1.5 text-[13px] font-medium text-mist shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] transition hover:text-ink"
+        aria-expanded={open}
+        className="flex min-h-12 items-center gap-3 rounded-full bg-panel py-2 pr-5 pl-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.4)] ring-1 ring-ink/10 transition hover:ring-ink/20"
       >
-        <LogoMark className="h-5 w-5" />
-        Support
+        <LogoMark className="h-8 w-8 shrink-0" />
+        <span className="flex flex-col items-start gap-0.5 leading-none">
+          <span className="text-[13.5px] font-medium text-ink">Support</span>
+          <span className="flex items-center gap-1.5 text-[11px] font-medium text-fog">
+            <AvailabilityDot size={7} />
+            {de ? "Jetzt verfügbar" : "Available now"}
+          </span>
+        </span>
       </button>
     </div>
   );
