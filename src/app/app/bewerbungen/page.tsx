@@ -1,8 +1,10 @@
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import { allApplications, allRequests, loadMarketStore } from "@/lib/market";
+import { listDrafts } from "@/lib/claude-actions";
 import { categoryLabel, type CategoryKey } from "@/lib/categories";
 import DemoApplications from "@/components/DemoApplications";
+import AssistantDrafts from "@/components/AssistantDrafts";
 import { getLang } from "@/lib/i18n";
 
 function formatDate(iso: string): string {
@@ -31,6 +33,7 @@ export default async function BewerbungenPage() {
   const requests = allRequests(store).filter(
     (r) => r.freelancerEmail === email,
   );
+  const assistantDrafts = email ? await listDrafts(email) : [];
 
   return (
     <>
@@ -71,6 +74,7 @@ export default async function BewerbungenPage() {
           </div>
         </section>
       )}
+      <AssistantDrafts drafts={assistantDrafts} />
       {own.length > 0 && (
         <section className="mb-12">
           <h1 className="font-display t-h2 font-medium text-ink">
@@ -87,8 +91,15 @@ export default async function BewerbungenPage() {
                     {a.company} · {de ? "gesendet am" : "sent"} {formatDate(a.createdAt)}
                   </p>
                 </div>
-                <span className="rounded-full bg-ink/10 px-3 py-1.5 text-xs font-medium text-ink">
-                  {a.status}
+                <span className="flex items-center gap-2">
+                  {a.via === "claude" && (
+                    <span className="rounded-full bg-[#0a5c63] px-3 py-1.5 text-xs font-semibold text-white">
+                      via Claude
+                    </span>
+                  )}
+                  <span className="rounded-full bg-ink/10 px-3 py-1.5 text-xs font-medium text-ink">
+                    {a.status}
+                  </span>
                 </span>
               </div>
             ))}

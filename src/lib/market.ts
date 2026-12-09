@@ -53,6 +53,12 @@ export type DirectApplication = {
   status: "Sent";
   createdAt: string;
   seed?: boolean;
+  /** Kanal der Bewerbung: fehlt = Ein-Klick in der App; „claude" =
+   * über Works with Claude ausgeführt (Stufe D, Kap. 11) — in der
+   * Bewerbungs-Übersicht sichtbar gekennzeichnet. */
+  via?: "claude";
+  /** Bei via „claude": der Assistenten-Entwurf, aus dem sie entstand. */
+  draftId?: string;
 };
 
 export type MarketStore = {
@@ -506,6 +512,7 @@ export async function setJobStatus(
 export async function createApplication(
   job: DirectJob,
   freelancer: { email: string; name: string },
+  opts?: { message?: string; via?: "claude"; draftId?: string },
 ): Promise<DirectApplication> {
   const application: DirectApplication = {
     id: randomUUID(),
@@ -515,9 +522,12 @@ export async function createApplication(
     freelancerEmail: freelancer.email.trim().toLowerCase(),
     freelancerName: freelancer.name,
     message:
+      opts?.message ??
       "Applied with one click from my Myulo profile — my skills, day rate and verified project history are attached to this application.",
     status: "Sent",
     createdAt: new Date().toISOString(),
+    ...(opts?.via ? { via: opts.via } : {}),
+    ...(opts?.draftId ? { draftId: opts.draftId } : {}),
   };
   if (blobAvailable()) {
     await writeBlobJson(appKey(application.id), application);

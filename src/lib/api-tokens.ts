@@ -10,9 +10,10 @@ import path from "path";
  * - Gespeichert wird nur der SHA-256-Hash (plus Metadaten) — aus dem
  *   Speicher lässt sich kein gültiges Token rekonstruieren.
  * - Tokens sind jederzeit widerrufbar; Widerruf löscht Hash + Index.
- * - Die Fundament-Endpunkte sind reine Lese-Zugriffe — Aktionen über
- *   Assistenten folgen erst mit denselben Leitplanken wie in der App
- *   (Kap. 11.2: Budget-/Score-Limits gelten ausnahmslos).
+ * - Stufe B waren die Lese-Endpunkte; Stufe D ergänzt Entwürfe und
+ *   freigegebene Aktionen (lib/claude-actions.ts) — mit denselben
+ *   Leitplanken wie in der App (Kap. 11.2: Budget-/Score-Limits
+ *   gelten ausnahmslos, auch über den Assistenten).
  */
 
 export type ApiTokenMeta = {
