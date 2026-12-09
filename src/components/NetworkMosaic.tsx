@@ -176,9 +176,9 @@ function NodeInner({ n }: { n: Node }) {
   return (
     <span
       style={style}
-      className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-black ring-1 ring-ink/15"
+      className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-white ring-1 ring-ink/10"
     >
-      <LogoGlyph tone="white" className="w-[54%]" />
+      <LogoGlyph tone="blue" className="w-[54%]" />
     </span>
   );
 }

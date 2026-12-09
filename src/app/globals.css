@@ -523,18 +523,16 @@ body {
   stroke: rgba(0, 0, 0, 0.09);
 }
 
-/* Herz-M als Marke auf der Seitenfläche („brand"): Lightmode Petrol,
-   Darkmode die helle Fassung (Weiß) — Petrol auf Schwarz wäre zu dunkel
-   und das Zeichen würde untergehen. Auf weißen Kacheln/Chips gilt weiter
-   tone="petrol" (LogoMark), dort bleibt es in beiden Modi Petrol. */
-/* Marken-Glyphe auf der Seitenfläche: seit der Farb-Korrektur
-   (9. Dez. 2026, 21:21 Uhr) Fast-Schwarz/Weiß statt Salbei — Grün
-   bleibt nur noch als Beimischung im Scroll-Gradient. */
+/* Herz-M als Marke auf der Seitenfläche („brand"): seit der Icon-Wende
+   (9. Dez. 2026, 21:44 Uhr) in beiden Modi das Marken-Blau Royal
+   (#2451E6) — das Logo-Zeichen ist jetzt blau auf der Fläche, die
+   übrige Farbwelt (Creme/Burgund/Schwarz) bleibt unberührt. Auf weißen
+   Kacheln/Chips gilt tone="blue" (LogoMark), ebenfalls Marken-Blau. */
 .glyph-brand {
-  color: var(--color-ink);
+  color: #2451e6;
 }
 [data-theme="dark"] .glyph-brand {
-  color: #ffffff;
+  color: #2451e6;
 }
 
 /* ---------- App-Schrift einen Schritt größer (Masterbrand) ----------

@@ -1,10 +1,14 @@
 import { ImageResponse } from "next/og";
-import { M_PATH } from "@/components/LogoMark";
+import { BRAND_BLUE, M_PATH } from "@/components/LogoMark";
 
 /**
  * Alle Marken-Bilder (Social-Bild, Favicons, App-Icons) werden zur Laufzeit
  * aus dem Herz-M-Pfad generiert — kein einziges Binär-Asset im Repo nötig,
  * und Logo-Änderungen wirken sofort überall.
+ *
+ * Das Icon der aktuellen Linie (Nutzer-Vorgabe 9. Dez. 2026, 21:44 Uhr):
+ * Herz-M in modernem Royal-Blau (BRAND_BLUE, #2451E6) auf WEISSEM Grund —
+ * hell und modern, weg von der schwarzen Fassung und vom Petrol.
  */
 
 const GLYPH_RATIO = 724 / 574; // Breite/Höhe des Herz-M-ViewBox-Ausschnitts
@@ -28,7 +32,7 @@ function glyphImg(color: string, height: number) {
 }
 
 /** Die App-Kachel im Stil einer echten iOS-App-Kachel: weiße Kachel,
- *  Herz-M in der Markenfarbe Petrol (#0A5C63) mit korrekter Safe-Zone
+ *  Herz-M in der Markenfarbe Royal-Blau (#2451E6) mit korrekter Safe-Zone
  *  (Zeichen ~54 % der Kachelhöhe, rundum Luft), dazu eine feine Ringlinie,
  *  damit die weiße Kachel auf hellen Flächen lesbar bleibt. square=true für
  *  Apple (dort maskiert das System selbst); maskable=true rendert die
@@ -58,7 +62,7 @@ export function tileIcon(
             : { boxShadow: `inset 0 0 0 ${ring}px rgba(10,10,10,0.10)` }),
         }}
       >
-        {glyphImg("#0A5C63", glyphH)}
+        {glyphImg(BRAND_BLUE, glyphH)}
       </div>
     ),
     { width: size, height: size },
@@ -70,18 +74,17 @@ export async function tileIconPngBuffer(size: number): Promise<Buffer> {
   return Buffer.from(await res.arrayBuffer());
 }
 
-/** Das Favicon der neuen Linie (Nutzer-Vorgabe 9. Dez. 2026): NUR die
- *  Herz-M-Glyphe in WEISS, GROSS — kein Hintergrund, keine Kachel, kein
- *  Rand. Standard: transparent (Browser-Tab). Mit bg="#000000" die
- *  schwarze Vollfläche für Apple-Touch- und Maskable-Icons (dort füllt
- *  das System sonst selbst auf); die Glyphe bleibt auch dort weiß und
- *  groß, nur mit der technisch nötigen Safe-Zone. */
+/** Das Icon der aktuellen Linie (Nutzer-Vorgabe 9. Dez. 2026, 21:44 Uhr):
+ *  Herz-M in Royal-Blau (#2451E6) auf WEISSEM Grund — als abgerundete
+ *  App-Kachel (Standard, für Browser-Favicon und PWA „any") oder als
+ *  weiße Vollfläche (square=true für Apple-Touch und Maskable, dort
+ *  maskiert das System selbst bzw. braucht die Safe-Zone: glyphScale
+ *  0.44 statt 0.54). Kein Schwarz, kein Petrol mehr. */
 export function bareIcon(
   size: number,
-  opts?: { bg?: string; glyphWidth?: number },
+  opts?: { square?: boolean; glyphScale?: number },
 ) {
-  const glyphW = Math.round(size * (opts?.glyphWidth ?? 0.92));
-  const glyphH = Math.round(glyphW / GLYPH_RATIO);
+  const glyphH = Math.round(size * (opts?.glyphScale ?? 0.54));
   return new ImageResponse(
     (
       <div
@@ -91,20 +94,20 @@ export function bareIcon(
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: opts?.bg ?? "transparent",
+          background: "#ffffff",
+          borderRadius: opts?.square ? 0 : Math.round(size * 0.24),
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img src={glyphDataUri("#ffffff")} width={glyphW} height={glyphH} />
+        {glyphImg(BRAND_BLUE, glyphH)}
       </div>
     ),
     { width: size, height: size },
   );
 }
 
-/** Das Social-Bild (1200×630): helle Fassung — Herz-M in Petrol auf Weiß,
- *  Wortmarke „Myulo" in Fast-Schwarz + eine Zeile. Keine Plattform-Logos,
- *  kein Ballast. */
+/** Das Social-Bild (1200×630): helle Fassung — Herz-M in Royal-Blau auf
+ *  Weiß, Wortmarke „Myulo" in Fast-Schwarz + eine Zeile. Keine
+ *  Plattform-Logos, kein Ballast. */
 export function socialImage() {
   return new ImageResponse(
     (
@@ -120,7 +123,7 @@ export function socialImage() {
           color: "#0a0a0a",
         }}
       >
-        {glyphImg("#0A5C63", 168)}
+        {glyphImg(BRAND_BLUE, 168)}
         <div
           style={{
             marginTop: 40,

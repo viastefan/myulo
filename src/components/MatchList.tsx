@@ -46,8 +46,8 @@ const platformLogos: Record<string, string> = {
 function LogoChip({ match }: { match: Match }) {
   if (match.origin === "direct") {
     return (
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-petrol">
-        <LogoGlyph tone="current" className="w-[52%]" />
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white ring-1 ring-ink/10">
+        <LogoGlyph tone="blue" className="w-[52%]" />
       </span>
     );
   }

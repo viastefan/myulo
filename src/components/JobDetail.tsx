@@ -31,8 +31,8 @@ const platformLogos: Record<string, string> = {
 function BigLogoChip({ match }: { match: Match }) {
   if (match.origin === "direct") {
     return (
-      <span className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-petrol">
-        <LogoGlyph tone="current" className="w-[52%]" />
+      <span className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-white ring-1 ring-ink/10">
+        <LogoGlyph tone="blue" className="w-[52%]" />
       </span>
     );
   }

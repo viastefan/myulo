@@ -223,7 +223,7 @@ export default function SiteHeader({
       }`}
     >
       <div className="relative z-40 flex h-11 w-full items-center justify-between px-4 sm:h-12 sm:px-6 lg:px-8">
-        {/* Logo OHNE Container: nur Glyphe (ink) + Schriftzug.
+        {/* Logo OHNE Container: nur Glyphe (Marken-Blau) + Schriftzug.
             Kopfzeile schlanker und weiter außen (Nutzer-Korrektur
             9. Dez. 2026): keine 1440er-Klammer mehr — Logo und
             Aktionen sitzen an den Viewport-Rändern. */}
@@ -235,7 +235,7 @@ export default function SiteHeader({
             if (mounted) closeMenu();
           }}
         >
-          <LogoGlyph tone="current" className="h-[19px] w-auto shrink-0" />
+          <LogoGlyph tone="brand" className="h-[19px] w-auto shrink-0" />
           <span className="font-display text-[18px] leading-none font-bold tracking-[-0.015em]">
             Myulo
           </span>

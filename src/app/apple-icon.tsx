@@ -4,8 +4,8 @@ export const runtime = "nodejs";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/** Apple-Touch-Icon: schwarze Vollfläche (iOS füllt Transparenz sonst
- *  selbst schwarz auf), darauf nur die weiße Glyphe, groß, ohne Rand. */
+/** Apple-Touch-Icon: weiße Vollfläche (iOS maskiert selbst), darauf die
+ *  Herz-M-Glyphe in Royal-Blau (#2451E6), groß, ohne Rand. */
 export default function AppleIcon() {
-  return bareIcon(180, { bg: "#000000", glyphWidth: 0.8 });
+  return bareIcon(180, { square: true });
 }
