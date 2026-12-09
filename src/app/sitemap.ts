@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
+import { blogPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -28,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/docs/claude", 0.6, "monthly"),
     page("/docs/plattformen", 0.6, "monthly"),
     page("/roadmap", 0.5, "monthly"),
+    page("/blog", 0.7, "weekly"),
+    ...blogPosts().map((p) => ({
+      url: `${SITE_URL}/blog/${p.slug}`,
+      lastModified: new Date(p.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     page("/ueber-myulo", 0.5, "monthly"),
     page("/support", 0.5, "monthly"),
     page("/login", 0.5, "monthly"),

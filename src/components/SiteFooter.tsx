@@ -23,6 +23,7 @@ const columns: {
       { href: "/preise", label: { de: "Preise", en: "Pricing" } },
       { href: "/faq", label: { de: "FAQ", en: "FAQ" } },
       { href: "/roadmap", label: { de: "Roadmap", en: "Roadmap" } },
+      { href: "/blog", label: { de: "Blog", en: "Blog" } },
       { href: "/login", label: { de: "Web-App", en: "Web app" } },
     ],
   },
