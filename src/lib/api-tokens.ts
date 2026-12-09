@@ -62,7 +62,17 @@ async function readJson<T>(key: string): Promise<T | null> {
   try {
     if (blobAvailable()) {
       const { get } = await import("@vercel/blob");
-      const result = await get(key, { access: "private" });
+      // useCache: false ist hier PFLICHT (Bugfix 9. Dez. 2026): Die
+      // Token-Dateien werden bei Anlegen/Widerruf unter DEMSELBEN
+      // Pfadnamen überschrieben, und get() liest standardmäßig aus
+      // dem CDN-Cache (useCache: true) — ein frisch angelegtes Token
+      // war damit in der gelesenen Nutzer-Datei noch nicht enthalten
+      // und wurde als „Invalid or missing API token" abgelehnt, bis
+      // der Cache irgendwann nachzog (Alt-Tokens liefen längst).
+      // Origin-Lesen garantiert den aktuellen Stand — auch für den
+      // Widerruf (ein widerrufenes Token darf nicht aus dem Cache
+      // weiterleben).
+      const result = await get(key, { access: "private", useCache: false });
       if (result && result.statusCode === 200 && result.stream) {
         return JSON.parse(await new Response(result.stream).text()) as T;
       }
@@ -85,7 +95,47 @@ async function writeJson(key: string, value: unknown): Promise<void> {
     });
     return;
   }
-  await fs.writeFile(tmpPath(key), body, "utf8");
+  // Lokaler Fallback atomar: erst in eine Temp-Datei schreiben und
+  // dann umbenennen — ein paralleler Leser sieht nie eine halb
+  // geschriebene Datei.
+  const target = tmpPath(key);
+  const staging = `${target}.${process.pid}.${randomBytes(4).toString("hex")}.tmp`;
+  await fs.writeFile(staging, body, "utf8");
+  await fs.rename(staging, target);
+}
+
+/**
+ * Read-Modify-Write auf der geteilten Nutzer-Token-Datei
+ * serialisieren (Race-Entschärfung, 9. Dez. 2026): Anlegen und
+ * Widerrufen lesen die GANZE Datei, ändern sie und schreiben sie
+ * zurück. Liefen zwei solcher Vorgänge auf demselben Konto parallel
+ * (Demo-Konto wird von allen Testern geteilt!), konnte der später
+ * schreibende Vorgang einen gerade angelegten Token-Eintrag mit
+ * seinem veralteten Stand wieder überschreiben — der Index-Eintrag
+ * blieb bestehen, das Token war in der Datei weg → 401. Die Kette
+ * unten reiht alle Schreibvorgänge pro Konto innerhalb dieser
+ * Instanz hintereinander; loadFile() läuft dabei immer INNERHALB
+ * der Sperre und liest (dank useCache: false) den frischesten
+ * Stand. Instanzübergreifend bleibt Blob eventual-konsistent —
+ * dafür sorgt der frische Origin-Read im Prüfpfad.
+ */
+const userWriteChains = new Map<string, Promise<unknown>>();
+
+function withUserWriteLock<T>(
+  email: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const key = email.trim().toLowerCase();
+  const prev = userWriteChains.get(key) ?? Promise.resolve();
+  const run = prev.then(fn, fn);
+  userWriteChains.set(
+    key,
+    run.then(
+      () => undefined,
+      () => undefined,
+    ),
+  );
+  return run;
 }
 
 async function deleteKey(key: string): Promise<void> {
@@ -134,61 +184,67 @@ export async function createApiToken(
   email: string,
   name: string,
 ): Promise<{ token: string; meta: ApiTokenMeta } | { error: string }> {
-  const file = await loadFile(email);
-  if (file.tokens.length >= MAX_TOKENS_PER_USER) {
-    return { error: `At most ${MAX_TOKENS_PER_USER} tokens per account.` };
-  }
-  const plaintext = `myulo_${randomBytes(24).toString("hex")}`;
-  const meta: ApiTokenMeta = {
-    id: randomBytes(8).toString("hex"),
-    name: name.trim().slice(0, 60) || "Claude",
-    createdAt: new Date().toISOString(),
-    lastUsedAt: null,
-  };
-  const hash = hashToken(plaintext);
-  file.tokens.push({ ...meta, hash });
-  await writeJson(userKey(email), file);
-  await writeJson(indexKey(hash), {
-    email: email.trim().toLowerCase(),
-    id: meta.id,
-    lastUsedAt: null,
-  } satisfies TokenIndex);
-  return { token: plaintext, meta };
+  return withUserWriteLock(email, async () => {
+    const file = await loadFile(email);
+    if (file.tokens.length >= MAX_TOKENS_PER_USER) {
+      return { error: `At most ${MAX_TOKENS_PER_USER} tokens per account.` };
+    }
+    const plaintext = `myulo_${randomBytes(24).toString("hex")}`;
+    const meta: ApiTokenMeta = {
+      id: randomBytes(8).toString("hex"),
+      name: name.trim().slice(0, 60) || "Claude",
+      createdAt: new Date().toISOString(),
+      lastUsedAt: null,
+    };
+    const hash = hashToken(plaintext);
+    file.tokens.push({ ...meta, hash });
+    await writeJson(userKey(email), file);
+    await writeJson(indexKey(hash), {
+      email: email.trim().toLowerCase(),
+      id: meta.id,
+      lastUsedAt: null,
+    } satisfies TokenIndex);
+    return { token: plaintext, meta };
+  });
 }
 
 /** Alle Tokens eines Kontos endgültig entfernen (Konto-Löschung):
  *  Nutzer-Datei löschen + jeden Index-Eintrag tombstonen, damit kein
  *  Token die Löschung überlebt. */
 export async function deleteAllApiTokens(email: string): Promise<void> {
-  const file = await loadFile(email);
-  for (const t of file.tokens) {
-    await tombstoneIndex(t.hash, t.id);
-    await deleteKey(indexKey(t.hash));
-  }
-  try {
-    if (blobAvailable()) {
-      const { del } = await import("@vercel/blob");
-      await del(userKey(email));
-    } else {
-      await fs.unlink(tmpPath(userKey(email)));
+  return withUserWriteLock(email, async () => {
+    const file = await loadFile(email);
+    for (const t of file.tokens) {
+      await tombstoneIndex(t.hash, t.id);
+      await deleteKey(indexKey(t.hash));
     }
-  } catch {
-    // Bereits weg — Zielzustand erreicht.
-  }
+    try {
+      if (blobAvailable()) {
+        const { del } = await import("@vercel/blob");
+        await del(userKey(email));
+      } else {
+        await fs.unlink(tmpPath(userKey(email)));
+      }
+    } catch {
+      // Bereits weg — Zielzustand erreicht.
+    }
+  });
 }
 
 export async function revokeApiToken(
   email: string,
   id: string,
 ): Promise<boolean> {
-  const file = await loadFile(email);
-  const target = file.tokens.find((t) => t.id === id);
-  if (!target) return false;
-  file.tokens = file.tokens.filter((t) => t.id !== id);
-  await writeJson(userKey(email), file);
-  await tombstoneIndex(target.hash, target.id);
-  await deleteKey(indexKey(target.hash));
-  return true;
+  return withUserWriteLock(email, async () => {
+    const file = await loadFile(email);
+    const target = file.tokens.find((t) => t.id === id);
+    if (!target) return false;
+    file.tokens = file.tokens.filter((t) => t.id !== id);
+    await writeJson(userKey(email), file);
+    await tombstoneIndex(target.hash, target.id);
+    await deleteKey(indexKey(target.hash));
+    return true;
+  });
 }
 
 /**

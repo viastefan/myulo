@@ -190,7 +190,14 @@ export async function findUser(email: string): Promise<StoredUser | null> {
   try {
     if (blobAvailable()) {
       const { get } = await import("@vercel/blob");
-      const result = await get(userKey(normalized), { access: "private" });
+      // useCache: false (Bugfix 9. Dez. 2026, wie in api-tokens.ts):
+      // Der Nutzer-Datensatz wird unter demselben Pfadnamen
+      // überschrieben (saveUser) — CDN-Cache-Lesen (Default von
+      // get()) würde veraltete Stände liefern.
+      const result = await get(userKey(normalized), {
+        access: "private",
+        useCache: false,
+      });
       if (!result || result.statusCode !== 200 || !result.stream) return null;
       const text = await new Response(result.stream).text();
       return JSON.parse(text) as StoredUser;
@@ -217,7 +224,12 @@ async function writeUser(user: StoredUser): Promise<void> {
     });
     return;
   }
-  await fs.writeFile(userTmpPath(user.email), body, "utf8");
+  // Atomar schreiben (Temp-Datei + Rename) wie in den Token-Libs —
+  // kein Leser sieht einen halb geschriebenen Datensatz.
+  const target = userTmpPath(user.email);
+  const staging = `${target}.${process.pid}.${randomBytes(4).toString("hex")}.tmp`;
+  await fs.writeFile(staging, body, "utf8");
+  await fs.rename(staging, target);
 }
 
 /**

@@ -48,14 +48,22 @@ async function writeJson(key: string, value: unknown): Promise<void> {
     });
     return;
   }
-  await fs.writeFile(tmpPath(key), body, "utf8");
+  // Lokaler Fallback atomar (Temp-Datei + Rename) wie in api-tokens.
+  const target = tmpPath(key);
+  const staging = `${target}.${process.pid}.${randomBytes(4).toString("hex")}.tmp`;
+  await fs.writeFile(staging, body, "utf8");
+  await fs.rename(staging, target);
 }
 
 async function readJson<T>(key: string): Promise<T | null> {
   try {
     if (blobAvailable()) {
       const { get } = await import("@vercel/blob");
-      const result = await get(key, { access: "private" });
+      // useCache: false (Bugfix 9. Dez. 2026, wie in api-tokens.ts):
+      // Login-Code-Datensätze werden unter demselben Pfadnamen
+      // überschrieben (Versuchszähler) — CDN-Cache-Lesen würde
+      // veraltete Stände liefern.
+      const result = await get(key, { access: "private", useCache: false });
       if (result && result.statusCode === 200 && result.stream) {
         return JSON.parse(await new Response(result.stream).text()) as T;
       }
