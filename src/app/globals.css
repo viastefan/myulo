@@ -369,15 +369,38 @@ body {
   /* Farb-Korrektur (9. Dez. 2026, 21:21 Uhr): die dunkle Startzone ist
      jetzt burgund-getöntes Fast-Schwarz statt grünlich — sie läuft wie
      bisher in einem langen, weichen Verlauf nach unten ins Creme aus,
-     keine harte Kante. */
-  background: linear-gradient(
-    180deg,
-    #0d0a0d 0%,
-    #150f13 40%,
-    rgba(21, 15, 19, 0.9) 62%,
-    rgba(21, 15, 19, 0.48) 82%,
-    rgba(21, 15, 19, 0) 100%
-  );
+     keine harte Kante.
+     Runde 3 (9. Dez. 2026, 22:01 Uhr): Der alte Auslauf (0.9 bei 62 %,
+     0.48 bei 82 %, 0 bei 100 %) komprimierte die zweite Hälfte in ein
+     kurzes, lineares Stück — als dunkle Kante über der Matches-Karte
+     lesbar. Jetzt: asymptotische Multi-Stop-Rampe wie im Scroll-Flow,
+     dieselbe Schlieren-Auflösungs-Maske wie die .flow-dark-wrap
+     (die Fläche franst nach unten in Linien aus) und dasselbe
+     Noise-Dither gegen Banding — überall ein System. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      #0d0a0d 0%,
+      #150f13 36%,
+      rgba(21, 15, 19, 0.93) 55%,
+      rgba(21, 15, 19, 0.78) 68%,
+      rgba(21, 15, 19, 0.55) 78%,
+      rgba(21, 15, 19, 0.34) 86%,
+      rgba(21, 15, 19, 0.18) 92%,
+      rgba(21, 15, 19, 0.07) 96.5%,
+      rgba(21, 15, 19, 0) 100%
+    );
+  background-size:
+    180px 180px,
+    100% 100%;
+  background-repeat: repeat, no-repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1000' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%' y='-20%' width='140%' height='140%'%3E%3CfeGaussianBlur stdDeviation='44'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Crect x='0' y='0' width='1200' height='660' fill='%23fff'/%3E%3Crect x='0' y='620' width='1200' height='170' fill='%23cfcfcf'/%3E%3Cg fill='%23a8a8a8'%3E%3Crect x='-10' y='540' width='180' height='340' rx='60'/%3E%3Crect x='150' y='540' width='64' height='390' rx='32'/%3E%3Crect x='245' y='540' width='200' height='300' rx='60'/%3E%3Crect x='420' y='540' width='58' height='365' rx='29'/%3E%3Crect x='500' y='540' width='220' height='325' rx='60'/%3E%3Crect x='690' y='540' width='72' height='405' rx='36'/%3E%3Crect x='790' y='540' width='185' height='290' rx='60'/%3E%3Crect x='950' y='540' width='60' height='375' rx='30'/%3E%3Crect x='1030' y='540' width='190' height='350' rx='60'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1000' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%' y='-20%' width='140%' height='140%'%3E%3CfeGaussianBlur stdDeviation='44'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Crect x='0' y='0' width='1200' height='660' fill='%23fff'/%3E%3Crect x='0' y='620' width='1200' height='170' fill='%23cfcfcf'/%3E%3Cg fill='%23a8a8a8'%3E%3Crect x='-10' y='540' width='180' height='340' rx='60'/%3E%3Crect x='150' y='540' width='64' height='390' rx='32'/%3E%3Crect x='245' y='540' width='200' height='300' rx='60'/%3E%3Crect x='420' y='540' width='58' height='365' rx='29'/%3E%3Crect x='500' y='540' width='220' height='325' rx='60'/%3E%3Crect x='690' y='540' width='72' height='405' rx='36'/%3E%3Crect x='790' y='540' width='185' height='290' rx='60'/%3E%3Crect x='950' y='540' width='60' height='375' rx='30'/%3E%3Crect x='1030' y='540' width='190' height='350' rx='60'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
   pointer-events: none;
 }
 /* Token-Überschreibung für Inhalte AUF der dunklen Zone (nur Lightmode
@@ -437,10 +460,45 @@ body {
    im Ruhezustand auf der Unterkante parkte. Jetzt: asymptotische
    Multi-Stop-Rampe unten, Glow nur noch während der Enthüllung, und
    oben franst die Fläche in unregelmäßigen Licht-Schlieren aus statt
-   in einem geraden Fade. ---------- */
+   in einem geraden Fade.
+   Runde 3 (Nutzer, 9. Dez. 2026, 22:01 Uhr): Unten sah der Auslauf
+   noch „normal" (gleichmäßig horizontal) aus und es gab noch dunkle
+   Restkanten. Jetzt trägt die .flow-dark-wrap dieselbe Schlieren-
+   Sprache nach unten: Eine Maske aus stark weichgezeichneten
+   Vertikal-Streifen unterschiedlich langer Reichweite löst die
+   dunkle Fläche nach unten in Linien auf (die Alpha-Rampe bleibt als
+   Grund-Falloff darunter). Dazu: mehr Blur auf den Licht-
+   Schlieren oben (16 → 24 px — ihre Spaltenränder waren als
+   dunkle Linien lesbar) und ein feines Noise-Dither auf den
+   dunklen Flächen gegen das Banding. Die obere Schlieren-Maske
+   bleibt beim bewährten Blur 30: Ein Test mit 38 machte die
+   Streifen oben breiter und klobiger (Wolken statt Linien) und
+   wurde verworfen. Dieselbe Auflösungs-Maske nutzt auch die
+   Hero-Dunkelzone (.hero-dark-bg) — überall ein System. ------- */
 .scroll-flow {
   --reveal: 0;
   --edge-o: 0;
+}
+/* Untere Auflösung (Runde 3): Die Wrap maskiert den dunklen Layer
+   unten mit einem Bündel weichgezeichneter Vertikal-Streifen
+   (SVG, preserveAspectRatio="none" auf volle Abschnitthöhe
+   gestreckt): Eine deckende Fläche bis ~64 %, darunter ein
+   halbtransparentes Regal (~74 %) und neun weiße Streifen, die
+   unterschiedlich weit nach unten reichen (84–100 %). Zwischen den
+   Streifen endet die dunkle Fläche früher, in den Streifen läuft
+   sie länger aus — die Unterkante franst in Linien aus statt als
+   gleichmäßige Rampe zu enden. Multipliziert mit der Alpha-Rampe
+   des Layers ergibt das einen langen, unregelmäßigen Auslauf. */
+.scroll-flow .flow-dark-wrap {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1000' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%' y='-20%' width='140%' height='140%'%3E%3CfeGaussianBlur stdDeviation='44'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Crect x='0' y='0' width='1200' height='660' fill='%23fff'/%3E%3Crect x='0' y='620' width='1200' height='170' fill='%23cfcfcf'/%3E%3Cg fill='%23a8a8a8'%3E%3Crect x='-10' y='540' width='180' height='340' rx='60'/%3E%3Crect x='150' y='540' width='64' height='390' rx='32'/%3E%3Crect x='245' y='540' width='200' height='300' rx='60'/%3E%3Crect x='420' y='540' width='58' height='365' rx='29'/%3E%3Crect x='500' y='540' width='220' height='325' rx='60'/%3E%3Crect x='690' y='540' width='72' height='405' rx='36'/%3E%3Crect x='790' y='540' width='185' height='290' rx='60'/%3E%3Crect x='950' y='540' width='60' height='375' rx='30'/%3E%3Crect x='1030' y='540' width='190' height='350' rx='60'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1000' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%' y='-20%' width='140%' height='140%'%3E%3CfeGaussianBlur stdDeviation='44'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Crect x='0' y='0' width='1200' height='660' fill='%23fff'/%3E%3Crect x='0' y='620' width='1200' height='170' fill='%23cfcfcf'/%3E%3Cg fill='%23a8a8a8'%3E%3Crect x='-10' y='540' width='180' height='340' rx='60'/%3E%3Crect x='150' y='540' width='64' height='390' rx='32'/%3E%3Crect x='245' y='540' width='200' height='300' rx='60'/%3E%3Crect x='420' y='540' width='58' height='365' rx='29'/%3E%3Crect x='500' y='540' width='220' height='325' rx='60'/%3E%3Crect x='690' y='540' width='72' height='405' rx='36'/%3E%3Crect x='790' y='540' width='185' height='290' rx='60'/%3E%3Crect x='950' y='540' width='60' height='375' rx='30'/%3E%3Crect x='1030' y='540' width='190' height='350' rx='60'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  pointer-events: none;
 }
 .scroll-flow .flow-dark-layer {
   position: absolute;
@@ -452,23 +510,33 @@ body {
      Multi-Stop-Rampe über ~44 % der Abschnittshöhe — die Änderung pro
      Pixel wird zum Ende hin immer kleiner, die Fläche löst sich im
      Creme auf, statt an einer Linie aufzuhören. */
-  background: linear-gradient(
-    180deg,
-    #25241c 0%,
-    #20141a 12%,
-    #170e13 34%,
-    #170e13 56%,
-    rgba(23, 14, 19, 0.94) 66%,
-    rgba(23, 14, 19, 0.84) 75%,
-    rgba(23, 14, 19, 0.68) 82%,
-    rgba(23, 14, 19, 0.51) 87.5%,
-    rgba(23, 14, 19, 0.36) 91.5%,
-    rgba(23, 14, 19, 0.24) 94.5%,
-    rgba(23, 14, 19, 0.14) 97%,
-    rgba(23, 14, 19, 0.07) 98.6%,
-    rgba(23, 14, 19, 0.03) 99.5%,
-    rgba(23, 14, 19, 0) 100%
-  );
+  /* Erste Ebene: feines Noise-Dither (weiß, ≤5 % Alpha, 180-px-
+     Kachel) gegen Banding-Streifen in den langen Verläufen —
+     bricht die 8-Bit-Stufen der Rampe auf, ohne sichtbar zu
+     rauschen (Runde 3). Zweite Ebene: die Farb-/Alpha-Rampe. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      #25241c 0%,
+      #20141a 12%,
+      #170e13 34%,
+      #170e13 56%,
+      rgba(23, 14, 19, 0.94) 66%,
+      rgba(23, 14, 19, 0.84) 75%,
+      rgba(23, 14, 19, 0.68) 82%,
+      rgba(23, 14, 19, 0.51) 87.5%,
+      rgba(23, 14, 19, 0.36) 91.5%,
+      rgba(23, 14, 19, 0.24) 94.5%,
+      rgba(23, 14, 19, 0.14) 97%,
+      rgba(23, 14, 19, 0.07) 98.6%,
+      rgba(23, 14, 19, 0.03) 99.5%,
+      rgba(23, 14, 19, 0) 100%
+    );
+  background-size:
+    180px 180px,
+    100% 100%;
+  background-repeat: repeat, no-repeat;
   clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
   /* Oberer Übergang (Nutzer-Korrektur 9. Dez. 2026, 21:40 Uhr): KEIN
      gerader Linear-Fade mehr („muss nicht ganz normal sein"). Die
@@ -566,7 +634,10 @@ body {
     44% 0,
     88% 0;
   background-repeat: no-repeat;
-  filter: blur(16px);
+  /* Blur 16 → 24 px (Runde 3): die Spaltenränder der Licht-
+     Schlieren waren als dunkle Linien lesbar; mehr Weichzeichner
+     löst sie in denselben verwaschenen Ton wie die Masken. */
+  filter: blur(24px);
   opacity: calc(var(--reveal) * 0.75);
   pointer-events: none;
 }

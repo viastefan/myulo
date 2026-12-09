@@ -12,11 +12,13 @@ import { useEffect, useRef, type ReactNode } from "react";
  * in globals.css (.scroll-flow). Die Enthüllung läuft, während die
  * Oberkante des Abschnitts von 95 % auf 30 % der Viewport-Höhe
  * wandert — danach steht der dunkle Abschnitt ruhig: Die Glow-Kante
- * ist dann ausgeblendet, die Unterkante löst sich über eine lange,
- * asymptotische Alpha-Rampe im Creme auf und die Oberkante franst in
- * unregelmäßigen Schlieren aus (Nutzer-Korrektur 9. Dez. 2026,
- * 21:40 Uhr — keine lineare Rampe, kein parkendes Glow-Band, kein
- * gerader Fade oben).
+ * ist dann ausgeblendet, die Oberkante franst in unregelmäßigen
+ * Schlieren aus, und die Unterkante löst sich über die
+ * Schlieren-Maske der .flow-dark-wrap in unterschiedlich langen
+ * Linien nach unten auf — dieselbe organische Sprache wie oben
+ * (Nutzer-Korrekturen 9. Dez. 2026, 21:40 Uhr und 22:01 Uhr —
+ * keine lineare Rampe, kein parkendes Glow-Band, keine geraden
+ * Fades, oben und unten ein System).
  */
 export default function ScrollFlow({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -65,7 +67,9 @@ export default function ScrollFlow({ children }: { children: ReactNode }) {
 
   return (
     <section ref={ref} className="scroll-flow relative">
-      <div aria-hidden="true" className="flow-dark-layer" />
+      <div aria-hidden="true" className="flow-dark-wrap">
+        <div className="flow-dark-layer" />
+      </div>
       <div aria-hidden="true" className="flow-streaks" />
       <div aria-hidden="true" className="flow-edge" />
       <div className="flow-content">{children}</div>
