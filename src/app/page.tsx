@@ -4,6 +4,7 @@ import InstallButton from "@/components/InstallButton";
 import DashboardPreview from "@/components/DashboardPreview";
 import RotatingHeadline from "@/components/RotatingHeadline";
 import MatchDemo from "@/components/MatchDemo";
+import PricingCards from "@/components/PricingCards";
 import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -442,64 +443,9 @@ export default async function Home() {
               : "Pricing. Launch prices — cancel monthly, no setup fee."}
           </h2>
         </Reveal>
-        {/* Editorial index instead of plan cards: name and price as a
-            headline sentence, features as hairline rows (news-index
-            pattern), Basic marked typographically as recommended. */}
-        <Reveal>
-          <div className="mt-10 ">
-            {pricingTiers.map((tier) => (
-              <article
-                key={tier.name}
-                className="py-9 sm:py-10"
-              >
-                <h3 className="font-display t-h2 max-w-3xl text-ink">
-                  {tier.name} — {tier.price} {tier.note}.
-                  {tier.highlighted && (
-                    <span className="text-accent">
-                      {" "}
-                      {de ? "Empfohlen." : "Recommended."}
-                    </span>
-                  )}
-                </h3>
-                <ul className="mt-6 max-w-2xl gap-1.5">
-                  {tier.features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-center gap-3 py-3 text-mist"
-                    >
-                      <CheckIcon className="w-4 shrink-0 text-accent" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                {"guarantee" in tier && tier.guarantee && (
-                  <p className="mt-6 flex max-w-2xl items-start gap-2.5 leading-relaxed text-mist">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent" aria-hidden="true">
-                      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-                      <path d="m9 12 2 2 4-4" />
-                    </svg>
-                    <span>
-                      <span className="font-medium text-ink">
-                        {de ? "Garantiert." : "Guaranteed."}
-                      </span>{" "}
-                      {tier.guarantee}
-                    </span>
-                  </p>
-                )}
-                <Link
-                  href="/#warteliste"
-                  className={
-                    tier.highlighted
-                      ? "glass-btn font-display mt-7 inline-flex min-h-9 items-center justify-center rounded-full px-5 py-2 text-sm font-medium"
-                      : "font-display mt-7 inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
-                  }
-                >
-                  {tier.cta}
-                </Link>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+        <div className="mt-10">
+          <PricingCards tiers={pricingTiers} de={de} />
+        </div>
       </section>
 
       {/* ---------- Thesis: building is cheap — what gets scarce is overview, finding and trust ---------- */}
