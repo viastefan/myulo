@@ -60,6 +60,7 @@ export async function POST(req: Request) {
     freelancerEmail?: string;
     freelancerName?: string;
     need?: string;
+    briefing?: boolean;
     category?: string;
     budgetMax?: number;
     start?: string;
@@ -98,6 +99,7 @@ export async function POST(req: Request) {
     freelancerEmail,
     freelancerName: (payload.freelancerName ?? "").slice(0, 120),
     need,
+    briefing: payload.briefing === true,
     category: (payload.category ?? "web").slice(0, 40),
     budgetMax: Math.min(Math.max(Number(payload.budgetMax) || 0, 0), 100000),
     start: (payload.start ?? "").slice(0, 60),

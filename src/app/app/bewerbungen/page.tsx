@@ -57,11 +57,18 @@ export default async function BewerbungenPage() {
                       {de ? "gesendet am" : "sent"} {formatDate(r.createdAt)}
                     </span>
                   </p>
-                  <span className="rounded-full bg-[#0a5c63] px-3 py-1.5 text-xs font-semibold text-white">
-                    {de ? "Neue Anfrage" : "New request"}
+                  <span className="flex flex-wrap gap-1.5">
+                    {r.briefing && (
+                      <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-semibold text-[#0a5c63]">
+                        {de ? "Strukturiertes Briefing" : "Structured briefing"}
+                      </span>
+                    )}
+                    <span className="rounded-full bg-[#0a5c63] px-3 py-1.5 text-xs font-semibold text-white">
+                      {de ? "Neue Anfrage" : "New request"}
+                    </span>
                   </span>
                 </div>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink">{r.need}</p>
+                <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink">{r.need}</p>
                 <p className="mt-1.5 text-sm text-ink/55">
                   {de
                     ? categoryLabel(r.category as CategoryKey).de

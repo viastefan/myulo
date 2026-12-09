@@ -80,6 +80,9 @@ export type ClientRequest = {
   freelancerName: string;
   /** Der Bedarf in den Worten des Clients (aus dem Chat). */
   need: string;
+  /** Stufe E: true, wenn `need` ein strukturiertes Briefing ist
+   *  (Aufgabe/Kategorie/Skills/Budget/Start/Ort/Dauer als Zeilen). */
+  briefing?: boolean;
   category: string;
   budgetMax: number;
   start: string;

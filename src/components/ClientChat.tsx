@@ -13,16 +13,19 @@ import { freelancerPool, type PoolFreelancer } from "@/lib/freelancers";
 import { flowOrder, scoreFreelancerForJob } from "@/lib/score";
 
 /**
- * Client-Chat-Einstieg (Phase-2-Kern, Ausbau-Stufe C): Bedarf in einem
- * Satz beschreiben → 3 kurze Rückfragen (Kategorie, Budget, Start/Ort)
- * → sofort passende, verfügbare Freelancer mit Score → Direkt-Anfrage
- * per Knopfdruck. Die Anfrage landet wie eine umgekehrte Bewerbung im
- * Postfach des Freelancers. Regelbasiert und ehrlich beschriftet,
- * solange kein ANTHROPIC_API_KEY gesetzt ist.
+ * Client-Chat-Einstieg (Phase-2-Kern, Ausbau-Stufe C) mit KI-Briefing
+ * (Stufe E, Masterplan Kap. 9.6): Bedarf in einem Satz beschreiben →
+ * 4 kurze Rückfragen (Kategorie, Budget, Start/Ort, Dauer) → Myulo
+ * erstellt ein STRUKTURIERTES BRIEFING (Aufgabe, Skills, Budget-
+ * Korridor, Start, Dauer) statt eines Formulars. Das Briefing wird
+ * zum Direkt-Posting und zum Matching-Brief an passende Freelancer
+ * (Direkt-Anfrage per Knopfdruck, landet wie eine umgekehrte
+ * Bewerbung im Postfach des Freelancers). Regelbasiert und ehrlich
+ * beschriftet, solange kein ANTHROPIC_API_KEY gesetzt ist.
  */
 
 type Bubble = { from: "myulo" | "user"; text: string };
-type Step = 0 | 1 | 2 | 3 | 4;
+type Step = 0 | 1 | 2 | 3 | 4 | 5;
 
 const POOL_SKILLS = Array.from(
   new Set(freelancerPool.flatMap((f) => f.skills)),
@@ -53,8 +56,14 @@ export default function ClientChat() {
   const [budgetMax, setBudgetMax] = useState(900);
   const [startLabel, setStartLabel] = useState("");
   const [remote, setRemote] = useState("Remote");
+  const [duration, setDuration] = useState("");
+  const [quick, setQuick] = useState(false);
   const [sentTo, setSentTo] = useState<Record<string, boolean>>({});
   const [sendError, setSendError] = useState("");
+  const [posted, setPosted] = useState(false);
+  const [posting, setPosting] = useState(false);
+  const [postError, setPostError] = useState("");
+  const [bulkSending, setBulkSending] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const questions: string[] = de
@@ -63,12 +72,14 @@ export default function ClientChat() {
         "In welche Kategorie fällt das?",
         "Was ist dein Budget pro Tag?",
         "Wann soll es losgehen — und remote oder vor Ort?",
+        "Wie lange läuft das ungefähr?",
       ]
     : [
         "What do you need? One sentence is enough — for example: “I need someone to rebuild our website.”",
         "Which category does that fall into?",
         "What is your budget per day?",
         "When should it start — and remote or on-site?",
+        "Roughly how long will it run?",
       ];
 
   useEffect(() => {
@@ -84,7 +95,7 @@ export default function ClientChat() {
     setBubbles((b) => [
       ...b,
       { from: "user", text: userText },
-      ...(next <= 3
+      ...(next <= 4
         ? [{ from: "myulo" as const, text: questions[next] }]
         : []),
     ]);
@@ -101,14 +112,14 @@ export default function ClientChat() {
   }
 
   const results = useMemo(() => {
-    if (step !== 4) return [];
+    if (step !== 5) return [];
     const skills = skillsForCategory(category, skillsFromText(need));
     const job = {
       skills,
       budgetMin: Math.round(budgetMax * 0.6),
       budgetMax,
       remote,
-      duration: startLabel,
+      duration,
     };
     const scored = freelancerPool.map((f) => ({
       freelancer: f,
@@ -118,9 +129,101 @@ export default function ClientChat() {
     }));
     for (const s of scored) s.score = s.breakdown.total;
     return flowOrder(scored).filter((s) => s.breakdown.total >= 25);
-  }, [step, category, need, budgetMax, remote, startLabel]);
+  }, [step, category, need, budgetMax, remote, duration]);
 
-  async function sendRequest(f: PoolFreelancer) {
+  /** Das strukturierte Briefing (Stufe E): aus den Chat-Antworten
+   *  regelbasiert zusammengesetzt — Aufgabe, Skills, Budget-Korridor,
+   *  Start, Ort, Dauer. Es ist Posting-Text und Matching-Brief in einem. */
+  const briefing = useMemo(() => {
+    if (step !== 5) return null;
+    const skills = skillsForCategory(category, skillsFromText(need));
+    const budgetMin = Math.round(budgetMax * 0.6);
+    const catLabel = de
+      ? categoryLabel(category).de
+      : categoryLabel(category).en;
+    const title =
+      need.length > 72 ? `${need.slice(0, 69).trimEnd()} …` : need;
+    const lines = de
+      ? [
+          `Aufgabe: ${need}`,
+          `Kategorie: ${catLabel}`,
+          `Skills: ${skills.join(", ") || "—"}`,
+          `Budget: €${budgetMin}–${budgetMax} / Tag`,
+          `Start: ${startLabel || "Flexibel"}`,
+          `Ort: ${remote}`,
+          `Dauer: ${duration || "—"}`,
+        ]
+      : [
+          `Task: ${need}`,
+          `Category: ${catLabel}`,
+          `Skills: ${skills.join(", ") || "—"}`,
+          `Budget: €${budgetMin}–${budgetMax} / day`,
+          `Start: ${startLabel || "Flexible"}`,
+          `Location: ${remote}`,
+          `Duration: ${duration || "—"}`,
+        ];
+    return {
+      title,
+      skills,
+      budgetMin,
+      budgetMax,
+      catLabel,
+      text: lines.join("\n"),
+      rows: [
+        { label: de ? "Aufgabe" : "Task", value: need },
+        { label: de ? "Kategorie" : "Category", value: catLabel },
+        { label: "Skills", value: skills.join(", ") || "—" },
+        {
+          label: de ? "Budget-Korridor" : "Budget range",
+          value: `€${budgetMin}–${budgetMax} ${de ? "/ Tag" : "/ day"}`,
+        },
+        { label: "Start", value: startLabel || (de ? "Flexibel" : "Flexible") },
+        { label: de ? "Ort" : "Location", value: remote },
+        { label: de ? "Dauer" : "Duration", value: duration || "—" },
+      ],
+    };
+  }, [step, category, need, budgetMax, remote, startLabel, duration, de]);
+
+  /** Briefing als Direkt-Posting veröffentlichen (Stufe E). */
+  async function postBriefing() {
+    if (!briefing || posting || posted) return;
+    setPosting(true);
+    setPostError("");
+    try {
+      const res = await fetch("/api/market/jobs", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          title: briefing.title,
+          description: briefing.text,
+          budgetMin: briefing.budgetMin,
+          budgetMax: briefing.budgetMax,
+          duration,
+          remote,
+          category: quick ? "quick" : "project",
+          field: category,
+          skills: briefing.skills.join(", "),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "That didn't work.");
+      }
+      setPosted(true);
+    } catch (err) {
+      setPostError(
+        err instanceof Error
+          ? err.message
+          : de
+            ? "Posten fehlgeschlagen."
+            : "Posting failed.",
+      );
+    } finally {
+      setPosting(false);
+    }
+  }
+
+  async function sendRequest(f: PoolFreelancer): Promise<boolean> {
     setSendError("");
     try {
       const res = await fetch("/api/market/requests", {
@@ -129,7 +232,8 @@ export default function ClientChat() {
         body: JSON.stringify({
           freelancerEmail: f.email,
           freelancerName: f.name,
-          need,
+          need: briefing?.text ?? need,
+          briefing: true,
           category,
           budgetMax,
           start: startLabel,
@@ -144,12 +248,28 @@ export default function ClientChat() {
               : "Direct requests are sent by clients — sign in with a client account (demo: client@myulo.de)."
             : (data.error ?? "Error"),
         );
-        return;
+        return false;
       }
       setSentTo((s) => ({ ...s, [f.id]: true }));
+      return true;
     } catch {
       setSendError(de ? "Senden fehlgeschlagen." : "Sending failed.");
+      return false;
     }
+  }
+
+  /** Matching-Brief: das Briefing an die drei bestpassenden,
+   *  noch nicht angeschriebenen Freelancer senden (Stufe E). */
+  async function sendToTop3() {
+    if (bulkSending) return;
+    setBulkSending(true);
+    const targets = results
+      .filter((r) => !sentTo[r.freelancer.id])
+      .slice(0, 3);
+    for (const r of targets) {
+      await sendRequest(r.freelancer);
+    }
+    setBulkSending(false);
   }
 
   const budgetChips = [
@@ -171,6 +291,19 @@ export default function ClientChat() {
         { label: "On-site", remote: "On-site", start: "Flexible" },
         { label: "Flexible", remote: "Remote", start: "Flexible" },
       ];
+  const durationChips = de
+    ? [
+        { label: "Quick Job · 1–2 Tage", duration: "1–2 Tage", quick: true },
+        { label: "1–2 Wochen", duration: "1–2 Wochen", quick: false },
+        { label: "1–3 Monate", duration: "1–3 Monate", quick: false },
+        { label: "Länger / laufend", duration: "Länger / laufend", quick: false },
+      ]
+    : [
+        { label: "Quick job · 1–2 days", duration: "1–2 days", quick: true },
+        { label: "1–2 weeks", duration: "1–2 weeks", quick: false },
+        { label: "1–3 months", duration: "1–3 months", quick: false },
+        { label: "Longer / ongoing", duration: "Longer / ongoing", quick: false },
+      ];
 
   return (
     <section className="rounded-3xl bg-panel p-5 sm:p-7">
@@ -179,8 +312,8 @@ export default function ClientChat() {
       </h2>
       <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-ink/65">
         {de
-          ? "Beschreibe deinen Bedarf in einem Satz — Myulo fragt kurz nach und zeigt dir sofort verfügbare Freelancer mit Score. Regelbasierte Auswertung, bis die volle KI-Auswertung mit der Beta startet."
-          : "Describe your need in one sentence — Myulo asks a few short questions and shows you immediately available freelancers with a score. Rule-based evaluation until the full AI evaluation starts with the beta."}
+          ? "Beschreibe deinen Bedarf in einem Satz — Myulo fragt kurz nach, erstellt daraus ein strukturiertes Briefing und zeigt dir sofort verfügbare Freelancer mit Score. Das Briefing postest du als Projekt oder sendest es direkt an die Besten. Regelbasierte Auswertung, bis die volle KI-Auswertung mit der Beta startet."
+          : "Describe your need in one sentence — Myulo asks a few short questions, turns it into a structured briefing and shows you immediately available freelancers with a score. Post the briefing as a project or send it straight to the best matches. Rule-based evaluation until the full AI evaluation starts with the beta."}
       </p>
 
       <div ref={scrollRef} className="mt-5 max-h-[380px] space-y-3 overflow-y-auto pr-1">
@@ -198,13 +331,82 @@ export default function ClientChat() {
           </div>
         ))}
 
-        {step === 4 && (
+        {step === 5 && briefing && (
           <div className="space-y-3 pt-1">
+            {/* Das strukturierte Briefing (Stufe E) */}
+            <article className="rounded-2xl bg-night p-4 sm:p-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-display text-[15px] font-semibold text-ink">
+                  {de ? "Dein Briefing" : "Your briefing"}
+                </h3>
+                <span className="rounded-full bg-[#0a5c63]/10 px-2.5 py-1 text-xs font-semibold text-[#0a5c63]">
+                  {de ? "Strukturiert · regelbasiert" : "Structured · rule-based"}
+                </span>
+              </div>
+              <dl className="mt-3 space-y-1.5">
+                {briefing.rows.map((row) => (
+                  <div key={row.label} className="flex gap-3 text-sm">
+                    <dt className="w-28 shrink-0 font-medium text-ink/50">
+                      {row.label}
+                    </dt>
+                    <dd className="min-w-0 flex-1 font-medium text-ink">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-[13px] leading-relaxed text-ink/50">
+                {de
+                  ? "Aus deinen Angaben strukturiert — ehrlich: noch regelbasiert, bis die KI-Auswertung mit dem Schlüssel startet."
+                  : "Structured from your answers — honestly: still rule-based until the AI evaluation starts with the key."}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={posting || posted}
+                  onClick={postBriefing}
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:bg-[#0a5c63] disabled:text-white"
+                >
+                  {posted
+                    ? de ? "Als Projekt gepostet ✓" : "Posted as a project ✓"
+                    : posting
+                      ? de ? "Wird gepostet …" : "Posting …"
+                      : de ? "Als Projekt posten" : "Post as a project"}
+                </button>
+                <button
+                  type="button"
+                  disabled={bulkSending || results.length === 0}
+                  onClick={sendToTop3}
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#0a5c63] px-5 text-sm font-semibold text-white transition hover:bg-[#0a5c63]/90 disabled:opacity-50"
+                >
+                  {bulkSending
+                    ? de ? "Wird gesendet …" : "Sending …"
+                    : de ? "Briefing an die Top 3 senden" : "Send briefing to the top 3"}
+                </button>
+              </div>
+              {posted && (
+                <p className="mt-3 text-sm text-ink/60">
+                  {de
+                    ? "Dein Projekt ist live — alle Freelancer sehen es in ihren Matches. "
+                    : "Your project is live — every freelancer sees it in their matches. "}
+                  <a href="/app/postings" className="font-semibold text-[#0a5c63] underline underline-offset-2">
+                    {de ? "Zu deinen Postings" : "View your postings"}
+                  </a>
+                </p>
+              )}
+              {postError && (
+                <p className="mt-3 text-sm text-error" role="alert">{postError}</p>
+              )}
+            </article>
+
+            <p className="pt-1 font-display text-[15px] font-semibold text-ink">
+              {de ? "Passende Freelancer für dein Briefing" : "Freelancers matching your briefing"}
+            </p>
             {results.length === 0 && (
               <p className="rounded-2xl bg-ink/[0.04] px-4 py-3 text-[15px] text-ink/70">
                 {de
-                  ? "Noch keine ausreichend passende Profile für diesen Bedarf — poste ihn unten als Projekt, dann sehen ihn alle Freelancer."
-                  : "No profiles match this need well enough yet — post it as a project below and every freelancer will see it."}
+                  ? "Noch keine ausreichend passende Profile für diesen Bedarf — poste das Briefing oben als Projekt, dann sehen es alle Freelancer."
+                  : "No profiles match this need well enough yet — post the briefing above as a project and every freelancer will see it."}
               </p>
             )}
             {results.map(({ freelancer: f, breakdown }) => (
@@ -318,6 +520,21 @@ export default function ClientChat() {
               key={chip.label}
               type="button"
               onClick={() => { setRemote(chip.remote); setStartLabel(chip.start); ask(4, chip.label); }}
+              className="min-h-[40px] rounded-full bg-ink/[0.05] px-4 text-sm font-medium text-ink transition hover:bg-ink/[0.09]"
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {step === 4 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {durationChips.map((chip) => (
+            <button
+              key={chip.label}
+              type="button"
+              onClick={() => { setDuration(chip.duration); setQuick(chip.quick); ask(5, chip.label); }}
               className="min-h-[40px] rounded-full bg-ink/[0.05] px-4 text-sm font-medium text-ink transition hover:bg-ink/[0.09]"
             >
               {chip.label}
