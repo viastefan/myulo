@@ -47,7 +47,7 @@ export const organizationJsonLd = {
   logo: `${SITE_URL}/icons/icon-512.png`,
   description: SITE_DESCRIPTION,
   sameAs: [
-    "https://www.instagram.com/myulo.de/",
+    "https://www.instagram.com/myuloai/",
     "https://www.youtube.com/@myuloapp",
   ],
 };

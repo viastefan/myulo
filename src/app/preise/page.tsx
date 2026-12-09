@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Pricing",
   description:
-    "Myulo pricing: Free free forever, Basic €29, Pro €59 per month. No mass applications — quality over volume.",
+    "Myulo pricing: Free free forever, Basic €29, Pro €59 per month. Paid plans carry a match guarantee — matches above your threshold every month, or the month is free.",
   path: "/preise",
 });
 
