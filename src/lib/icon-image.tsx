@@ -27,9 +27,10 @@ function glyphImg(color: string, height: number) {
   );
 }
 
-/** Die App-Kachel im Stil einer echten iOS-App-Kachel: dunkler Drei-Stufen-
- *  Verlauf mit weichem Glanzlicht oben, weißes Herz-M mit korrekter
- *  Safe-Zone (Zeichen ~54 % der Kachelhöhe, rundum Luft). square=true für
+/** Die App-Kachel im Stil einer echten iOS-App-Kachel: weiße Kachel,
+ *  Herz-M in der Markenfarbe Petrol (#0A5C63) mit korrekter Safe-Zone
+ *  (Zeichen ~54 % der Kachelhöhe, rundum Luft), dazu eine feine Ringlinie,
+ *  damit die weiße Kachel auf hellen Flächen lesbar bleibt. square=true für
  *  Apple (dort maskiert das System selbst); maskable=true rendert die
  *  vollflächige Android-Fassung mit kleinerem Zeichen in der Safe-Zone. */
 export function tileIcon(
@@ -37,6 +38,7 @@ export function tileIcon(
   opts?: { square?: boolean; maskable?: boolean },
 ) {
   const glyphH = Math.round(size * (opts?.maskable ? 0.44 : 0.54));
+  const ring = Math.max(1, Math.round(size / 256));
   return new ImageResponse(
     (
       <div
@@ -47,12 +49,14 @@ export function tileIcon(
           alignItems: "center",
           justifyContent: "center",
           position: "relative",
-          background:
-            "linear-gradient(155deg, #48484f 0%, #232328 45%, #0b0b0d 100%)",
+          background: "#ffffff",
           borderRadius: opts?.square || opts?.maskable ? 0 : Math.round(size * 0.24),
+          boxShadow: opts?.maskable
+            ? undefined
+            : `inset 0 0 0 ${ring}px rgba(10,10,10,0.10)`,
         }}
       >
-        {glyphImg("#ffffff", glyphH)}
+        {glyphImg("#0A5C63", glyphH)}
       </div>
     ),
     { width: size, height: size },
@@ -64,8 +68,9 @@ export async function tileIconPngBuffer(size: number): Promise<Buffer> {
   return Buffer.from(await res.arrayBuffer());
 }
 
-/** Das Social-Bild (1200×630): helle Fassung — dunkles Herz-M auf Weiß,
- *  Wortmarke „Myulo" + eine Zeile. Keine Plattform-Logos, kein Ballast. */
+/** Das Social-Bild (1200×630): helle Fassung — Herz-M in Petrol auf Weiß,
+ *  Wortmarke „Myulo" in Fast-Schwarz + eine Zeile. Keine Plattform-Logos,
+ *  kein Ballast. */
 export function socialImage() {
   return new ImageResponse(
     (
@@ -81,7 +86,7 @@ export function socialImage() {
           color: "#0a0a0a",
         }}
       >
-        {glyphImg("#0a0a0a", 168)}
+        {glyphImg("#0A5C63", 168)}
         <div
           style={{
             marginTop: 40,

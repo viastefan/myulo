@@ -81,7 +81,7 @@ export default function LoginPage() {
       <section className="flex flex-1 items-center justify-center px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
         <div className="w-full max-w-[400px]">
           <p className="flex items-center" aria-hidden="true">
-            <LogoGlyph tone="current" className="h-[38px] w-auto text-ink" />
+            <LogoGlyph tone="petrol" className="h-[38px] w-auto" />
           </p>
           <h1 className="font-display mt-5 text-[29px] leading-[36px] font-medium tracking-[-0.01em] text-ink">
             {mode === "login" ? "Welcome back." : "Create your account."}

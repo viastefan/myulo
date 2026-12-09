@@ -379,7 +379,7 @@ export default function Home() {
           <div className="max-w-3xl">
             <p className="text-[clamp(1.3rem,1.05rem+1.3vw,1.8rem)] leading-[1.42] font-medium tracking-[-0.01em] text-ink">
               <LogoGlyph
-                tone="current"
+                tone="petrol"
                 className="mr-[0.14em] inline h-[0.66em] w-auto [vertical-align:-0.09em]"
               />
               Myulo reads every project on{" "}
