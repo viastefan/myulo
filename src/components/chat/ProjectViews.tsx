@@ -71,10 +71,10 @@ export function ProjectCard({ match }: { match: Match }) {
     <button
       type="button"
       onClick={() => explainProject(match.id)}
-      className={`press card flex w-full items-center gap-3.5 p-4 text-left ${done ? "opacity-55" : ""}`}
+      className={`press card flex w-full items-center gap-4 px-5 py-[18px] text-left ${done ? "opacity-55" : ""}`}
       aria-label={`${match.title} — ${de ? "im Chat erklären" : "explain in chat"}`}
     >
-      <PlatformLogo match={match} />
+      <PlatformLogo match={match} size={44} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15px] font-semibold text-ink">
           {match.title}
@@ -92,7 +92,7 @@ export function ProjectCard({ match }: { match: Match }) {
           {de ? "Erledigt" : "Done"}
         </span>
       ) : (
-        <ScoreRing score={match.score} size={42} />
+        <ScoreRing score={match.score} size={46} />
       )}
     </button>
   );

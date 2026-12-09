@@ -95,7 +95,7 @@ export default function AppChat({
       {/* Projekt-Reiter: wie Tabs über dem Verlauf. */}
       {sorted.length > 0 && (
         <div
-          className="scrollbar-none -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8"
+          className="scrollbar-none -mx-5 mt-7 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8"
           role="tablist"
           aria-label={de ? "Deine aktuellen Projekte" : "Your current projects"}
         >
@@ -132,9 +132,9 @@ export default function AppChat({
 
       {/* Der Verlauf: direkt die Projekt-Karten, kein Erklär-Absatz
           davor — antippen erklärt das Projekt hier im Verlauf. */}
-      <div className="mt-7 flex flex-col gap-5">
+      <div className="mt-8 flex flex-col gap-6">
         {sorted.length > 0 && (
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-3">
             {sorted.slice(0, 4).map((m) => (
               <ProjectCard key={m.id} match={m} />
             ))}
@@ -194,7 +194,7 @@ export default function AppChat({
                 )}
               </AssistantBlock>
               {embedded.length > 0 && (
-                <div className="flex flex-col gap-2.5 pl-0 sm:pl-11">
+                <div className="flex flex-col gap-3 pl-0 sm:pl-11">
                   {embedded.map((m) => (
                     <ProjectCard key={m.id} match={m} />
                   ))}

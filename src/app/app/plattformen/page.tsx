@@ -4,6 +4,7 @@ import { getLang, type Lang } from "@/lib/i18n";
 import AccountAssistant, {
   type AssistPlatform,
 } from "@/components/AccountAssistant";
+import WhyMyuloCard from "@/components/WhyMyuloCard";
 
 type Platform = {
   id: string;
@@ -156,11 +157,16 @@ export default async function PlattformenPage() {
           : `${activeCount} of ${platforms.length} platforms actively connected`}
       </p>
 
+      {/* Warum Myulo: die Positionierung „bessere Alternative" dezent
+          im Produkt — eine Ansicht statt 48 Feeds, Score statt
+          Werbung, Entwürfe statt Massenbewerbungen. */}
+      <WhyMyuloCard de={de} />
+
       {groups.map((group) => {
         const items = platforms.filter((p) => p.group === group.key);
         if (items.length === 0) return null;
         return (
-          <section key={group.key} className="mt-12">
+          <section key={group.key} className="mt-14">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-display text-xl font-medium tracking-tight text-ink">
                 {group.title}
@@ -174,7 +180,7 @@ export default async function PlattformenPage() {
                     : "platforms"}
               </span>
             </div>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
               {items.map((platform) => (
                 <PlatformRow key={platform.id} platform={platform} lang={lang} />
               ))}
