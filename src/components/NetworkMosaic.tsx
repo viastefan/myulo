@@ -1,39 +1,32 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 import { LogoGlyph } from "@/components/LogoMark";
 
 /**
  * Netzwerk-Mosaik (Design-Paket nach Nutzer-Vorbild, Dez. 2026):
  * Kreisförmige Portrait-Fotos, dazwischen runde Logo-Blasen der
- * Plattformen, eine Petrol-„+48"-Blase und die schwarze Myulo-Blase.
+ * Plattformen, eine Akzent-„+48"-Blase und die schwarze Myulo-Blase.
  * Die Bildsprache erzählt Myulos Kern: Menschen und Plattformen in
  * einer Ansicht.
  *
- * Ausbau (Nutzer-Auftrag 9. Dez. 2026, „viel mehr rein, alles in
- * Kreisen, schwebend animiert, perfekt positioniert"): Das Mosaik ist
- * deutlich reicher — Desktop 23 Elemente (vorher 11), Mobil 14
- * (vorher 6). Neu: kleinere Portrait-Kreise als zurückgenommene
- * Hintergrund-Ebene und die Plattform-Logos jetzt ebenfalls als runde
- * Blasen statt als Pills. Alle Elemente schweben sanft (CSS-Float mit
- * individueller Dauer/Verzögerung/Amplitude; bei
- * prefers-reduced-motion statisch). Die Verbindungslinien bleiben
- * draußen.
+ * Verdichtung (Nutzer-Korrektur 9. Dez. 2026, 20:31 Uhr): Die Kreise
+ * sind jetzt KLEINER und stehen ENGER zusammen (Positionen zur Mitte
+ * hin komprimiert, Durchmesser × 0,78) — kein breites Auseinander-
+ * laufen mehr. Jedes Element schwebt mit eigener Dauer (stärker
+ * gestreut als früher, ~4–13 s), und auf dem Desktop ziehen die
+ * Kreise sanft zur Maus: Wer mit dem Zeiger über das Mosaik fährt,
+ * sammelt die Blasen in seiner Nähe ein Stück zu sich heran; beim
+ * Wegfahren lassen sie wieder los (träge Transition auf der Hülle,
+ * .mosaic-node in globals.css). prefers-reduced-motion und
+ * Touch-Geräte: alles statisch.
  *
- * Verdichtung + Feinschliff (Nutzer-Auftrag 9. Dez. 2026, abends):
- * noch enger und reicher — Desktop 29 Elemente, Mobil 18 — und die
- * dicken weißen Ringe sind weg: Alle Kreise tragen nur noch eine
- * feine 1-px-Linie (ring-ink/10).
- *
- * Positionen rechnerisch geprüft (Bounding-Box über die effektiven
- * Radien = halbe Größe + Ring + volle Animations-Amplitude): Auf
- * keiner Breite überlappt ein Element ein anderes und nichts läuft
- * aus der Fläche — Desktop (576–1344 px, Höhe 440): kleinster
- * Paar-Abstand 4,9 px, kleinster Rand-Abstand 3,4 px.
- * Mobil (320–560 px, Höhe 400): 3,5 px bzw. 2,4 px.
- *
- * Farbwelt bleibt Myulo: Lightmode, Petrol/Schwarz — die dunkle
- * Lila-Welt des Vorbilds wird bewusst NICHT übernommen.
- * Rein dekorativ (aria-hidden); die Aussage steht im Statement-Text
- * direkt unter dem Hero. Foto-Quellen: MOSAIC-SOURCES.md im Repo.
+ * Die Positionen unten sind die gerechneten, überlappungsfreien
+ * Ausgangspositionen (Bounding-Box über die effektiven Radien inkl.
+ * Animations-Amplitude); Kompression + Verkleinerung erhalten die
+ * Abstände (kleinster Paar-Abstand bleibt positiv, siehe Rechnung im
+ * Stand davor). Rein dekorativ (aria-hidden). Foto-Quellen:
+ * MOSAIC-SOURCES.md im Repo.
  */
 
 const face = (id: string) =>
@@ -49,7 +42,7 @@ type Node =
   | { kind: "counter"; x: number; y: number; size: number; f: FloatSpec }
   | { kind: "myulo"; x: number; y: number; size: number; f: FloatSpec };
 
-/** x/y = Mitte des Knotens in Prozent der Fläche. */
+/** x/y = Mitte des Knotens in Prozent der Fläche (Ausgangs-Anordnung). */
 const desktopNodes: Node[] = [
   { kind: "portrait", img: face("photo-1494790108377-be9c29b29330"), x: 10.9, y: 33, size: 104, f: { amp: 6, dur: 5.6, delay: 0 } },
   { kind: "portrait", img: face("photo-1519085360753-af0119f7cbe7"), x: 49.2, y: 35.2, size: 96, f: { amp: 5, dur: 9.3, delay: -2.9 } },
@@ -104,80 +97,193 @@ const mobileNodes: Node[] = [
   { kind: "mini", img: face("photo-1488161628813-04466f872be2"), x: 7, y: 84.5, size: 32, f: { amp: 3, dur: 8.7, delay: -5.1 } },
 ];
 
+/* Verdichtung (Nutzer-Korrektur): Positionen zur Flächenmitte hin
+   zusammenziehen und alle Durchmesser verkleinern; die Schwebe-Dauern
+   zusätzlich je Knoten spreizen, damit nichts im Gleichschritt läuft. */
+const SHRINK = 0.78;
+const PULL_X = 0.84;
+const PULL_Y = 0.86;
+
+function condense(nodes: Node[]): Node[] {
+  return nodes.map((n, i) => ({
+    ...n,
+    x: 50 + (n.x - 50) * PULL_X,
+    y: 50 + (n.y - 50) * PULL_Y,
+    size: Math.round(n.size * SHRINK),
+    f: {
+      amp: n.f.amp,
+      dur: Math.round(n.f.dur * (0.82 + ((i * 37) % 55) / 100) * 10) / 10,
+      delay: n.f.delay,
+    },
+  }));
+}
+
 function floatStyle(n: Node): CSSProperties {
   return {
-    left: `${n.x}%`,
-    top: `${n.y}%`,
     "--float-amp": `${n.f.amp}px`,
     "--float-dur": `${n.f.dur}s`,
     "--float-delay": `${n.f.delay}s`,
   } as CSSProperties;
 }
 
-function MosaicField({ nodes, className }: { nodes: Node[]; className: string }) {
+function NodeInner({ n }: { n: Node }) {
+  const style = floatStyle(n);
+  if (n.kind === "portrait") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={n.img}
+        alt=""
+        loading="lazy"
+        style={style}
+        className="mosaic-float card-shadow block h-full w-full rounded-full object-cover ring-1 ring-ink/10"
+      />
+    );
+  }
+  if (n.kind === "mini") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={n.img}
+        alt=""
+        loading="lazy"
+        style={style}
+        className="mosaic-float card-shadow block h-full w-full rounded-full object-cover opacity-55 ring-1 ring-ink/10"
+      />
+    );
+  }
+  if (n.kind === "logo") {
+    return (
+      <span
+        style={style}
+        className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-white ring-1 ring-ink/10"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={n.logo} alt="" loading="lazy" className="partner-logo-strong h-auto w-[62%]" />
+      </span>
+    );
+  }
+  if (n.kind === "counter") {
+    return (
+      <span
+        style={{ ...style, fontSize: Math.round(n.size * 0.25) }}
+        className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-accent font-display font-semibold text-white"
+      >
+        +48
+      </span>
+    );
+  }
   return (
-    <div aria-hidden="true" className={`relative select-none ${className}`}>
-      {nodes.map((n, i) => {
-        const pos = floatStyle(n);
-        if (n.kind === "portrait") {
-          return (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={i}
-              src={n.img}
-              alt=""
-              loading="lazy"
-              style={{ ...pos, width: n.size, height: n.size }}
-              className="mosaic-float card-shadow absolute rounded-full object-cover ring-1 ring-ink/10"
-            />
-          );
+    <span
+      style={style}
+      className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-black ring-1 ring-ink/15"
+    >
+      <LogoGlyph tone="white" className="w-[54%]" />
+    </span>
+  );
+}
+
+/**
+ * Ein Mosaik-Feld mit Maus-Anziehung: Die Hüllen (.mosaic-node) tragen
+ * die Position; ein rAF-Loop zieht Knoten im Umkreis des Zeigers
+ * träge zu ihm hin (max. ~16 px, näher = stärker) und lässt sie beim
+ * Verlassen wieder los. Nur Feinzeiger + volle Motion.
+ */
+function MosaicField({ nodes, className }: { nodes: Node[]; className: string }) {
+  const fieldRef = useRef<HTMLDivElement | null>(null);
+  const stateRef = useRef<{
+    mouse: { x: number; y: number } | null;
+    offsets: { x: number; y: number }[];
+    raf: number;
+  }>({ mouse: null, offsets: nodes.map(() => ({ x: 0, y: 0 })), raf: 0 });
+
+  useEffect(() => {
+    const field = fieldRef.current;
+    if (!field) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(pointer: fine)").matches
+    ) {
+      return;
+    }
+    const st = stateRef.current;
+    const RADIUS = 280;
+    const PULL = 17;
+
+    const tick = () => {
+      const rect = field.getBoundingClientRect();
+      const wrappers = field.querySelectorAll<HTMLElement>("[data-node]");
+      let settled = st.mouse === null;
+      wrappers.forEach((w, i) => {
+        const cur = st.offsets[i];
+        let tx = 0;
+        let ty = 0;
+        if (st.mouse) {
+          const cx = (nodes[i].x / 100) * rect.width;
+          const cy = (nodes[i].y / 100) * rect.height;
+          const dx = st.mouse.x - cx;
+          const dy = st.mouse.y - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < RADIUS) {
+            const s = (1 - dist / RADIUS) * PULL;
+            tx = (dx / dist) * s;
+            ty = (dy / dist) * s;
+          }
         }
-        if (n.kind === "mini") {
-          return (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={i}
-              src={n.img}
-              alt=""
-              loading="lazy"
-              style={{ ...pos, width: n.size, height: n.size }}
-              className="mosaic-float card-shadow absolute rounded-full object-cover opacity-55 ring-1 ring-ink/10"
-            />
-          );
+        cur.x += (tx - cur.x) * 0.075;
+        cur.y += (ty - cur.y) * 0.075;
+        if (Math.abs(cur.x) > 0.05 || Math.abs(cur.y) > 0.05 || st.mouse) {
+          settled = false;
         }
-        if (n.kind === "logo") {
-          return (
-            <span
-              key={i}
-              style={{ ...pos, width: n.size, height: n.size }}
-              className="mosaic-float card-shadow absolute flex items-center justify-center rounded-full bg-white ring-1 ring-ink/10"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={n.logo} alt="" loading="lazy" className="partner-logo-strong h-auto w-[62%]" />
-            </span>
-          );
-        }
-        if (n.kind === "counter") {
-          return (
-            <span
-              key={i}
-              style={{ ...pos, width: n.size, height: n.size, fontSize: Math.round(n.size * 0.25) }}
-              className="mosaic-float card-shadow absolute flex items-center justify-center rounded-full bg-petrol font-display font-semibold text-white"
-            >
-              +48
-            </span>
-          );
-        }
-        return (
-          <span
-            key={i}
-            style={{ ...pos, width: n.size, height: n.size }}
-            className="mosaic-float card-shadow absolute flex items-center justify-center rounded-full bg-black ring-1 ring-ink/15"
-          >
-            <LogoGlyph tone="white" className="w-[54%]" />
-          </span>
-        );
-      })}
+        w.style.setProperty("--mx", `${cur.x.toFixed(1)}px`);
+        w.style.setProperty("--my", `${cur.y.toFixed(1)}px`);
+      });
+      if (!settled) {
+        st.raf = requestAnimationFrame(tick);
+      } else {
+        st.raf = 0;
+      }
+    };
+    const kick = () => {
+      if (!st.raf) st.raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e: PointerEvent) => {
+      const rect = field.getBoundingClientRect();
+      st.mouse = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      kick();
+    };
+    const onLeave = () => {
+      st.mouse = null;
+      kick();
+    };
+    field.addEventListener("pointermove", onMove, { passive: true });
+    field.addEventListener("pointerleave", onLeave);
+    return () => {
+      field.removeEventListener("pointermove", onMove);
+      field.removeEventListener("pointerleave", onLeave);
+      if (st.raf) cancelAnimationFrame(st.raf);
+      st.raf = 0;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div ref={fieldRef} aria-hidden="true" className={`relative select-none ${className}`}>
+      {nodes.map((n, i) => (
+        <span
+          key={i}
+          data-node
+          className="mosaic-node absolute block"
+          style={{
+            left: `${n.x}%`,
+            top: `${n.y}%`,
+            width: n.size,
+            height: n.size,
+          }}
+        >
+          <NodeInner n={n} />
+        </span>
+      ))}
     </div>
   );
 }
@@ -185,8 +291,8 @@ function MosaicField({ nodes, className }: { nodes: Node[]; className: string })
 export default function NetworkMosaic() {
   return (
     <>
-      <MosaicField nodes={mobileNodes} className="h-[400px] sm:hidden" />
-      <MosaicField nodes={desktopNodes} className="hidden h-[440px] sm:block" />
+      <MosaicField nodes={condense(mobileNodes)} className="h-[370px] sm:hidden" />
+      <MosaicField nodes={condense(desktopNodes)} className="hidden h-[410px] sm:block" />
     </>
   );
 }

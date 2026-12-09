@@ -7,8 +7,21 @@
   --color-panel: #0a0a0a;
   --color-panel-2: #0d0d0d;
   --color-panel-3: #171717;
-  /* Sparsamer Farb-Akzent: nur Grün für Scores, positive Status und Haken. Kein Lila, kein Braun. */
-  --color-accent: #7fa36b;
+  /* Hauptfarbe der Website (Nutzer-Korrektur 9. Dez. 2026, 20:58 Uhr):
+     Das helle Signalgrün ist gestrichen. Der Akzent ist jetzt direkt
+     aus dem dunklen Gradient-Grün der Reveal-Fläche abgeleitet —
+     tiefes Salbei (#43553d) als Anker, die Akzent-Stufen laufen
+     zwischen Anker und Glow-Salbei (#73806c): ruhig, edel, auf Creme
+     wie auf der dunklen Fläche tragfähig. Er trägt Preise, Score-
+     Elemente, Haken und Markierungen. Dazu als ZWEITE Akzentfarbe
+     ein tiefes Himbeer-Burgund (berry), fast Richtung Rosa, aber
+     gedeckt — nur sparsam: Live-Punkt, Scroll-Markierung, das eine
+     besondere Badge. In der App (.app-scope) zeigen alle Farb-Token
+     weiter auf Monochrom-Werte. */
+  --color-accent: #9caf92;
+  --color-accent-light: #bcc9b0;
+  --color-berry: #b85f78;
+  --color-berry-light: #d59dab;
   /* Akzent-Token (Name aus dem Bestand): Auf der WEBSITE gelten seit dem
      Theme-Wechsel (9. Dez. 2026, 20:08 Uhr) die Farben der Gradient-Reveal-
      Referenz: gedecktes Salbei-/Olivgrün auf Creme und grünlichem
@@ -48,7 +61,10 @@
   --color-panel: #eaece3;
   --color-panel-2: #e1e4d7;
   --color-panel-3: #e5e8dc;
-  --color-accent: #4c5e43;
+  --color-accent: #4e6248;
+  --color-accent-light: #73806c;
+  --color-berry: #8a2a44;
+  --color-berry-light: #b45a72;
   /* Website-Salbei, Lightmode-Stufe (tiefes Wald-Salbei für Kontrast auf Creme). */
   --color-petrol: #43553d;
   --color-petrol-light: #73806c;
@@ -71,11 +87,17 @@
   --color-petrol: #ffffff;
   --color-petrol-light: #a6a6a6;
   --color-accent: #d8d8d8;
+  --color-accent-light: #ffffff;
+  --color-berry: #d8d8d8;
+  --color-berry-light: #ffffff;
 }
 [data-theme="light"] .app-scope {
   --color-petrol: #16171a;
   --color-petrol-light: #717278;
   --color-accent: #3c3d41;
+  --color-accent-light: #717278;
+  --color-berry: #3c3d41;
+  --color-berry-light: #717278;
 }
 /* Volle Akzent-Flächen (bg-petrol: Buttons, Nutzer-Blase, Avatar- und
    M-Kacheln, Badges) tragen ihren Inhalt in der Grundfläche-Farbe
@@ -131,6 +153,17 @@ body {
 @media (min-width: 1024px) {
   .shell {
     padding-inline: 3rem;
+  }
+}
+
+/* ---------- Text-Einzug (Nutzer-Vorgabe 9. Dez. 2026, 20:31 Uhr) ----------
+   Fließtexte und Überschriften stehen NIE ganz außen auf der Logo-Kante:
+   Sie rücken auf großen Bildschirmen eine Stufe nach rechts ein.
+   Container und Karten dürfen dagegen voll breit laufen — der Einzug
+   gilt nur für Text-Blöcke (.tx-inset), nicht für Flächen. */
+@media (min-width: 1024px) {
+  .tx-inset {
+    padding-left: clamp(1.5rem, 4.5vw, 4.5rem);
   }
 }
 
@@ -255,8 +288,8 @@ body {
    dass die längste Zeile „You set the rules." ab ~360 px Viewport-Breite
    in die Shell passt). */
 .t-hero {
-  font-size: clamp(2.35rem, 1.2rem + 3.6vw, 4.5rem);
-  line-height: 1.04;
+  font-size: clamp(2.05rem, 1.05rem + 2.9vw, 3.55rem);
+  line-height: 1.06;
   letter-spacing: -0.03em;
   font-weight: 500;
 }
@@ -314,6 +347,66 @@ body {
   }
 }
 
+/* ---------- Dunkle Startzone (Nutzer-Vorgabe 9. Dez. 2026, 20:31 Uhr) ----------
+   Die Seite beginnt oben DUNKEL: Eine fast schwarze, grünlich getönte
+   Fläche liegt über Header und Hero-Anfang und läuft nach unten in
+   einem langen, weichen Verlauf ins Creme aus — keine harte Kante.
+   Header-Inhalte (Logo, „Join the waitlist" …) stehen in dieser Zone
+   weiß; erst beim Scrollen wird der Header zum hellen Header (die
+   Zustands-Logik sitzt in SiteHeader, .header-on-dark unten). */
+.hero-dark-bg {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: clamp(470px, 74vh, 650px);
+  background: linear-gradient(
+    180deg,
+    #0c0f0a 0%,
+    #12160f 40%,
+    rgba(18, 22, 15, 0.9) 62%,
+    rgba(18, 22, 15, 0.48) 82%,
+    rgba(18, 22, 15, 0) 100%
+  );
+  pointer-events: none;
+}
+/* Token-Überschreibung für Inhalte AUF der dunklen Zone (nur Lightmode
+   nötig — im Darkmode sind die Werte ohnehin hell auf dunkel):
+   Schrift wird Creme, Flächen dunkel, damit Buttons (bg-ink/text-night)
+   als helle Pillen mit dunkler Schrift auf dem Dunkel stehen. */
+[data-theme="light"] .on-dark-zone {
+  --color-ink: #f2f3ee;
+  --color-mist: #c9ccc0;
+  --color-fog: #9aa08c;
+  --color-night: #12160f;
+  --color-panel: #1b1f18;
+  --color-panel-2: #22271e;
+  --color-panel-3: #2a3024;
+  --color-accent: #9caf92;
+  --color-accent-light: #bcc9b0;
+  --color-berry: #cf8296;
+  --color-berry-light: #dfa9b8;
+}
+/* Header im Anfangszustand über der dunklen Zone: transparent, alle
+   Inhalte in Creme-Weiß (Token wie .on-dark-zone, modus-unabhängig,
+   weil der Header auch sein Menü-Panel damit färbt). Sobald gescrollt
+   wird, nimmt der Header wieder die normalen Tokens + helle Fläche. */
+.header-on-dark {
+  --color-ink: #f2f3ee;
+  --color-mist: #c9ccc0;
+  --color-fog: #9aa08c;
+  --color-night: #12160f;
+  --color-panel: #1b1f18;
+  --color-panel-2: #22271e;
+  --color-panel-3: #2a3024;
+  --color-accent: #9caf92;
+  --color-accent-light: #bcc9b0;
+  --color-berry: #cf8296;
+  --color-berry-light: #dfa9b8;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* ---------- Gradient Reveal (Scroll-Flow): Eine dunkle Fläche mit
    weicher salbeigrüner Verlaufskante zieht beim Scrollen vom Hero in
    den zweiten Abschnitt — der Abschnitt wird dunkel (grünliches
@@ -339,6 +432,16 @@ body {
     rgba(17, 20, 14, 0) 100%
   );
   clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
+  /* Weiche Oberkante (Nutzer-Korrektur 9. Dez. 2026): KEINE harte Kante
+     mehr zum hellen Abschnitt darüber — die dunkle Fläche federt über
+     die ersten ~190 px sanft ein, wie ein Scroll-Gradient. */
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    #000 190px,
+    #000 100%
+  );
+  mask-image: linear-gradient(180deg, transparent 0, #000 190px, #000 100%);
   pointer-events: none;
 }
 .scroll-flow .flow-edge {
@@ -506,6 +609,31 @@ body {
   }
 }
 
+/* Statement-Logos auf der dunklen Fläche (Nutzer-Korrektur 9. Dez. 2026):
+   NIEMALS weiße Container hinter Logos. Die zwei dunklen Wortmarken
+   (freelancermap, freelance.de) haben eine echte helle Fassung
+   (…-light.svg/png), die eingeblendet wird, sobald der Abschnitt
+   dunkel enthüllt ist (data-flow="dark" aus ScrollFlow) bzw. im
+   Darkmode grundsätzlich. Die globale Darkmode-Regel, die dunklen
+   Wortmarken sonst eine weiße Pille hinterlegt, wird hier im
+   Statement-Abschnitt ausdrücklich aufgehoben. */
+.stmt-logo .logo-light-v {
+  display: none;
+}
+.scroll-flow[data-flow="dark"] .stmt-logo .logo-dark-v,
+[data-theme="dark"] .scroll-flow .stmt-logo .logo-dark-v {
+  display: none;
+}
+.scroll-flow[data-flow="dark"] .stmt-logo .logo-light-v,
+[data-theme="dark"] .scroll-flow .stmt-logo .logo-light-v {
+  display: block;
+}
+[data-theme="dark"] .scroll-flow .partner-logo-strong {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
 /* ---------- Karten: feines Anheben bei Hover ---------- */
 .card-lift {
   transition:
@@ -606,11 +734,20 @@ body {
    überlappungsfrei gerechnet. Reduced Motion: statisch zentriert. */
 @keyframes mosaic-float {
   from {
-    transform: translate(-50%, calc(-50% - var(--float-amp, 5px)));
+    transform: translateY(calc(var(--float-amp, 5px) * -1));
   }
   to {
-    transform: translate(-50%, calc(-50% + var(--float-amp, 5px)));
+    transform: translateY(var(--float-amp, 5px));
   }
+}
+/* Äußere Hülle jedes Mosaik-Knotens: trägt Zentrierung und die
+   Maus-Anziehung (JS setzt --mx/--my, die Hülle folgt träge per
+   Transition). Das Schweben selbst läuft weiter auf dem inneren
+   Element (.mosaic-float) — zwei getrennte Transform-Quellen. */
+.mosaic-node {
+  transform: translate(-50%, -50%) translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 .mosaic-float {
   animation: mosaic-float var(--float-dur, 7s) ease-in-out var(--float-delay, 0s)
@@ -932,6 +1069,52 @@ body {
   animation: draft-pill-in 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* ---------- „What our app does“: Scroll-Markierung (Nutzer-Vorgabe
+   9. Dez. 2026) — die drei Schritte (Sammeln / Bewerten / Entwerfen)
+   stehen ruhig in Grau; der Schritt, der gerade durch die
+   Bildschirmmitte läuft, wird aktiv: Text wird lesbar dunkel und das
+   Leitwort bekommt eine Markierung in der Hauptfarbe (modernes Grün)
+   — wie ein Marker, der beim Scrollen über die wichtigen Sätze fährt.
+   Die Aktivierung setzt die Komponente AppDoesText per
+   IntersectionObserver (is-active). ---------- */
+.app-does-step {
+  color: var(--color-fog);
+  transition: color 0.55s ease;
+}
+.app-does-step .step-lead {
+  color: color-mix(in srgb, var(--color-fog) 60%, var(--color-ink));
+  transition: color 0.55s ease;
+}
+.app-does-step .step-mark {
+  border-radius: 0.22em;
+  padding: 0.03em 0.16em;
+  margin-inline: -0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-color 0.55s ease,
+    color 0.55s ease;
+}
+.app-does-step.is-active {
+  color: var(--color-mist);
+}
+.app-does-step.is-active .step-lead {
+  color: var(--color-ink);
+}
+.app-does-step.is-active .step-mark {
+  /* Die Scroll-Markierung ist der eine bewusst gesetzte Berry-Moment
+     der Seite (Himbeer-Burgund, Nutzer-Korrektur 20:58 Uhr). */
+  background: var(--color-berry);
+  color: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-does-step,
+  .app-does-step .step-lead,
+  .app-does-step .step-mark {
+    transition: none;
+  }
+}
+
 /* ---------- Weniger Bewegung, wenn das System es vorgibt ---------- */
 /* ---------- Erfolgs-Haken (Warteliste): Kreis + Haken zeichnen sich selbst ----------
    Ruhig und hochwertig, in der Akzentfarbe (Grün). Reduced Motion: statisch. */
@@ -1016,7 +1199,10 @@ body {
   }
   .mosaic-float {
     animation: none;
-    transform: translate(-50%, -50%);
+    transform: none;
+  }
+  .mosaic-node {
+    transition: none;
   }
   .press:active {
     transform: none;

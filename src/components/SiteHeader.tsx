@@ -147,9 +147,27 @@ const groups: {
   },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({
+  darkStart = false,
+}: {
+  /** Startseite: Die Seite beginnt oben dunkel — der Header steht
+   *  anfangs transparent mit weißen Inhalten über der dunklen Zone
+   *  und wird beim Scrollen zum hellen Header (Nutzer-Vorgabe
+   *  9. Dez. 2026, 20:31 Uhr). Alle anderen Seiten: darkStart aus. */
+  darkStart?: boolean;
+}) {
   const { lang } = useLang();
   const de = lang === "de";
+  /* Dunkel-Anfangszustand: aktiv, solange die dunkle Startzone der
+     Startseite unter dem Header liegt (Schwelle ~ Ende der Zone). */
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!darkStart) return;
+    const onScroll = () => setScrolled(window.scrollY > 430);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [darkStart]);
   /* open = Zielzustand der Animation, mounted = Panel ist im DOM.
      Beim Schließen läuft erst die Ausfahr-Animation, dann wird ausgehängt. */
   const [open, setOpen] = useState(false);
@@ -193,10 +211,22 @@ export default function SiteHeader() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
+  /* Über der dunklen Startzone (und nur dort) steht der Header
+     transparent mit weißen Inhalten; geöffnetes Menü und Scrollen
+     schalten auf den normalen, hellen Zustand um. */
+  const onDark = darkStart && !scrolled && !mounted;
+
   return (
-    <header className="sticky top-0 z-40 bg-night/75 backdrop-blur-md">
-      <div className="relative z-40 mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between px-5 sm:h-14 sm:px-8 lg:px-12">
-        {/* Logo OHNE Container: nur Glyphe (ink) + Schriftzug, eine Stufe größer */}
+    <header
+      className={`sticky top-0 z-40 bg-night/75 backdrop-blur-md transition-colors duration-500 ${
+        onDark ? "header-on-dark" : ""
+      }`}
+    >
+      <div className="relative z-40 flex h-11 w-full items-center justify-between px-4 sm:h-12 sm:px-6 lg:px-8">
+        {/* Logo OHNE Container: nur Glyphe (ink) + Schriftzug.
+            Kopfzeile schlanker und weiter außen (Nutzer-Korrektur
+            9. Dez. 2026): keine 1440er-Klammer mehr — Logo und
+            Aktionen sitzen an den Viewport-Rändern. */}
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2 text-ink"
@@ -205,8 +235,8 @@ export default function SiteHeader() {
             if (mounted) closeMenu();
           }}
         >
-          <LogoGlyph tone="current" className="h-[21px] w-auto shrink-0" />
-          <span className="font-display text-[20px] leading-none font-bold tracking-[-0.015em]">
+          <LogoGlyph tone="current" className="h-[19px] w-auto shrink-0" />
+          <span className="font-display text-[18px] leading-none font-bold tracking-[-0.015em]">
             Myulo
           </span>
         </Link>
@@ -216,13 +246,13 @@ export default function SiteHeader() {
           <LangToggle />
           <Link
             href="/login"
-            className="px-2 py-1.5 text-sm font-medium text-ink transition hover:opacity-60"
+            className="px-1.5 py-1.5 text-[13px] font-medium text-ink transition hover:opacity-60"
           >
             {de ? "Anmelden" : "Sign in"}
           </Link>
           <Link
             href="/#warteliste"
-            className="ml-1 hidden min-h-9 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night transition hover:bg-ink/85 md:inline-flex"
+            className="ml-1 hidden min-h-8 items-center rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-night transition hover:bg-ink/85 md:inline-flex"
           >
             {de ? "Auf die Warteliste" : "Join the waitlist"}
           </Link>
@@ -273,7 +303,7 @@ export default function SiteHeader() {
             }`}
             aria-label="Main navigation"
           >
-            <div className="mx-auto w-full max-w-[1440px] px-5 pt-8 pb-0 sm:px-8 sm:pt-10 lg:px-12">
+            <div className="w-full px-4 pt-8 pb-0 sm:px-6 sm:pt-10 lg:px-8">
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_230px] lg:gap-16">
                 {/* Hauptpunkte: groß, mit Grafik und einem erklärenden Satz */}
                 <div>

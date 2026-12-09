@@ -3,90 +3,33 @@ import { getLang } from "@/lib/i18n";
 
 /**
  * Vergleichs-Sektion „The old way vs. Myulo" (Positionierung
- * „bessere Alternative", Nutzer-Auftrag 9. Dez. 2026): die klassischen
- * Plattformen sind überladen — bezahlte Rankings, dieselbe Suche auf
- * jeder Plattform, Bewerbungs-Flut. Myulo ist die ruhige Gegenwelt:
- * eine Ansicht, Score mit Begründung, faire Verteilung, Entwürfe in
- * deiner Stimme, Freigabe durch dich. Sachlich und fair formuliert,
- * keine erfundenen Zahlen, keine Hetze — der Ton: „Built different."
+ * „bessere Alternative", Nutzer-Auftrag 9. Dez. 2026).
  *
- * Eigenes Modul, damit es unabhängig von der Startseiten-Datei
- * eingehängt werden kann (Einbau-Anleitung liegt im Bericht und in
- * hidden_files/myulo-alternative-2026-12-09/EINBAU.md).
+ * RADIKALE VEREINFACHUNG (Nutzer-Korrektur 9. Dez. 2026, 21:00 Uhr):
+ * Die alte Fassung — Überschrift oben, zwei Panel-Boxen mit
+ * Stichwort-Listen (×/✓) und große Schluss-Headline unten — ist
+ * gestrichen. Neue Form nach der Text-Regel der Website: genau EINE
+ * Überschrift oben, darunter der Vergleich als ganze Sätze in einem
+ * ruhigen, zusammenhängenden Textblock — zwei Textspalten ohne
+ * Boxen, ohne Häkchen-/Kreuz-Listen, ohne Chips, ohne Abschluss-
+ * Headline. Viel Luft, Text eingerückt wie im System (.tx-inset).
  *
- * Farb-System der Website: Creme/Grundfläche, Tiefengrün (petrol-
- * Token) für die Myulo-Fläche, modernes Akzentgrün für die Haken —
- * bewusst NICHT das alte Salbei der Preise als Akzent.
+ * Inhaltlich bleibt die Aussage: die klassischen Plattformen sind
+ * überladen — bezahlte Rankings, dieselbe Suche auf jeder Plattform,
+ * Bewerbungs-Flut. Myulo ist die ruhige Gegenwelt: eine Ansicht,
+ * Score mit Begründung, faire Verteilung, Entwürfe in deiner
+ * Stimme, Freigabe durch dich. Sachlich und fair, keine erfundenen
+ * Zahlen.
+ *
+ * Farben (Palette 9. Dez. 2026, 20:58 Uhr): der alte Weg läuft
+ * ruhig in fog, die Myulo-Spalte in mist mit dem Lead-Wort in
+ * Himbeer-Burgund (berry) — der eine sparsame Farb-Moment der
+ * Sektion; Anker bleibt das dunkle Salbei-Grün der Seite.
  */
-
-function CrossIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.2}
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 6l12 12M18 6L6 18" />
-    </svg>
-  );
-}
-
-function CheckIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M4.5 12.5 L 10 18 L 19.5 6.5" />
-    </svg>
-  );
-}
 
 export default async function ComparisonSection() {
   const lang = await getLang();
   const de = lang === "de";
-
-  const oldWay: string[] = de
-    ? [
-        "Feeds, sortiert nach Werbung — wer zahlt, steht oben, nicht wer passt",
-        "Dieselbe Suche, auf jeder Plattform von vorn",
-        "Dutzende offene Tabs, Dutzende Logins, kein Überblick",
-        "Bewerbungen nach Masse — wer am lautesten schreibt, fällt auf",
-        "Dein Profil geht zwischen gesponserten Einträgen unter",
-      ]
-    : [
-        "Feeds ranked by ads — who pays is on top, not who fits",
-        "The same search, started over on every platform",
-        "Dozens of open tabs, dozens of logins, no overview",
-        "Applications by volume — whoever shouts loudest gets seen",
-        "Your profile buried under sponsored listings",
-      ];
-
-  const myuloWay: string[] = de
-    ? [
-        "Alle Plattformen in einer Ansicht — gesammelt, entdoppelt, sortiert",
-        "Jedes Projekt mit Score gegen dein Profil — und der Begründung dazu",
-        "Anfragen werden fair unter Gleichen verteilt, nicht an den Lautesten verkauft",
-        "Entwürfe aus der Ausschreibung, in deiner Stimme — nichts Erfundenes",
-        "Nichts geht ohne deine Freigabe raus — deine Leitplanken, deine Entscheidung",
-      ]
-    : [
-        "Every platform in one view — collected, deduplicated, sorted",
-        "Every project scored against your profile — with the reasoning written out",
-        "Requests shared fairly among equals, not sold to the loudest",
-        "Drafts written from the job post, in your voice — nothing invented",
-        "Nothing is sent without your approval — your guardrails, your call",
-      ];
 
   return (
     <section className="shell py-20 sm:py-24">
@@ -98,70 +41,20 @@ export default async function ComparisonSection() {
         </h2>
       </Reveal>
 
-      <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-2">
-        {/* Der alte Weg: ruhige, abgesetzte Fläche in Panel-Ton —
-            bewusst einen Schritt leiser als die Myulo-Seite. */}
-        <Reveal className="h-full">
-          <div className="card-shadow h-full rounded-[20px] bg-panel p-6 ring-1 ring-ink/10 sm:p-8">
-            <p className="font-display text-[17px] font-medium text-mist">
-              {de ? "Der alte Weg" : "The old way"}
-            </p>
-            <p className="mt-1.5 text-sm text-fog">
-              {de
-                ? "Die klassischen Plattformen — Upwork, Fiverr und der Rest."
-                : "The classic platforms — Upwork, Fiverr and the rest."}
-            </p>
-            <ul className="mt-7 flex flex-col gap-5">
-              {oldWay.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3.5 text-[15px] leading-relaxed text-mist"
-                >
-                  <span className="mt-0.5 flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-fog">
-                    <CrossIcon className="h-[11px] w-[11px]" />
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        {/* Myulo: Tiefengrün-Fläche (petrol-Token der Website), Haken
-            im modernen Akzentgrün — die ruhige, bessere Seite. */}
-        <Reveal delay={120} className="h-full">
-          <div className="card-shadow h-full rounded-[20px] bg-petrol p-6 ring-1 ring-ink/10 sm:p-8">
-            <p className="font-display text-[17px] font-medium text-night">
-              Myulo
-            </p>
-            <p className="mt-1.5 text-sm text-night/70">
-              {de
-                ? "Eine Ansicht für alle Plattformen — und für dich."
-                : "One view for every platform — and for you."}
-            </p>
-            <ul className="mt-7 flex flex-col gap-5">
-              {myuloWay.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3.5 text-[15px] leading-relaxed text-night"
-                >
-                  <span className="mt-0.5 flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-accent text-white">
-                    <CheckIcon className="h-[12px] w-[12px]" />
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-
-      <Reveal delay={160}>
-        <p className="font-display t-h2 tx-inset mt-12 max-w-3xl text-ink">
-          {de
-            ? "Weniger Lärm. Bessere Matches. — Anders gebaut."
-            : "Less noise. Better matches. — Built different."}
-        </p>
+      <Reveal delay={120}>
+        <div className="tx-inset mt-10 grid gap-10 sm:mt-12 lg:grid-cols-2 lg:gap-16">
+          <p className="max-w-xl text-[17px] leading-relaxed text-fog sm:text-lg sm:leading-relaxed">
+            {de
+              ? "Auf den klassischen Plattformen steht oben, wer für Sichtbarkeit zahlt — nicht, wer passt. Du führst dieselbe Suche auf jeder Plattform von vorn, springst zwischen Dutzenden Tabs und Logins hin und her und bewirbst dich in eine Flut hinein, in der am Ende der Lauteste gewinnt, nicht der Passendste. Und dein Profil geht zwischen gesponserten Einträgen unter."
+              : "On the classic platforms, whoever pays for visibility ranks on top — not whoever fits. You run the same search from scratch on every platform, jump between dozens of tabs and logins, and apply into a flood where the loudest wins in the end, not the best match. And your profile disappears between sponsored listings."}
+          </p>
+          <p className="max-w-xl text-[17px] leading-relaxed text-mist sm:text-lg sm:leading-relaxed">
+            <span className="font-semibold text-berry">Myulo</span>{" "}
+            {de
+              ? "sammelt alle Plattformen in einer Ansicht, entdoppelt die Treffer und bewertet jedes Projekt gegen dein Profil — mit der Begründung dazu. Anfragen werden fair unter Gleichen verteilt statt an den Lautesten verkauft, Entwürfe entstehen aus der Ausschreibung und in deiner Stimme, und nichts geht ohne deine Freigabe raus: deine Leitplanken, deine Entscheidung."
+              : "collects every platform into one view, deduplicates the results and scores every project against your profile — with the reasoning written out. Requests are shared fairly among equals instead of being sold to the loudest, drafts are written from the job post and in your voice, and nothing is sent without your approval: your guardrails, your call."}
+          </p>
+        </div>
       </Reveal>
     </section>
   );

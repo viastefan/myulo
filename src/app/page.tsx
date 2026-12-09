@@ -7,6 +7,8 @@ import RotatingHeadline from "@/components/RotatingHeadline";
 import MatchDemo from "@/components/MatchDemo";
 import PricingCards from "@/components/PricingCards";
 import AppShowcase from "@/components/AppShowcase";
+import AppDoesText from "@/components/AppDoesText";
+import ComparisonSection from "@/components/ComparisonSection";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
@@ -48,7 +50,7 @@ const people = [
   },
 ];
 
-const headingClass = "font-display t-h2 max-w-3xl text-ink";
+const headingClass = "font-display t-h2 tx-inset max-w-3xl text-ink";
 const cardClass =
   "card-shadow card-lift h-full rounded-[20px] bg-panel p-5 ring-1 ring-ink/10 hover:ring-ink/20 sm:p-7";
 
@@ -75,22 +77,24 @@ function CheckIcon({ className = "" }: { className?: string }) {
    GULP is used WITHOUT its “experts united” tagline (gulp-wordmark.svg, letters only) —
    with the tagline it stood roughly twice as tall as every other wordmark. */
 const statementPlatforms = [
-  { name: "freelancermap", logo: "/logos/freelancermap.svg", h: "h-[0.63em]" },
-  { name: "GULP", logo: "/logos/gulp-wordmark.svg", h: "h-[0.57em]" },
-  { name: "Malt", logo: "/logos/malt.svg", h: "h-[0.64em]" },
-  { name: "freelance.de", logo: "/logos/freelance-de-wordmark.png", h: "h-[0.7em]" },
-  { name: "Upwork", logo: "/logos/upwork.svg", h: "h-[0.6em]" },
-  { name: "Fiverr", logo: "/logos/fiverr.svg", h: "h-[0.64em]" },
+  { name: "freelancermap", logo: "/logos/freelancermap.svg", logoLight: "/logos/freelancermap-light.svg", h: "h-[0.76em]" },
+  { name: "GULP", logo: "/logos/gulp-wordmark.svg", h: "h-[0.68em]" },
+  { name: "Malt", logo: "/logos/malt.svg", h: "h-[0.76em]" },
+  { name: "freelance.de", logo: "/logos/freelance-de-wordmark.png", logoLight: "/logos/freelance-de-wordmark-light.png", h: "h-[0.84em]" },
+  { name: "Upwork", logo: "/logos/upwork.svg", h: "h-[0.72em]" },
+  { name: "Fiverr", logo: "/logos/fiverr.svg", h: "h-[0.76em]" },
 ];
 
 function PlatformLogo({
   name,
   logo,
+  logoLight,
   h,
   index = 0,
 }: {
   name: string;
   logo: string;
+  logoLight?: string;
   h: string;
   index?: number;
 }) {
@@ -104,8 +108,18 @@ function PlatformLogo({
         src={logo}
         alt={name}
         loading="lazy"
-        className={`partner-logo-strong w-auto ${h}`}
+        className={`partner-logo-strong w-auto ${h} ${logoLight ? "logo-dark-v" : ""}`}
       />
+      {logoLight && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={logoLight}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className={`partner-logo-strong logo-light-v w-auto ${h}`}
+        />
+      )}
     </span>
   );
 }
@@ -198,10 +212,10 @@ const viewSurface =
   "card-shadow overflow-hidden rounded-[20px] bg-panel ring-1 ring-ink/10";
 
 const collectRows = [
-  { logo: "/logos/freelancermap.svg", name: "freelancermap", h: "h-[13px]", title: "Senior React Developer", facts: "FinTech · Remote · €780 / day", score: 94 },
-  { logo: "/logos/gulp-wordmark.svg", name: "GULP", h: "h-[12px]", title: "Next.js Frontend for E-Commerce Platform", facts: "Retail group · Remote · €720 / day", score: 89 },
-  { logo: "/logos/malt.svg", name: "Malt", h: "h-[13px]", title: "TypeScript Fullstack — Platform Team", facts: "SaaS · Hybrid Munich · €800 / day", score: 86 },
-  { logo: "/logos/freelance-de-wordmark.png", name: "freelance.de", h: "h-[14px]", title: "Frontend Developer for Design System", facts: "Insurance · Remote · €750 / day", score: 82 },
+  { logo: "/logos/freelancermap.svg", name: "freelancermap", h: "h-[21px]", title: "Senior React Developer", facts: "FinTech · Remote · €780 / day", score: 94 },
+  { logo: "/logos/gulp-wordmark.svg", name: "GULP", h: "h-[20px]", title: "Next.js Frontend for E-Commerce Platform", facts: "Retail group · Remote · €720 / day", score: 89 },
+  { logo: "/logos/malt.svg", name: "Malt", h: "h-[21px]", title: "TypeScript Fullstack — Platform Team", facts: "SaaS · Hybrid Munich · €800 / day", score: 86 },
+  { logo: "/logos/freelance-de-wordmark.png", name: "freelance.de", h: "h-[22px]", title: "Frontend Developer for Design System", facts: "Insurance · Remote · €750 / day", score: 82 },
 ];
 
 function CollectView() {
@@ -217,7 +231,7 @@ function CollectView() {
             key={r.title}
             className="flex items-center gap-4 py-4 sm:gap-5"
           >
-            <span className="hidden w-28 shrink-0 items-center sm:flex">
+            <span className="hidden w-40 shrink-0 items-center sm:flex">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={r.logo} alt="" loading="lazy" className={`partner-logo-strong w-auto ${r.h}`} />
             </span>
@@ -264,15 +278,15 @@ function ScoreView() {
     <div className={viewSurface} aria-hidden="true">
       <div className="px-6 py-6 sm:px-7 sm:py-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <span className="inline-flex items-center rounded-xl bg-white px-3.5 py-2.5 ring-1 ring-ink/10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logos/freelancermap.svg"
-              alt=""
-              loading="lazy"
-              className="partner-logo-strong h-[19px] w-auto"
-            />
-          </span>
+          {/* Plattform-Logo FREI stehend und groß — nie in einem weißen
+              Container (Nutzer-Korrektur 9. Dez. 2026). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logos/freelancermap.svg"
+            alt=""
+            loading="lazy"
+            className="partner-logo-strong mt-1 h-[30px] w-auto"
+          />
           <ScoreRing score={example.score} size={84} />
         </div>
         <p className="font-display mt-5 text-[22px] leading-tight font-medium text-ink">
@@ -307,7 +321,7 @@ function ScoreView() {
                 className="flex items-center gap-3 text-[15px] text-mist"
               >
                 {q.ok ? (
-                  <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-petrol">
+                  <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-accent">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -418,7 +432,7 @@ export default async function Home() {
           __html: JSON.stringify(softwareApplicationJsonLd),
         }}
       />
-      <SiteHeader />
+      <SiteHeader darkStart />
 
       {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below.
           Gradient-Reveal-Sprache (Nutzer-Vorgabe 9. Dez. 2026): kein
@@ -426,10 +440,14 @@ export default async function Home() {
           dem Hero; extrem ruhige Typo, viel Luft, die Produkt-Ansicht
           als einzige, präzise Produkt-Andeutung. ---------- */}
       <section className="relative overflow-hidden">
+        {/* Dunkle Startzone: Die Seite beginnt oben dunkel und läuft
+            weich ins Creme aus (Verlauf in globals.css, .hero-dark-bg)
+            — Header und Hero-Text stehen anfangs weiß darauf. */}
+        <div aria-hidden="true" className="hero-dark-bg" />
         <div aria-hidden="true" className="hero-glow" />
         <div className="shell relative pt-20 sm:pt-32">
           <Reveal>
-            <div className="max-w-4xl">
+            <div className="on-dark-zone tx-inset max-w-4xl">
               <RotatingHeadline />
               <div className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
@@ -454,7 +472,7 @@ export default async function Home() {
               und exakt in der Container-Breite unter dem Hero-Text, als eine
               sauber gerahmte Fläche (Ring + weicher Schatten der Karte selbst).
               Keine Deko-Elemente dahinter, kein Breakout, keine Verzerrung. */}
-          <Reveal delay={150} className="relative mt-14 sm:mt-16">
+          <Reveal delay={150} className="relative mt-14 sm:mt-16 lg:-mx-6 xl:-mx-12">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
@@ -480,7 +498,7 @@ export default async function Home() {
       <ScrollFlow>
         <div className="shell pt-20 pb-40 sm:pt-28 sm:pb-48">
         <Reveal>
-          <div className="max-w-4xl">
+          <div className="tx-inset max-w-4xl">
             <p className="font-display t-h2 t-statement text-ink">
               <LogoGlyph
                 tone="brand"
@@ -491,7 +509,7 @@ export default async function Home() {
                 : "Myulo reads every project on "}
               {statementPlatforms.map((p, i) => (
                 <span key={p.name}>
-                  <PlatformLogo name={p.name} logo={p.logo} h={p.h} index={i} />
+                  <PlatformLogo name={p.name} logo={p.logo} logoLight={p.logoLight} h={p.h} index={i} />
                   {i === statementPlatforms.length - 2
                     ? de
                       ? " und "
@@ -514,6 +532,10 @@ export default async function Home() {
         </Reveal>
         </div>
       </ScrollFlow>
+
+      {/* ---------- Vergleich: der alte Weg vs. Myulo — die Brücke vom
+          Statement zu den Preisen (eigenes Modul, Einbau 9. Dez. 2026) ---------- */}
+      <ComparisonSection />
 
       {/* ---------- Pricing: section 3 — three quiet cards, Basic in liquid glass ---------- */}
       <section className="shell pb-20 sm:pb-24">
@@ -551,32 +573,42 @@ export default async function Home() {
         </Reveal>
         <Reveal>
           <div className="mt-12 grid items-center gap-10 sm:mt-14 lg:grid-cols-[minmax(0,24rem)_1fr] lg:gap-16">
-            <div className="t-sub text-mist">
-              <p>
-                <strong className="font-medium text-ink">
-                  {de ? "Sammeln. " : "Collect. "}
-                </strong>
-                {de
-                  ? "Die Projekte aller Plattformen landen in einer Ansicht — GULP, freelancermap, Malt, freelance.de, Upwork und Fiverr, live aus deinen eigenen Sitzungen gelesen, entdoppelt und nach Passung sortiert statt nach Einstellzeit."
-                  : "Every platform's projects land in one view — GULP, freelancermap, Malt, freelance.de, Upwork and Fiverr, read live from your own sessions, deduplicated and sorted by fit, not by posting time."}
-              </p>
-              <p className="mt-5">
-                <strong className="font-medium text-ink">
-                  {de ? "Bewerten. " : "Score. "}
-                </strong>
-                {de
-                  ? "Jedes Projekt bekommt einen Score gegen dein Profil — mit ausgeschriebener Begründung: was passt, was fehlt und welche harte Regel den Score deckelt. Du liest das Warum, bevor du entscheidest."
-                  : "Every project gets a score against your profile, with the reasoning written out: what matches, what is missing, and which hard rule caps it. You read the why before you decide."}
-              </p>
-              <p className="mt-5">
-                <strong className="font-medium text-ink">
-                  {de ? "Entwerfen. " : "Draft. "}
-                </strong>
-                {de
-                  ? "Für Projekte über deiner Schwelle schreibt Myulo die Bewerbung aus der Ausschreibung selbst — in deiner Stimme, aus deinem Profil, nichts erfunden. Du gibst jeden Entwurf frei oder lässt den Agenten innerhalb deiner Leitplanken senden."
-                  : "For the projects above your threshold, Myulo writes the application from the job post itself — in your voice, from your profile, nothing invented. You approve each draft, or let the agent send inside your guardrails."}
-              </p>
-            </div>
+            {/* Fließtext mit Scroll-Markierung: Die Schritte stehen in
+                Grau, der aktive wird beim Scrollen markiert
+                (AppDoesText + .app-does-step in globals.css). */}
+            <AppDoesText
+              steps={
+                de
+                  ? [
+                      {
+                        lead: "Sammeln.",
+                        text: "Die Projekte aller Plattformen landen in einer Ansicht — GULP, freelancermap, Malt, freelance.de, Upwork und Fiverr, live aus deinen eigenen Sitzungen gelesen, entdoppelt und nach Passung sortiert statt nach Einstellzeit.",
+                      },
+                      {
+                        lead: "Bewerten.",
+                        text: "Jedes Projekt bekommt einen Score gegen dein Profil — mit ausgeschriebener Begründung: was passt, was fehlt und welche harte Regel den Score deckelt. Du liest das Warum, bevor du entscheidest.",
+                      },
+                      {
+                        lead: "Entwerfen.",
+                        text: "Für Projekte über deiner Schwelle schreibt Myulo die Bewerbung aus der Ausschreibung selbst — in deiner Stimme, aus deinem Profil, nichts erfunden. Du gibst jeden Entwurf frei oder lässt den Agenten innerhalb deiner Leitplanken senden.",
+                      },
+                    ]
+                  : [
+                      {
+                        lead: "Collect.",
+                        text: "Every platform's projects land in one view — GULP, freelancermap, Malt, freelance.de, Upwork and Fiverr, read live from your own sessions, deduplicated and sorted by fit, not by posting time.",
+                      },
+                      {
+                        lead: "Score.",
+                        text: "Every project gets a score against your profile, with the reasoning written out: what matches, what is missing, and which hard rule caps it. You read the why before you decide.",
+                      },
+                      {
+                        lead: "Draft.",
+                        text: "For the projects above your threshold, Myulo writes the application from the job post itself — in your voice, from your profile, nothing invented. You approve each draft, or let the agent send inside your guardrails.",
+                      },
+                    ]
+              }
+            />
             <CollectView />
           </div>
         </Reveal>
@@ -646,7 +678,7 @@ export default async function Home() {
               },
             ].map((step) => (
               <div key={step.n}>
-                <p className="font-display text-sm font-medium text-petrol">
+                <p className="font-display text-sm font-medium text-accent">
                   {step.n}
                 </p>
                 <h3 className="font-display mt-2 text-[17px] font-medium text-ink">
@@ -681,29 +713,31 @@ export default async function Home() {
           {/* Editorial index instead of cards: quiet rows on the base
               surface, hairline separators, photo left, role and focus as
               sentences in the same large type (text rule). */}
-          <div className="mt-10  sm:mt-12">
-            {people.map((person) => (
+          <div className="tx-inset mt-10 sm:mt-12">
+            {people.map((person, i) => (
               <article
                 key={person.role.en}
-                className="flex items-center gap-5 py-7 sm:gap-8 sm:py-9"
+                className={`grid items-center gap-x-10 gap-y-2 py-7 sm:py-9 lg:grid-cols-2 ${
+                  i > 0 ? "border-t border-ink/10" : ""
+                }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={person.img}
-                  alt={person.role[lang]}
-                  width={64}
-                  height={64}
-                  loading="lazy"
-                  className="h-14 w-14 shrink-0 rounded-full bg-panel-3 object-cover sm:h-16 sm:w-16"
-                />
-                <div className="min-w-0">
+                <div className="flex min-w-0 items-center gap-5 sm:gap-8">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={person.img}
+                    alt={person.role[lang]}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    className="h-14 w-14 shrink-0 rounded-full bg-panel-3 object-cover sm:h-16 sm:w-16"
+                  />
                   <h3 className="font-display t-h2 text-ink">
                     {person.role[lang]}
                   </h3>
-                  <p className="font-display t-h2 text-fog">
-                    {person.focus[lang]}
-                  </p>
                 </div>
+                <p className="font-display t-h2 text-fog lg:pl-6">
+                  {person.focus[lang]}
+                </p>
               </article>
             ))}
           </div>
@@ -758,7 +792,7 @@ export default async function Home() {
               },
             ].map((step) => (
               <li key={step.n} className="flex gap-5">
-                <span className="font-display pt-0.5 text-sm font-medium text-petrol">
+                <span className="font-display pt-0.5 text-sm font-medium text-accent">
                   {step.n}
                 </span>
                 <span>
@@ -904,11 +938,11 @@ export default async function Home() {
           <Reveal delay={80} className="h-full">
             <div className={cardClass}>
               <div className="flex h-28 flex-col items-center justify-center gap-2 sm:h-32" aria-hidden="true">
-                <div className="flex gap-1.5">
+                <div className="flex items-center gap-3.5">
                   {statementPlatforms.slice(0, 4).map((p) => (
-                    <span key={p.name} className="inline-flex items-center rounded-lg bg-ink/6 px-2 py-1.5 ring-1 ring-ink/10">
+                    <span key={p.name} className="inline-flex items-center">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.logo} alt="" loading="lazy" className="partner-logo-strong h-3 w-auto" />
+                      <img src={p.logo} alt="" loading="lazy" className="partner-logo-strong h-[15px] w-auto" />
                     </span>
                   ))}
                 </div>

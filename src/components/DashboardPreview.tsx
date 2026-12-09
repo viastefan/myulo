@@ -82,12 +82,24 @@ export default async function DashboardPreview() {
           <h3 className="font-display t-h2 text-ink">
             {de ? "Deine Matches heute" : "Your matches today"}
           </h3>
-          <p className="pb-0.5 text-sm text-fog">
+          <p className="flex items-center gap-2 pb-0.5 text-sm text-fog">
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-berry opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-berry" />
+            </span>
             {de
               ? "3 von 128 Projekten passen zu deinem Profil"
               : "3 of 128 projects match your profile"}
           </p>
         </div>
+        {/* Eine erklärende Zeile, damit sofort klar ist, was die Ansicht
+            zeigt (Nutzer-Korrektur 9. Dez. 2026): live gelesen, gegen das
+            Profil bewertet, Bewerbung wird gleich mit entworfen. */}
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mist">
+          {de
+            ? "Live aus deinen Plattform-Sitzungen gelesen und gegen dein Profil bewertet — die Bewerbung entwirft der Agent gleich mit."
+            : "Read live from your platform sessions and scored against your profile — the agent drafts the application right along with it."}
+        </p>
 
         {/* The matches, set like an editorial index — numbered, unhurried, full titles */}
         <div className="mt-2 flex flex-col">

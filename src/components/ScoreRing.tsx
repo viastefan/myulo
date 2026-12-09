@@ -14,11 +14,12 @@ import { useLang } from "@/components/Lang";
  * Profil, Website). Kein zweites Score-Format irgendwo sonst.
  */
 
-/* Der Score-Ton läuft über die zentralen Token (--color-petrol /
-   --color-petrol-light in globals.css, per style gesetzt, weil
-   SVG-Attribute keine var()-Werte lesen): auf der Website das neue
-   Grün, in der App (.app-scope) reines Monochrom — Weiß auf dunklem
-   Grund, Fast-Schwarz auf hellem (Nutzer-Korrektur 9. Dez. 2026). */
+/* Der Score-Ton läuft über die zentralen Akzent-Token (--color-accent /
+   --color-accent-light in globals.css, per style gesetzt, weil
+   SVG-Attribute keine var()-Werte lesen): auf der Website das moderne
+   Hauptgrün (Nutzer-Korrektur 9. Dez. 2026, 20:31 Uhr), in der App
+   (.app-scope) reines Monochrom — Weiß auf dunklem Grund, Fast-Schwarz
+   auf hellem. */
 const R = 19;
 const CIRC = 2 * Math.PI * R;
 
@@ -73,8 +74,8 @@ export function ScoreRing({
       >
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style={{ stopColor: "var(--color-petrol-light)" }} />
-            <stop offset="100%" style={{ stopColor: "var(--color-petrol)" }} />
+            <stop offset="0%" style={{ stopColor: "var(--color-accent-light)" }} />
+            <stop offset="100%" style={{ stopColor: "var(--color-accent)" }} />
           </linearGradient>
         </defs>
         <circle
@@ -162,7 +163,7 @@ export function ScoreBars({
           </div>
           <div className="mt-1.5 h-[6px] overflow-hidden rounded-full bg-ink/8">
             <div
-              className="h-full rounded-full bg-petrol transition-[width] duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+              className="h-full rounded-full bg-accent transition-[width] duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 width: shown ? `${part.value}%` : "0%",
                 transitionDelay: `${120 + i * 70}ms`,

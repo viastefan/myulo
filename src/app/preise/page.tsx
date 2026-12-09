@@ -147,7 +147,7 @@ export default async function PreisePage() {
               <tr className="text-sm">
                 <th className="px-5 py-2 font-medium text-fog">{de ? "Funktion" : "Feature"}</th>
                 <th className="px-5 py-2 font-display font-medium text-ink">Free</th>
-                <th className="px-5 py-2 font-display font-medium text-petrol">Basic</th>
+                <th className="px-5 py-2 font-display font-medium text-accent">Basic</th>
                 <th className="px-5 py-2 font-display font-medium text-ink">Pro</th>
               </tr>
             </thead>

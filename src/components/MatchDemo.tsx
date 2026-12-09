@@ -52,7 +52,7 @@ export default function MatchDemo() {
   return (
     <section>
       <div className="shell py-20 sm:py-24">
-        <h2 className="font-display t-h2 max-w-2xl font-medium text-ink">
+        <h2 className="font-display t-h2 tx-inset max-w-2xl font-medium text-ink">
           {de
             ? "Bewertet, nicht nur gelistet — Claude bewertet eine echte Ausschreibung gegen ein Beispiel-Profil und zeigt seine Begründung."
             : "Scored, not just listed — Claude scores a real job post against a sample profile, and shows its reasoning."}
@@ -137,15 +137,21 @@ export default function MatchDemo() {
             </div>
           </div>
 
-          <div aria-live="polite" className="min-w-0">
+          <div aria-live="polite" className="flex min-w-0 flex-col">
             {loading && (
-              <p className="font-display pt-2 text-[15px] font-medium text-ink">
-                {de ? "Claude liest die Ausschreibung …" : "Claude is reading the job post …"}
-              </p>
+              <div className="flex flex-1 flex-col items-center justify-center rounded-[20px] bg-panel px-6 py-14 text-center ring-1 ring-ink/10">
+                <span
+                  aria-hidden="true"
+                  className="h-10 w-10 animate-spin rounded-full border-2 border-ink/15 border-t-accent"
+                />
+                <p className="font-display mt-5 text-[15px] font-medium text-ink">
+                  {de ? "Claude liest die Ausschreibung …" : "Claude is reading the job post …"}
+                </p>
+              </div>
             )}
 
             {!loading && error && (
-              <div className="pt-2">
+              <div className="flex flex-1 flex-col items-center justify-center rounded-[20px] bg-panel px-6 py-14 text-center ring-1 ring-ink/10">
                 <p className="font-display text-[15px] font-medium text-ink">
                   {de ? "Gerade nicht möglich" : "Not possible right now"}
                 </p>
@@ -156,13 +162,36 @@ export default function MatchDemo() {
             )}
 
             {!loading && !error && !result && (
-              <p className="pt-2 text-[15px] text-fog">
-                {de ? "Dein Score erscheint hier." : "Your score will appear here."}
-              </p>
+              <div className="flex flex-1 flex-col items-center justify-center rounded-[20px] bg-panel px-6 py-14 text-center ring-1 ring-ink/10">
+                <svg
+                  viewBox="0 0 46 46"
+                  className="h-24 w-24 -rotate-90"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="23"
+                    cy="23"
+                    r="19"
+                    fill="none"
+                    strokeWidth="3.5"
+                    strokeDasharray="4 7"
+                    strokeLinecap="round"
+                    className="stroke-ink/25"
+                  />
+                </svg>
+                <p className="font-display mt-6 text-lg font-medium text-ink">
+                  {de ? "Dein Score erscheint hier." : "Your score will appear here."}
+                </p>
+                <p className="mt-2 max-w-xs text-sm leading-relaxed text-fog">
+                  {de
+                    ? "Ausschreibung links prüfen lassen — Claude bewertet sie gegen das Beispiel-Profil und schreibt die Begründung dazu."
+                    : "Run the job post on the left — Claude scores it against the sample profile and writes out the reasoning."}
+                </p>
+              </div>
             )}
 
             {!loading && result && (
-              <div className="rounded-[20px] bg-panel p-6 ring-1 ring-ink/8 sm:p-7">
+              <div className="flex-1 rounded-[20px] bg-panel p-6 ring-1 ring-ink/8 sm:p-7">
                 <div className="flex flex-wrap items-center gap-6">
                   <ScoreRing score={result.score} size={96} />
                   <p className="min-w-48 flex-1 text-[15px] leading-relaxed text-ink">

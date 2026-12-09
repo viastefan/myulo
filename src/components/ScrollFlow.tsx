@@ -29,6 +29,11 @@ export default function ScrollFlow({ children }: { children: ReactNode }) {
       const end = vh * 0.3;
       const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
       el.style.setProperty("--reveal", p.toFixed(3));
+      /* Ab ~55 % Enthüllung gilt der Abschnitt als dunkel — die
+         Statement-Logos wechseln dann auf ihre hellen Fassungen
+         (CSS-Regeln zu .stmt-logo in globals.css). */
+      const flow = p > 0.55 ? "dark" : "light";
+      if (el.dataset.flow !== flow) el.dataset.flow = flow;
       el.style.setProperty(
         "--edge-o",
         p <= 0 ? "0" : p >= 1 ? "0.38" : "0.9",
