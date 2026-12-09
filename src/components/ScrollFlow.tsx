@@ -12,13 +12,20 @@ import { useEffect, useRef, type ReactNode } from "react";
  * in globals.css (.scroll-flow). Die Enthüllung läuft, während die
  * Oberkante des Abschnitts von 95 % auf 30 % der Viewport-Höhe
  * wandert — danach steht der dunkle Abschnitt ruhig: Die Glow-Kante
- * ist dann ausgeblendet, die Oberkante franst in unregelmäßigen
- * Schlieren aus, und die Unterkante löst sich über die
- * Schlieren-Maske der .flow-dark-wrap in unterschiedlich langen
- * Linien nach unten auf — dieselbe organische Sprache wie oben
- * (Nutzer-Korrekturen 9. Dez. 2026, 21:40 Uhr und 22:01 Uhr —
- * keine lineare Rampe, kein parkendes Glow-Band, keine geraden
- * Fades, oben und unten ein System).
+ * ist dann ausgeblendet, die Oberkante franst in kurvigen Linien
+ * aus, und die Unterkante löst sich über die Kurven-Maske der
+ * .flow-dark-wrap in unterschiedlich langen Wellenlinien nach
+ * unten auf — dieselbe organische Sprache wie oben
+ * (Nutzer-Korrekturen 9. Dez. 2026, 21:40 Uhr, 22:01 Uhr und
+ * 22:35 Uhr — keine lineare Rampe, kein parkendes Glow-Band,
+ * keine geraden Fades, oben und unten ein System).
+ * Scroll-Gefühl (Runde 4): --reveal wird nicht mehr starr an die
+ * Scroll-Position gekoppelt, sondern per rAF-Lerp gedämpft auf den
+ * Zielwert gezogen — die Front folgt dem Scroll weich und trägt
+ * ein wenig nach, statt an jeder Scroll-Position zu kleben. Die
+ * Schlieren-Lage nutzt denselben Wert für ihre Gegen-Parallax
+ * (transform in globals.css). Bei prefers-reduced-motion wird
+ * wie bisher direkt der Zielwert gesetzt.
  */
 export default function ScrollFlow({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -26,14 +33,20 @@ export default function ScrollFlow({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let raf = 0;
-    const update = () => {
-      raf = 0;
+    let target = 0;
+    let current = -1;
+    const compute = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const start = vh * 0.95;
       const end = vh * 0.3;
-      const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+      return Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+    };
+    const render = (p: number) => {
       el.style.setProperty("--reveal", p.toFixed(3));
       /* Ab ~55 % Enthüllung gilt der Abschnitt als dunkel — die
          Statement-Logos wechseln dann auf ihre hellen Fassungen
@@ -52,15 +65,38 @@ export default function ScrollFlow({ children }: { children: ReactNode }) {
           : (0.9 * Math.sin(Math.PI * Math.pow(p, 0.85))).toFixed(3),
       );
     };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+    /* Dämpfung: Jeder Frame zieht den Ist-Wert um 14 % der
+       Restdistanz ans Ziel — schnell genug, um dem Scroll nicht
+       hinterherzuhängen, weich genug, um Ruckler der rohen
+       Scroll-Position zu glätten. Unter 0,0015 Restdistanz wird
+       auf das Ziel gesnappt und die Schleife angehalten. */
+    const tick = () => {
+      raf = 0;
+      const diff = target - current;
+      if (current < 0 || Math.abs(diff) < 0.0015) {
+        current = target;
+        render(current);
+        return;
+      }
+      current += diff * 0.14;
+      render(current);
+      raf = requestAnimationFrame(tick);
     };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const kick = () => {
+      target = compute();
+      if (reduce) {
+        current = target;
+        render(current);
+        return;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    kick();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", kick);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
