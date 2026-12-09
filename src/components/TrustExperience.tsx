@@ -25,7 +25,7 @@ function SourceChip({ source }: { source: string }) {
   const logo = sourceLogos[source];
   if (source.startsWith("Myulo")) {
     return (
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black ring-1 ring-ink/15">
         <LogoGlyph tone="white" className="w-[54%]" />
       </span>
     );

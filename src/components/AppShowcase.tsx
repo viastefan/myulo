@@ -48,7 +48,7 @@ export default async function AppShowcase() {
               </h2>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>
-                  <LogoGlyph tone="petrol" className="h-[16px] w-auto" />
+                  <LogoGlyph tone="brand" className="h-[16px] w-auto" />
                   <span>{de ? "Web-App ansehen" : "View the web app"}</span>
                 </Link>
                 <Link href="/#warteliste" className={storeButtonClass}>

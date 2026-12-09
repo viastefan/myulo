@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import { pageMeta } from "@/lib/seo";
 import { getLang } from "@/lib/i18n";
 
@@ -85,7 +85,7 @@ export default async function SupportPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

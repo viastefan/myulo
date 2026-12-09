@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import { pageMeta } from "@/lib/seo";
 import { getLang } from "@/lib/i18n";
 import { DocSection } from "@/components/DocBlocks";
@@ -56,7 +56,7 @@ export default async function UeberMyuloPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

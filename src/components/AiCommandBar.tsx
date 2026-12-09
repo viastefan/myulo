@@ -8,7 +8,8 @@ import { useLang } from "@/components/Lang";
  * - Halbtransparentes Glas mit Blur, Lichtkante und Glanz, schwebend
  *   über dem Inhalt — präsent statt wegfallend.
  * - Dünne Schrift (font-light) in Eingabe und Platzhalter.
- * - Mobil volle nutzbare Breite (sichere Ränder), über der Tab-Bar.
+ * - Mobil volle nutzbare Breite (sichere Ränder); die Leiste ist das
+ *   einzige feste Element unten (keine Tab-Bar mehr).
  * - Tastatur-Verhalten: Beim Fokussieren fährt die Leiste per
  *   visualViewport-Messung exakt über die Bildschirmtastatur und
  *   beim Schließen ruhig an ihre Ruheposition zurück (iOS-Safari-
@@ -60,6 +61,26 @@ export default function AiCommandBar() {
     };
   }, [focused]);
 
+  // Startseiten-Hero (ChatGPT-Muster): Die große Eingabe dort ist der
+  // zentrale Einstieg — Fokus und Vorschläge landen per Event hier in
+  // der echten Leiste (kein zweites Eingabefeld, keine doppelte Logik).
+  useEffect(() => {
+    const onFocus = () => inputRef.current?.focus();
+    const onPrefill = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text === "string" && text.length > 0) {
+        setPrompt(text);
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener("myulo:ai-focus", onFocus);
+    window.addEventListener("myulo:ai-prefill", onPrefill);
+    return () => {
+      window.removeEventListener("myulo:ai-focus", onFocus);
+      window.removeEventListener("myulo:ai-prefill", onPrefill);
+    };
+  }, []);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const value = prompt.trim();
@@ -105,9 +126,9 @@ export default function AiCommandBar() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-40 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] md:left-60 md:bottom-0"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(10px+env(safe-area-inset-bottom))] z-40 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] md:left-60 md:bottom-0"
       style={{
-        transform: kbOffset > 0 ? `translateY(-${kbOffset - 64}px)` : undefined,
+        transform: kbOffset > 0 ? `translateY(-${kbOffset - 10}px)` : undefined,
       }}
     >
       <div className="mx-auto w-full max-w-[60rem] px-4 pb-3 sm:px-8 sm:pb-4">

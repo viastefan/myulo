@@ -8,7 +8,7 @@ import MatchDemo from "@/components/MatchDemo";
 import PricingCards from "@/components/PricingCards";
 import AppShowcase from "@/components/AppShowcase";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
 import { LogoGlyph } from "@/components/LogoMark";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -405,7 +405,7 @@ export default async function Home() {
           <div className="max-w-4xl">
             <p className="font-display t-h2 t-statement text-ink">
               <LogoGlyph
-                tone="petrol"
+                tone="brand"
                 className="mr-[0.14em] inline h-[0.66em] w-auto [vertical-align:-0.09em]"
               />
               {de
@@ -860,7 +860,7 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

@@ -7,20 +7,23 @@ export const M_PATH =
 
 /** Nur das Zeichen, ohne Kachel. Standard: Weiß (für feste dunkle Flächen).
  *  Mit tone="current" erbt es die Textfarbe (currentColor) und kippt mit dem Theme.
- *  tone="petrol" ist die Markenfarbe (Token --color-petrol) — so steht das
- *  Zeichen überall dort, wo es als Marke auftritt (Lockup, Login, Fließtext).
- *  Gelöst über currentColor + color-Variable, damit kein Hex im Code steht. */
+ *  tone="petrol" ist die Markenfarbe (Token --color-petrol) — für feste helle
+ *  Flächen/Kacheln (LogoMark, App-Icon), in beiden Modi Petrol.
+ *  tone="brand" ist die Marke auf der Seitenfläche: Lightmode Petrol,
+ *  Darkmode die helle Fassung (Weiß) — gelöst über die CSS-Klasse
+ *  .glyph-brand in globals.css, damit das Zeichen im Darkmode nicht auf
+ *  der schwarzen Fläche untergeht. */
 export function LogoGlyph({
   className = "",
   tone = "white",
 }: {
   className?: string;
-  tone?: "white" | "current" | "petrol";
+  tone?: "white" | "current" | "petrol" | "brand";
 }) {
   return (
     <svg
       viewBox="-2 -2 724 574"
-      className={className}
+      className={`${tone === "brand" ? "glyph-brand" : ""} ${className}`}
       style={tone === "petrol" ? { color: "var(--color-petrol)" } : undefined}
       fill={tone === "white" ? "#ffffff" : "currentColor"}
       fillRule="evenodd"
@@ -45,8 +48,8 @@ export default function LogoMark({ className = "h-7 w-7" }: { className?: string
 
 /**
  * Logo-Lockup OHNE Hintergrund: nur das Herz-M plus Wortmarke, eng beieinander,
- * als eine Einheit auf gleicher Zeilenhöhe. Das Zeichen steht in der
- * Markenfarbe Petrol, die Wortmarke bleibt Fast-Schwarz (ink).
+ * als eine Einheit auf gleicher Zeilenhöhe. Das Zeichen läuft über tone="brand"
+ * (Lightmode Petrol, Darkmode Weiß), die Wortmarke bleibt in ink.
  */
 export function LogoLockup({ className = "" }: { className?: string }) {
   return (
@@ -54,7 +57,7 @@ export function LogoLockup({ className = "" }: { className?: string }) {
       className={`inline-flex items-center gap-[6px] text-ink ${className}`}
       aria-hidden="true"
     >
-      <LogoGlyph tone="petrol" className="h-[14px] w-auto shrink-0" />
+      <LogoGlyph tone="brand" className="h-[14px] w-auto shrink-0" />
       <span className="font-display text-[15px] leading-none font-bold tracking-[-0.015em]">
         Myulo
       </span>

@@ -17,6 +17,7 @@ import {
   loadMarketStore,
 } from "@/lib/market";
 import DemoBadge from "@/components/DemoBadge";
+import AppHomeHero from "@/components/AppHomeHero";
 import { ScoreRing } from "@/components/ScoreRing";
 import { LogoGlyph } from "@/components/LogoMark";
 
@@ -126,22 +127,31 @@ export default async function OverviewPage() {
     const openCount = ownJobs.filter((j) => j.status === "open").length;
     return (
       <>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-display t-h2 font-medium text-ink">{de ? "Übersicht" : "Overview"}</h1>
-          <DemoBadge />
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Tile href="/app/posten" petrol className="col-span-2 min-h-[168px]">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </span>
-            <p className="font-display mt-4 text-[22px] leading-tight font-semibold">
-              {de ? "Job posten" : "Post a job"}
-            </p>
-            <TileLabel light>{de ? "In einer Minute live — auch kleine, schnelle Jobs" : "Live in a minute — also small, quick jobs"}</TileLabel>
-          </Tile>
+        {/* Ruhiger Einstieg wie beim Freelancer: zentrierter Hero, die
+            Hauptaktion (Job posten) als eine große Pill — darunter Zahlen. */}
+        <section className="mx-auto max-w-2xl pt-4 text-center sm:pt-10">
+          <LogoGlyph tone="brand" className="mx-auto h-11 w-auto" />
+          <h1 className="font-display mt-6 text-[30px] leading-[1.15] font-medium tracking-[-0.02em] text-ink sm:text-[36px]">
+            {de ? "Wen brauchst du als Nächstes?" : "Who do you need next?"}
+          </h1>
+          <Link
+            href="/app/posten"
+            className="press mt-9 inline-flex items-center gap-2.5 rounded-full bg-petrol px-7 py-3.5 text-base font-medium text-white shadow-[0_10px_24px_-10px_rgba(10,92,99,0.7)] transition hover:opacity-90"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            {de ? "Job posten" : "Post a job"}
+          </Link>
+          <p className="mt-4 text-sm text-mist">
+            {de ? "In einer Minute live — auch kleine, schnelle Jobs" : "Live in a minute — also small, quick jobs"}
+          </p>
+          <div className="mt-6 flex justify-center">
+            <DemoBadge />
+          </div>
+        </section>
+
+        <div className="mt-14 grid grid-cols-2 gap-4">
           <Tile href="/app/postings" className="min-h-[168px]">
             <BigNumber>{openCount}</BigNumber>
             <TileLabel>{de ? `Offene Postings · ${ownJobs.length} insgesamt` : `Open postings · ${ownJobs.length} in total`}</TileLabel>
@@ -150,7 +160,7 @@ export default async function OverviewPage() {
             <BigNumber>{received.length}</BigNumber>
             <TileLabel>{de ? "Bewerbungen erhalten, von verifizierten Profilen" : "Applications received, from verified profiles"}</TileLabel>
           </Tile>
-          <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6 lg:col-span-4">
+          <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="font-display text-lg font-medium text-ink">{de ? "Deine Postings" : "Your postings"}</h2>
               <Link href="/app/postings" className="text-sm font-medium text-petrol">
@@ -225,30 +235,37 @@ export default async function OverviewPage() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display t-h2 font-medium text-ink">Overview</h1>
+      {/* Ruhiger Einstieg im ChatGPT-Muster: Hero mit AI-Eingabe als
+          Mittelpunkt — erst darunter füllt sich die Ansicht mit Inhalt. */}
+      <AppHomeHero name={user?.name ?? ""} />
+      <div className="mt-6 flex justify-center">
         <DemoBadge />
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {/* Top-Match: die größte Kachel */}
         {topMatch && (
           <Tile href="/app/matches" className="col-span-2 min-h-[190px]">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 {topMatch.origin === "direct" ? (
-                  <LogoGlyph tone="petrol" className="h-9 w-9" />
+                  <LogoGlyph tone="brand" className="h-9 w-9" />
                 ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={
-                      platformLogoFiles.find(
-                        (l) => l.name === topMatch.platform,
-                      )?.src ?? "/logos/freelancermap.svg"
-                    }
-                    alt={topMatch.platform}
-                    className="h-[26px] w-auto max-w-[130px] object-contain"
-                  />
+                  /* Plattform-Logo immer auf weißem Chip — dunkle Wortmarken
+                     (GULP, freelancermap, freelance.de) bleiben so in beiden
+                     Modi lesbar, wie in MatchList/JobDetail. */
+                  <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-white px-1.5 ring-1 ring-ink/8">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        platformLogoFiles.find(
+                          (l) => l.name === topMatch.platform,
+                        )?.src ?? "/logos/freelancermap.svg"
+                      }
+                      alt={topMatch.platform}
+                      className="max-h-5 w-auto max-w-full object-contain"
+                    />
+                  </span>
                 )}
                 <p className="font-display mt-4 text-[21px] leading-snug font-semibold text-ink">
                   {topMatch.title}
@@ -317,60 +334,6 @@ export default async function OverviewPage() {
           </TileLabel>
         </Tile>
 
-        {/* Plattformen als Kachel-Mosaik (Design-Paket, Nutzer-Vorbild):
-            quadratische Kacheln — Portraits, Plattform-Logos auf Weiß,
-            Petrol-Zähler-Kachel „+48". Das sachliche Raster passt zur
-            Bento-Übersicht; das emotionale Netzwerk-Mosaik steht auf
-            der Startseite (eine Bildsprache je Fläche). */}
-        <Tile href="/app/plattformen" className="col-span-2 min-h-[150px]">
-          <div className="grid grid-cols-3 gap-2.5 pt-1 sm:grid-cols-6" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&h=160&fit=crop&crop=faces"
-              alt=""
-              loading="lazy"
-              className="aspect-square w-full rounded-[20px] object-cover"
-            />
-            {[platformLogoFiles[0], platformLogoFiles[2]].map((l) => (
-              <span
-                key={l.name}
-                className="flex aspect-square items-center justify-center rounded-[20px] bg-white p-3 ring-1 ring-ink/8"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={l.src} alt="" loading="lazy" className="max-h-6 w-auto max-w-full object-contain" />
-              </span>
-            ))}
-            <span className="flex aspect-square items-center justify-center rounded-[20px] bg-petrol font-display text-lg font-semibold text-white">
-              +48
-            </span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&h=160&fit=crop&crop=faces"
-              alt=""
-              loading="lazy"
-              className="aspect-square w-full rounded-[20px] object-cover"
-            />
-            {[platformLogoFiles[4]].map((l) => (
-              <span
-                key={l.name}
-                className="flex aspect-square items-center justify-center rounded-[20px] bg-white p-3 ring-1 ring-ink/8"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={l.src} alt="" loading="lazy" className="max-h-6 w-auto max-w-full object-contain" />
-              </span>
-            ))}
-          </div>
-          <TileLabel>
-            {store.consent.active
-              ? de
-                ? "Deine Alerts sind verbunden — 48 Plattformen, eine Ansicht"
-                : "Your alerts are connected — 48 platforms, one view"
-              : de
-                ? "19 von 48 Plattformen aktiv verbunden"
-                : "19 of 48 platforms actively connected"}
-          </TileLabel>
-        </Tile>
-
         {/* Alerts */}
         <Tile href="/app/alerts" className="min-h-[150px]">
           <BigNumber>{store.matches.length}</BigNumber>
@@ -426,7 +389,7 @@ export default async function OverviewPage() {
       {/* Netzwerk-Reihe im NetworkMosaic-Stil der Website: runde
           Porträts + runde Logo-Blasen + Petrol-Zähler, eine ruhige
           Zeile als wiederkehrendes Marken-Element der Übersicht. */}
-      <section className="mt-3 rounded-[28px] bg-panel p-5 sm:p-6">
+      <section className="mt-4 rounded-[28px] bg-panel p-5 sm:p-6">
         <div
           className="flex items-center gap-3 overflow-hidden sm:gap-4"
           aria-hidden="true"
@@ -479,37 +442,6 @@ export default async function OverviewPage() {
             ? "Dein Netzwerk: Freelancer, Clients und 48 Plattformen in einer Ansicht"
             : "Your network: freelancers, clients and 48 platforms in one view"}
         </p>
-      </section>
-
-      {/* Weitere Bereiche (nur mobil): was nicht in der Tab-Bar steht */}
-      <section className="mt-8 md:hidden">
-        <h2 className="font-display text-lg font-medium text-ink">{de ? "Weitere Bereiche" : "More areas"}</h2>
-        <div className="mt-3 flex flex-col gap-2">
-          {[
-            { href: "/app/alerts", label: "Alerts", hint: de ? "Deine Plattform-Alerts, bewertet" : "Your platform alerts, scored" },
-            { href: "/app/einnahmen", label: de ? "Einnahmen" : "Earnings", hint: de ? "Was deine Projekte eingebracht haben" : "What your projects brought in" },
-            { href: "/app/plattformen", label: de ? "Plattformen" : "Platforms", hint: de ? "48 Plattformen, je eine Verbindung" : "48 platforms, one connection each" },
-            ...(isAdminEmail(user?.email ?? "")
-              ? [{ href: "/app/admin", label: "Admin", hint: de ? "Warteliste und Betrieb" : "Waitlist and operations" }]
-              : []),
-          ].map((row) => (
-            <Link
-              key={row.href}
-              href={row.href}
-              className="press flex items-center justify-between gap-3 rounded-[20px] bg-panel px-5 py-4"
-            >
-              <span>
-                <span className="block font-display text-[15px] font-medium text-ink">
-                  {row.label}
-                </span>
-                <span className="mt-0.5 block text-[13px] text-mist">{row.hint}</span>
-              </span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0 text-fog" aria-hidden="true">
-                <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />
-              </svg>
-            </Link>
-          ))}
-        </div>
       </section>
     </>
   );

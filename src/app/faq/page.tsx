@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import FaqAccordion from "@/components/FaqAccordion";
 import { faqs, faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
@@ -45,7 +45,7 @@ export default async function FaqPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import LegalNotice from "@/components/LegalNotice";
 import { pageMeta } from "@/lib/seo";
 
@@ -80,7 +80,7 @@ export default function ImpressumPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

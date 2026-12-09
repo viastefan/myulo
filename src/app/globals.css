@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Monochrom: Darkmode = warmes Fast-Schwarz (Cursor-Sprache), Lightmode = Weiss. Kein Blau. */
-  --color-night: #0f0e0d;
-  --color-panel: #1a1918;
-  --color-panel-2: #1b1a18;
-  --color-panel-3: #232120;
+  /* Monochrom: Darkmode = nahezu Schwarz (reines Neutral, Masterbrand-Neuaufsetzung),
+     Lightmode = Weiss. Kein Blau, kein Warmton in der Fläche. */
+  --color-night: #000000;
+  --color-panel: #0a0a0a;
+  --color-panel-2: #0d0d0d;
+  --color-panel-3: #171717;
   /* Sparsamer Farb-Akzent: nur Grün für Scores, positive Status und Haken. Kein Lila, kein Braun. */
   --color-accent: #45b76a;
   /* Markenfarbe Petrol — in beiden Themes identisch (Token statt Hex-Hardcodes). */
@@ -14,9 +15,11 @@
   --radius-card: 24px;
   --radius-tile: 20px;
   --radius-pill: 999px;
-  /* Schatten-System (Darkmode-Werte; Lightmode überschreibt unten). */
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 30px -20px rgba(0, 0, 0, 0.55);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 44px -20px rgba(0, 0, 0, 0.6);
+  /* Schatten-System (Darkmode-Werte; Lightmode überschreibt unten).
+     Auf der schwarzen Grundfläche tragen Karten zusätzlich einen feinen
+     ink-Ring (siehe .card) — Schatten allein wäre auf #000 unsichtbar. */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 30px -20px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 24px 44px -20px rgba(0, 0, 0, 0.85);
   /* "ink" = Vordergrund-Farbe: Weiß im Darkmode, fast Schwarz im Lightmode.
      Alle Haarlinien/Overlays/Text laufen über ink und kippen sauber mit. */
   --color-ink: #ffffff;
@@ -143,6 +146,13 @@ body {
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
+/* Darkmode: Auf der schwarzen Grundfläche (#000) hebt ein feiner heller
+   Innenring die Kartenfläche ab — Schatten allein wäre unsichtbar. */
+[data-theme="dark"] .card {
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
 
 /* Petrol-Chip: ruhige Marken-Markierung (Status, „Direct on Myulo“ …). */
 .chip-petrol {
@@ -195,6 +205,39 @@ body {
 }
 [data-theme="light"] .ring-track {
   stroke: rgba(0, 0, 0, 0.09);
+}
+
+/* Herz-M als Marke auf der Seitenfläche („brand"): Lightmode Petrol,
+   Darkmode die helle Fassung (Weiß) — Petrol auf Schwarz wäre zu dunkel
+   und das Zeichen würde untergehen. Auf weißen Kacheln/Chips gilt weiter
+   tone="petrol" (LogoMark), dort bleibt es in beiden Modi Petrol. */
+.glyph-brand {
+  color: var(--color-petrol);
+}
+[data-theme="dark"] .glyph-brand {
+  color: #ffffff;
+}
+
+/* ---------- App-Schrift einen Schritt größer (Masterbrand) ----------
+   In der Web-App läuft die Schrift eine Stufe größer als auf der Website:
+   Die gängigen kleinen Utility-Größen werden nur innerhalb von .app-main
+   (dem Inhaltsbereich der App) angehoben — Website bleibt unberührt. */
+.app-main .text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.2rem;
+}
+.app-main .text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.45rem;
+}
+.app-main .text-\[11px\] {
+  font-size: 0.75rem;
+}
+.app-main .text-\[13px\] {
+  font-size: 0.9375rem;
+}
+.app-main .text-\[15px\] {
+  font-size: 1rem;
 }
 
 /* Plattform-Logos: immer in den echten Markenfarben der Plattformen –

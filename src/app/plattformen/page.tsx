@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
 import { PlatformFlowScene } from "@/components/CardScenes";
 import { pageMeta } from "@/lib/seo";
@@ -303,7 +303,7 @@ export default async function PlattformenPage() {
         </Reveal>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

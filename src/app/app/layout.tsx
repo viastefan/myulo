@@ -8,7 +8,7 @@ import { SESSION_COOKIE, verifySessionToken, isAdminEmail } from "@/lib/auth";
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
-import { AppMobileTopBar, AppTabBar } from "@/components/AppNav";
+import { AppMobileTopBar } from "@/components/AppNav";
 import AppSidebar from "@/components/AppSidebar";
 import AiCommandBar from "@/components/AiCommandBar";
 import PageTransition from "@/components/PageTransition";
@@ -36,17 +36,17 @@ export default async function AppLayout({
 
       {/* Main area */}
       <div className="min-w-0 flex-1">
-        {/* Mobile Kopfzeile (iOS): Titel links, Glocke + Avatar rechts —
-            keine Wortmarke, kein Menü, kein Theme-Schalter. Sticky mit
-            Blur + Haarlinie; die Navigation sitzt unten (Tab-Bar). */}
+        {/* Mobile Kopfzeile (iOS): Titel links, Glocke + Avatar + Menü
+            rechts. Sticky mit Blur; die gesamte Navigation läuft über
+            das Menü oben rechts — es gibt KEINE Bottom-Tab-Bar mehr.
+            Das einzige feste Element unten ist die AI-Eingabe. */}
         <header className="sticky top-0 z-40 bg-panel/80 backdrop-blur-xl md:hidden">
-          <AppMobileTopBar name={user.name} role={role} />
+          <AppMobileTopBar name={user.name} role={role} admin={admin} />
         </header>
-        <main className="mx-auto w-full max-w-[60rem] px-5 pt-6 pb-48 sm:px-8 md:pt-10 md:pb-32">
+        <main className="app-main mx-auto w-full max-w-[60rem] px-5 pt-8 pb-44 sm:px-8 md:pt-12 md:pb-36">
           <PageTransition>{children}</PageTransition>
         </main>
         <AiCommandBar />
-        <AppTabBar role={role} />
       </div>
     </div>
   );

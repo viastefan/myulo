@@ -158,7 +158,7 @@ function MosaicField({ nodes, className }: { nodes: Node[]; className: string })
           <span
             key={i}
             style={{ ...pos, width: n.size, height: n.size }}
-            className="mosaic-float card-shadow absolute flex items-center justify-center rounded-full bg-ink"
+            className="mosaic-float card-shadow absolute flex items-center justify-center rounded-full bg-black ring-1 ring-ink/15"
           >
             <LogoGlyph tone="white" className="w-[54%]" />
           </span>

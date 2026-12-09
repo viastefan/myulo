@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import { pageMeta } from "@/lib/seo";
 import { getLang, type Lang } from "@/lib/i18n";
 import PricingCards, { PriceCheck } from "@/components/PricingCards";
@@ -215,7 +215,7 @@ export default async function PreisePage() {
         </p>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

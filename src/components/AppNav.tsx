@@ -2,21 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { demoMatches } from "@/lib/data";
-import { useLang } from "@/components/Lang";
+import { LangToggle, useLang } from "@/components/Lang";
+import ThemeToggle from "@/components/ThemeToggle";
 import type { Bi } from "@/lib/i18n";
 
 /**
  * App-Navigation — eine Informationsarchitektur, zwei Oberflächen:
- * Desktop = Sidebar (alle Bereiche), Mobil = iOS-Muster: schlanke
- * Kopfzeile (Titel links, Glocke + Avatar rechts) und eine echte
- * Bottom-Tab-Bar mit 5 Tabs, gleitender Petrol-Pill hinter dem
- * aktiven Icon, Labels immer sichtbar, Haarlinie + Blur.
- * Freelancer-Tabs: Home, Matches, Bewerbungen, Agent, Profil —
- * Alerts hängen an der Glocke, Einnahmen/Plattformen/Admin stehen
- * als „More areas"-Liste auf der Übersicht. Client-Tabs:
- * Home, Job posten, Postings, Profil.
+ * Desktop = Sidebar (alle Bereiche), Mobil = schlanke Kopfzeile
+ * (Titel links; Glocke, Avatar und Menü-Knopf rechts) — KEINE
+ * Bottom-Tab-Bar mehr (Masterbrand-Umbau): Die gesamte Navigation
+ * läuft über das Menü oben rechts, das alle Bereiche auflistet.
+ * Das einzige feste Element unten ist die Liquid-Glass-AI-Eingabe.
  */
 type NavItem = { href: string; label: Bi; badge: string | null };
 
@@ -216,7 +214,7 @@ export const navIcons: Record<string, (p: IconProps) => React.ReactNode> = {
 
 export { initialsOf };
 
-/* ---------- Mobile Kopfzeile: Titel links, Glocke + Avatar rechts ---------- */
+/* ---------- Mobile Kopfzeile: Titel links, Glocke + Avatar + Menü rechts ---------- */
 
 const titleByPath: { prefix: string; title: Bi }[] = [
   { prefix: "/app/matches", title: { de: "Matches", en: "Matches" } },
@@ -242,19 +240,37 @@ function initialsOf(name: string): string {
 export function AppMobileTopBar({
   name,
   role = "freelancer",
+  admin = false,
 }: {
   name: string;
   role?: "freelancer" | "client";
+  admin?: boolean;
 }) {
   const pathname = usePathname();
   const { lang } = useLang();
+  const de = lang === "de";
+  const [menuOpen, setMenuOpen] = useState(false);
   const title =
     titleByPath.find((t) => isActive(pathname, t.prefix))?.title[lang] ??
     "Myulo";
   const newMatches = demoMatches.filter((m) => m.status === "New").length;
+
+  /* Menü bei Navigation und Escape schließen */
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   return (
-    <div className="flex h-[52px] items-center justify-between gap-3 px-5">
-      <p className="font-display text-[17px] font-semibold tracking-[-0.01em] text-ink">
+    <div className="relative flex h-[52px] items-center justify-between gap-3 px-5">
+      <p className="font-display text-lg font-semibold tracking-[-0.01em] text-ink">
         {title}
       </p>
       <div className="flex items-center gap-1.5">
@@ -283,116 +299,95 @@ export function AppMobileTopBar({
         >
           {initialsOf(name)}
         </Link>
-      </div>
-    </div>
-  );
-}
 
-/* ---------- Mobile Bottom-Tab-Bar (iOS) ---------- */
-
-type Tab = {
-  href: string;
-  label: Bi;
-  Icon: (p: IconProps) => React.ReactNode;
-  badge?: number;
-};
-
-const freelancerTabs: Tab[] = [
-  { href: "/app", label: { de: "Start", en: "Home" }, Icon: HomeIcon },
-  { href: "/app/matches", label: { de: "Matches", en: "Matches" }, Icon: TargetIcon, badge: demoMatches.length },
-  { href: "/app/bewerbungen", label: { de: "Bewerbungen", en: "Applications" }, Icon: PlaneIcon },
-  { href: "/app/agent", label: { de: "Agent", en: "Agent" }, Icon: AgentIcon },
-  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, Icon: PersonIcon },
-];
-
-const clientTabs: Tab[] = [
-  { href: "/app", label: { de: "Start", en: "Home" }, Icon: HomeIcon },
-  { href: "/app/posten", label: { de: "Job posten", en: "Post a job" }, Icon: PlusIcon },
-  { href: "/app/postings", label: { de: "Postings", en: "Postings" }, Icon: ListIcon },
-  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, Icon: PersonIcon },
-];
-
-export function AppTabBar({
-  role = "freelancer",
-}: {
-  role?: "freelancer" | "client";
-}) {
-  const pathname = usePathname();
-  const { lang } = useLang();
-  const tabs = role === "client" ? clientTabs : freelancerTabs;
-  const activeIndex = Math.max(
-    0,
-    tabs.findIndex((t) => isActive(pathname, t.href)),
-  );
-  const navRef = useRef<HTMLElement>(null);
-  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
-
-  // Die Petrol-Pill gleitet sichtbar zum aktiven Tab (250 ms).
-  useEffect(() => {
-    const measure = () => {
-      const nav = navRef.current;
-      const link = linkRefs.current[activeIndex];
-      if (!nav || !link) return;
-      const navBox = nav.getBoundingClientRect();
-      const box = link.getBoundingClientRect();
-      const width = 56;
-      setPill({ left: box.left - navBox.left + box.width / 2 - width / 2, width });
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [activeIndex, tabs.length]);
-
-  return (
-    <nav
-      ref={navRef}
-      aria-label="App navigation"
-      className="fixed inset-x-0 bottom-0 z-40 bg-panel/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_34px_-14px_rgba(0,0,0,0.18)] backdrop-blur-xl md:hidden"
-    >
-      {pill && (
-        <span
-          aria-hidden="true"
-          className="absolute top-[5px] h-[30px] rounded-full bg-petrol/12 shadow-[0_6px_16px_-8px_rgba(10,92,99,0.45)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
-          style={{ left: pill.left, width: pill.width }}
-        />
-      )}
-      <div
-        className="relative grid"
-        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
-      >
-        {tabs.map((tab, i) => {
-          const active = i === activeIndex;
-          const { Icon } = tab;
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              ref={(el) => {
-                linkRefs.current[i] = el;
-              }}
-              aria-current={active ? "page" : undefined}
-              className={`press flex flex-col items-center gap-[3px] px-1 pt-[7px] pb-[6px] ${
-                active ? "text-petrol" : "text-fog"
+        {/* Menü-Knopf oben rechts: trägt die gesamte App-Navigation */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="press flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
+        >
+          <span className="relative block h-[9px] w-[18px]" aria-hidden="true">
+            <span
+              className={`absolute left-0 block h-[1.5px] w-full rounded bg-current transition-all duration-300 ease-out ${
+                menuOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
               }`}
-            >
-              <span className="relative flex h-[26px] items-center justify-center">
-                <Icon filled={active} />
-                {tab.badge != null && tab.badge > 0 && (
-                  <span className="absolute -top-[3px] -right-[13px] flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-petrol px-[4px] text-[9.5px] font-semibold text-white">
-                    {tab.badge}
-                  </span>
-                )}
-              </span>
-              <span
-                className={`text-[11px] leading-none ${active ? "font-semibold" : "font-medium"}`}
-              >
-                {tab.label[lang]}
-              </span>
-            </Link>
-          );
-        })}
+            />
+            <span
+              className={`absolute left-0 block h-[1.5px] w-full rounded bg-current transition-all duration-300 ease-out ${
+                menuOpen ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"
+              }`}
+            />
+          </span>
+        </button>
       </div>
-    </nav>
+
+      {menuOpen && (
+        <>
+          {/* Backdrop: Tipp irgendwohin schließt das Menü */}
+          <div
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            className="animate-fade-in fixed inset-0 z-40 bg-black/25"
+          />
+          {/* Menü-Karte oben rechts: alle Bereiche, dann Theme/Sprache/Abmelden */}
+          <nav
+            aria-label="App navigation"
+            className="animate-pop-in absolute top-[calc(100%+8px)] right-4 z-50 max-h-[calc(100dvh-84px)] w-[min(320px,calc(100vw-2rem))] overflow-y-auto rounded-[24px] bg-panel p-2 shadow-lift ring-1 ring-ink/10"
+          >
+            {itemsFor(admin, role).map((item) => {
+              const active = isActive(pathname, item.href);
+              const Icon = navIcons[item.href];
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`press flex items-center justify-between rounded-full px-4 py-3 text-base font-medium transition ${
+                    active
+                      ? "bg-ink text-night"
+                      : "text-mist hover:bg-ink/5 hover:text-ink"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    {Icon && (
+                      <Icon filled={active} className="h-[21px] w-[21px] shrink-0" />
+                    )}
+                    <span className="whitespace-nowrap">{item.label[lang]}</span>
+                  </span>
+                  {item.badge && (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                        active ? "bg-night/15 text-night" : "bg-ink text-night"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+            <div className="mt-1 flex items-center gap-1 px-2 pt-2 pb-1">
+              <ThemeToggle />
+              <LangToggle />
+              <form action="/api/auth/logout" method="post" className="ml-auto">
+                <button
+                  type="submit"
+                  className="press flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-mist transition hover:bg-ink/5 hover:text-ink"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="h-[17px] w-[17px]" aria-hidden="true">
+                    <path d="M9 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H9" />
+                    <path d="M16 16.5 20.5 12 16 7.5" />
+                    <path d="M20.5 12H9.5" />
+                  </svg>
+                  {de ? "Abmelden" : "Sign out"}
+                </button>
+              </form>
+            </div>
+          </nav>
+        </>
+      )}
+    </div>
   );
 }

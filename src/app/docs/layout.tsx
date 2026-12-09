@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 
 /** Docs-Bereich: ruhige Seitenleiste (Desktop) bzw. Chip-Zeile (Mobil),
  *  gleiches Designsystem, Trennung über Abstände statt Linien. */
@@ -44,7 +44,7 @@ export default function DocsLayout({
           <article className="min-w-0 max-w-3xl">{children}</article>
         </div>
       </div>
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }

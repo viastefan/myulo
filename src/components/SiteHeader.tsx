@@ -3,13 +3,56 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LangToggle, useLang } from "@/components/Lang";
+import { ThemeSwitch } from "@/components/ThemeToggle";
 import type { Bi } from "@/lib/i18n";
 
-const navLinks: { href: string; label: Bi }[] = [
+/**
+ * Kopfzeile OHNE eigene Navigations-Leiste (Masterbrand-Umbau):
+ * Links der Schriftzug, rechts Sprache, Anmelden, Wartelisten-CTA und
+ * der Menü-Knopf — die GESAMTE Navigation steht im Menü oben rechts,
+ * auf jeder Bildschirmgröße. Ins Menü sind auch die Links gewandert,
+ * die früher in der Fußzeile standen (Produkt, Doku, Rechtliches,
+ * Social) — die Website hat keinen Footer mehr.
+ */
+const mainLinks: { href: string; label: Bi }[] = [
   { href: "/plattformen", label: { de: "Plattformen", en: "Platforms" } },
   { href: "/preise", label: { de: "Preise", en: "Pricing" } },
-  { href: "/docs", label: { de: "Doku", en: "Docs" } },
   { href: "/faq", label: { de: "FAQ", en: "FAQ" } },
+  { href: "/roadmap", label: { de: "Roadmap", en: "Roadmap" } },
+];
+
+const groups: {
+  title: Bi;
+  links: { href: string; label: Bi; external?: boolean }[];
+}[] = [
+  {
+    title: { de: "Doku", en: "Docs" },
+    links: [
+      { href: "/docs", label: { de: "Dokumentation", en: "Documentation" } },
+      { href: "/docs/erste-schritte", label: { de: "Erste Schritte", en: "Getting started" } },
+      { href: "/docs/clients", label: { de: "Für Clients", en: "For clients" } },
+      { href: "/docs/trust-record", label: { de: "Trust Record", en: "Trust Record" } },
+      { href: "/docs/score", label: { de: "Score & Flow", en: "Score & flow" } },
+      { href: "/support", label: { de: "Support", en: "Support" } },
+      { href: "/ueber-myulo", label: { de: "Über Myulo", en: "About Myulo" } },
+    ],
+  },
+  {
+    title: { de: "Rechtliches", en: "Legal" },
+    links: [
+      { href: "/impressum", label: { de: "Impressum", en: "Imprint" } },
+      { href: "/datenschutz", label: { de: "Datenschutz", en: "Privacy Policy" } },
+      { href: "/agb", label: { de: "AGB", en: "Terms" } },
+    ],
+  },
+  {
+    title: { de: "Social", en: "Social" },
+    links: [
+      { href: "https://www.instagram.com/myuloai", label: { de: "Instagram @myuloai", en: "Instagram @myuloai" }, external: true },
+      { href: "https://www.instagram.com/howclaudeai/", label: { de: "Instagram @howclaudeai", en: "Instagram @howclaudeai" }, external: true },
+      { href: "https://forma-si.de", label: { de: "forma-si.de", en: "forma-si.de" }, external: true },
+    ],
+  },
 ];
 
 export default function SiteHeader() {
@@ -61,33 +104,20 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-night/75 backdrop-blur-md">
       <div className="relative z-40 mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-5 sm:h-16 sm:px-8 lg:px-10">
-        {/* Logo links, daneben die Desktop-Navigation (Cursor-Muster:
-            ruhige Text-Links in der Kopfzeile statt Burger auf Desktop) */}
-        <div className="flex items-center gap-10">
-          <Link
-            href="/"
-            className="font-display shrink-0 text-[19px] font-semibold tracking-[-0.01em] text-ink"
-            aria-label="Myulo – back to the homepage"
-            onClick={() => {
-              if (mounted) closeMenu();
-            }}
-          >
-            Myulo
-          </Link>
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-mist transition hover:text-ink/60"
-              >
-                {link.label[lang]}
-              </Link>
-            ))}
-          </nav>
-        </div>
+        {/* Schriftzug links — keine Inline-Navigation mehr */}
+        <Link
+          href="/"
+          className="font-display shrink-0 text-[19px] font-semibold tracking-[-0.01em] text-ink"
+          aria-label="Myulo – back to the homepage"
+          onClick={() => {
+            if (mounted) closeMenu();
+          }}
+        >
+          Myulo
+        </Link>
 
-        {/* Rechts: Sprache, Anmelden + Primär-CTA (Desktop), Burger nur mobil */}
+        {/* Rechts: Sprache, Anmelden, Primär-CTA und der Menü-Knopf
+            (auf jeder Größe — das Menü trägt die ganze Navigation) */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LangToggle />
           <Link
@@ -103,10 +133,10 @@ export default function SiteHeader() {
             {de ? "Auf die Warteliste" : "Join the waitlist"}
           </Link>
 
-          {/* Burger: feine, dünne Striche, kleines Ziel — nur mobil */}
+          {/* Menü-Knopf: feine, dünne Striche, kleines Ziel — immer sichtbar */}
           <button
             type="button"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-ink transition hover:bg-ink/5 md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={toggleMenu}
@@ -138,18 +168,20 @@ export default function SiteHeader() {
             }`}
           />
 
-          {/* Menü-Panel: fährt weich unter dem Header aus und wieder ein */}
+          {/* Menü-Panel: mobil volle Breite unter dem Header, ab sm eine
+              ruhige Karte oben rechts. Fährt weich aus und wieder ein. */}
           <nav
-            className={`absolute inset-x-0 top-full z-40 bg-night shadow-[0_32px_56px_-20px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out ${
+            className={`absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-night shadow-[0_32px_56px_-20px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out sm:inset-x-auto sm:top-[calc(100%+8px)] sm:right-5 sm:w-[min(430px,calc(100vw-2.5rem))] sm:rounded-[24px] sm:ring-1 sm:ring-ink/10 lg:right-[max(1.25rem,calc((100vw-1200px)/2+2.5rem))] ${
               open
                 ? "translate-y-0 opacity-100"
                 : "pointer-events-none -translate-y-2 opacity-0"
             }`}
             aria-label="Main navigation"
           >
-            <div className="w-full px-5 pt-2 pb-6 sm:px-8">
+            <div className="w-full px-5 pt-2 pb-6 sm:px-6">
+              {/* Haupt-Navigation */}
               <div>
-                {navLinks.map((link) => (
+                {mainLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -167,6 +199,40 @@ export default function SiteHeader() {
                   {de ? "Anmelden" : "Sign in"}
                 </Link>
               </div>
+
+              {/* Gruppen: Doku, Rechtliches, Social — früher Fußzeile,
+                  jetzt hier im Menü auffindbar */}
+              {groups.map((group) => (
+                <div key={group.title.en} className="pt-6">
+                  <p className="text-xs font-medium tracking-wider text-fog uppercase">
+                    {group.title[lang]}
+                  </p>
+                  <ul className="mt-2 grid grid-cols-2 gap-x-4">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        {link.external ? (
+                          <a
+                            href={link.href}
+                            onClick={closeMenu}
+                            className="inline-block py-2 text-sm font-medium text-mist transition hover:text-ink"
+                          >
+                            {link.label[lang]}
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.href}
+                            onClick={closeMenu}
+                            className="inline-block py-2 text-sm font-medium text-mist transition hover:text-ink"
+                          >
+                            {link.label[lang]}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
               <div className="pt-5">
                 <Link
                   href="/#warteliste"
@@ -175,6 +241,12 @@ export default function SiteHeader() {
                 >
                   {de ? "Auf die Warteliste" : "Join the waitlist"}
                 </Link>
+              </div>
+
+              {/* Fuß des Menüs: Erscheinungsbild + Copyright */}
+              <div className="flex items-center justify-between pt-6">
+                <p className="text-sm text-fog">© 2026 Myulo</p>
+                <ThemeSwitch />
               </div>
             </div>
           </nav>

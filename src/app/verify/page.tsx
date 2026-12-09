@@ -40,7 +40,7 @@ function VerifyInner() {
     <main className="flex min-h-screen items-center justify-center bg-night px-6">
       <div className="w-full max-w-[400px]">
         <p aria-hidden="true">
-          <LogoGlyph tone="petrol" className="h-[38px] w-auto" />
+          <LogoGlyph tone="brand" className="h-[38px] w-auto" />
         </p>
         {state === "working" && (
           <>

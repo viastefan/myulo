@@ -112,7 +112,7 @@ export default function AppSidebar({
               href={item.href}
               aria-current={active ? "page" : undefined}
               title={collapsed ? item.label[lang] : undefined}
-              className={`press flex items-center rounded-full py-2.5 text-sm font-medium transition ${
+              className={`press flex items-center rounded-full py-2.5 text-[15px] font-medium transition ${
                 collapsed ? "justify-center px-0" : "justify-between px-3.5"
               } ${
                 active

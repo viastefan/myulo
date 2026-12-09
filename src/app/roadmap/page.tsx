@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteEnd from "@/components/SiteEnd";
 import { pageMeta } from "@/lib/seo";
 import { getLang, type Bi, type Lang } from "@/lib/i18n";
 
@@ -102,7 +102,7 @@ export default async function RoadmapPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteEnd />
     </main>
   );
 }
