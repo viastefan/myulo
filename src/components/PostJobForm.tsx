@@ -29,8 +29,7 @@ export default function PostJobForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
-  const inputClass =
-    "h-[52px] w-full rounded-xl bg-ink/[0.04] px-4 text-base text-ink ring-1 ring-ink/10 transition placeholder:text-fog hover:ring-ink/20 focus:bg-transparent focus:ring-ink/40 focus:outline-none";
+  const inputClass = "field h-[48px]";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -137,7 +136,7 @@ export default function PostJobForm() {
         value={field}
         onChange={(e) => setField(e.target.value as CategoryKey)}
         aria-label={de ? "Projektkategorie" : "Project category"}
-        className="h-[52px] w-full appearance-none rounded-xl bg-ink/[0.04] px-4 text-base text-ink ring-1 ring-ink/10 transition hover:ring-ink/20 focus:bg-transparent focus:ring-ink/40 focus:outline-none [&>option]:bg-panel"
+        className="field h-[48px] appearance-none [&>option]:bg-panel"
       >
         {CATEGORIES.map((c) => (
           <option key={c.key} value={c.key}>
@@ -167,7 +166,7 @@ export default function PostJobForm() {
         onChange={(e) => setDescription(e.target.value)}
         placeholder={de ? "Kurz: Worum geht es, was soll das Ergebnis sein?" : "Briefly: what is it about, what should the result be?"}
         rows={4}
-        className="w-full resize-none rounded-xl bg-ink/[0.04] px-4 py-3.5 text-base text-ink ring-1 ring-ink/10 transition placeholder:text-fog hover:ring-ink/20 focus:bg-transparent focus:ring-ink/40 focus:outline-none"
+        className="field resize-none"
       />
       <div className="grid grid-cols-2 gap-2.5">
         <input

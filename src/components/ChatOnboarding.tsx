@@ -327,7 +327,7 @@ export default function ChatOnboarding({
               e.preventDefault();
               answer(draft);
             }}
-            className="liquid-glass mt-4 flex items-center gap-2 rounded-full py-2 pr-2 pl-5"
+            className="mt-4 flex items-center gap-1.5 rounded-[18px] border border-ink/12 bg-panel py-1.5 pr-1.5 pl-4 shadow-[var(--shadow-card)]"
           >
             <input
               value={draft}
@@ -336,7 +336,7 @@ export default function ChatOnboarding({
               aria-label={de ? "Deine Antwort" : "Your answer"}
               maxLength={600}
               enterKeyHint="send"
-              className="min-w-0 flex-1 bg-transparent text-[15px] font-light text-ink outline-none placeholder:font-light placeholder:text-mist/80"
+              className="h-10 min-w-0 flex-1 bg-transparent text-[15px] font-normal text-ink outline-none placeholder:text-fog"
             />
             <button
               type="submit"

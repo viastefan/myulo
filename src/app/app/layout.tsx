@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 import { AppMobileTopBar } from "@/components/AppNav";
 import AppSidebar from "@/components/AppSidebar";
 import AiCommandBar from "@/components/AiCommandBar";
+import ChatProvider from "@/components/chat/ChatProvider";
 import PageTransition from "@/components/PageTransition";
 
 export default async function AppLayout({
@@ -26,28 +27,30 @@ export default async function AppLayout({
 
   return (
     <div className="app-scope flex min-h-screen">
-      {/* Sidebar (Desktop): einklappbar, Schriftzug + Glocke/Avatar oben */}
-      <AppSidebar
-        name={user.name}
-        email={user.email}
-        admin={admin}
-        role={role}
-      />
+      <ChatProvider>
+        {/* Sidebar (Desktop): einklappbar, Schriftzug + Glocke/Avatar oben */}
+        <AppSidebar
+          name={user.name}
+          email={user.email}
+          admin={admin}
+          role={role}
+        />
 
-      {/* Main area */}
-      <div className="min-w-0 flex-1">
-        {/* Mobile Kopfzeile (iOS): Titel links, Glocke + Avatar + Menü
-            rechts. Sticky mit Blur; die gesamte Navigation läuft über
-            das Menü oben rechts — es gibt KEINE Bottom-Tab-Bar mehr.
-            Das einzige feste Element unten ist die AI-Eingabe. */}
-        <header className="sticky top-0 z-40 bg-panel/80 backdrop-blur-xl md:hidden">
-          <AppMobileTopBar name={user.name} role={role} admin={admin} />
-        </header>
-        <main className="app-main mx-auto w-full max-w-[60rem] px-5 pt-8 pb-44 sm:px-8 md:pt-12 md:pb-36">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <AiCommandBar />
-      </div>
+        {/* Main area */}
+        <div className="min-w-0 flex-1">
+          {/* Mobile Kopfzeile (iOS): Titel links, Glocke + Avatar + Menü
+              rechts. Sticky mit Blur; die gesamte Navigation läuft über
+              das Menü oben rechts — es gibt KEINE Bottom-Tab-Bar mehr.
+              Das einzige feste Element unten ist die schlanke Chat-Eingabe. */}
+          <header className="sticky top-0 z-40 bg-panel/80 backdrop-blur-xl md:hidden">
+            <AppMobileTopBar name={user.name} role={role} admin={admin} />
+          </header>
+          <main className="app-main mx-auto w-full max-w-[60rem] px-5 pt-8 pb-32 sm:px-8 md:pt-12 md:pb-28">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <AiCommandBar />
+        </div>
+      </ChatProvider>
     </div>
   );
 }

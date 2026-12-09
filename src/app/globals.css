@@ -159,6 +159,36 @@ body {
   background: var(--color-panel-3);
 }
 
+/* Eingabefeld — GANZ NORMAL (Nutzer-Vorgabe 9. Dez. 2026): normale Höhe,
+   normaler Radius (14 px), ruhige Fläche + klare 1-px-Border im
+   Designsystem. Kein Glas, kein Glow, keine Pillen-Form. Alle Formular-
+   und Chat-Eingaben der App laufen über diese eine Klasse. */
+.field {
+  width: 100%;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  padding: 0.65rem 0.9rem;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-ink);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.field::placeholder {
+  color: var(--color-fog);
+}
+.field:hover {
+  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+.field:focus {
+  outline: none;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+}
+
 /* Karte: Panel-Fläche, Karten-Radius, dezenter Schatten — kein Outline. */
 .card {
   background: var(--color-panel);
@@ -463,6 +493,57 @@ body {
 }
 .animate-fade-in {
   animation: fade-in 0.3s ease;
+}
+
+/* ---------- Logo-Animation: das Herz-M klein und lebendig ----------
+   Sanftes Atmen (Skalierung + Deckkraft) für die kleine Marke im
+   Chat-Kopf und als Denken-Indikator. Bewusst ruhig (3,2 s), nur
+   transform/opacity. Reduced Motion: steht still. */
+@keyframes logo-breathe {
+  from {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  to {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+.logo-breathe {
+  animation: logo-breathe 1.6s ease-in-out infinite alternate;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+/* Denken-Punkte im Chat: drei ruhige Punkte, gestaffelt. */
+@keyframes thinking-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.thinking-dot {
+  animation: thinking-dot 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-breathe,
+  .thinking-dot {
+    animation: none;
+  }
+}
+
+/* Horizontale Reiter-Reihen (Chat-Projekte) ohne sichtbare Scrollbar. */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* ---------- App-Feeling (iOS): Seitenwechsel, Druck-Feedback, Staffelung ---------- */

@@ -2,30 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/Lang";
+import { useChat } from "@/components/chat/ChatProvider";
 
 /**
- * Die KI-Eingabeleiste — Liquid Glass (Umbau 9. Dez. 2026):
- * - Halbtransparentes Glas mit Blur, Lichtkante und Glanz, schwebend
- *   über dem Inhalt — präsent statt wegfallend.
- * - Dünne Schrift (font-light) in Eingabe und Platzhalter.
- * - Mobil volle nutzbare Breite (sichere Ränder); die Leiste ist das
- *   einzige feste Element unten (keine Tab-Bar mehr).
- * - Tastatur-Verhalten: Beim Fokussieren fährt die Leiste per
- *   visualViewport-Messung exakt über die Bildschirmtastatur und
- *   beim Schließen ruhig an ihre Ruheposition zurück (iOS-Safari-
- *   tauglich, da iOS fixed-Elemente bei offener Tastatur sonst
- *   falsch positioniert).
- * Ohne API-Key antwortet serverseitig eine regelbasierte Auswertung
- * der Dashboard-Daten, ehrlich als „Quick answer" gekennzeichnet.
+ * Die Chat-Eingabe — GANZ NORMAL und schlank (Orchestration-Umbau):
+ * eine ruhige Composer-Zeile in normaler Höhe, normalem Radius und
+ * klarer Border — kein Glas, kein Glow. Sie ist das einzige feste
+ * Element unten. Absenden schickt die Nachricht in den App-Chat
+ * (ChatProvider): Wer auf einer anderen Seite schreibt, landet per
+ * Navigation direkt im Chat auf /app, wo die Antwort im Verlauf steht.
+ * Tastatur-Verhalten: Beim Fokussieren fährt die Leiste per
+ * visualViewport-Messung exakt über die Bildschirmtastatur (iOS).
  */
 export default function AiCommandBar() {
   const { lang } = useLang();
   const de = lang === "de";
+  const { send, busy } = useChat();
   const [prompt, setPrompt] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [answer, setAnswer] = useState<string | null>(null);
-  const [source, setSource] = useState<"claude" | "rule-based" | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const [kbOffset, setKbOffset] = useState(0);
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -61,9 +54,8 @@ export default function AiCommandBar() {
     };
   }, [focused]);
 
-  // Startseiten-Hero (ChatGPT-Muster): Die große Eingabe dort ist der
-  // zentrale Einstieg — Fokus und Vorschläge landen per Event hier in
-  // der echten Leiste (kein zweites Eingabefeld, keine doppelte Logik).
+  // Fokus-/Prefill-Events (z. B. aus dem Onboarding): landen hier in
+  // der einen echten Eingabe — kein zweites Eingabefeld irgendwo.
   useEffect(() => {
     const onFocus = () => inputRef.current?.focus();
     const onPrefill = (e: Event) => {
@@ -81,97 +73,25 @@ export default function AiCommandBar() {
     };
   }, []);
 
-  async function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
     const value = prompt.trim();
     if (value.length < 3 || busy) return;
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/assistant", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ prompt: value }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        answer?: string;
-        source?: "claude" | "rule-based";
-        error?: string;
-      };
-      if (res.ok && data.ok && data.answer) {
-        setAnswer(data.answer);
-        setSource(data.source ?? null);
-        setPrompt("");
-      } else {
-        setError(
-          data.error ??
-            (de
-              ? "Das hat gerade nicht geklappt. Bitte versuch es noch einmal."
-              : "That didn't work just now. Please try again."),
-        );
-      }
-    } catch {
-      setError(
-        de
-          ? "Keine Verbindung zum Server. Bitte versuch es gleich noch einmal."
-          : "No connection to the server. Please try again in a moment.",
-      );
-    } finally {
-      setBusy(false);
-    }
+    send(value);
+    setPrompt("");
   }
-
-  const panelOpen = busy || answer !== null || error !== null;
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(10px+env(safe-area-inset-bottom))] z-40 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] md:left-60 md:bottom-0"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(8px+env(safe-area-inset-bottom))] z-40 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] md:left-60 md:bottom-2"
       style={{
-        transform: kbOffset > 0 ? `translateY(-${kbOffset - 10}px)` : undefined,
+        transform: kbOffset > 0 ? `translateY(-${kbOffset - 8}px)` : undefined,
       }}
     >
-      <div className="mx-auto w-full max-w-[60rem] px-4 pb-3 sm:px-8 sm:pb-4">
-        {panelOpen && (
-          <div className="liquid-glass pointer-events-auto mb-2.5 rounded-[26px] p-4 sm:p-5">
-            {busy ? (
-              <p className="text-sm font-light text-mist">
-                {de
-                  ? "Claude schaut sich dein Dashboard an …"
-                  : "Claude is looking at your dashboard …"}
-              </p>
-            ) : error ? (
-              <div className="flex items-start justify-between gap-4">
-                <p className="text-sm font-light text-error">{error}</p>
-                <CloseButton onClick={() => setError(null)} />
-              </div>
-            ) : (
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-sm leading-relaxed font-light whitespace-pre-line text-ink">
-                    {answer}
-                  </p>
-                  {source === "rule-based" && (
-                    <p className="mt-2 text-xs font-light text-fog">
-                      {de
-                        ? "Schnelle Antwort aus deinen Dashboard-Daten — volle Claude-Antworten starten mit der Beta."
-                        : "Quick answer from your dashboard data — full Claude answers start with the beta."}
-                    </p>
-                  )}
-                </div>
-                <CloseButton
-                  onClick={() => {
-                    setAnswer(null);
-                    setSource(null);
-                  }}
-                />
-              </div>
-            )}
-          </div>
-        )}
+      <div className="mx-auto w-full max-w-3xl px-5 sm:px-8">
         <form
           onSubmit={submit}
-          className="liquid-glass pointer-events-auto flex items-center gap-2 rounded-full py-2 pr-2 pl-5"
+          className="pointer-events-auto flex items-center gap-1.5 rounded-[18px] border border-ink/12 bg-panel py-1.5 pr-1.5 pl-4 shadow-[var(--shadow-card)]"
         >
           <input
             ref={inputRef}
@@ -179,57 +99,50 @@ export default function AiCommandBar() {
             onChange={(e) => setPrompt(e.target.value)}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
-            placeholder={de ? "Frag Claude — z. B. „React-Projekte ab 700 € pro Tag“" : "Ask Claude — e.g. “React projects from €700 a day”"}
+            placeholder={
+              de
+                ? "Frag Claude — z. B. „React-Projekte ab 700 € pro Tag“"
+                : "Ask Claude — e.g. “React projects from €700 a day”"
+            }
             aria-label={de ? "Claude fragen" : "Ask Claude"}
             maxLength={500}
             enterKeyHint="send"
-            className="min-w-0 flex-1 bg-transparent text-[15px] font-light text-ink outline-none placeholder:font-light placeholder:text-mist/80"
+            className="h-10 min-w-0 flex-1 bg-transparent text-[15px] font-normal text-ink outline-none placeholder:text-fog"
           />
           <button
             type="submit"
             disabled={busy || prompt.trim().length < 3}
             aria-label={de ? "An Claude senden" : "Send to Claude"}
-            className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-petrol text-white shadow-[0_6px_16px_-6px_rgba(10,92,99,0.7)] transition disabled:opacity-35"
+            className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-petrol text-white transition disabled:opacity-35"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
-              aria-hidden="true"
-            >
-              <path d="M12 19V5" />
-              <path d="m5 12 7-7 7 7" />
-            </svg>
+            {busy ? (
+              <span className="flex items-center gap-1" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    className="thinking-dot h-1.5 w-1.5 rounded-full bg-white"
+                    style={{ animationDelay: `${i * 0.18}s` }}
+                  />
+                ))}
+              </span>
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="M12 19V5" />
+                <path d="m5 12 7-7 7 7" />
+              </svg>
+            )}
           </button>
         </form>
       </div>
     </div>
-  );
-}
-
-function CloseButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label="Close answer"
-      className="press flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-mist transition hover:bg-ink/5 hover:text-ink"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.8}
-        strokeLinecap="round"
-        className="h-4 w-4"
-        aria-hidden="true"
-      >
-        <path d="M18 6 6 18M6 6l12 12" />
-      </svg>
-    </button>
   );
 }

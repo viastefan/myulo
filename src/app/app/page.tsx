@@ -5,27 +5,19 @@ import { loadAlertStore } from "@/lib/alerts";
 import { loadAgentSettings } from "@/lib/agent";
 import {
   demoApplications,
-  demoEarnings,
   demoMatches,
   type Match,
 } from "@/lib/data";
-import { computeProfileScore, demoMarketFreelancer } from "@/lib/score";
 import { getLang } from "@/lib/i18n";
 import {
   allApplications,
   allJobs,
+  directJobToMatch,
   loadMarketStore,
 } from "@/lib/market";
 import DemoBadge from "@/components/DemoBadge";
-import AppHomeHero from "@/components/AppHomeHero";
-import { ScoreRing } from "@/components/ScoreRing";
-import { LogoGlyph } from "@/components/LogoMark";
-
-const eur = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "EUR",
-  maximumFractionDigits: 0,
-});
+import AppChat from "@/components/chat/AppChat";
+import { LogoGlyphAnimated } from "@/components/LogoMark";
 
 /**
  * Übersicht als Bento-Raster (Design-Neustart 9. Dez. 2026):
@@ -82,37 +74,6 @@ function BigNumber({ children }: { children: React.ReactNode }) {
   );
 }
 
-const platformLogoFiles: { name: string; src: string; cls: string }[] = [
-  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[22px]" },
-  { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[15px]" },
-  { name: "Malt", src: "/logos/malt.svg", cls: "h-[22px]" },
-  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", cls: "h-[19px]" },
-  { name: "Upwork", src: "/logos/upwork.svg", cls: "h-[21px]" },
-  { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[19px]" },
-];
-
-function MatchRow({ match, de }: { match: Match; de: boolean }) {
-  return (
-    <li>
-      <Link
-        href="/app/matches"
-        className="press flex items-center gap-4 rounded-[20px] bg-ink/[0.03] px-4 py-3.5"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-medium text-ink">
-            {match.title}
-          </span>
-          <span className="mt-0.5 block truncate text-sm text-fog">
-            {match.company} · {match.platform}
-            {match.origin === "alert" ? (de ? " · Aus deinem Alert" : " · From your alert") : ""}
-          </span>
-        </span>
-        <ScoreRing score={match.score} size={40} />
-      </Link>
-    </li>
-  );
-}
-
 export default async function OverviewPage() {
   const cookieStore = await cookies();
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
@@ -132,7 +93,9 @@ export default async function OverviewPage() {
         {/* Ruhiger Einstieg wie beim Freelancer: zentrierter Hero, die
             Hauptaktion (Job posten) als eine große Pill — darunter Zahlen. */}
         <section className="mx-auto max-w-2xl pt-4 text-center sm:pt-10">
-          <LogoGlyph tone="brand" className="mx-auto h-11 w-auto" />
+          <span className="flex justify-center">
+            <LogoGlyphAnimated className="h-8 w-auto" />
+          </span>
           <h1 className="font-display mt-6 text-[30px] leading-[1.15] font-medium tracking-[-0.02em] text-ink sm:text-[36px]">
             {de ? "Wen brauchst du als Nächstes?" : "Who do you need next?"}
           </h1>
@@ -213,20 +176,21 @@ export default async function OverviewPage() {
     ? await loadAlertStore(user.email)
     : { consent: { active: false, at: null }, matches: [] };
   const agentSettings = user ? await loadAgentSettings(user.email) : null;
-  const allMatches = [...store.matches, ...demoMatches];
-  const topMatch = [...allMatches].sort((a, b) => b.score - a.score)[0];
-  const demoScore = computeProfileScore({
-    skills: demoMarketFreelancer.skills,
-    hasRate: true,
-    hasStart: true,
-    remoteFlexible: false,
-    industries: 3,
-    verifiedProjects: demoMarketFreelancer.verifiedProjects,
-    responseRate: demoMarketFreelancer.responseRate,
-    requestsLast7Days: demoMarketFreelancer.requestsLast7Days,
-    hasPhoto: false,
-    hasReferences: false,
-  });
+
+  // Dieselbe Match-Menge wie auf /app/matches: eigene Alerts +
+  // Direkt-Jobs des Marktplatzes + Demo-Daten.
+  const market = await loadMarketStore();
+  const email = user?.email.trim().toLowerCase() ?? "";
+  const appliedJobIds = new Set(
+    allApplications(market)
+      .filter((a) => a.freelancerEmail === email)
+      .map((a) => a.jobId),
+  );
+  const directMatches = allJobs(market)
+    .filter((j) => j.status === "open" && j.clientEmail !== email)
+    .map((j) => directJobToMatch(j, appliedJobIds));
+  const allMatches = [...store.matches, ...directMatches, ...demoMatches];
+
   const newCount = allMatches.filter((m) => m.status === "New").length;
   const openApplications = demoApplications.filter(
     (a) => a.status === "Draft ready" || a.status === "Sent",
@@ -237,214 +201,24 @@ export default async function OverviewPage() {
 
   return (
     <>
-      {/* Ruhiger Einstieg im ChatGPT-Muster: Hero mit AI-Eingabe als
-          Mittelpunkt — erst darunter füllt sich die Ansicht mit Inhalt. */}
-      <AppHomeHero name={user?.name ?? ""} />
-      <div className="mt-6 flex justify-center">
+      {/* Die Chat-Startseite (Orchestration-Umbau): EIN Verlauf als
+          Zentrale — Projekte als Reiter und Karten im Chat, Erklärungen
+          und Aktionen direkt darunter. Kein Bento-Raster mehr. */}
+      <div className="mx-auto mb-5 flex w-full max-w-3xl justify-center">
         <DemoBadge />
       </div>
-
-      <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {/* Top-Match: die größte Kachel */}
-        {topMatch && (
-          <Tile href="/app/matches" className="col-span-2 min-h-[190px]">
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                {topMatch.origin === "direct" ? (
-                  <LogoGlyph tone="brand" className="h-9 w-9" />
-                ) : (
-                  /* Plattform-Logo immer auf weißem Chip — dunkle Wortmarken
-                     (GULP, freelancermap, freelance.de) bleiben so in beiden
-                     Modi lesbar, wie in MatchList/JobDetail. */
-                  <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-white px-1.5 ring-1 ring-ink/8">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={
-                        platformLogoFiles.find(
-                          (l) => l.name === topMatch.platform,
-                        )?.src ?? "/logos/freelancermap.svg"
-                      }
-                      alt={topMatch.platform}
-                      className="max-h-5 w-auto max-w-full object-contain"
-                    />
-                  </span>
-                )}
-                <p className="font-display mt-4 text-[21px] leading-snug font-semibold text-ink">
-                  {topMatch.title}
-                </p>
-                <p className="mt-1 truncate text-sm text-mist">
-                  {topMatch.company} · {topMatch.meta}
-                </p>
-              </div>
-              <ScoreRing score={topMatch.score} size={54} />
-            </div>
-            <TileLabel>
-              {de ? "Top-Match heute" : "Top match today"} · {topMatch.platform}
-              {topMatch.origin === "direct" ? (de ? " · Direkt auf Myulo" : " · Direct on Myulo") : ""}
-            </TileLabel>
-          </Tile>
-        )}
-
-        {/* Neue Matches */}
-        <Tile href="/app/matches" className="min-h-[150px]">
-          <BigNumber>{newCount}</BigNumber>
-          <TileLabel>{de ? "Neue Matches seit gestern" : "New matches since yesterday"}</TileLabel>
-        </Tile>
-
-        {/* Agent-Status */}
-        <Tile href="/app/agent" className="min-h-[150px]">
-          <span
-            aria-hidden="true"
-            className={`h-3 w-3 rounded-full ${agentSettings?.enabled ? "bg-accent" : "bg-ink/25"}`}
-          />
-          <p className="font-display mt-3 text-[19px] leading-snug font-semibold text-ink">
-            {agentSettings?.enabled
-              ? de
-                ? "Agent aktiv"
-                : "Agent active"
-              : de
-                ? "Agent pausiert"
-                : "Agent paused"}
-          </p>
-          <TileLabel>
-            {agentSettings?.enabled
-              ? de
-                ? `Ab ${agentSettings.minScore} % · max. ${agentSettings.dailyLimit} pro Tag`
-                : `From ${agentSettings.minScore}% · max. ${agentSettings.dailyLimit} per day`
-              : de
-                ? "Schalte ihn ein und setze deine Leitplanken"
-                : "Switch it on and set your guardrails"}
-          </TileLabel>
-        </Tile>
-
-        {/* Bewerbungen */}
-        <Tile href="/app/bewerbungen" className="min-h-[150px]">
-          <BigNumber>{openApplications}</BigNumber>
-          <TileLabel>
-            {de ? "Offene Bewerbungen" : "Open applications"}
-            {replies > 0 ? (de ? ` · ${replies} mit Antwort` : ` · ${replies} with a reply`) : ""}
-          </TileLabel>
-        </Tile>
-
-        {/* Einnahmen */}
-        <Tile href="/app/einnahmen" className="min-h-[150px]">
-          <BigNumber>{eur.format(demoEarnings.currentMonth)}</BigNumber>
-          <TileLabel>
-            {de
-              ? `Verdient im ${demoEarnings.currentMonthLabel.split(" ")[0]} · ${eur.format(demoEarnings.outstanding)} offen`
-              : `Earned in ${demoEarnings.currentMonthLabel.split(" ")[0]} · ${eur.format(demoEarnings.outstanding)} outstanding`}
-          </TileLabel>
-        </Tile>
-
-        {/* Alerts */}
-        <Tile href="/app/alerts" className="min-h-[150px]">
-          <BigNumber>{store.matches.length}</BigNumber>
-          <TileLabel>
-            {de ? "Projekte aus deinen Alerts" : "Projects from your alerts"}
-            {store.consent.active
-              ? de
-                ? " · Zustimmung aktiv"
-                : " · consent active"
-              : de
-                ? " · Zustimmung aus"
-                : " · consent off"}
-          </TileLabel>
-        </Tile>
-
-        {/* Profil-Score: Ring statt Balken — ein Score-Element überall */}
-        <Tile href="/app/profil" className="min-h-[150px]">
-          <span className="flex items-center gap-4">
-            <ScoreRing score={demoScore.breakdown.total} size={54} />
-            <span className="font-display text-lg font-medium text-ink">
-              {demoScore.level.label[lang]}
-            </span>
-          </span>
-          <TileLabel>
-            {lang === "de" ? "Dein Score" : "Your score"}
-            {demoScore.levers[0]
-              ? ` · ${lang === "de" ? "nächster Hebel" : "next lever"}: ${demoScore.levers[0].label[lang]}`
-              : ""}
-          </TileLabel>
-        </Tile>
-
-        {/* Letzte Matches, breit */}
-        <div className="col-span-2 card p-5 sm:p-6 lg:col-span-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-lg font-medium text-ink">
-              {de ? "Neueste Matches" : "Latest matches"}
-            </h2>
-            <Link
-              href="/app/matches"
-              className="text-sm font-medium text-petrol"
-            >
-              {de ? "Alle ansehen" : "View all"}
-            </Link>
-          </div>
-          <ul className="mt-3 flex flex-col gap-2">
-            {allMatches.slice(0, 3).map((m) => (
-              <MatchRow key={m.id} match={m} de={de} />
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* Netzwerk-Reihe im NetworkMosaic-Stil der Website: runde
-          Porträts + runde Logo-Blasen + Petrol-Zähler, eine ruhige
-          Zeile als wiederkehrendes Marken-Element der Übersicht. */}
-      <section className="mt-4 card p-5 sm:p-6">
-        <div
-          className="flex items-center gap-3 overflow-hidden sm:gap-4"
-          aria-hidden="true"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&h=160&fit=crop&crop=faces"
-            alt=""
-            loading="lazy"
-            className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-ink/10 sm:h-16 sm:w-16"
-          />
-          {[platformLogoFiles[0], platformLogoFiles[2]].map((l) => (
-            <span
-              key={l.name}
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-ink/10 sm:h-16 sm:w-16"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt="" loading="lazy" className="h-auto w-[62%] object-contain" />
-            </span>
-          ))}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&h=160&fit=crop&crop=faces"
-            alt=""
-            loading="lazy"
-            className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-ink/10 sm:h-14 sm:w-14"
-          />
-          <span className="font-display flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-petrol text-base font-semibold text-white sm:h-16 sm:w-16">
-            +48
-          </span>
-          {[platformLogoFiles[4], platformLogoFiles[5]].map((l) => (
-            <span
-              key={l.name}
-              className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-ink/10 sm:flex sm:h-16 sm:w-16"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.src} alt="" loading="lazy" className="h-auto w-[62%] object-contain" />
-            </span>
-          ))}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=160&h=160&fit=crop&crop=faces"
-            alt=""
-            loading="lazy"
-            className="hidden h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-ink/10 sm:block sm:h-14 sm:w-14"
-          />
-        </div>
-        <p className="mt-4 text-[13px] font-medium text-mist">
-          {de
-            ? "Dein Netzwerk: Freelancer, Clients und 48 Plattformen in einer Ansicht"
-            : "Your network: freelancers, clients and 48 platforms in one view"}
-        </p>
-      </section>
+      <AppChat
+        name={user?.name ?? ""}
+        matches={allMatches}
+        summary={{
+          newCount,
+          openApplications,
+          replies,
+          agentEnabled: agentSettings?.enabled ?? false,
+          agentMinScore: agentSettings?.minScore ?? 85,
+          agentDailyLimit: agentSettings?.dailyLimit ?? 5,
+        }}
+      />
     </>
   );
 }

@@ -23,11 +23,14 @@ export class ClaudeError extends Error {
 const NOT_CONFIGURED =
   "The AI features are not active yet: the Anthropic API key is missing on the server.";
 
-/** Ruft Claude auf und gibt den reinen Antworttext zurück. */
+/** Ruft Claude auf und gibt den reinen Antworttext zurück.
+ *  Entweder ein einzelner User-Turn (`user`) oder ein mehrstufiger
+ *  Verlauf (`messages`, z. B. der App-Chat) — `messages` gewinnt. */
 export async function callClaude(opts: {
   model: string;
   system: string;
-  user: string;
+  user?: string;
+  messages?: Array<{ role: "user" | "assistant"; content: string }>;
   maxTokens?: number;
   timeoutMs?: number;
 }): Promise<string> {
@@ -55,7 +58,10 @@ export async function callClaude(opts: {
         // Extraktion/Scoring braucht kein Reasoning – ohne Thinking schneller & planbarer.
         thinking: { type: "disabled" },
         system: opts.system,
-        messages: [{ role: "user", content: opts.user }],
+        messages:
+          opts.messages && opts.messages.length > 0
+            ? opts.messages
+            : [{ role: "user", content: opts.user ?? "" }],
       }),
       signal: controller.signal,
     });

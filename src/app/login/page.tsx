@@ -105,8 +105,7 @@ export default function LoginPage() {
     );
   }
 
-  const inputClass =
-    "h-[46px] w-full rounded-xl bg-ink/[0.04] px-4 text-base text-ink ring-1 ring-ink/10 transition placeholder:text-fog hover:ring-ink/20 focus:bg-transparent focus:ring-ink/40 focus:outline-none";
+  const inputClass = "field h-[46px] text-base";
 
   return (
     <main className="flex min-h-screen flex-col bg-night">

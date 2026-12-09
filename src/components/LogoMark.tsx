@@ -34,6 +34,26 @@ export function LogoGlyph({
   );
 }
 
+/**
+ * Das Zeichen klein und ANIMIERT (Nutzer-Vorgabe 9. Dez. 2026): sanft
+ * atmend statt groß und statisch — für den Chat-Kopf, die Sidebar und
+ * als Denken-Indikator. Die Animation liegt in der Klasse
+ * .logo-breathe (globals.css) und respektiert prefers-reduced-motion.
+ */
+export function LogoGlyphAnimated({
+  className = "h-6 w-auto",
+  tone = "brand",
+}: {
+  className?: string;
+  tone?: "white" | "current" | "petrol" | "brand";
+}) {
+  return (
+    <span className="logo-breathe inline-flex" aria-hidden="true">
+      <LogoGlyph tone={tone} className={className} />
+    </span>
+  );
+}
+
 /** Kompakte Logo-Kachel: Weiß mit Zeichen in Petrol – nur noch für feste Visuals. */
 export default function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
   return (

@@ -855,7 +855,7 @@ export default function ProfilPage() {
                   placeholder={de ? "Passwort" : "Password"}
                   autoComplete="current-password"
                   aria-label={de ? "Passwort zur Bestätigung" : "Password to confirm"}
-                  className="h-[46px] w-full max-w-xs rounded-xl bg-ink/[0.04] px-4 text-base text-ink ring-1 ring-ink/10 transition placeholder:text-fog focus:ring-ink/40 focus:outline-none"
+                  className="field h-[46px] max-w-xs text-base"
                 />
                 <button
                   type="button"

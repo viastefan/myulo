@@ -16,35 +16,56 @@ import type { Bi } from "@/lib/i18n";
  * läuft über das Menü oben rechts, das alle Bereiche auflistet.
  * Das einzige feste Element unten ist die Liquid-Glass-AI-Eingabe.
  */
-type NavItem = { href: string; label: Bi; badge: string | null };
+export type NavItem = {
+  href: string;
+  label: Bi;
+  badge: string | null;
+  /** Primär = die Kern-Navigation (Chat, Plattformen, Einstellungen).
+   *  Alles andere ist sekundär und wird ruhiger unter „Mehr" geführt —
+   *  die Routen selbst bleiben unverändert erreichbar. */
+  primary: boolean;
+};
 
 const freelancerItems: NavItem[] = [
-  { href: "/app", label: { de: "Übersicht", en: "Overview" }, badge: null },
-  { href: "/app/agent", label: { de: "Agent", en: "Agent" }, badge: null },
+  { href: "/app", label: { de: "Chat", en: "Chat" }, badge: null, primary: true },
+  { href: "/app/plattformen", label: { de: "Plattformen", en: "Platforms" }, badge: null, primary: true },
+  { href: "/app/profil", label: { de: "Einstellungen", en: "Settings" }, badge: null, primary: true },
   {
     href: "/app/matches",
     label: { de: "Matches", en: "Matches" },
     badge: String(demoMatches.length),
+    primary: false,
   },
-  { href: "/app/bewerbungen", label: { de: "Bewerbungen", en: "Applications" }, badge: null },
-  { href: "/app/einnahmen", label: { de: "Einnahmen", en: "Earnings" }, badge: null },
-  { href: "/app/plattformen", label: { de: "Plattformen", en: "Platforms" }, badge: null },
-  { href: "/app/alerts", label: { de: "Alerts", en: "Alerts" }, badge: null },
-  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, badge: null },
+  { href: "/app/bewerbungen", label: { de: "Bewerbungen", en: "Applications" }, badge: null, primary: false },
+  { href: "/app/agent", label: { de: "Agent", en: "Agent" }, badge: null, primary: false },
+  { href: "/app/einnahmen", label: { de: "Einnahmen", en: "Earnings" }, badge: null, primary: false },
+  { href: "/app/alerts", label: { de: "Alerts", en: "Alerts" }, badge: null, primary: false },
 ];
 
 const clientItems: NavItem[] = [
-  { href: "/app", label: { de: "Übersicht", en: "Overview" }, badge: null },
-  { href: "/app/posten", label: { de: "Job posten", en: "Post a job" }, badge: null },
-  { href: "/app/postings", label: { de: "Deine Postings", en: "Your postings" }, badge: null },
-  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, badge: null },
+  { href: "/app", label: { de: "Übersicht", en: "Overview" }, badge: null, primary: true },
+  { href: "/app/posten", label: { de: "Job posten", en: "Post a job" }, badge: null, primary: true },
+  { href: "/app/postings", label: { de: "Deine Postings", en: "Your postings" }, badge: null, primary: true },
+  { href: "/app/profil", label: { de: "Einstellungen", en: "Settings" }, badge: null, primary: false },
 ];
 
 export function itemsFor(admin: boolean, role: "freelancer" | "client" = "freelancer") {
   const base = role === "client" ? clientItems : freelancerItems;
   return admin
-    ? [...base, { href: "/app/admin", label: { de: "Admin", en: "Admin" } as Bi, badge: null as string | null }]
+    ? [...base, { href: "/app/admin", label: { de: "Admin", en: "Admin" } as Bi, badge: null as string | null, primary: false }]
     : base;
+}
+
+/** Kern-Navigation und der Rest — für die gruppierte Darstellung. */
+export function groupedItemsFor(
+  admin: boolean,
+  role: "freelancer" | "client" = "freelancer",
+): { primary: NavItem[]; secondary: NavItem[] } {
+  const all = itemsFor(admin, role);
+  return {
+    primary: all.filter((i) => i.primary),
+    secondary: all.filter((i) => !i.primary),
+  };
 }
 
 export function isActive(pathname: string, href: string): boolean {
@@ -55,36 +76,55 @@ export function isActive(pathname: string, href: string): boolean {
 export function AppSidebarNav({
   admin = false,
   role = "freelancer",
+  grouped = false,
 }: {
   admin?: boolean;
   role?: "freelancer" | "client";
+  grouped?: boolean;
 }) {
   const pathname = usePathname();
   const { lang } = useLang();
+  const renderItem = (item: NavItem) => {
+    const active = isActive(pathname, item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={`flex items-center justify-between rounded-full px-3.5 py-2.5 text-sm font-medium transition ${
+          active
+            ? "bg-ink font-medium text-night"
+            : "text-mist hover:bg-ink/5 hover:text-ink"
+        }`}
+      >
+        {item.label[lang]}
+        {item.badge && (
+          <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-night">
+            {item.badge}
+          </span>
+        )}
+      </Link>
+    );
+  };
+  if (!grouped) {
+    return (
+      <nav className="mt-10 flex flex-col gap-1" aria-label="App navigation">
+        {itemsFor(admin, role).map(renderItem)}
+      </nav>
+    );
+  }
+  const { primary, secondary } = groupedItemsFor(admin, role);
   return (
     <nav className="mt-10 flex flex-col gap-1" aria-label="App navigation">
-      {itemsFor(admin, role).map((item) => {
-        const active = isActive(pathname, item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={`flex items-center justify-between rounded-full px-3.5 py-2.5 text-sm font-medium transition ${
-              active
-                ? "bg-ink font-medium text-night"
-                : "text-mist hover:bg-ink/5 hover:text-ink"
-            }`}
-          >
-            {item.label[lang]}
-            {item.badge && (
-              <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-night">
-                {item.badge}
-              </span>
-            )}
-          </Link>
-        );
-      })}
+      {primary.map(renderItem)}
+      {secondary.length > 0 && (
+        <>
+          <p className="px-3.5 pt-5 pb-1 text-[11px] font-semibold tracking-[0.08em] text-fog uppercase">
+            {lang === "de" ? "Mehr" : "More"}
+          </p>
+          {secondary.map(renderItem)}
+        </>
+      )}
     </nav>
   );
 }
@@ -92,6 +132,15 @@ export function AppSidebarNav({
 /* ---------- Icons (SF-Symbols-Stil, Outline; aktiv gefüllt) ---------- */
 
 type IconProps = { filled: boolean; className?: string };
+
+function ChatIcon({ filled, className = "h-[22px] w-[22px]" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9L3.5 20l1-4.9A8.5 8.5 0 1 1 21 11.5z" />
+      {!filled && <path d="M8 10.8h8M8 13.8h5" />}
+    </svg>
+  );
+}
 
 function HomeIcon({ filled, className = "h-[22px] w-[22px]" }: IconProps) {
   return (
@@ -199,7 +248,7 @@ export function AdminIcon({ filled, className = "h-[22px] w-[22px]" }: IconProps
 }
 
 export const navIcons: Record<string, (p: IconProps) => React.ReactNode> = {
-  "/app": HomeIcon,
+  "/app": ChatIcon,
   "/app/agent": AgentIcon,
   "/app/matches": TargetIcon,
   "/app/bewerbungen": PlaneIcon,
@@ -227,7 +276,7 @@ const titleByPath: { prefix: string; title: Bi }[] = [
   { prefix: "/app/postings", title: { de: "Deine Postings", en: "Your postings" } },
   { prefix: "/app/profil", title: { de: "Profil", en: "Profile" } },
   { prefix: "/app/admin", title: { de: "Admin", en: "Admin" } },
-  { prefix: "/app", title: { de: "Übersicht", en: "Overview" } },
+  { prefix: "/app", title: { de: "Chat", en: "Chat" } },
 ];
 
 function initialsOf(name: string): string {
@@ -251,9 +300,46 @@ export function AppMobileTopBar({
   const de = lang === "de";
   const [menuOpen, setMenuOpen] = useState(false);
   const title =
-    titleByPath.find((t) => isActive(pathname, t.prefix))?.title[lang] ??
-    "Myulo";
+    pathname === "/app" && role === "client"
+      ? de
+        ? "Übersicht"
+        : "Overview"
+      : (titleByPath.find((t) => isActive(pathname, t.prefix))?.title[lang] ??
+        "Myulo");
   const newMatches = demoMatches.filter((m) => m.status === "New").length;
+
+  const renderMenuItem = (item: NavItem) => {
+    const active = isActive(pathname, item.href);
+    const Icon = navIcons[item.href];
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={`press flex items-center justify-between rounded-full px-4 py-3 text-base font-medium transition ${
+          active
+            ? "bg-ink text-night"
+            : "text-mist hover:bg-ink/5 hover:text-ink"
+        }`}
+      >
+        <span className="flex items-center gap-3">
+          {Icon && (
+            <Icon filled={active} className="h-[21px] w-[21px] shrink-0" />
+          )}
+          <span className="whitespace-nowrap">{item.label[lang]}</span>
+        </span>
+        {item.badge && (
+          <span
+            className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+              active ? "bg-night/15 text-night" : "bg-ink text-night"
+            }`}
+          >
+            {item.badge}
+          </span>
+        )}
+      </Link>
+    );
+  };
 
   /* Menü bei Navigation und Escape schließen */
   useEffect(() => {
@@ -336,38 +422,15 @@ export function AppMobileTopBar({
             aria-label="App navigation"
             className="animate-pop-in absolute top-[calc(100%+8px)] right-4 z-50 max-h-[calc(100dvh-84px)] w-[min(320px,calc(100vw-2rem))] overflow-y-auto rounded-[24px] bg-panel p-2 shadow-lift ring-1 ring-ink/10"
           >
-            {itemsFor(admin, role).map((item) => {
-              const active = isActive(pathname, item.href);
-              const Icon = navIcons[item.href];
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`press flex items-center justify-between rounded-full px-4 py-3 text-base font-medium transition ${
-                    active
-                      ? "bg-ink text-night"
-                      : "text-mist hover:bg-ink/5 hover:text-ink"
-                  }`}
-                >
-                  <span className="flex items-center gap-3">
-                    {Icon && (
-                      <Icon filled={active} className="h-[21px] w-[21px] shrink-0" />
-                    )}
-                    <span className="whitespace-nowrap">{item.label[lang]}</span>
-                  </span>
-                  {item.badge && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                        active ? "bg-night/15 text-night" : "bg-ink text-night"
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
+            {groupedItemsFor(admin, role).primary.map(renderMenuItem)}
+            {groupedItemsFor(admin, role).secondary.length > 0 && (
+              <>
+                <p className="px-4 pt-4 pb-1 text-[11px] font-semibold tracking-[0.08em] text-fog uppercase">
+                  {de ? "Mehr" : "More"}
+                </p>
+                {groupedItemsFor(admin, role).secondary.map(renderMenuItem)}
+              </>
+            )}
             <div className="mt-1 flex items-center gap-1 px-2 pt-2 pb-1">
               <ThemeToggle />
               <LangToggle />

@@ -5,12 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BellIcon,
+  groupedItemsFor,
   initialsOf,
   isActive,
-  itemsFor,
   navIcons,
+  type NavItem,
 } from "@/components/AppNav";
 import { demoMatches } from "@/lib/data";
+import { LogoGlyphAnimated } from "@/components/LogoMark";
 import ThemeToggle from "@/components/ThemeToggle";
 import { LangToggle, useLang } from "@/components/Lang";
 
@@ -70,10 +72,11 @@ export default function AppSidebar({
       >
         <Link
           href="/app"
-          aria-label="Myulo – to the overview"
-          className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ink"
+          aria-label="Myulo – to the chat"
+          className="flex items-center gap-2 font-display text-[19px] font-semibold tracking-[-0.01em] text-ink"
         >
-          {collapsed ? "M" : "Myulo"}
+          <LogoGlyphAnimated className="h-[18px] w-auto shrink-0" />
+          {!collapsed && "Myulo"}
         </Link>
         <div className={`flex items-center gap-1 ${collapsed ? "flex-col" : ""}`}>
           {role === "freelancer" && (
@@ -101,46 +104,67 @@ export default function AppSidebar({
         </div>
       </div>
 
-      {/* Navigation: Icons + Labels, aktive Pill */}
+      {/* Navigation: Kern (Chat, Plattformen, Einstellungen) groß,
+          der Rest ruhiger unter „Mehr" — Routen bleiben alle gleich. */}
       <nav className="mt-10 flex flex-col gap-1" aria-label="App navigation">
-        {itemsFor(admin, role).map((item) => {
-          const active = isActive(pathname, item.href);
-          const Icon = navIcons[item.href];
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              title={collapsed ? item.label[lang] : undefined}
-              className={`press flex items-center rounded-full py-2.5 text-[15px] font-medium transition ${
-                collapsed ? "justify-center px-0" : "justify-between px-3.5"
-              } ${
-                active
-                  ? "bg-ink text-night"
-                  : "text-mist hover:bg-ink/5 hover:text-ink"
-              }`}
-            >
-              <span className="flex items-center gap-3">
-                {Icon && (
-                  <Icon
-                    filled={active}
-                    className="h-[20px] w-[20px] shrink-0"
-                  />
-                )}
-                {!collapsed && <span className="whitespace-nowrap">{item.label[lang]}</span>}
-              </span>
-              {!collapsed && item.badge && (
-                <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                    active ? "bg-night/15 text-night" : "bg-ink text-night"
-                  }`}
-                >
-                  {item.badge}
+        {(() => {
+          const { primary, secondary } = groupedItemsFor(admin, role);
+          const renderItem = (item: NavItem) => {
+            const active = isActive(pathname, item.href);
+            const Icon = navIcons[item.href];
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                title={collapsed ? item.label[lang] : undefined}
+                className={`press flex items-center rounded-full py-2.5 text-[15px] font-medium transition ${
+                  collapsed ? "justify-center px-0" : "justify-between px-3.5"
+                } ${
+                  active
+                    ? "bg-ink text-night"
+                    : "text-mist hover:bg-ink/5 hover:text-ink"
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  {Icon && (
+                    <Icon
+                      filled={active}
+                      className="h-[20px] w-[20px] shrink-0"
+                    />
+                  )}
+                  {!collapsed && <span className="whitespace-nowrap">{item.label[lang]}</span>}
                 </span>
+                {!collapsed && item.badge && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                      active ? "bg-night/15 text-night" : "bg-ink text-night"
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </Link>
+            );
+          };
+          return (
+            <>
+              {primary.map(renderItem)}
+              {secondary.length > 0 && (
+                <>
+                  {collapsed ? (
+                    <div className="mx-auto my-2 h-px w-8 bg-ink/10" aria-hidden="true" />
+                  ) : (
+                    <p className="px-3.5 pt-5 pb-1 text-[11px] font-semibold tracking-[0.08em] text-fog uppercase">
+                      {lang === "de" ? "Mehr" : "More"}
+                    </p>
+                  )}
+                  {secondary.map(renderItem)}
+                </>
               )}
-            </Link>
+            </>
           );
-        })}
+        })()}
       </nav>
 
       {/* Fuß: Nutzer, Theme, Sign-out, Einklappen */}
