@@ -49,7 +49,7 @@ export function ScoreDetail({
 
   return (
     <div
-      className={`fixed inset-0 z-50 overflow-y-auto bg-page transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`}
+      className={`fixed inset-0 z-50 overflow-y-auto bg-night transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`}
       role="dialog"
       aria-modal="true"
       aria-label={lang === "de" ? "Score-Details" : "Score details"}
