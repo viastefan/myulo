@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import DocsNav from "@/components/DocsNav";
+import DocsEndCta from "@/components/DocsEndCta";
 
 /** Docs-Bereich: ruhige Seitenleiste (Desktop) bzw. Chip-Zeile (Mobil),
  *  gleiches Designsystem, Trennung über Abstände statt Linien. */
@@ -18,7 +19,10 @@ export default function DocsLayout({
             </p>
             <DocsNav />
           </aside>
-          <article className="min-w-0 max-w-3xl">{children}</article>
+          <article className="min-w-0 max-w-3xl">
+            {children}
+            <DocsEndCta />
+          </article>
         </div>
       </div>
       <SiteEnd />

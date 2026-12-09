@@ -34,7 +34,7 @@ export default function DocsNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition lg:px-3 ${
+            className={`flex min-h-[44px] shrink-0 items-center rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition lg:min-h-0 lg:px-3 ${
               active
                 ? "bg-ink text-night lg:bg-ink/[0.07] lg:text-ink"
                 : "bg-ink/[0.04] text-mist hover:bg-ink/[0.08] hover:text-ink lg:bg-transparent lg:hover:bg-ink/5"

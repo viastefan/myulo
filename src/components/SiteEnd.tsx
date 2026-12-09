@@ -1,4 +1,4 @@
-import SupportChat from "@/components/SupportChat";
+import LazySupportChat from "@/components/LazySupportChat";
 import SiteFooter from "@/components/SiteFooter";
 
 /**
@@ -12,7 +12,7 @@ export default function SiteEnd() {
   return (
     <>
       <SiteFooter />
-      <SupportChat />
+      <LazySupportChat />
     </>
   );
 }
