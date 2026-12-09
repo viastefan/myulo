@@ -126,7 +126,14 @@ async function loggedInSuite(sessionEmail, { freshAccount }) {
   // Claude-APIs lesen
   r = await call("GET", "/api/claude/matches", { bearer: apiToken, useCookie: false });
   check("Claude Matches", r.status === 200 && r.data.ok === true && Array.isArray(r.data.matches), `${r.data.matches?.length ?? 0} Matches`);
-  firstMatchId = r.data.matches?.[0]?.id;
+  check(
+    "Claude Matches: Demo-Politik (echte ohne Demo, Beispiele getrennt markiert)",
+    (r.data.matches ?? []).every((m) => m.demo === false) &&
+      Array.isArray(r.data.examples) &&
+      r.data.examples.every((m) => m.demo === true),
+    `${r.data.matches?.length ?? 0} echte, ${r.data.examples?.length ?? 0} Beispiele`,
+  );
+  firstMatchId = r.data.matches?.[0]?.id ?? r.data.examples?.[0]?.id;
 
   r = await call("GET", "/api/claude/applications", { bearer: apiToken, useCookie: false });
   check("Claude Applications", r.status === 200 && r.data.ok === true);
@@ -159,9 +166,10 @@ async function loggedInSuite(sessionEmail, { freshAccount }) {
     );
   }
 
-  // Marktplatz: 1-Klick-Bewerbung auf einen Direkt-Job aus den Matches
+  // Marktplatz: 1-Klick-Bewerbung auf einen Direkt-Job (echte Matches
+  // zuerst, sonst ein markiertes Beispiel — Seed-Jobs sind bewerbbar)
   r = await call("GET", "/api/claude/matches", { bearer: apiToken, useCookie: false });
-  const directMatch = (r.data.matches ?? []).find((m) => String(m.id).startsWith("direct-"));
+  const directMatch = [...(r.data.matches ?? []), ...(r.data.examples ?? [])].find((m) => String(m.id).startsWith("direct-"));
   check("Direkt-Job in Matches", Boolean(directMatch), directMatch?.title ?? "keiner gefunden");
   if (directMatch) {
     const jobId = String(directMatch.id).replace(/^direct-/, "");

@@ -81,13 +81,25 @@ function relevantMatchIds(prompt: string, matches: Match[]): string[] {
   return [];
 }
 
-function ruleBasedAnswer(prompt: string, matches: Match[]): string {
+/**
+ * Regelbasierte Antwort — strikt nach der Demo-Politik: Aussagen über
+ * Matches, Bewerbungen und Einnahmen beziehen sich auf die ECHTEN
+ * Daten des Nutzers. Beispiel-/Demo-Daten werden nur herangezogen,
+ * wenn es keine echten gibt — und dann ausdrücklich als Beispiele
+ * benannt, nie als echte Matches/Bewerbungen/Einnahmen ausgegeben.
+ */
+function ruleBasedAnswer(
+  prompt: string,
+  realMatches: Match[],
+  exampleMatches: Match[],
+  ownApplications: { jobTitle: string }[],
+): string {
   const q = prompt.toLowerCase();
-  const top = [...matches].sort((a, b) => b.score - a.score);
+  const top = [...realMatches].sort((a, b) => b.score - a.score);
   const topLine =
     top.length > 0
       ? `Your strongest match right now: ${matchLine(top[0])} — ${top[0].reason}`
-      : "No matches yet — connect your platform alerts and the first projects will land here.";
+      : "No real matches yet — connect your platform alerts and the first projects will land here.";
 
   const skill = SKILL_WORDS.find((w) => q.includes(w));
   if (skill) {
@@ -97,28 +109,39 @@ function ruleBasedAnswer(prompt: string, matches: Match[]): string {
     if (hits.length > 0) {
       return `${hits.length} ${hits.length === 1 ? "match fits" : "matches fit"} “${skill}”: ${hits.map(matchLine).join(" · ")}. Tap a project below and I will explain why it fits — inside your guardrails, the agent sends the applications for you.`;
     }
+    const exampleHits = exampleMatches.filter((m) =>
+      `${m.title} ${m.reason} ${m.jobText}`.toLowerCase().includes(skill),
+    );
+    if (exampleHits.length > 0) {
+      return `No real match mentions “${skill}” yet. As an example of how a match looks (demo data, not a real project): ${exampleHits.map(matchLine).join(" · ")}.`;
+    }
     return `No current match mentions “${skill}”. ${topLine}`;
   }
 
   if (q.includes("draft") || q.includes("application") || q.includes("bewerb")) {
-    const ready = demoApplications.filter((a) => a.status === "Draft ready");
-    const sent = demoApplications.filter((a) => a.status === "Sent").length;
-    const replies = demoApplications.filter(
-      (a) => a.status === "Reply received",
-    ).length;
-    return `${ready.length} draft${ready.length === 1 ? " is" : "s are"} ready (${ready.map((a) => `“${a.project}”`).join(", ")}), ${sent} sent, ${replies} with a reply. In automatic mode the agent sends inside your guardrails; in approval mode drafts wait for you.`;
+    if (ownApplications.length > 0) {
+      return `You have ${ownApplications.length} real application${ownApplications.length === 1 ? "" : "s"}: ${ownApplications.map((a) => `“${a.jobTitle}”`).join(", ")} — all sent. Drafts the agent prepares will wait for your approval unless automatic mode is on.`;
+    }
+    return `You have no real applications yet — nothing sent, no drafts waiting. The sample applications elsewhere in the app are demo examples, not yours.`;
   }
 
   if (q.includes("earn") || q.includes("money") || q.includes("revenue") || q.includes("€") || q.includes("einnahmen") || q.includes("verdien")) {
-    return `This month: ${eur.format(demoEarnings.currentMonth)} (demo data), ${eur.format(demoEarnings.outstanding)} outstanding across ${demoEarnings.outstandingCount} open items. Details under Earnings.`;
+    return `No real earnings recorded yet. Example figures (demo data): ${eur.format(demoEarnings.currentMonth)} this month, ${eur.format(demoEarnings.outstanding)} outstanding across ${demoEarnings.outstandingCount} open items — that's what the earnings view will look like once real projects run through Myulo. Details under Earnings.`;
   }
 
   if (q.includes("platform") || q.includes("connect") || q.includes("plattform")) {
-    return `19 of 48 platforms are actively connected — via your own project alerts or an official API, never via scraping and never with your platform passwords. Manage them under Platforms.`;
+    return `Platforms connect via your own project alerts or an official API — never via scraping and never with your platform passwords. Manage the connections under Platforms.`;
   }
 
   if (q.includes("best") || q.includes("top") || q.includes("match") || q.includes("projekt") || q.includes("project") || q.includes("neu")) {
-    return `${topLine} In total, ${matches.length} matches are in your view today — tap one below and I will walk you through it.`;
+    if (top.length > 0) {
+      return `${topLine} In total, ${realMatches.length} real matches are in your view today — tap one below and I will walk you through it.`;
+    }
+    if (exampleMatches.length > 0) {
+      const example = [...exampleMatches].sort((a, b) => b.score - a.score)[0];
+      return `${topLine} To show how a scored match looks, here is an example (demo data, not a real project): ${matchLine(example)} — ${example.reason}`;
+    }
+    return topLine;
   }
 
   return `Here is what I can do in this chat: find matches by skill (try “React projects”), explain any project below in detail, prepare application drafts, summarise your applications and earnings, or check your platform connections. ${topLine}`;
@@ -181,9 +204,11 @@ export async function POST(req: Request) {
   const history = sanitizeHistory(payload.history);
 
   const store = await loadAlertStore(user.email);
-  // Dieselbe Match-Menge wie in der Chat-Ansicht: Alerts + Direkt-Jobs
-  // des Marktplatzes + Demo-Daten — sonst widersprechen sich die
-  // Zahlen im Chat und die eingebetteten Karten.
+  // Demo-Politik (wie Dashboard + Claude-API): Echte Matches = eigene
+  // Alert-Treffer + offene Direkt-Jobs echter Clients. Seed-Jobs und
+  // Demo-Matches sind BEISPIELE — sie stehen getrennt in exampleMatches,
+  // werden im Kontext ausdrücklich als Demo markiert und nie als
+  // Karten (matchIds) eingebettet.
   const market = await loadMarketStore();
   const email = user.email.trim().toLowerCase();
   const appliedJobIds = new Set(
@@ -191,17 +216,32 @@ export async function POST(req: Request) {
       .filter((a) => a.freelancerEmail === email)
       .map((a) => a.jobId),
   );
-  const directMatches = allJobs(market)
-    .filter((j) => j.status === "open" && j.clientEmail !== email)
-    .map((j) => directJobToMatch(j, appliedJobIds));
-  const matches = [...store.matches, ...directMatches, ...demoMatches];
-  const matchIds = relevantMatchIds(prompt, matches);
+  const openJobs = allJobs(market).filter(
+    (j) => j.status === "open" && j.clientEmail !== email,
+  );
+  const realMatches = [
+    ...store.matches,
+    ...openJobs
+      .filter((j) => !j.seed)
+      .map((j) => directJobToMatch(j, appliedJobIds)),
+  ];
+  const exampleMatches = [
+    ...openJobs
+      .filter((j) => j.seed)
+      .map((j) => directJobToMatch(j, appliedJobIds)),
+    ...demoMatches,
+  ];
+  const ownApplications = allApplications(market).filter(
+    (a) => a.freelancerEmail === email && !a.seed,
+  );
+  // Eingebettete Karten nur aus echten Matches.
+  const matchIds = relevantMatchIds(prompt, realMatches);
 
   // Ohne Key: regelbasierte Antwort aus denselben Daten, ehrlich markiert.
   if (!getApiKey()) {
     return NextResponse.json({
       ok: true,
-      answer: ruleBasedAnswer(prompt, matches),
+      answer: ruleBasedAnswer(prompt, realMatches, exampleMatches, ownApplications),
       source: "rule-based",
       matchIds,
     });
@@ -211,21 +251,30 @@ export async function POST(req: Request) {
   const profile = demoMarketFreelancer;
   const context = [
     `User: ${user.name} (freelancer).`,
-    `Profile: skills ${profile.skills.join(", ")}; day rate €${profile.rateDay}; ${profile.verifiedProjects} verified projects; ${profile.verifiedYears} years of experience; response rate ${Math.round(profile.responseRate * 100)}%.`,
+    `Profile (demo profile data): skills ${profile.skills.join(", ")}; day rate €${profile.rateDay}; ${profile.verifiedProjects} verified projects; ${profile.verifiedYears} years of experience; response rate ${Math.round(profile.responseRate * 100)}%.`,
     `Agent guardrails: ${agent.enabled ? "active" : "paused"}, minimum score ${agent.minScore}%, daily limit ${agent.dailyLimit} applications, mode: ${agent.mode === "auto" ? "automatic sending inside the guardrails" : "every draft waits for the user's approval"}.`,
-    `Current matches (title · platform · score · status · why it fits):`,
-    ...matches.map(
-      (m) => `- ${m.title} · ${m.platform} · ${m.score}% · ${m.status} · ${m.reason}`,
-    ),
-    `Applications: ${demoApplications.map((a) => `${a.project} (${a.status})`).join("; ")}`,
-    `Earnings (demo data): this month ${eur.format(demoEarnings.currentMonth)}, outstanding ${eur.format(demoEarnings.outstanding)}.`,
-    `Platforms: 19 of 48 actively connected via the user's own alerts or official APIs.`,
+    `Current REAL matches (title · platform · score · status · why it fits):`,
+    ...(realMatches.length > 0
+      ? realMatches.map(
+          (m) => `- ${m.title} · ${m.platform} · ${m.score}% · ${m.status} · ${m.reason}`,
+        )
+      : [`- none yet`]),
+    `EXAMPLE matches (demo data — NOT real projects; if you mention one, explicitly call it an example):`,
+    ...exampleMatches
+      .slice(0, 6)
+      .map(
+        (m) => `- ${m.title} · ${m.platform} · ${m.score}% · ${m.status} · ${m.reason}`,
+      ),
+    `Real applications: ${ownApplications.length > 0 ? ownApplications.map((a) => `${a.jobTitle} (${a.status})`).join("; ") : "none yet"}.`,
+    `Sample applications (demo data, examples only — not the user's): ${demoApplications.map((a) => `${a.project} (${a.status})`).join("; ")}`,
+    `Earnings: no real earnings recorded. Example figures (demo data): this month ${eur.format(demoEarnings.currentMonth)}, outstanding ${eur.format(demoEarnings.outstanding)}.`,
+    `Platforms: 48 platforms can be connected via the user's own alerts or official APIs; the actual connection status lives under Platforms.`,
   ].join("\n");
 
   try {
     const answer = await callClaude({
       model: MODEL_FAST,
-      system: `You are Claude inside Myulo — the user's orchestration chat for freelance projects. Everything happens in this chat: you explain projects, prepare application drafts and report status. Answer briefly and concretely from the data below (at most 4 short sentences, in the language the user writes in). Never invent projects, numbers or facts — use only the data given. When you discuss a concrete project, name it exactly as listed. Remember the guardrails: the agent only applies at or above the minimum score and within the daily limit; in approval mode every draft waits for the user's approval — say what you have prepared, never claim something was sent when it was not. If the data does not cover the request, say so and name what you can do instead.\n\nData:\n${context}`,
+      system: `You are Claude inside Myulo — the user's orchestration chat for freelance projects. Everything happens in this chat: you explain projects, prepare application drafts and report status. Answer briefly and concretely from the data below (at most 4 short sentences, in the language the user writes in). Never invent projects, numbers or facts — use only the data given. Some blocks below are explicitly marked as examples/demo data (example matches, sample applications, example earnings, demo profile): never present them as the user's real projects, applications or earnings — if you mention them, explicitly call them examples. When you discuss a concrete project, name it exactly as listed. Remember the guardrails: the agent only applies at or above the minimum score and within the daily limit; in approval mode every draft waits for the user's approval — say what you have prepared, never claim something was sent when it was not. If the data does not cover the request, say so and name what you can do instead.\n\nData:\n${context}`,
       messages: [...history, { role: "user", content: prompt }],
       maxTokens: 500,
     });
