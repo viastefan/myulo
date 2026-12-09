@@ -26,6 +26,34 @@ export type ApiTokenMeta = {
 type StoredToken = ApiTokenMeta & { hash: string };
 type TokenFile = { tokens: StoredToken[] };
 
+/**
+ * Einzel-Datensatz pro Token (eigener Schlüssel, Fix Teil 2,
+ * 9. Dez. 2026): Die geteilte Nutzer-Datei bleibt ein
+ * Read-Modify-Write-Risiko, solange mehrere Server-Instanzen
+ * parallel schreiben (Fluid) — eine Instanz-Sperre allein reicht
+ * nicht, das hat der Live-Race-Test gezeigt (1 von 5 parallelen
+ * Anlagen ging verloren). Deshalb trägt jeder Token zusätzlich
+ * seinen EIGENEN Datensatz: Anlegen schreibt einen neuen Schlüssel
+ * (kein Überschreiben fremder Einträge möglich), Widerruf
+ * überschreibt nur diesen Datensatz mit revoked: true. verifyApiToken
+ * prüft ZUERST diesen Datensatz; die Nutzer-Datei ist nur noch
+ * Fallback für Alt-Tokens ohne Einzel-Datensatz (und die Liste).
+ * lastUsedAt steht weiterhin nur im Hash-Index — der Prüfpfad
+ * schreibt NIE in den Einzel-Datensatz, sonst könnte ein
+ * verzögerter Schreibzugriff einen Widerruf zurückdrehen.
+ */
+type TokenRecord = {
+  email: string;
+  hash: string;
+  name: string;
+  createdAt: string;
+  revoked?: boolean;
+};
+
+function recordKey(id: string): string {
+  return `apitokens/token/${id}.json`;
+}
+
 /** Index-Eintrag pro Token-Hash. Trägt auch lastUsedAt — bewusst
  * NICHT in der Nutzer-Datei: verifyApiToken schreibt bei jedem
  * Zugriff hierher, und ein Schreibzugriff auf die Nutzer-Datei aus
@@ -167,8 +195,12 @@ export async function listApiTokens(email: string): Promise<ApiTokenMeta[]> {
   const file = await loadFile(email);
   // lastUsedAt steht im Index (siehe TokenIndex) — Nutzer-Datei ist
   // nur der Fallback für Alt-Einträge aus der Stufe-B-Zeit.
-  return Promise.all(
+  // Widerrufene Einzel-Datensätze fliegen aus der Liste, selbst wenn
+  // die Nutzer-Datei den Eintrag (Rennen) noch zeigt.
+  const entries = await Promise.all(
     file.tokens.map(async (t) => {
+      const record = await readJson<TokenRecord>(recordKey(t.id));
+      if (record?.revoked) return null;
       const index = await readJson<TokenIndex>(indexKey(t.hash));
       return {
         id: t.id,
@@ -178,6 +210,7 @@ export async function listApiTokens(email: string): Promise<ApiTokenMeta[]> {
       };
     }),
   );
+  return entries.filter((e): e is ApiTokenMeta => e !== null);
 }
 
 export async function createApiToken(
@@ -197,6 +230,16 @@ export async function createApiToken(
       lastUsedAt: null,
     };
     const hash = hashToken(plaintext);
+    // Einzel-Datensatz ZUERST: Ab hier ist das Token prüfbar,
+    // auch wenn der Nutzer-Datei-Schreibzugriff danach in einem
+    // instanzübergreifenden Rennen untergeht (dann fehlt es nur
+    // in der Liste, nicht in der Prüfung).
+    await writeJson(recordKey(meta.id), {
+      email: email.trim().toLowerCase(),
+      hash,
+      name: meta.name,
+      createdAt: meta.createdAt,
+    } satisfies TokenRecord);
     file.tokens.push({ ...meta, hash });
     await writeJson(userKey(email), file);
     await writeJson(indexKey(hash), {
@@ -211,10 +254,24 @@ export async function createApiToken(
 /** Alle Tokens eines Kontos endgültig entfernen (Konto-Löschung):
  *  Nutzer-Datei löschen + jeden Index-Eintrag tombstonen, damit kein
  *  Token die Löschung überlebt. */
+/** Einzel-Datensatz als widerrufen markieren (eigener Schlüssel,
+ * kein Read-Modify-Write auf geteilten Dateien). */
+async function revokeRecord(id: string, email: string, hash: string): Promise<void> {
+  const existing = await readJson<TokenRecord>(recordKey(id));
+  await writeJson(recordKey(id), {
+    email,
+    hash,
+    name: existing?.name ?? "",
+    createdAt: existing?.createdAt ?? "",
+    revoked: true,
+  } satisfies TokenRecord);
+}
+
 export async function deleteAllApiTokens(email: string): Promise<void> {
   return withUserWriteLock(email, async () => {
     const file = await loadFile(email);
     for (const t of file.tokens) {
+      await revokeRecord(t.id, email.trim().toLowerCase(), t.hash);
       await tombstoneIndex(t.hash, t.id);
       await deleteKey(indexKey(t.hash));
     }
@@ -238,21 +295,35 @@ export async function revokeApiToken(
   return withUserWriteLock(email, async () => {
     const file = await loadFile(email);
     const target = file.tokens.find((t) => t.id === id);
-    if (!target) return false;
-    file.tokens = file.tokens.filter((t) => t.id !== id);
-    await writeJson(userKey(email), file);
-    await tombstoneIndex(target.hash, target.id);
-    await deleteKey(indexKey(target.hash));
+    // Fallback: Steht der Eintrag (nach einem verlorenen
+    // Schreib-Rennen) nicht in der Nutzer-Datei, entscheidet der
+    // Einzel-Datensatz — sonst ließe sich ein gültiges Token nie
+    // widerrufen.
+    const record = target
+      ? null
+      : await readJson<TokenRecord>(recordKey(id));
+    const hash = target?.hash ?? (record && !record.revoked ? record.hash : null);
+    if (!hash) return false;
+    // Widerruf ZUERST im Einzel-Datensatz (der Prüfpfad liest ihn
+    // vor der Nutzer-Datei), dann die Alt-Strukturen bereinigen.
+    await revokeRecord(id, email.trim().toLowerCase(), hash);
+    if (target) {
+      file.tokens = file.tokens.filter((t) => t.id !== id);
+      await writeJson(userKey(email), file);
+    }
+    await tombstoneIndex(hash, id);
+    await deleteKey(indexKey(hash));
     return true;
   });
 }
 
 /**
- * Token prüfen → Besitzer. Die Nutzer-Datei ist die Sperr-Quelle:
- * Steht das Token dort nicht (mehr), ist es ungültig — egal, was ein
- * Index-Eintrag noch sagt. lastUsedAt wird NUR in den Index
- * geschrieben (best-effort), nie in die Nutzer-Datei: Ein veralteter
- * Schreibzugriff von hier hat sonst einen Widerruf überschrieben.
+ * Token prüfen → Besitzer. Sperr-Quelle ist der Einzel-Datensatz
+ * des Tokens (revoked/Hash/Besitzer), für Alt-Tokens ohne
+ * Datensatz die Nutzer-Datei. lastUsedAt wird NUR in den Index
+ * geschrieben (best-effort), nie in Nutzer-Datei oder
+ * Einzel-Datensatz: Ein veralteter Schreibzugriff von hier hat
+ * sonst einen Widerruf überschrieben.
  */
 export async function verifyApiToken(
   plaintext: string,
@@ -261,9 +332,21 @@ export async function verifyApiToken(
   const hash = hashToken(plaintext);
   const index = await readJson<TokenIndex>(indexKey(hash));
   if (!index || !index.email) return null;
-  const file = await loadFile(index.email);
-  const stored = file.tokens.find((t) => t.id === index.id);
-  if (!stored || stored.hash !== hash) return null;
+  // Primärquelle: der Einzel-Datensatz des Tokens (eigener
+  // Schlüssel, rennfrei). Existiert er, entscheidet er allein:
+  // Hash + Besitzer müssen stimmen, revoked sperrt sofort.
+  const record = await readJson<TokenRecord>(recordKey(index.id));
+  if (record) {
+    if (record.revoked || record.hash !== hash || record.email !== index.email) {
+      return null;
+    }
+  } else {
+    // Fallback für Alt-Tokens ohne Einzel-Datensatz: die
+    // Nutzer-Datei ist die Sperr-Quelle (Stand vor dem Fix).
+    const file = await loadFile(index.email);
+    const stored = file.tokens.find((t) => t.id === index.id);
+    if (!stored || stored.hash !== hash) return null;
+  }
   void writeJson(indexKey(hash), {
     ...index,
     lastUsedAt: new Date().toISOString(),
