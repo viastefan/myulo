@@ -34,6 +34,13 @@ export default async function MatchesPage() {
     .filter((j) => j.status === "open" && j.clientEmail !== email)
     .map((j) => directJobToMatch(j, appliedJobIds));
 
+  // Echte Bewerber je Direkt-Job — der Avatar-Stapel auf der Karte
+  // (Design-Paket nach Vorbild) zeigt nur, was wirklich da ist.
+  const applicantsByJob: Record<string, { name: string }[]> = {};
+  for (const a of allApplications(market)) {
+    (applicantsByJob[a.jobId] ??= []).push({ name: a.freelancerName });
+  }
+
   const allMatches = [...ownMatches, ...directMatches, ...demoMatches];
 
   return (
@@ -80,7 +87,7 @@ export default async function MatchesPage() {
         )}
       </p>
 
-      <MatchList matches={allMatches} />
+      <MatchList matches={allMatches} applicantsByJob={applicantsByJob} />
     </>
   );
 }

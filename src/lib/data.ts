@@ -29,6 +29,12 @@ export type Match = {
   breakdown?: ScoreBreakdown;
   /** Einheitliche Filter-Kategorie (Mapping der Anbieter-Kategorien, lib/categories.ts). */
   category?: CategoryKey;
+  /** Satz-Anker der Karte, z. B. „€780" oder „€720–800" (Einheit rendert die Ansicht). */
+  rateLabel?: string;
+  /** Qualifikationen/Skills des Jobs — Haken-Liste in der Detailansicht. */
+  skills?: string[];
+  /** Strukturierte Fakten für die Detailansicht (Budget · Dauer · Ort). */
+  facts?: { budget?: string; duration?: string; place?: string };
   /** Link to the original job post (from the alert email). */
   link?: string;
   /** The parser could not detect everything — the user should check the details. */
@@ -38,6 +44,9 @@ export type Match = {
 export const demoMatches: Match[] = [
   {
     id: "m1",
+    rateLabel: "€780",
+    skills: ["React", "TypeScript", "Next.js", "Design System"],
+    facts: { budget: "€780 / day", duration: "6 months", place: "Remote · Frankfurt" },
     title: "Senior React Developer",
     company: "FinTech, Frankfurt",
     meta: "Remote · Starts January · 6 months",
@@ -55,6 +64,9 @@ export const demoMatches: Match[] = [
   },
   {
     id: "m2",
+    rateLabel: "€750",
+    skills: ["Next.js", "TypeScript", "E-Commerce"],
+    facts: { budget: "€750 / day", duration: "6 months", place: "Remote · Cologne" },
     title: "Next.js Frontend for E-Commerce Platform",
     company: "Retail group, Cologne",
     meta: "Remote · 6 months · Extension possible",
@@ -72,6 +84,9 @@ export const demoMatches: Match[] = [
   },
   {
     id: "m3",
+    rateLabel: "€800",
+    skills: ["TypeScript", "Node.js", "React", "API Design"],
+    facts: { budget: "€800 / day", duration: "12 months", place: "Hybrid · Munich" },
     title: "TypeScript Fullstack — Platform Team",
     company: "SaaS provider, Munich",
     meta: "Hybrid Munich · Starts now · 12 months",
@@ -89,6 +104,9 @@ export const demoMatches: Match[] = [
   },
   {
     id: "m4",
+    rateLabel: "€640",
+    skills: ["React", "TypeScript", "Design System", "UI Design"],
+    facts: { budget: "€640 / day", duration: "4 months", place: "Remote · Hamburg" },
     title: "Frontend Developer for Design System",
     company: "Insurance, Hamburg",
     meta: "Remote · Starts February · 4 months",

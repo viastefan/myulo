@@ -6,6 +6,7 @@ import { sampleProfile } from "@/lib/ai";
 import { LogoGlyph } from "@/components/LogoMark";
 import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
 import { ScoreDetail } from "@/components/ScoreDetail";
+import { JobDetail } from "@/components/JobDetail";
 import { useLang } from "@/components/Lang";
 import { componentLabel, pickBi, topPart } from "@/lib/score";
 import {
@@ -16,9 +17,12 @@ import {
 } from "@/lib/categories";
 
 /**
- * Match-Liste — feste Karten-Anatomie (Design-Entscheidung 4):
- * Logo-Kachel, Titel, Firma/Ort, Chips, Score-Ring. Kein Fließtext
- * auf der Karte — die Begründung steht im Score-Sheet (Ring antippen).
+ * Match-Liste — Karten-Anatomie nach dem Nutzer-Vorbild (Design-Paket
+ * Dez. 2026): Logo-Chip + Firma oben, der Satz als großer Anker,
+ * Titel darunter, unten der Avatar-Stapel der echten Bewerber (nur
+ * Direkt-Jobs, nur wenn es Bewerbungen gibt) bzw. die Status-Chips —
+ * und der runde schwarze Pfeil-Button in die Job-Detailansicht.
+ * Der Score-Ring bleibt das Score-Element (Tipp → Score-Sheet).
  * Trennung über Flächen und Abstände, keine Linien.
  */
 
@@ -38,21 +42,78 @@ const platformLogos: Record<string, string> = {
   Fiverr: "/logos/fiverr.svg",
 };
 
-function PlatformTile({ match }: { match: Match }) {
+function LogoChip({ match }: { match: Match }) {
+  if (match.origin === "direct") {
+    return (
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#0a5c63]">
+        <LogoGlyph tone="white" className="w-[52%]" />
+      </span>
+    );
+  }
   const logo = platformLogos[match.platform];
-  // Logos gross und frei stehend — kein Hintergrund, keine Box ums Logo.
   return (
-    <span className="flex w-[76px] shrink-0 items-center justify-start pt-0.5">
-      {match.origin === "direct" ? (
-        <LogoGlyph tone="petrol" className="h-8 w-8" />
-      ) : logo ? (
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white px-1.5 ring-1 ring-ink/8">
+      {logo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={logo} alt={match.platform} className="max-h-7 w-auto max-w-[76px] object-contain" />
+        <img src={logo} alt={match.platform} className="max-h-5 w-auto max-w-full object-contain" />
       ) : (
         <span className="font-display text-[15px] font-semibold text-mist">
-          {match.platform}
+          {match.platform.slice(0, 1)}
         </span>
       )}
+    </span>
+  );
+}
+
+function initialsOf(name: string): string {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+/** Avatar-Stapel der echten Bewerber eines Direkt-Jobs („50+"-Prinzip
+ *  des Vorbilds — hier mit echten Zahlen statt Dekoration). */
+function AvatarStack({
+  applicants,
+  de,
+}: {
+  applicants: { name: string }[];
+  de: boolean;
+}) {
+  const shown = applicants.slice(0, 4);
+  const rest = applicants.length - shown.length;
+  return (
+    <span className="flex items-center gap-2.5">
+      <span className="flex -space-x-2">
+        {shown.map((a, i) => (
+          <span
+            key={`${a.name}-${i}`}
+            title={a.name}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-night ring-2 ring-panel"
+          >
+            {initialsOf(a.name)}
+          </span>
+        ))}
+        {rest > 0 && (
+          <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-ink/8 px-1 text-[11px] font-semibold text-ink ring-2 ring-panel">
+            +{rest}
+          </span>
+        )}
+      </span>
+      <span className="text-[13px] whitespace-nowrap text-mist">
+        {applicants.length}{" "}
+        {de
+          ? applicants.length === 1
+            ? "Bewerbung"
+            : "Bewerbungen"
+          : applicants.length === 1
+            ? "application"
+            : "applications"}
+      </span>
     </span>
   );
 }
@@ -60,17 +121,23 @@ function PlatformTile({ match }: { match: Match }) {
 function MatchCard({
   match,
   index,
+  applicants,
   onScoreTap,
+  onScoreDetail,
 }: {
   match: Match;
   index: number;
+  applicants: { name: string }[];
   onScoreTap: (m: Match) => void;
+  onScoreDetail: (m: Match) => void;
 }) {
   const { lang } = useLang();
+  const de = lang === "de";
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [open, setOpen] = useState(false);
+  const [draftOpen, setDraftOpen] = useState(false);
+  const [detailOpen, setDetailOpen] = useState(false);
   const isDirect = match.origin === "direct";
   const [applied, setApplied] = useState(isDirect && match.status === "Sent");
   const [applying, setApplying] = useState(false);
@@ -100,7 +167,7 @@ function MatchCard({
 
   async function generateDraft() {
     if (draft) {
-      setOpen((o) => !o);
+      setDraftOpen((o) => !o);
       return;
     }
     setLoading(true);
@@ -120,7 +187,7 @@ function MatchCard({
         return;
       }
       setDraft(data.draft as string);
-      setOpen(true);
+      setDraftOpen(true);
     } catch {
       setError("No connection to the server. Please try again in a moment.");
     } finally {
@@ -129,23 +196,23 @@ function MatchCard({
   }
 
   const statusLabel = isDirect && applied ? "Sent" : match.status;
+  const showStack = isDirect && applicants.length > 0;
 
   return (
     <article
       className="animate-row-in rounded-[24px] bg-panel p-5"
       style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
     >
-      <div className="flex items-start gap-3.5">
-        <PlatformTile match={match} />
+      <div className="flex items-center gap-3">
+        <LogoChip match={match} />
         <div className="min-w-0 flex-1">
-          <h2 className="font-display truncate text-[17px] font-semibold text-ink">
-            {match.title}
-          </h2>
-          <p className="mt-0.5 truncate text-sm text-mist">
-            {match.company} · {match.meta}
+          <p className="truncate text-[15px] font-semibold text-ink">
+            {match.company}
           </p>
-          <p className="mt-1 text-xs font-medium tracking-wide text-fog uppercase">
-            {match.platform}
+          <p className="mt-0.5 truncate text-[13px] text-fog">
+            {isDirect ? "Direct on Myulo" : match.platform}
+            {match.quick ? (de ? " · Quick Job" : " · Quick job") : ""}
+            {match.origin === "alert" ? (de ? " · aus deinem Alert" : " · from your alert") : ""}
           </p>
         </div>
         {match.breakdown ? (
@@ -155,80 +222,74 @@ function MatchCard({
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span
-          className={`rounded-full px-3 py-1.5 text-xs font-medium ${statusClass[statusLabel]}`}
-        >
-          {statusLabel}
+      {match.rateLabel && (
+        <p className="font-display mt-4 text-[26px] leading-none font-semibold text-ink">
+          {match.rateLabel}
+          <span className="ml-1.5 text-sm font-medium text-fog">
+            {de ? "/ Tag" : "/ day"}
+          </span>
+        </p>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setDetailOpen(true)}
+        className="press mt-2 block w-full text-left"
+        aria-label={`${match.title} — ${de ? "Details ansehen" : "view details"}`}
+      >
+        <span className="font-display line-clamp-2 text-[17px] leading-snug font-semibold text-ink">
+          {match.title}
         </span>
-        {match.category && (
-          <span className="rounded-full bg-ink/8 px-3 py-1.5 text-xs font-medium text-mist">
-            {pickBi(lang, categoryLabel(match.category))}
-          </span>
-        )}
-        {match.breakdown && (
-          <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
-            {lang === "de" ? "Stärkste Seite" : "Strongest"}:{" "}
-            {pickBi(lang, componentLabel(topPart(match.breakdown).key))} ·{" "}
-            {topPart(match.breakdown).value}
-          </span>
-        )}
-        {isDirect && (
-          <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
-            Direct on Myulo
-          </span>
-        )}
-        {isDirect && match.quick && (
-          <span className="rounded-full bg-ink/8 px-3 py-1.5 text-xs font-medium text-mist">
-            Quick job
-          </span>
-        )}
-        {match.origin === "alert" && (
-          <span className="rounded-full bg-ink/8 px-3 py-1.5 text-xs font-medium text-mist">
-            From your alert
-          </span>
-        )}
-        {match.origin === "alert" && match.link && (
-          <a
-            href={match.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-1 text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
-          >
-            Original post
-          </a>
-        )}
-        <span className="ml-auto flex items-center gap-2">
-          {isDirect && !applied && (
-            <button
-              type="button"
-              onClick={applyDirect}
-              disabled={applying}
-              className="press inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-medium text-night transition hover:bg-ink/85 disabled:opacity-50"
-            >
-              {applying ? "One moment …" : "Apply with one click"}
-            </button>
+      </button>
+      <p className="mt-1 truncate text-sm text-mist">{match.meta}</p>
+
+      <div className="mt-4 flex items-end justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          {showStack ? (
+            <AvatarStack applicants={applicants} de={de} />
+          ) : (
+            <>
+              <span
+                className={`rounded-full px-3 py-1.5 text-xs font-medium ${statusClass[statusLabel]}`}
+              >
+                {statusLabel}
+              </span>
+              {match.category && (
+                <span className="rounded-full bg-ink/8 px-3 py-1.5 text-xs font-medium text-mist">
+                  {pickBi(lang, categoryLabel(match.category))}
+                </span>
+              )}
+              {match.breakdown && (
+                <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
+                  {de ? "Stärkste Seite" : "Strongest"}:{" "}
+                  {pickBi(lang, componentLabel(topPart(match.breakdown).key))} ·{" "}
+                  {topPart(match.breakdown).value}
+                </span>
+              )}
+              {isDirect && (
+                <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
+                  Direct on Myulo
+                </span>
+              )}
+            </>
           )}
           {isDirect && applied && (
-            <span className="text-sm text-mist">Applied — the client has your profile.</span>
+            <span className="text-[13px] font-medium text-[#0a5c63]">
+              {de ? "Beworben ✓" : "Applied ✓"}
+            </span>
           )}
-          {!isDirect && match.status === "New" && (
-            <button
-              type="button"
-              onClick={generateDraft}
-              disabled={loading}
-              className="press inline-flex min-h-[40px] items-center rounded-full bg-ink/8 px-4 text-[13px] font-medium text-ink transition hover:bg-ink/12 disabled:opacity-50"
-            >
-              {loading
-                ? "Claude is writing …"
-                : draft
-                  ? open
-                    ? "Hide draft"
-                    : "Show draft"
-                  : "Generate draft"}
-            </button>
-          )}
-        </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setDetailOpen(true)}
+          aria-label={`${match.title} — ${de ? "Details ansehen" : "view details"}`}
+          className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-night transition hover:bg-ink/85"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M9 7h8v8" />
+          </svg>
+        </button>
       </div>
 
       {applyError && (
@@ -236,26 +297,44 @@ function MatchCard({
           {applyError}
         </p>
       )}
-      {error && (
+      {error && !detailOpen && (
         <p className="mt-4 rounded-xl bg-ink/[0.05] px-4 py-3 text-sm leading-relaxed text-mist">
           {error}
         </p>
       )}
 
-      {draft && open && (
-        <div className="mt-4 rounded-2xl bg-ink/[0.03] p-5">
-          <p className="text-xs font-medium tracking-wider text-fog uppercase">
-            Draft generated by Claude — always review before sending
-          </p>
-          <p className="mt-3 whitespace-pre-wrap leading-relaxed text-mist">{draft}</p>
-        </div>
+      {detailOpen && (
+        <JobDetail
+          match={match}
+          applied={applied}
+          applying={applying}
+          onApply={applyDirect}
+          draft={draft}
+          draftOpen={draftOpen}
+          draftLoading={loading}
+          onGenerateDraft={generateDraft}
+          applyError={applyError}
+          draftError={error}
+          onShowScoreDetail={() => {
+            setDetailOpen(false);
+            onScoreDetail(match);
+          }}
+          onClose={() => setDetailOpen(false)}
+        />
       )}
     </article>
   );
 }
 
-export default function MatchList({ matches }: { matches: Match[] }) {
+export default function MatchList({
+  matches,
+  applicantsByJob = {},
+}: {
+  matches: Match[];
+  applicantsByJob?: Record<string, { name: string }[]>;
+}) {
   const { lang } = useLang();
+  const de = lang === "de";
   const [status, setStatus] = useState("All");
   const [platform, setPlatform] = useState("All");
   const [category, setCategory] = useState<CategoryKey | "All">("All");
@@ -317,6 +396,12 @@ export default function MatchList({ matches }: { matches: Match[] }) {
         ? "bg-ink text-night"
         : "bg-ink/6 text-mist hover:bg-ink/10 hover:text-ink"
     }`;
+  const catChip = (active: boolean) =>
+    `press shrink-0 rounded-full px-4 py-2 text-[13px] font-medium whitespace-nowrap transition ${
+      active
+        ? "bg-ink text-night"
+        : "bg-ink/6 text-mist hover:bg-ink/10 hover:text-ink"
+    }`;
 
   return (
     <div className="mt-6">
@@ -348,8 +433,44 @@ export default function MatchList({ matches }: { matches: Match[] }) {
         )}
       </label>
 
+      {/* Kategorie-Zeile wie im Vorbild: eine ruhige Chip-Reihe,
+          aktive Kategorie als schwarze Pill. */}
       <div
-        className="mt-4 flex flex-wrap items-center gap-2"
+        className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
+        role="group"
+        aria-label={de ? "Kategorien filtern" : "Filter by category"}
+      >
+        <button
+          type="button"
+          onClick={() => setCategory("All")}
+          aria-pressed={category === "All"}
+          className={catChip(category === "All")}
+        >
+          {de ? "Alle Kategorien" : "All categories"}
+        </button>
+        {categories.map((c) => (
+          <button
+            key={c.key}
+            type="button"
+            onClick={() => setCategory(c.key)}
+            aria-pressed={category === c.key}
+            className={catChip(category === c.key)}
+          >
+            {pickBi(lang, c.label)}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setOnlyMine((v) => !v)}
+          aria-pressed={onlyMine}
+          className={catChip(onlyMine)}
+        >
+          {de ? "Nur mein Profil" : "My profile only"}
+        </button>
+      </div>
+
+      <div
+        className="mt-2.5 flex flex-wrap items-center gap-2"
         role="group"
         aria-label="Filter and sort matches"
       >
@@ -394,45 +515,21 @@ export default function MatchList({ matches }: { matches: Match[] }) {
           </button>
         </span>
       </div>
-      <div
-        className="mt-2 flex flex-wrap items-center gap-2"
-        role="group"
-        aria-label={lang === "de" ? "Kategorien filtern" : "Filter by category"}
-      >
-        <button
-          type="button"
-          onClick={() => setOnlyMine((v) => !v)}
-          aria-pressed={onlyMine}
-          className={chip(onlyMine)}
-        >
-          {lang === "de" ? "Nur mein Profil" : "My profile only"}
-        </button>
-        <button
-          type="button"
-          onClick={() => setCategory("All")}
-          aria-pressed={category === "All"}
-          className={chip(category === "All")}
-        >
-          {lang === "de" ? "Alle Kategorien" : "All categories"}
-        </button>
-        {categories.map((c) => (
-          <button
-            key={c.key}
-            type="button"
-            onClick={() => setCategory(c.key)}
-            aria-pressed={category === c.key}
-            className={chip(category === c.key)}
-          >
-            {pickBi(lang, c.label)}
-          </button>
-        ))}
-      </div>
       <p className="mt-3 text-sm text-fog" aria-live="polite">
         {visible.length} of {matches.length} matches
       </p>
       <div className="mt-3 flex flex-col gap-3">
         {visible.map((m, i) => (
-          <MatchCard key={m.id} match={m} index={i} onScoreTap={setSheetMatch} />
+          <MatchCard
+            key={m.id}
+            match={m}
+            index={i}
+            applicants={
+              m.directJobId ? (applicantsByJob[m.directJobId] ?? []) : []
+            }
+            onScoreTap={setSheetMatch}
+            onScoreDetail={setDetailMatch}
+          />
         ))}
         {visible.length === 0 && (
           <div className="flex flex-col items-center rounded-[24px] bg-panel px-6 py-12 text-center">
@@ -449,7 +546,7 @@ export default function MatchList({ matches }: { matches: Match[] }) {
       {sheetMatch?.breakdown && (
         <ScoreSheet
           title={sheetMatch.title}
-          subtitle={`${sheetMatch.company} · ${sheetMatch.platform}${sheetMatch.score >= 90 ? (lang === "de" ? " · Top-Match" : " · Top match") : ""}`}
+          subtitle={`${sheetMatch.company} · ${sheetMatch.platform}${sheetMatch.score >= 90 ? (de ? " · Top-Match" : " · Top match") : ""}`}
           breakdown={sheetMatch.breakdown}
           reason={sheetMatch.reason}
           onClose={() => setSheetMatch(null)}

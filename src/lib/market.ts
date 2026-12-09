@@ -340,6 +340,16 @@ export function directJobToMatch(
     reason,
     status: appliedJobIds.has(job.id) ? "Sent" : "New",
     jobText: job.description,
+    rateLabel:
+      job.budgetMin > 0 && job.budgetMin < job.budgetMax
+        ? `€${job.budgetMin}–${job.budgetMax}`
+        : `€${job.budgetMax}`,
+    skills: job.skills,
+    facts: {
+      budget: `€${job.budgetMin}–€${job.budgetMax} / day`,
+      duration: job.duration,
+      place: job.remote,
+    },
     category: job.field ?? categoryForSkills(job.skills),
     origin: "direct",
     directJobId: job.id,
