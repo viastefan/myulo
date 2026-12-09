@@ -17,7 +17,7 @@ export function TrustStatusChip({
 }) {
   if (status === "verified") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0a5c63] px-2.5 py-1 text-xs font-semibold text-white">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol px-2.5 py-1 text-xs font-semibold text-white">
         <svg
           viewBox="0 0 24 24"
           fill="none"

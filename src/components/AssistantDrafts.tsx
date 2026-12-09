@@ -152,7 +152,7 @@ export default function AssistantDrafts({
                   {d.sentAt ? formatDate(d.sentAt) : "–"}
                 </p>
               </div>
-              <span className="rounded-full bg-[#0a5c63] px-3 py-1.5 text-xs font-semibold text-white">
+              <span className="rounded-full bg-petrol px-3 py-1.5 text-xs font-semibold text-white">
                 {de ? "Gesendet · via Claude" : "Sent · via Claude"}
               </span>
             </div>

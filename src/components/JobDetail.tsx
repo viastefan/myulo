@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Match } from "@/lib/data";
 import { LogoGlyph } from "@/components/LogoMark";
+import { Button } from "@/components/ui";
 import { ScoreRing } from "@/components/ScoreRing";
 import { componentLabel, pickBi, topPart } from "@/lib/score";
 import { useLang } from "@/components/Lang";
@@ -30,7 +31,7 @@ const platformLogos: Record<string, string> = {
 function BigLogoChip({ match }: { match: Match }) {
   if (match.origin === "direct") {
     return (
-      <span className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-[#0a5c63]">
+      <span className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-petrol">
         <LogoGlyph tone="white" className="w-[52%]" />
       </span>
     );
@@ -52,7 +53,7 @@ function BigLogoChip({ match }: { match: Match }) {
 
 function CheckChip() {
   return (
-    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0a5c63]">
+    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-petrol">
       <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
         <path d="M4.5 12.5 L 10 18 L 19.5 6.5" />
       </svg>
@@ -169,7 +170,7 @@ export function JobDetail({
               <button
                 type="button"
                 onClick={onShowScoreDetail}
-                className="press mt-2.5 text-sm font-semibold text-[#0a5c63]"
+                className="press mt-2.5 text-sm font-semibold text-petrol"
               >
                 {de ? "Score im Detail ansehen →" : "See the score in detail →"}
               </button>
@@ -246,15 +247,11 @@ export function JobDetail({
             über der AI-Leiste, die darunter sichtbar bleibt. */}
         <div className="sticky bottom-[132px] z-10 mt-8 flex items-center gap-2.5 md:bottom-8">
           {isDirect ? (
-            <button
-              type="button"
+            <Button
+              variant={applied ? "petrol" : "primary"}
               onClick={onApply}
-              disabled={applying || applied}
-              className={`press inline-flex min-h-[54px] flex-1 items-center justify-center rounded-full px-6 text-[15px] font-semibold shadow-lg transition disabled:opacity-100 ${
-                applied
-                  ? "bg-[#0a5c63] text-white"
-                  : "bg-ink text-night hover:bg-ink/85 disabled:opacity-50"
-              }`}
+              disabled={applying}
+              className="min-h-[54px] flex-1 px-6 font-semibold shadow-lg"
             >
               {applied
                 ? de
@@ -267,7 +264,7 @@ export function JobDetail({
                   : de
                     ? "Mit einem Klick bewerben"
                     : "Apply with one click"}
-            </button>
+            </Button>
           ) : (
             <button
               type="button"

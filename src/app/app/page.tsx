@@ -47,7 +47,7 @@ function Tile({
     <Link
       href={href}
       className={`press flex flex-col rounded-[28px] p-5 sm:p-6 ${
-        petrol ? "bg-[#0a5c63] text-white" : "bg-panel"
+        petrol ? "bg-petrol text-white" : "bg-panel"
       } ${className}`}
     >
       {children}
@@ -153,7 +153,7 @@ export default async function OverviewPage() {
           <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6 lg:col-span-4">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="font-display text-lg font-medium text-ink">{de ? "Deine Postings" : "Your postings"}</h2>
-              <Link href="/app/postings" className="text-sm font-medium text-[#0a5c63]">
+              <Link href="/app/postings" className="text-sm font-medium text-petrol">
                 {de ? "Alle ansehen" : "View all"}
               </Link>
             </div>
@@ -340,7 +340,7 @@ export default async function OverviewPage() {
                 <img src={l.src} alt="" loading="lazy" className="max-h-6 w-auto max-w-full object-contain" />
               </span>
             ))}
-            <span className="flex aspect-square items-center justify-center rounded-[20px] bg-[#0a5c63] font-display text-lg font-semibold text-white">
+            <span className="flex aspect-square items-center justify-center rounded-[20px] bg-petrol font-display text-lg font-semibold text-white">
               +48
             </span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -410,7 +410,7 @@ export default async function OverviewPage() {
             </h2>
             <Link
               href="/app/matches"
-              className="text-sm font-medium text-[#0a5c63]"
+              className="text-sm font-medium text-petrol"
             >
               {de ? "Alle ansehen" : "View all"}
             </Link>
@@ -422,6 +422,64 @@ export default async function OverviewPage() {
           </ul>
         </div>
       </div>
+
+      {/* Netzwerk-Reihe im NetworkMosaic-Stil der Website: runde
+          Porträts + runde Logo-Blasen + Petrol-Zähler, eine ruhige
+          Zeile als wiederkehrendes Marken-Element der Übersicht. */}
+      <section className="mt-3 rounded-[28px] bg-panel p-5 sm:p-6">
+        <div
+          className="flex items-center gap-3 overflow-hidden sm:gap-4"
+          aria-hidden="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&h=160&fit=crop&crop=faces"
+            alt=""
+            loading="lazy"
+            className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-ink/10 sm:h-16 sm:w-16"
+          />
+          {[platformLogoFiles[0], platformLogoFiles[2]].map((l) => (
+            <span
+              key={l.name}
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-ink/10 sm:h-16 sm:w-16"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.src} alt="" loading="lazy" className="h-auto w-[62%] object-contain" />
+            </span>
+          ))}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&h=160&fit=crop&crop=faces"
+            alt=""
+            loading="lazy"
+            className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-ink/10 sm:h-14 sm:w-14"
+          />
+          <span className="font-display flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-petrol text-base font-semibold text-white sm:h-16 sm:w-16">
+            +48
+          </span>
+          {[platformLogoFiles[4], platformLogoFiles[5]].map((l) => (
+            <span
+              key={l.name}
+              className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-ink/10 sm:flex sm:h-16 sm:w-16"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.src} alt="" loading="lazy" className="h-auto w-[62%] object-contain" />
+            </span>
+          ))}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=160&h=160&fit=crop&crop=faces"
+            alt=""
+            loading="lazy"
+            className="hidden h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-ink/10 sm:block sm:h-14 sm:w-14"
+          />
+        </div>
+        <p className="mt-4 text-[13px] font-medium text-mist">
+          {de
+            ? "Dein Netzwerk: Freelancer, Clients und 48 Plattformen in einer Ansicht"
+            : "Your network: freelancers, clients and 48 platforms in one view"}
+        </p>
+      </section>
 
       {/* Weitere Bereiche (nur mobil): was nicht in der Tab-Bar steht */}
       <section className="mt-8 md:hidden">

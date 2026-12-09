@@ -156,6 +156,27 @@ export async function createApiToken(
   return { token: plaintext, meta };
 }
 
+/** Alle Tokens eines Kontos endgültig entfernen (Konto-Löschung):
+ *  Nutzer-Datei löschen + jeden Index-Eintrag tombstonen, damit kein
+ *  Token die Löschung überlebt. */
+export async function deleteAllApiTokens(email: string): Promise<void> {
+  const file = await loadFile(email);
+  for (const t of file.tokens) {
+    await tombstoneIndex(t.hash, t.id);
+    await deleteKey(indexKey(t.hash));
+  }
+  try {
+    if (blobAvailable()) {
+      const { del } = await import("@vercel/blob");
+      await del(userKey(email));
+    } else {
+      await fs.unlink(tmpPath(userKey(email)));
+    }
+  } catch {
+    // Bereits weg — Zielzustand erreicht.
+  }
+}
+
 export async function revokeApiToken(
   email: string,
   id: string,

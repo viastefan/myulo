@@ -322,7 +322,7 @@ export default function ClientChat() {
             <p
               className={
                 b.from === "user"
-                  ? "max-w-[85%] rounded-3xl rounded-br-lg bg-[#0a5c63] px-4 py-2.5 text-[15px] leading-relaxed text-white"
+                  ? "max-w-[85%] rounded-3xl rounded-br-lg bg-petrol px-4 py-2.5 text-[15px] leading-relaxed text-white"
                   : "max-w-[85%] rounded-3xl rounded-bl-lg bg-ink/[0.05] px-4 py-2.5 text-[15px] leading-relaxed text-ink"
               }
             >
@@ -339,7 +339,7 @@ export default function ClientChat() {
                 <h3 className="font-display text-[15px] font-semibold text-ink">
                   {de ? "Dein Briefing" : "Your briefing"}
                 </h3>
-                <span className="rounded-full bg-[#0a5c63]/10 px-2.5 py-1 text-xs font-semibold text-[#0a5c63]">
+                <span className="rounded-full bg-petrol/10 px-2.5 py-1 text-xs font-semibold text-petrol">
                   {de ? "Strukturiert · regelbasiert" : "Structured · rule-based"}
                 </span>
               </div>
@@ -365,7 +365,7 @@ export default function ClientChat() {
                   type="button"
                   disabled={posting || posted}
                   onClick={postBriefing}
-                  className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:bg-[#0a5c63] disabled:text-white"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:bg-petrol disabled:text-white"
                 >
                   {posted
                     ? de ? "Als Projekt gepostet ✓" : "Posted as a project ✓"
@@ -377,7 +377,7 @@ export default function ClientChat() {
                   type="button"
                   disabled={bulkSending || results.length === 0}
                   onClick={sendToTop3}
-                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#0a5c63] px-5 text-sm font-semibold text-white transition hover:bg-[#0a5c63]/90 disabled:opacity-50"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-petrol px-5 text-sm font-semibold text-white transition hover:bg-petrol/90 disabled:opacity-50"
                 >
                   {bulkSending
                     ? de ? "Wird gesendet …" : "Sending …"
@@ -389,7 +389,7 @@ export default function ClientChat() {
                   {de
                     ? "Dein Projekt ist live — alle Freelancer sehen es in ihren Matches. "
                     : "Your project is live — every freelancer sees it in their matches. "}
-                  <a href="/app/postings" className="font-semibold text-[#0a5c63] underline underline-offset-2">
+                  <a href="/app/postings" className="font-semibold text-petrol underline underline-offset-2">
                     {de ? "Zu deinen Postings" : "View your postings"}
                   </a>
                 </p>
@@ -439,7 +439,7 @@ export default function ClientChat() {
                   type="button"
                   disabled={sentTo[f.id]}
                   onClick={() => sendRequest(f)}
-                  className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-ink px-4 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:bg-[#0a5c63] disabled:text-white"
+                  className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-ink px-4 text-sm font-semibold text-night transition hover:bg-ink/85 disabled:bg-petrol disabled:text-white"
                 >
                   {sentTo[f.id]
                     ? de ? "Anfrage gesendet ✓" : "Request sent ✓"
@@ -468,11 +468,11 @@ export default function ClientChat() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={de ? "Dein Bedarf in einem Satz …" : "Your need in one sentence …"}
-            className="min-h-[48px] flex-1 rounded-full bg-ink/[0.04] px-5 text-[15px] text-ink outline-none placeholder:text-ink/40 focus:ring-2 focus:ring-[#0a5c63]/40"
+            className="min-h-[48px] flex-1 rounded-full bg-ink/[0.04] px-5 text-[15px] text-ink outline-none placeholder:text-ink/40 focus:ring-2 focus:ring-petrol/40"
           />
           <button
             type="submit"
-            className="inline-flex min-h-[48px] items-center rounded-full bg-[#0a5c63] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0a5c63]/90"
+            className="inline-flex min-h-[48px] items-center rounded-full bg-petrol px-5 text-[15px] font-semibold text-white transition hover:bg-petrol/90"
           >
             {de ? "Senden" : "Send"}
           </button>
@@ -488,7 +488,7 @@ export default function ClientChat() {
               onClick={() => { setCategory(c.key); ask(2, de ? categoryLabel(c.key).de : categoryLabel(c.key).en); }}
               className={
                 c.key === category
-                  ? "min-h-[40px] rounded-full bg-[#0a5c63] px-4 text-sm font-semibold text-white"
+                  ? "min-h-[40px] rounded-full bg-petrol px-4 text-sm font-semibold text-white"
                   : "min-h-[40px] rounded-full bg-ink/[0.05] px-4 text-sm font-medium text-ink transition hover:bg-ink/[0.09]"
               }
             >

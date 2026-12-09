@@ -7,6 +7,7 @@ import { LogoGlyph } from "@/components/LogoMark";
 import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
 import { ScoreDetail } from "@/components/ScoreDetail";
 import { JobDetail } from "@/components/JobDetail";
+import { EmptyState } from "@/components/ui";
 import { useLang } from "@/components/Lang";
 import { componentLabel, pickBi, topPart } from "@/lib/score";
 import {
@@ -45,7 +46,7 @@ const platformLogos: Record<string, string> = {
 function LogoChip({ match }: { match: Match }) {
   if (match.origin === "direct") {
     return (
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#0a5c63]">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-petrol">
         <LogoGlyph tone="white" className="w-[52%]" />
       </span>
     );
@@ -260,21 +261,21 @@ function MatchCard({
                 </span>
               )}
               {match.breakdown && (
-                <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
+                <span className="chip-petrol px-3 py-1.5 text-xs">
                   {de ? "Stärkste Seite" : "Strongest"}:{" "}
                   {pickBi(lang, componentLabel(topPart(match.breakdown).key))} ·{" "}
                   {topPart(match.breakdown).value}
                 </span>
               )}
               {isDirect && (
-                <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
+                <span className="chip-petrol px-3 py-1.5 text-xs">
                   Direct on Myulo
                 </span>
               )}
             </>
           )}
           {isDirect && applied && (
-            <span className="text-[13px] font-medium text-[#0a5c63]">
+            <span className="text-[13px] font-medium text-petrol">
               {de ? "Beworben ✓" : "Applied ✓"}
             </span>
           )}
@@ -532,15 +533,13 @@ export default function MatchList({
           />
         ))}
         {visible.length === 0 && (
-          <div className="flex flex-col items-center rounded-[24px] bg-panel px-6 py-12 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0a5c63]/10">
-              <LogoGlyph tone="petrol" className="h-7 w-7" />
-            </span>
-            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-mist">
-              No matches with this filter — widen the search and the next
-              projects will land here.
-            </p>
-          </div>
+          <EmptyState
+            text={
+              de
+                ? "Keine Matches mit diesem Filter — erweitere die Suche, dann landen die nächsten Projekte hier."
+                : "No matches with this filter — widen the search and the next projects will land here."
+            }
+          />
         )}
       </div>
       {sheetMatch?.breakdown && (

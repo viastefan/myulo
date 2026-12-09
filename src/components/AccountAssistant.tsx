@@ -96,7 +96,7 @@ export default function AccountAssistant({
         );
       case "running":
         return (
-          <span className="rounded-full bg-[#0a5c63]/12 px-3 py-1 text-xs font-medium text-[#0a5c63]">
+          <span className="rounded-full bg-petrol/12 px-3 py-1 text-xs font-medium text-petrol">
             {de ? "Erstellung läuft …" : "Creation running …"}
           </span>
         );
@@ -142,7 +142,7 @@ export default function AccountAssistant({
         aria-label={`${connectedCount}/${platforms.length}`}
       >
         <div
-          className="h-full rounded-full bg-[#0a5c63] transition-all duration-500"
+          className="h-full rounded-full bg-petrol transition-all duration-500"
           style={{
             width: `${platforms.length ? (connectedCount / platforms.length) * 100 : 0}%`,
           }}
@@ -157,7 +157,7 @@ export default function AccountAssistant({
             <li
               key={p.id}
               className={`rounded-[20px] px-4 py-3.5 transition ${
-                isActive ? "bg-ink/[0.04] ring-1 ring-[#0a5c63]/30" : "bg-ink/[0.02]"
+                isActive ? "bg-ink/[0.04] ring-1 ring-petrol/30" : "bg-ink/[0.02]"
               }`}
             >
               <div className="flex flex-wrap items-center gap-3">

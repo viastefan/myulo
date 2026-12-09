@@ -6,6 +6,7 @@ import { LangToggle, useLang } from "@/components/Lang";
 import ChatOnboarding from "@/components/ChatOnboarding";
 import TrustExperience from "@/components/TrustExperience";
 import ApiTokens from "@/components/ApiTokens";
+import { Button } from "@/components/ui";
 import { demoTrustRecord, trustSummary } from "@/lib/trust-record";
 import {
   computeProfileScore,
@@ -56,7 +57,18 @@ export default function ProfilPage() {
   const de = lang === "de";
   const [profile, setProfile] = useState<Profile>(emptyProfile);
   const [hasStored, setHasStored] = useState(false);
-  const [me, setMe] = useState<{ name: string; email: string } | null>(null);
+  const [me, setMe] = useState<{
+    name: string;
+    email: string;
+    emailVerified?: boolean;
+  } | null>(null);
+  const [resendState, setResendState] = useState<
+    "idle" | "sending" | "sent" | "pending" | "error"
+  >("idle");
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+  const [deleteBusy, setDeleteBusy] = useState(false);
   const [availability, setAvailability] = useState<Availability>("now");
   const [availOpen, setAvailOpen] = useState(false);
   const [shareNote, setShareNote] = useState("");
@@ -84,7 +96,12 @@ export default function ProfilPage() {
     fetch("/api/me")
       .then((r) => r.json())
       .then((d) => {
-        if (d.ok) setMe({ name: d.name, email: d.email });
+        if (d.ok)
+          setMe({
+            name: d.name,
+            email: d.email,
+            emailVerified: d.emailVerified,
+          });
       })
       .catch(() => {});
   }, []);
@@ -151,6 +168,58 @@ export default function ProfilPage() {
         );
       }
       window.setTimeout(() => setShareNote(""), 2600);
+    }
+  }
+
+  async function resendVerification() {
+    if (resendState === "sending") return;
+    setResendState("sending");
+    try {
+      const res = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+      });
+      const d = await res.json().catch(() => ({}));
+      if (d.mailStatus === "pending") {
+        setResendState("pending");
+      } else if (res.ok) {
+        setResendState("sent");
+      } else {
+        setResendState("error");
+      }
+    } catch {
+      setResendState("error");
+    }
+  }
+
+  async function deleteAccount() {
+    if (deleteBusy || deletePassword.length === 0) return;
+    setDeleteBusy(true);
+    setDeleteError("");
+    try {
+      const res = await fetch("/api/account/delete", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ password: deletePassword }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || d.ok === false) {
+        throw new Error(
+          d.error ??
+            (de
+              ? "Das Löschen hat nicht geklappt."
+              : "Deleting didn't work."),
+        );
+      }
+      window.location.href = "/login";
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error
+          ? err.message
+          : de
+            ? "Das Löschen hat nicht geklappt."
+            : "Deleting didn't work.",
+      );
+      setDeleteBusy(false);
     }
   }
 
@@ -293,6 +362,54 @@ export default function ProfilPage() {
         <LangToggle />
       </div>
 
+      {/* Verifizierungs-Banner: nur, wenn /api/me ausdrücklich
+          emailVerified === false meldet (true/undefined: kein Banner). */}
+      {me?.emailVerified === false && (
+        <section className="card mt-6 flex flex-wrap items-center gap-4 p-5 sm:p-6">
+          <span
+            className="h-2.5 w-2.5 shrink-0 rounded-full bg-petrol"
+            aria-hidden="true"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-[15px] font-semibold text-ink">
+              {de
+                ? "Bitte bestätige deine E-Mail-Adresse"
+                : "Please confirm your email address"}
+            </p>
+            <p className="mt-0.5 text-sm leading-relaxed text-mist">
+              {resendState === "sent"
+                ? de
+                  ? "Bestätigungs-Mail ist unterwegs — bitte prüfe dein Postfach."
+                  : "Confirmation email is on its way — please check your inbox."
+                : resendState === "pending"
+                  ? de
+                    ? "Der E-Mail-Versand wird gerade eingerichtet — dein Bestätigungslink kommt in Kürze."
+                    : "Email sending is being set up — your confirmation link will arrive shortly."
+                  : resendState === "error"
+                    ? de
+                      ? "Das hat gerade nicht geklappt — bitte versuch es gleich noch einmal."
+                      : "That didn't work just now — please try again in a moment."
+                    : de
+                      ? "Wir haben dir einen Bestätigungslink geschickt. Erst danach ist dein Konto vollständig aktiviert."
+                      : "We sent you a confirmation link. Your account is fully activated once you confirm."}
+            </p>
+          </div>
+          <Button
+            variant="petrol"
+            onClick={resendVerification}
+            disabled={resendState === "sending" || resendState === "sent"}
+          >
+            {resendState === "sending"
+              ? de
+                ? "Einen Moment …"
+                : "One moment …"
+              : de
+                ? "Bestätigungs-Mail erneut senden"
+                : "Resend confirmation email"}
+          </Button>
+        </section>
+      )}
+
       {/* Kopf-Karte nach dem Vorbild: großes Portrait, Name,
           Erfahrungs-Angabe, Verfügbarkeits-Status, zwei schwarze
           Pill-Buttons mit echten Aktionen, Bearbeiten-Knopf oben rechts. */}
@@ -334,7 +451,7 @@ export default function ProfilPage() {
             </p>
             <p className="mt-2.5 flex items-center gap-2 text-sm font-medium text-ink">
               <span
-                className={`h-2 w-2 shrink-0 rounded-full ${availability === "full" ? "bg-ink/30" : "bg-[#0a5c63]"}`}
+                className={`h-2 w-2 shrink-0 rounded-full ${availability === "full" ? "bg-ink/30" : "bg-petrol"}`}
                 aria-hidden="true"
               />
               {availabilityLabel}
@@ -372,7 +489,7 @@ export default function ProfilPage() {
                   onClick={() => chooseAvailability(value)}
                   className={`press block w-full rounded-xl px-4 py-2.5 text-left text-[15px] transition ${
                     availability === value
-                      ? "bg-[#0a5c63]/10 font-semibold text-[#0a5c63]"
+                      ? "bg-petrol/10 font-semibold text-petrol"
                       : "text-ink hover:bg-ink/[0.04]"
                   }`}
                 >
@@ -425,7 +542,7 @@ export default function ProfilPage() {
                 : `${summary.verified} verified projects from ${summary.sources.length} sources — clients see exactly this history with your application.`}
             </p>
           </div>
-          <span className="rounded-full bg-[#0a5c63] px-3.5 py-1.5 text-[13px] font-semibold text-white">
+          <span className="rounded-full bg-petrol px-3.5 py-1.5 text-[13px] font-semibold text-white">
             {de ? `${summary.verified} verifiziert` : `${summary.verified} verified`}
           </span>
         </div>
@@ -457,7 +574,7 @@ export default function ProfilPage() {
               <ul className="mt-3.5 flex flex-col gap-2">
                 {profileScore.levers.map((lever) => (
                   <li key={lever.label.en} className="flex items-center gap-2.5 text-sm">
-                    <span className="font-display shrink-0 rounded-full bg-[#0a5c63]/10 px-2 py-0.5 text-[12px] font-semibold text-[#0a5c63] tabular-nums">
+                    <span className="font-display shrink-0 rounded-full bg-petrol/10 px-2 py-0.5 text-[12px] font-semibold text-petrol tabular-nums">
                       +{lever.gain}
                     </span>
                     <span className="text-ink">{pickBi(lang, lever.label)}</span>
@@ -697,6 +814,84 @@ export default function ProfilPage() {
           )}
         </div>
       </form>
+
+      {/* Konto & Daten: Export als JSON, Löschen nur nach Inline-
+          Bestätigung mit Passwort (kein window.confirm). */}
+      <h2 className="font-display mt-14 text-lg font-medium text-ink">
+        {de ? "Konto & Daten" : "Account & data"}
+      </h2>
+      <section className="card mt-4 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="max-w-md text-[15px] leading-relaxed text-mist">
+            {de
+              ? "Lade alle deine Daten als JSON herunter — Profil, Bewerbungen und Einstellungen."
+              : "Download all your data as JSON — profile, applications and settings."}
+          </p>
+          <Button href="/api/account/export" variant="soft">
+            {de ? "Meine Daten herunterladen (JSON)" : "Download my data (JSON)"}
+          </Button>
+        </div>
+        <div className="mt-6">
+          {!deleteOpen ? (
+            <button
+              type="button"
+              onClick={() => setDeleteOpen(true)}
+              className="press text-[15px] font-medium text-error transition hover:opacity-80"
+            >
+              {de ? "Konto löschen" : "Delete account"}
+            </button>
+          ) : (
+            <div className="flex flex-col gap-3">
+              <p className="max-w-md text-[15px] leading-relaxed text-mist">
+                {de
+                  ? "Das löscht dein Konto und alle deine Daten endgültig. Bitte gib zur Bestätigung dein Passwort ein."
+                  : "This permanently deletes your account and all your data. Please enter your password to confirm."}
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <input
+                  type="password"
+                  value={deletePassword}
+                  onChange={(e) => setDeletePassword(e.target.value)}
+                  placeholder={de ? "Passwort" : "Password"}
+                  autoComplete="current-password"
+                  aria-label={de ? "Passwort zur Bestätigung" : "Password to confirm"}
+                  className="h-[46px] w-full max-w-xs rounded-xl bg-ink/[0.04] px-4 text-base text-ink ring-1 ring-ink/10 transition placeholder:text-fog focus:ring-ink/40 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={deleteAccount}
+                  disabled={deleteBusy || deletePassword.length === 0}
+                  className="btn press min-h-[46px] bg-[#c62f3b] px-5 text-[15px] text-white disabled:opacity-50"
+                >
+                  {deleteBusy
+                    ? de
+                      ? "Einen Moment …"
+                      : "One moment …"
+                    : de
+                      ? "Endgültig löschen"
+                      : "Permanently delete"}
+                </button>
+                <Button
+                  variant="soft"
+                  onClick={() => {
+                    setDeleteOpen(false);
+                    setDeletePassword("");
+                    setDeleteError("");
+                  }}
+                  className="min-h-[46px]"
+                >
+                  {de ? "Abbrechen" : "Cancel"}
+                </Button>
+              </div>
+              {deleteError && (
+                <p className="text-sm text-error" role="alert">
+                  {deleteError}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
     </>
   );
 }

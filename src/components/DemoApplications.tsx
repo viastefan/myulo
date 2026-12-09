@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { demoApplications } from "@/lib/data";
 import { useLang } from "@/components/Lang";
+import { EmptyState } from "@/components/ui";
 import type { Lang } from "@/lib/i18n";
 
 const statusClass: Record<string, string> = {
@@ -38,6 +39,16 @@ export default function DemoApplications() {
       </p>
 
       <div className="mt-6">
+        {demoApplications.length === 0 && (
+          <EmptyState
+            text={
+              de
+                ? "Noch keine Bewerbungen — deine Entwürfe und Sendungen erscheinen hier."
+                : "No applications yet — your drafts and sends will appear here."
+            }
+          />
+        )}
+        {demoApplications.length > 0 && (
         <div className="flex flex-col gap-3">
           {demoApplications.map((a) => {
             const isOpen = openId === a.id;
@@ -97,6 +108,7 @@ export default function DemoApplications() {
             );
           })}
         </div>
+        )}
       </div>
     </>
   );

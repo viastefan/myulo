@@ -82,7 +82,7 @@ export default function ApiTokens() {
       </p>
 
       {fresh && (
-        <div className="mt-5 rounded-2xl bg-[#0a5c63]/[0.07] p-4">
+        <div className="mt-5 rounded-2xl bg-petrol/[0.07] p-4">
           <p className="text-[15px] font-semibold text-ink">
             {de
               ? "Dein Token — wird nur dieses eine Mal gezeigt:"
@@ -110,14 +110,14 @@ export default function ApiTokens() {
           onChange={(e) => setName(e.target.value)}
           maxLength={60}
           aria-label={de ? "Token-Name" : "Token name"}
-          className="min-h-[44px] flex-1 rounded-full bg-ink/[0.04] px-4 text-[15px] text-ink outline-none placeholder:text-ink/40 focus:ring-2 focus:ring-[#0a5c63]/40 sm:max-w-[240px]"
+          className="min-h-[44px] flex-1 rounded-full bg-ink/[0.04] px-4 text-[15px] text-ink outline-none placeholder:text-ink/40 focus:ring-2 focus:ring-petrol/40 sm:max-w-[240px]"
           placeholder="Claude"
         />
         <button
           type="button"
           onClick={create}
           disabled={busy}
-          className="inline-flex min-h-[44px] items-center rounded-full bg-[#0a5c63] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0a5c63]/90 disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center rounded-full bg-petrol px-5 text-[15px] font-semibold text-white transition hover:bg-petrol/90 disabled:opacity-50"
         >
           {de ? "Token erstellen" : "Create token"}
         </button>

@@ -14,6 +14,55 @@ export const MAIL_FROM = "Myulo <noreply@festag.app>";
 
 const APP = "https://myulo-r48e.vercel.app";
 
+/** Öffentliche Basis-URL für Links in Mails und API-Antworten. */
+export function appBase(): string {
+  return (process.env.NEXT_PUBLIC_APP_URL || APP).replace(/\/$/, "");
+}
+
+export type MailStatus = "sent" | "pending";
+
+/**
+ * Versand über Resend (REST, wie in der Wartelisten-Route).
+ * Ehrliche Zustände: Ohne gültigen RESEND_API_KEY oder bei einem
+ * Resend-Fehler ist der Status „pending" — die Mail gilt als NICHT
+ * zugestellt, der Aufrufer führt den Zustand (z. B. im Nutzer-
+ * Datensatz) und zeigt ihn an, statt Erfolg vorzutäuschen.
+ */
+export async function sendMail(opts: {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+}): Promise<MailStatus> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return "pending";
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "content-type": "application/json",
+        "User-Agent": "myulo/1.0",
+      },
+      body: JSON.stringify({
+        from: MAIL_FROM,
+        to: [opts.to],
+        subject: opts.subject,
+        html: opts.html,
+        text: opts.text,
+      }),
+    });
+    if (!res.ok) {
+      console.error("[mail] Resend rejected:", res.status);
+      return "pending";
+    }
+    return "sent";
+  } catch (err) {
+    console.error("[mail] Resend failed:", err);
+    return "pending";
+  }
+}
+
 const C = {
   canvas: "#0f0e0d",
   panel: "#161514",
@@ -183,4 +232,73 @@ Your Myulo team
 Please do not reply to this email — it was sent automatically.
 Myulo · A forma.si project`;
   return { html, text };
+}
+
+/** Bestätigungs-Mail nach der Registrierung (Verifizierungs-Link). */
+export function verifyMail(
+  firstName: string,
+  link: string,
+): { subject: string; html: string; text: string } {
+  const body = `
+    ${p(`Hi ${esc(firstName)},`)}
+    ${p("welcome to Myulo. Please confirm your email address so we know this inbox is really yours — it only takes one click.")}
+    <div style="margin:4px 0 24px;">${button(link, "Confirm email address")}</div>
+    ${p("Until then, your account is marked as unconfirmed. Existing functions stay available; the note disappears as soon as you confirm.")}
+    ${p("See you soon<br>Your Myulo team", "0")}
+  `;
+  const html = layout({
+    preheader: "Confirm your email address to finish setting up your Myulo account.",
+    chip: "Account",
+    title: "Confirm your email",
+    subtitle: "One click and your account is fully set up.",
+    body,
+  });
+  const text = `Hi ${firstName},
+
+welcome to Myulo. Please confirm your email address so we know this inbox is really yours — it only takes one click:
+
+${link}
+
+Until then, your account is marked as unconfirmed. The note disappears as soon as you confirm.
+
+See you soon
+Your Myulo team
+
+Please do not reply to this email — it was sent automatically.
+Myulo · A forma.si project`;
+  return { subject: "Confirm your Myulo email address", html, text };
+}
+
+/** Passwort-Reset-Mail (Link 60 Minuten gültig, einmal verwendbar). */
+export function resetMail(
+  firstName: string,
+  link: string,
+): { subject: string; html: string; text: string } {
+  const body = `
+    ${p(`Hi ${esc(firstName)},`)}
+    ${p("you asked to reset your Myulo password. Use the button below to set a new one — the link is valid for 60 minutes and works exactly once.")}
+    <div style="margin:4px 0 24px;">${button(link, "Set a new password")}</div>
+    ${p("If you did not ask for this, you can ignore this email — your password stays unchanged.")}
+    ${p("Your Myulo team", "0")}
+  `;
+  const html = layout({
+    preheader: "Reset your Myulo password — the link is valid for 60 minutes.",
+    chip: "Account",
+    title: "Reset your password",
+    subtitle: "The link works once and expires in 60 minutes.",
+    body,
+  });
+  const text = `Hi ${firstName},
+
+you asked to reset your Myulo password. Open this link to set a new one — it is valid for 60 minutes and works exactly once:
+
+${link}
+
+If you did not ask for this, you can ignore this email — your password stays unchanged.
+
+Your Myulo team
+
+Please do not reply to this email — it was sent automatically.
+Myulo · A forma.si project`;
+  return { subject: "Reset your Myulo password", html, text };
 }

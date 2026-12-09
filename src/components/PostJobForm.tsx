@@ -73,13 +73,13 @@ export default function PostJobForm() {
   if (status === "done") {
     return (
       <div className="mt-8 flex max-w-xl flex-col items-center rounded-[28px] bg-panel px-6 py-14 text-center">
-        <svg viewBox="0 0 52 52" className="h-16 w-16" aria-hidden="true">
+        <svg viewBox="0 0 52 52" className="h-16 w-16 text-petrol" aria-hidden="true">
           <circle
             cx="26"
             cy="26"
             r="24"
             fill="none"
-            stroke="#0a5c63"
+            stroke="currentColor"
             strokeWidth="2.5"
             strokeLinecap="round"
             className="success-circle"
@@ -87,7 +87,7 @@ export default function PostJobForm() {
           <path
             d="M15.5 27.5 23 35l13.5-15"
             fill="none"
-            stroke="#0a5c63"
+            stroke="currentColor"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"

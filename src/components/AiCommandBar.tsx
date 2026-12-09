@@ -168,7 +168,7 @@ export default function AiCommandBar() {
             type="submit"
             disabled={busy || prompt.trim().length < 3}
             aria-label={de ? "An Claude senden" : "Send to Claude"}
-            className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0a5c63] text-white shadow-[0_6px_16px_-6px_rgba(10,92,99,0.7)] transition disabled:opacity-35"
+            className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-petrol text-white shadow-[0_6px_16px_-6px_rgba(10,92,99,0.7)] transition disabled:opacity-35"
           >
             <svg
               viewBox="0 0 24 24"

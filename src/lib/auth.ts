@@ -43,7 +43,27 @@ export type StoredUser = {
   createdAt: string;
   /** Rolle im Marktplatz; fehlt sie (Alt-Konten), gilt „freelancer". */
   role?: UserRole;
+  /**
+   * E-Mail-Bestätigung (Masterbrand-Update): ISO-Zeitpunkt der
+   * Bestätigung. `null` = Registrierung erzeugt, Bestätigung steht
+   * aus. FEHLT das Feld (Bestandskonten vor diesem Update), gilt das
+   * Konto als bestätigt — niemand wird nachträglich ausgesperrt.
+   */
+  emailVerifiedAt?: string | null;
+  /**
+   * Versandstatus der letzten Konto-Mail (Bestätigung/Reset):
+   * „sent" = Resend hat angenommen, „pending" = Versand steht aus
+   * (kein gültiger RESEND_API_KEY) — der Link wurde erzeugt, der
+   * Zustand wird ehrlich geführt statt Erfolg vorzutäuschen.
+   */
+  mailStatus?: "sent" | "pending";
 };
+
+/** Bestätigt = Feld gesetzt ODER Bestandskonto ohne Feld. */
+export function isEmailVerified(user: StoredUser | null): boolean {
+  if (!user) return false;
+  return user.emailVerifiedAt !== null;
+}
 
 /** Demo-Konto – wird auf der Login-Seite offen ausgewiesen. */
 export const DEMO_USER: StoredUser = {
@@ -219,6 +239,7 @@ export async function createUser(
     passwordHash: await hashPassword(password),
     createdAt: new Date().toISOString(),
     role,
+    emailVerifiedAt: null,
   };
   if (!blobAvailable()) {
     throw new Error("blob-unavailable");
@@ -230,4 +251,68 @@ export async function createUser(
     addRandomSuffix: false,
   });
   return user;
+}
+
+/** Nutzer-Datensatz zurückschreiben (Bestätigung, Passwort, Mail-Status). */
+export async function saveUser(user: StoredUser): Promise<void> {
+  if (!blobAvailable()) throw new Error("blob-unavailable");
+  const { put } = await import("@vercel/blob");
+  await put(userKey(user.email), JSON.stringify(user, null, 2), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+  });
+}
+
+/** E-Mail als bestätigt markieren (Verifizierungs-Link wurde eingelöst). */
+export async function markEmailVerified(email: string): Promise<boolean> {
+  const user = await findUser(email);
+  if (!user || isEmailVerified(user)) return Boolean(user);
+  user.emailVerifiedAt = new Date().toISOString();
+  await saveUser(user);
+  return true;
+}
+
+/** Neues Passwort setzen (Reset-Flow) — Hash frisch mit neuem Salz. */
+export async function updateUserPassword(
+  email: string,
+  newPassword: string,
+): Promise<boolean> {
+  const user = await findUser(email);
+  if (!user) return false;
+  user.passwordHash = await hashPassword(newPassword);
+  // Ein erfolgreicher Reset beweist den Postfach-Zugriff — eine noch
+  // offene Bestätigung gilt damit als erledigt.
+  if (!isEmailVerified(user)) {
+    user.emailVerifiedAt = new Date().toISOString();
+  }
+  await saveUser(user);
+  return true;
+}
+
+/** Versandstatus der letzten Konto-Mail vermerken (ehrliche Führung). */
+export async function noteMailStatus(
+  email: string,
+  status: "sent" | "pending",
+): Promise<void> {
+  const user = await findUser(email);
+  if (!user || user.mailStatus === status) return;
+  user.mailStatus = status;
+  await saveUser(user).catch(() => undefined);
+}
+
+/** Eingebaute Konten (Demo/Test) sind keine echten Registrierungen. */
+export function isBuiltInEmail(email: string): boolean {
+  const n = email.trim().toLowerCase();
+  return (
+    n === DEMO_USER.email || n === TEST_USER.email || n === CLIENT_DEMO_USER.email
+  );
+}
+
+/** Nutzer-Datensatz endgültig löschen (Konto-Löschung, DSGVO). */
+export async function deleteUserRecord(email: string): Promise<void> {
+  if (!blobAvailable()) return;
+  const { del } = await import("@vercel/blob");
+  await del(userKey(email)).catch(() => undefined);
 }

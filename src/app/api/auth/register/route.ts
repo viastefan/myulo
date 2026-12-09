@@ -8,6 +8,7 @@ import {
   sessionCookieOptions,
   type UserRole,
 } from "@/lib/auth";
+import { sendVerificationMail } from "@/lib/account-mail";
 
 export const runtime = "nodejs";
 
@@ -52,7 +53,13 @@ export async function POST(req: Request) {
 
   try {
     const user = await createUser(name, email, password, role);
-    const res = NextResponse.json({ ok: true });
+    // Bestätigungs-Mail: Token wird erzeugt, Versand ehrlich als
+    // „sent"/„pending" geführt (pending = Resend noch nicht gültig
+    // eingerichtet). Das Konto startet „unbestätigt" (Banner in der
+    // App), die Session wird trotzdem gesetzt — sanfte Führung statt
+    // Aussperren, solange der Mailversand aussteht.
+    const mailStatus = await sendVerificationMail(user);
+    const res = NextResponse.json({ ok: true, mailStatus });
     res.cookies.set(
       SESSION_COOKIE,
       createSessionToken({

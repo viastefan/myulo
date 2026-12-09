@@ -83,6 +83,21 @@ export async function loadAgentSettings(
   }
 }
 
+/** Agent-Einstellungen eines Kontos endgültig löschen (Konto-Löschung). */
+export async function deleteAgentSettings(email: string): Promise<void> {
+  const normalized = email.trim().toLowerCase();
+  try {
+    if (blobAvailable()) {
+      const { del } = await import("@vercel/blob");
+      await del(storeKey(normalized));
+      return;
+    }
+    await fs.unlink(tmpFile(normalized));
+  } catch {
+    // Bereits weg — Zielzustand erreicht.
+  }
+}
+
 export async function saveAgentSettings(
   settings: AgentSettings,
 ): Promise<void> {

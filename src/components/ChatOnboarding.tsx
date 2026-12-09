@@ -293,7 +293,7 @@ export default function ChatOnboarding({
           ) : (
             <div
               key={i}
-              className="animate-fade-in max-w-[85%] self-end rounded-2xl rounded-br-md bg-[#0a5c63] px-4 py-3 text-[15px] leading-relaxed text-white"
+              className="animate-fade-in max-w-[85%] self-end rounded-2xl rounded-br-md bg-petrol px-4 py-3 text-[15px] leading-relaxed text-white"
             >
               {m.text}
             </div>
@@ -342,7 +342,7 @@ export default function ChatOnboarding({
               type="submit"
               disabled={busy || draft.trim().length === 0}
               aria-label={de ? "Senden" : "Send"}
-              className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0a5c63] text-white transition disabled:opacity-35"
+              className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-petrol text-white transition disabled:opacity-35"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
                 <path d="M12 19V5" />

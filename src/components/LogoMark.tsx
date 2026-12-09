@@ -7,8 +7,9 @@ export const M_PATH =
 
 /** Nur das Zeichen, ohne Kachel. Standard: Weiß (für feste dunkle Flächen).
  *  Mit tone="current" erbt es die Textfarbe (currentColor) und kippt mit dem Theme.
- *  tone="petrol" ist die Markenfarbe (#0A5C63) — so steht das Zeichen überall
- *  dort, wo es als Marke auftritt (Lockup, Login, Fließtext). */
+ *  tone="petrol" ist die Markenfarbe (Token --color-petrol) — so steht das
+ *  Zeichen überall dort, wo es als Marke auftritt (Lockup, Login, Fließtext).
+ *  Gelöst über currentColor + color-Variable, damit kein Hex im Code steht. */
 export function LogoGlyph({
   className = "",
   tone = "white",
@@ -20,13 +21,8 @@ export function LogoGlyph({
     <svg
       viewBox="-2 -2 724 574"
       className={className}
-      fill={
-        tone === "current"
-          ? "currentColor"
-          : tone === "petrol"
-            ? "#0A5C63"
-            : "#ffffff"
-      }
+      style={tone === "petrol" ? { color: "var(--color-petrol)" } : undefined}
+      fill={tone === "white" ? "#ffffff" : "currentColor"}
       fillRule="evenodd"
       aria-hidden="true"
     >

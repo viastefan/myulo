@@ -126,7 +126,7 @@ export function ScoreDetail({
         )}
 
         {flowRequests !== undefined && (
-          <section className="mt-3 rounded-[24px] bg-[#0a5c63]/[0.07] p-5 sm:p-6">
+          <section className="mt-3 rounded-[24px] bg-petrol/[0.07] p-5 sm:p-6">
             <h3 className="font-display text-[17px] font-semibold text-ink">
               {lang === "de" ? "Konstanter Flow" : "Constant flow"}
             </h3>
@@ -146,7 +146,7 @@ export function ScoreDetail({
             <ul className="mt-4 flex flex-col gap-3.5">
               {levers.map((lever) => (
                 <li key={lever.label.en} className="flex items-center gap-3.5">
-                  <span className="font-display shrink-0 rounded-full bg-[#0a5c63]/10 px-2.5 py-1 text-[13px] font-semibold text-[#0a5c63] tabular-nums">
+                  <span className="font-display shrink-0 rounded-full bg-petrol/10 px-2.5 py-1 text-[13px] font-semibold text-petrol tabular-nums">
                     +{lever.gain}
                   </span>
                   <span className="text-[15px] text-ink">

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Match } from "@/lib/data";
 import type { AlertConsent } from "@/lib/alerts";
 import MatchList from "@/components/MatchList";
+import { EmptyState } from "@/components/ui";
 import { useLang } from "@/components/Lang";
 import type { Bi, Lang } from "@/lib/i18n";
 
@@ -236,6 +237,21 @@ export default function AlertsPanel({
       </section>
 
       {/* Eigene Alert-Matches */}
+      {matches.length === 0 && (
+        <>
+          <h2 className="font-display mt-10 text-xl font-medium tracking-tight text-ink">
+            {de ? "Aus deinen Alerts" : "From your alerts"}
+          </h2>
+          <EmptyState
+            className="mt-4"
+            text={
+              de
+                ? "Noch keine Alerts ausgewertet — füge oben eine Alert-Mail ein, dann erscheinen deine Projekte hier."
+                : "No alerts evaluated yet — paste an alert email above and your projects will appear here."
+            }
+          />
+        </>
+      )}
       {matches.length > 0 && (
         <>
           <h2 className="font-display mt-10 text-xl font-medium tracking-tight text-ink">

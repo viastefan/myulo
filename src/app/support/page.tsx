@@ -34,7 +34,7 @@ export default async function SupportPage() {
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <a
             href="mailto:stefandirnberger@viawen.com"
-            className="press flex flex-col rounded-[24px] bg-[#0a5c63] p-6 text-white"
+            className="press flex flex-col rounded-[24px] bg-petrol p-6 text-white"
           >
             <span className="font-display text-lg font-medium">
               {de ? "Schreib uns" : "Email us"}

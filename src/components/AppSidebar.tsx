@@ -84,7 +84,7 @@ export default function AppSidebar({
             >
               <BellIcon className="h-[19px] w-[19px]" />
               {newMatches > 0 && (
-                <span className="absolute top-0.5 right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#0a5c63] px-0.5 text-[9.5px] font-semibold text-white">
+                <span className="absolute top-0.5 right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-petrol px-0.5 text-[9.5px] font-semibold text-white">
                   {newMatches}
                 </span>
               )}
@@ -94,7 +94,7 @@ export default function AppSidebar({
             href="/app/profil"
             aria-label="Your profile"
             title={name}
-            className="press flex h-9 w-9 items-center justify-center rounded-full bg-[#0a5c63] text-[12.5px] font-semibold text-white"
+            className="press flex h-9 w-9 items-center justify-center rounded-full bg-petrol text-[12.5px] font-semibold text-white"
           >
             {initialsOf(name)}
           </Link>

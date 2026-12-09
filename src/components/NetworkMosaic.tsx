@@ -148,7 +148,7 @@ function MosaicField({ nodes, className }: { nodes: Node[]; className: string })
             <span
               key={i}
               style={{ ...pos, width: n.size, height: n.size, fontSize: Math.round(n.size * 0.25) }}
-              className="mosaic-float card-shadow absolute flex items-center justify-center rounded-full bg-[#0a5c63] font-display font-semibold text-white"
+              className="mosaic-float card-shadow absolute flex items-center justify-center rounded-full bg-petrol font-display font-semibold text-white"
             >
               +48
             </span>

@@ -28,6 +28,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [forgotNote, setForgotNote] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -75,6 +76,33 @@ export default function LoginPage() {
     setMode(m);
     setStatus("idle");
     setError("");
+    setForgotNote("");
+  }
+
+  async function forgotPassword() {
+    if (!email.trim()) {
+      setForgotNote(
+        de
+          ? "Bitte zuerst deine E-Mail-Adresse eintragen."
+          : "Please enter your email address first.",
+      );
+      return;
+    }
+    setForgotNote(de ? "Einen Moment …" : "One moment …");
+    try {
+      await fetch("/api/auth/forgot", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+    } catch {
+      // Die Antwort ist bewusst immer gleich — auch hier nichts verraten.
+    }
+    setForgotNote(
+      de
+        ? "Falls ein Konto mit dieser Adresse existiert, ist ein Link zum Zurücksetzen unterwegs."
+        : "If an account exists for this address, a reset link is on its way.",
+    );
   }
 
   const inputClass =
@@ -180,7 +208,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="mt-1.5 inline-flex h-[46px] w-full items-center justify-center rounded-full bg-ink px-5 text-[15px] font-medium text-night transition hover:bg-ink/85 disabled:opacity-60"
+              className="btn btn-primary mt-1.5 h-[46px] w-full px-5 text-[15px]"
             >
               {status === "sending"
                 ? de
@@ -197,6 +225,20 @@ export default function LoginPage() {
             {status === "error" && (
               <p className="pt-1 text-sm text-error" role="alert">
                 {error}
+              </p>
+            )}
+            {mode === "login" && (
+              <p className="pt-1 text-sm text-mist">
+                <button
+                  type="button"
+                  onClick={forgotPassword}
+                  className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+                >
+                  {de ? "Passwort vergessen?" : "Forgot your password?"}
+                </button>
+                {forgotNote && (
+                  <span className="block pt-1.5 text-mist">{forgotNote}</span>
+                )}
               </p>
             )}
           </form>

@@ -270,7 +270,7 @@ export function AppMobileTopBar({
           >
             <BellIcon />
             {newMatches > 0 && (
-              <span className="absolute top-1 right-1 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-[#0a5c63] px-1 text-[10px] font-semibold text-white">
+              <span className="absolute top-1 right-1 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-petrol px-1 text-[10px] font-semibold text-white">
                 {newMatches}
               </span>
             )}
@@ -279,7 +279,7 @@ export function AppMobileTopBar({
         <Link
           href="/app/profil"
           aria-label="Your profile"
-          className="press flex h-9 w-9 items-center justify-center rounded-full bg-[#0a5c63] text-[13px] font-semibold text-white transition"
+          className="press flex h-9 w-9 items-center justify-center rounded-full bg-petrol text-[13px] font-semibold text-white transition"
         >
           {initialsOf(name)}
         </Link>
@@ -353,7 +353,7 @@ export function AppTabBar({
       {pill && (
         <span
           aria-hidden="true"
-          className="absolute top-[5px] h-[30px] rounded-full bg-[#0a5c63]/12 shadow-[0_6px_16px_-8px_rgba(10,92,99,0.45)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+          className="absolute top-[5px] h-[30px] rounded-full bg-petrol/12 shadow-[0_6px_16px_-8px_rgba(10,92,99,0.45)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
           style={{ left: pill.left, width: pill.width }}
         />
       )}
@@ -373,13 +373,13 @@ export function AppTabBar({
               }}
               aria-current={active ? "page" : undefined}
               className={`press flex flex-col items-center gap-[3px] px-1 pt-[7px] pb-[6px] ${
-                active ? "text-[#0a5c63]" : "text-fog"
+                active ? "text-petrol" : "text-fog"
               }`}
             >
               <span className="relative flex h-[26px] items-center justify-center">
                 <Icon filled={active} />
                 {tab.badge != null && tab.badge > 0 && (
-                  <span className="absolute -top-[3px] -right-[13px] flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#0a5c63] px-[4px] text-[9.5px] font-semibold text-white">
+                  <span className="absolute -top-[3px] -right-[13px] flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-petrol px-[4px] text-[9.5px] font-semibold text-white">
                     {tab.badge}
                   </span>
                 )}

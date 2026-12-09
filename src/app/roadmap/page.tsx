@@ -91,7 +91,7 @@ export default async function RoadmapPage() {
                 <h2 className="font-display text-lg font-medium text-ink">
                   {phase.title}
                 </h2>
-                <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1 text-xs font-medium text-[#0a5c63]">
+                <span className="rounded-full bg-petrol/10 px-3 py-1 text-xs font-medium text-petrol">
                   {phase.state}
                 </span>
               </div>

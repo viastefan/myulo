@@ -13,7 +13,9 @@ import { useLang } from "@/components/Lang";
  * Profil, Website). Kein zweites Score-Format irgendwo sonst.
  */
 
-const PETROL = "#0a5c63";
+/* Petrol läuft über das zentrale Token (--color-petrol in globals.css,
+   per style gesetzt, weil SVG-Attribute keine var()-Werte lesen);
+   die hellere Stufe ist der Verlaufspartner desselben Farbtons. */
 const PETROL_LIGHT = "#2e8b94";
 const R = 19;
 const CIRC = 2 * Math.PI * R;
@@ -70,7 +72,7 @@ export function ScoreRing({
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor={PETROL_LIGHT} />
-            <stop offset="100%" stopColor={PETROL} />
+            <stop offset="100%" style={{ stopColor: "var(--color-petrol)" }} />
           </linearGradient>
         </defs>
         <circle
@@ -158,7 +160,7 @@ export function ScoreBars({
           </div>
           <div className="mt-1.5 h-[6px] overflow-hidden rounded-full bg-ink/8">
             <div
-              className="h-full rounded-full bg-[#0a5c63] transition-[width] duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+              className="h-full rounded-full bg-petrol transition-[width] duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 width: shown ? `${part.value}%` : "0%",
                 transitionDelay: `${120 + i * 70}ms`,

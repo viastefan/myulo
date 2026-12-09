@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DirectApplication, DirectJob } from "@/lib/market";
-import { LogoGlyph } from "@/components/LogoMark";
+import { Button, EmptyState } from "@/components/ui";
 import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
 import TrustRecordList from "@/components/TrustRecord";
 import { trustRecordFor, trustSummary } from "@/lib/trust-record";
@@ -172,7 +172,7 @@ function PostingBlock({
                       <button
                         type="button"
                         onClick={() => setTrustOpen(expanded ? null : a.id)}
-                        className="inline-flex min-h-[36px] items-center gap-2 rounded-full bg-[#0a5c63]/[0.08] px-3.5 text-[13px] font-semibold text-[#0a5c63] transition hover:bg-[#0a5c63]/[0.14]"
+                        className="inline-flex min-h-[36px] items-center gap-2 rounded-full bg-petrol/[0.08] px-3.5 text-[13px] font-semibold text-petrol transition hover:bg-petrol/[0.14]"
                       >
                         {lang === "de"
                           ? `Trust Record · ${sum.verified} verifiziert`
@@ -250,15 +250,15 @@ export default function MyPostings({
 }) {
   if (jobs.length === 0) {
     return (
-      <div className="mt-8 flex flex-col items-center rounded-[28px] bg-panel px-6 py-14 text-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0a5c63]/10">
-          <LogoGlyph tone="petrol" className="h-7 w-7" />
-        </span>
-        <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-mist">
-          Nothing posted yet — your first job takes a minute, also a small
-          quick one.
-        </p>
-      </div>
+      <EmptyState
+        className="mt-8"
+        text="Nothing posted yet — your first job takes a minute, also a small quick one."
+        action={
+          <Button href="/app/posten" variant="petrol">
+            Post a job
+          </Button>
+        }
+      />
     );
   }
   return (

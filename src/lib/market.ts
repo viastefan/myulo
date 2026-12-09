@@ -280,7 +280,42 @@ import {
 } from "./score";
 import { categoryForSkills, type CategoryKey } from "./categories";
 
+/**
+ * Score-Memo (Performance): Listen-Ansichten bewerten dieselben Jobs
+ * bei jedem Request neu — das Ergebnis hängt nur an den Job-Feldern,
+ * also wird es pro Inhalts-Stand einmal gerechnet und wiederverwendet
+ * (Score-Berechnung entdoppelt). Schlüssel = alle score-relevanten
+ * Felder; ändert sich ein Job, ändert sich der Schlüssel.
+ */
+const scoreMemo = new Map<
+  string,
+  { score: number; reason: string; breakdown: ScoreBreakdown }
+>();
+
 export function scoreDirectJob(job: DirectJob): {
+  score: number;
+  reason: string;
+  breakdown: ScoreBreakdown;
+} {
+  const memoKey = [
+    job.id,
+    job.skills.join(","),
+    job.remote,
+    job.budgetMin,
+    job.budgetMax,
+    job.seed ? "seed" : "live",
+    job.category,
+    job.duration,
+  ].join("|");
+  const hit = scoreMemo.get(memoKey);
+  if (hit) return hit;
+  const result = computeDirectJobScore(job);
+  if (scoreMemo.size > 500) scoreMemo.clear();
+  scoreMemo.set(memoKey, result);
+  return result;
+}
+
+function computeDirectJobScore(job: DirectJob): {
   score: number;
   reason: string;
   breakdown: ScoreBreakdown;
@@ -432,8 +467,25 @@ async function saveTmpStore(store: MarketStore): Promise<void> {
   await fs.writeFile(tmpFile(), JSON.stringify(store, null, 2), "utf8");
 }
 
+/**
+ * Lese-Cache (Performance, Masterbrand-Update): Der Blob-Stand wird
+ * pro Instanz für 20 s wiederverwendet, statt bei jedem Request alle
+ * Job-/Bewerbungs-/Anfrage-Blobs einzeln zu laden. Schreibpfade
+ * invalidieren den Cache sofort; andere Instanzen sehen Änderungen
+ * spätestens nach Ablauf der 20 s (für den Marktplatz-MVP tragbar).
+ */
+const MARKET_CACHE_TTL_MS = 20_000;
+let marketCache: { at: number; store: MarketStore } | null = null;
+
+export function invalidateMarketCache(): void {
+  marketCache = null;
+}
+
 export async function loadMarketStore(): Promise<MarketStore> {
   if (!blobAvailable()) return loadTmpStore();
+  if (marketCache && Date.now() - marketCache.at < MARKET_CACHE_TTL_MS) {
+    return marketCache.store;
+  }
   try {
     const { list } = await import("@vercel/blob");
     const [jobList, appList, requestList] = await Promise.all([
@@ -456,10 +508,42 @@ export async function loadMarketStore(): Promise<MarketStore> {
         requestList.blobs.map((b) => readBlobJson<ClientRequest>(b.pathname)),
       )
     ).filter((r): r is ClientRequest => r !== null);
-    return { jobs, applications, requests };
+    const store = { jobs, applications, requests };
+    marketCache = { at: Date.now(), store };
+    return store;
   } catch {
     return emptyStore();
   }
+}
+
+/**
+ * Alle Marktplatz-Daten eines Kontos endgültig löschen (DSGVO,
+ * Konto-Löschung): eigene Jobs (als Client), eigene Bewerbungen
+ * (als Freelancer) und Direkt-Anfragen in beiden Rollen.
+ */
+export async function deleteMarketDataForUser(email: string): Promise<void> {
+  const normalized = email.trim().toLowerCase();
+  const ownsJob = (j: DirectJob) => j.clientEmail === normalized;
+  const ownsApp = (a: DirectApplication) => a.freelancerEmail === normalized;
+  const ownsReq = (r: ClientRequest) =>
+    r.clientEmail === normalized || r.freelancerEmail === normalized;
+  if (blobAvailable()) {
+    const store = await loadMarketStore();
+    const { del } = await import("@vercel/blob");
+    const keys = [
+      ...store.jobs.filter(ownsJob).map((j) => jobKey(j.id)),
+      ...store.applications.filter(ownsApp).map((a) => appKey(a.id)),
+      ...store.requests.filter(ownsReq).map((r) => requestKey(r.id)),
+    ];
+    await Promise.all(keys.map((k) => del(k).catch(() => undefined)));
+    invalidateMarketCache();
+    return;
+  }
+  const store = await loadTmpStore();
+  store.jobs = store.jobs.filter((j) => !ownsJob(j));
+  store.applications = store.applications.filter((a) => !ownsApp(a));
+  store.requests = (store.requests ?? []).filter((r) => !ownsReq(r));
+  await saveTmpStore(store);
 }
 
 /** Alle Jobs: Seeds + Nutzer-Jobs (Nutzer-Version gewinnt bei gleicher ID). */
@@ -493,6 +577,7 @@ export async function createJob(
   if (blobAvailable()) {
     // Neuer Pfad, kein vorheriges Lesen nötig — kein Schreib-Rennen.
     await writeBlobJson(jobKey(job.id), job);
+    invalidateMarketCache();
     return job;
   }
   const store = await loadTmpStore();
@@ -511,6 +596,7 @@ export async function setJobStatus(
     // Überschreibt nur den eigenen Pfad des Jobs (auch für Seed-Jobs:
     // deren Override-Kopie liegt dann unter ihrer Seed-ID).
     await writeBlobJson(jobKey(job.id), updated);
+    invalidateMarketCache();
     return;
   }
   const idx = store.jobs.findIndex((j) => j.id === job.id);
@@ -544,6 +630,7 @@ export async function createApplication(
   };
   if (blobAvailable()) {
     await writeBlobJson(appKey(application.id), application);
+    invalidateMarketCache();
     return application;
   }
   const store = await loadTmpStore();
@@ -571,6 +658,7 @@ export async function createClientRequest(
   };
   if (blobAvailable()) {
     await writeBlobJson(requestKey(request.id), request);
+    invalidateMarketCache();
     return request;
   }
   const store = await loadTmpStore();
