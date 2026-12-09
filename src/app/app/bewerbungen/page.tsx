@@ -21,23 +21,22 @@ export default function BewerbungenPage() {
         Your applications
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Demo data: every application in one place — the agent sends
-        inside your guardrails; in approval mode, drafts wait for you.
-        The first draft is expanded below.
+        Every application in one place — in approval mode, drafts wait
+        for your go-ahead. Demo data.
       </p>
 
-      <div className="mt-8 overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/8">
-        <div className="hidden grid-cols-[1fr_140px_150px_170px] gap-4 border-b border-ink/8 px-6 py-4 text-xs font-medium tracking-wider text-fog uppercase sm:grid">
+      <div className="mt-8 border-t border-ink/10">
+        <div className="hidden grid-cols-[1fr_140px_150px_170px] gap-4 border-b border-ink/10 py-3 text-xs font-medium tracking-wider text-ink/50 uppercase sm:grid">
           <span>Project</span>
           <span>Platform</span>
           <span>Sent</span>
           <span>Status</span>
         </div>
-        <div className="divide-y divide-ink/6">
+        <div className="divide-y divide-ink/[0.07]">
           {demoApplications.map((a) => {
             const isOpen = openId === a.id;
             return (
-              <div key={a.id} className="px-6 py-5">
+              <div key={a.id} className="py-5">
                 <div className="grid gap-2 sm:grid-cols-[1fr_140px_150px_170px] sm:gap-4">
                   <p className="font-display font-medium text-ink">{a.project}</p>
                   <p className="text-sm text-mist">{a.platform}</p>
@@ -50,7 +49,7 @@ export default function BewerbungenPage() {
                     </span>
                   </p>
                 </div>
-                <p className="mt-2 text-sm text-fog">{a.note}</p>
+                <p className="mt-2 text-sm text-ink/55">{a.note}</p>
 
                 {a.draft && (
                   <>
@@ -63,7 +62,7 @@ export default function BewerbungenPage() {
                       {isOpen ? "Collapse draft" : "Read draft"}
                     </button>
                     {isOpen && (
-                      <div className="mt-4 rounded-2xl bg-night/70 p-5 ring-1 ring-ink/8 sm:p-6">
+                      <div className="mt-4 rounded-xl bg-panel p-5 sm:p-6">
                         <p className="text-xs font-medium tracking-wider text-fog uppercase">
                           Application draft — sample
                         </p>

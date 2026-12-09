@@ -16,11 +16,9 @@ export default async function AlertsPage() {
         Connect alerts
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        This is how your projects reach Myulo — through the front door: your
-        platforms send you alert emails anyway. Myulo evaluates them with
-        your explicit consent and places the projects, scored, into your
-        view. No scraping, no password, no
-        auto-sending.
+        Your platforms send you alert emails anyway. With your consent,
+        Myulo reads them and puts the projects — scored — into your view.
+        No scraping, no password.
       </p>
 
       <AlertsPanel

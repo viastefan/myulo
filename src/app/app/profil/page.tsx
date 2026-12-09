@@ -124,19 +124,18 @@ export default function ProfilPage() {
         Your profile in 60 seconds
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Upload your CV or fill in only the few fields matching really
-        needs — that becomes your master profile for all platforms.
+        Upload your CV or fill in the few fields matching needs — your
+        master profile for all platforms.
       </p>
 
       {/* CV-Upload */}
-      <section className="mt-8 rounded-2xl border-2 border-dashed border-ink/15 bg-panel p-6 sm:p-8">
+      <section className="mt-8 rounded-2xl border-2 border-dashed border-ink/15 p-6 sm:p-8">
         <p className="font-display text-[15px] font-medium text-ink">
           Upload your CV — the AI builds your profile
         </p>
-        <p className="mt-1 text-sm leading-relaxed text-fog">
-          PDF or Word. File evaluation follows in the next step —
-          you can already paste the text of your CV or profile below;
-          the AI fills in all the fields from it.
+        <p className="mt-1 text-sm leading-relaxed text-ink/60">
+          PDF or Word — or paste your CV text below and let the AI fill
+          in the fields.
         </p>
         <label className="glass-btn mt-5 inline-flex min-h-9 cursor-pointer items-center rounded-full px-4 py-2 text-sm font-medium">
           Choose file
@@ -155,14 +154,13 @@ export default function ProfilPage() {
       </section>
 
       {/* Fill in with AI */}
-      <section className="mt-8 rounded-2xl bg-panel p-6 ring-1 ring-ink/8 sm:p-8">
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <p className="font-display text-[15px] font-medium text-ink">
           Fill in with AI
         </p>
-        <p className="mt-1 text-sm leading-relaxed text-fog">
-          Paste the text of your CV or platform profile — Claude
-          reads out skills, rate, location and availability and fills in the
-          fields below. You just review.
+        <p className="mt-1 text-sm leading-relaxed text-ink/60">
+          Paste your CV or platform profile — Claude reads skills, rate,
+          location and availability and fills in the fields below.
         </p>
         <textarea
           value={aiText}
@@ -185,7 +183,7 @@ export default function ProfilPage() {
           )}
         </div>
         {aiError && (
-          <p className="mt-4 rounded-xl bg-ink/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-ink/10">
+          <p className="mt-4 rounded-xl bg-ink/[0.05] px-4 py-3 text-sm leading-relaxed text-mist">
             {aiError}
           </p>
         )}
@@ -292,8 +290,7 @@ export default function ProfilPage() {
           </button>
           {saved && (
             <p className="text-sm font-medium text-ink">
-              Saved. (MVP state: currently only locally in your browser —
-              server storage follows.)
+              Saved — for now locally in your browser (MVP).
             </p>
           )}
         </div>

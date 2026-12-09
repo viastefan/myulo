@@ -80,27 +80,26 @@ export default async function AgentPage() {
       </div>
       <p className="mt-3 max-w-xl leading-relaxed text-mist">
         Connect each platform once — the agent collects new projects live,
-        scores them against your profile and applies directly, inside the
-        guardrails you set here.
+        scores them and applies directly, inside your guardrails.
       </p>
 
       <div className="mt-8">
         <AgentSettings initial={settings} corePlatforms={corePlatforms} />
       </div>
 
-      <section className="mt-5 rounded-[20px] bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
             Match guarantee
           </h2>
-          <span className="text-sm text-fog">Pro target · Demo data</span>
+          <span className="text-[13px] text-ink/50">Pro target</span>
         </div>
         <p className="mt-2 font-display text-xl font-medium text-ink">
           {guaranteeDelivered} of {GUARANTEE_TARGETS.pro} matches above
           your {settings.minScore}% threshold — delivered this month.
         </p>
         <div
-          className="mt-4 h-2 overflow-hidden rounded-full bg-ink/10"
+          className="mt-4 h-1.5 overflow-hidden rounded-full bg-ink/[0.08]"
           role="img"
           aria-label={`Guarantee: ${guaranteeDelivered} of ${GUARANTEE_TARGETS.pro} matches delivered`}
         >
@@ -109,18 +108,18 @@ export default async function AgentPage() {
             style={{ width: `${guaranteePct}%` }}
           />
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-mist">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
           If a paid month ends below the target, that month is free — it
-          extends at no charge until the matches are there. The guarantee
-          covers matches above your threshold, never replies or contracts.
+          extends until the matches are there. Matches only, never replies
+          or contracts.
         </p>
       </section>
 
-      <section className="mt-10">
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <h2 className="font-display text-lg font-medium text-ink">
           Latest activity
         </h2>
-        <ul className="mt-3 divide-y divide-ink/6 rounded-[20px] bg-panel px-5 ring-1 ring-ink/8 sm:px-6">
+        <ul className="mt-2 divide-y divide-ink/[0.07]">
           {activity.map((item, i) => (
             <li key={i} className="flex items-center gap-3 py-3.5">
               <span
@@ -138,7 +137,7 @@ export default async function AgentPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-fog">
+        <p className="mt-3 text-[13px] text-ink/50">
           Demo data — your real activity appears here as soon as the agent
           runs in your sessions.
         </p>

@@ -46,9 +46,9 @@ export default function AgentSettings({
   const connectedCount = corePlatforms.filter((p) => sessions[p.id]).length;
 
   return (
-    <div className="space-y-5">
+    <div>
       {/* Master switch + guardrails */}
-      <section className="rounded-[20px] bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
+      <section>
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-medium text-ink">
@@ -157,15 +157,15 @@ export default function AgentSettings({
       </section>
 
       {/* Sessions per platform */}
-      <section className="rounded-[20px] bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <h2 className="font-display text-lg font-medium text-ink">
           Your sessions — {connectedCount} of {corePlatforms.length} connected
         </h2>
-        <p className="mt-1 text-sm text-mist">
-          The agent works in your own signed-in session on each platform —
-          the way you would yourself. No platform passwords are stored.
+        <p className="mt-1 text-sm text-ink/70">
+          The agent works in your own signed-in session on each platform.
+          No platform passwords are stored.
         </p>
-        <ul className="mt-4 divide-y divide-ink/6">
+        <ul className="mt-3 divide-y divide-ink/[0.07]">
           {corePlatforms.map((p) => {
             const connected = Boolean(sessions[p.id]);
             return (
@@ -201,7 +201,7 @@ export default function AgentSettings({
         </ul>
       </section>
 
-      <div className="flex items-center gap-4">
+      <div className="mt-8 flex items-center gap-4">
         <button
           type="button"
           onClick={save}

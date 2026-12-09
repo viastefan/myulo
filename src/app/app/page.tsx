@@ -19,10 +19,8 @@ const eur = new Intl.NumberFormat("en-GB", {
   maximumFractionDigits: 0,
 });
 
-const cardClass =
-  "card-shadow rounded-2xl bg-panel p-6 ring-1 ring-ink/10 sm:p-7";
-
-function KpiCard({
+/** Kennzahl im Editorial-Index: grosse Zahl, darunter ruhige Beschriftung. */
+function KpiStat({
   label,
   value,
   sub,
@@ -32,14 +30,12 @@ function KpiCard({
   sub: string;
 }) {
   return (
-    <div className={cardClass}>
-      <p className="text-xs font-medium tracking-wider text-fog uppercase">
-        {label}
-      </p>
-      <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
+    <div className="py-5 max-sm:first:pt-0 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+      <p className="font-display text-4xl font-medium tracking-tight text-ink">
         {value}
       </p>
-      <p className="mt-1.5 text-sm text-fog">{sub}</p>
+      <p className="mt-2 text-sm font-medium text-ink">{label}</p>
+      <p className="mt-0.5 text-[13px] text-ink/50">{sub}</p>
     </div>
   );
 }
@@ -56,12 +52,12 @@ function PipelineStat({
   return (
     <Link
       href={href}
-      className="group rounded-xl px-4 py-3 transition hover:bg-ink/5"
+      className="group -mx-2 rounded-xl px-2 py-2 transition hover:bg-ink/[0.04]"
     >
-      <p className="font-display t-h2 font-medium text-ink">
+      <p className="font-display text-3xl font-medium tracking-tight text-ink">
         {value}
       </p>
-      <p className="mt-1 text-sm text-fog transition group-hover:text-ink">
+      <p className="mt-1 text-sm text-ink/60 transition group-hover:text-ink">
         {label}
       </p>
     </Link>
@@ -73,13 +69,13 @@ function MatchRow({ match }: { match: Match }) {
     <li>
       <Link
         href="/app/matches"
-        className="flex items-center gap-4 rounded-xl px-3 py-3 transition hover:bg-ink/5"
+        className="flex items-center gap-4 py-3.5 transition"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium text-ink">
             {match.title}
           </span>
-          <span className="mt-0.5 block truncate text-sm text-fog">
+          <span className="mt-0.5 block truncate text-sm text-ink/55">
             {match.company} · {match.platform}
             {match.origin === "alert" ? " · From your alert" : ""}
           </span>
@@ -89,6 +85,21 @@ function MatchRow({ match }: { match: Match }) {
         </span>
       </Link>
     </li>
+  );
+}
+
+function SectionHead({
+  title,
+  meta,
+}: {
+  title: string;
+  meta?: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 className="font-display text-lg font-medium text-ink">{title}</h2>
+      {meta ? <span className="text-[13px] text-ink/50">{meta}</span> : null}
+    </div>
   );
 }
 
@@ -130,9 +141,7 @@ export default async function OverviewPage() {
         </h1>
         <DemoBadge />
       </div>
-      <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Your earnings, your pipeline, your platforms — in one view.
-      </p>
+
       {agentSettings && (
         <Link
           href="/app/agent"
@@ -149,32 +158,30 @@ export default async function OverviewPage() {
               ? `Agent active — applies from ${agentSettings.minScore}% · max. ${agentSettings.dailyLimit} per day`
               : "Agent paused — switch it on and set your guardrails"}
           </span>
-          <span aria-hidden="true" className="shrink-0 text-sm text-mist">
+          <span aria-hidden="true" className="shrink-0 text-sm text-ink/50">
             →
           </span>
         </Link>
       )}
 
-      {/* Kennzahlen */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <KpiCard
+      {/* Kennzahlen als ruhiger Index statt Karten */}
+      <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
+        <KpiStat
           label={`Earnings · ${demoEarnings.currentMonthLabel.split(" ")[0]}`}
           value={eur.format(demoEarnings.currentMonth)}
-          sub="Current month · Demo data"
+          sub="Current month"
         />
-        <KpiCard
+        <KpiStat
           label="Outstanding"
           value={eur.format(demoEarnings.outstanding)}
-          sub={`${demoEarnings.outstandingCount} open items · Demo data`}
+          sub={`${demoEarnings.outstandingCount} open items`}
         />
-        <div className={cardClass}>
-          <p className="text-xs font-medium tracking-wider text-fog uppercase">
-            Latest project
-          </p>
-          <p className="font-display mt-3 text-lg leading-snug font-medium text-ink">
+        <div className="py-5 max-sm:last:pb-0 sm:px-6 sm:last:pr-0">
+          <p className="font-display text-xl leading-snug font-medium tracking-tight text-ink">
             {demoEarnings.lastProject.title}
           </p>
-          <p className="mt-1.5 text-sm text-fog">
+          <p className="mt-2 text-sm font-medium text-ink">Latest project</p>
+          <p className="mt-0.5 text-[13px] text-ink/50">
             {eur.format(demoEarnings.lastProject.amount)} ·{" "}
             {demoEarnings.lastProject.company}
           </p>
@@ -182,14 +189,9 @@ export default async function OverviewPage() {
       </div>
 
       {/* Pipeline */}
-      <div className={`${cardClass} mt-4`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-medium text-ink">
-            Your pipeline
-          </h2>
-          <span className="text-sm text-fog">As of today · Demo data</span>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 max-sm:grid-cols-1">
+      <section className="mt-10">
+        <SectionHead title="Your pipeline" />
+        <div className="mt-3 grid grid-cols-3 gap-2 max-sm:grid-cols-1">
           <PipelineStat
             href="/app/matches"
             value={allMatches.length}
@@ -206,11 +208,11 @@ export default async function OverviewPage() {
             label="Replies received"
           />
         </div>
-      </div>
+      </section>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-10 grid gap-x-12 gap-y-10 border-t border-ink/10 pt-8 lg:grid-cols-2">
         {/* Profile strength */}
-        <div className={cardClass}>
+        <section>
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-display text-lg font-medium text-ink">
               Profile strength
@@ -220,7 +222,7 @@ export default async function OverviewPage() {
             </span>
           </div>
           <div
-            className="mt-4 h-2 overflow-hidden rounded-full bg-ink/10"
+            className="mt-4 h-1 overflow-hidden rounded-full bg-ink/10"
             role="img"
             aria-label={`Profile strength ${demoProfileStrength.percent} percent (demo data)`}
           >
@@ -231,7 +233,7 @@ export default async function OverviewPage() {
           </div>
           <ul className="mt-5 flex flex-col gap-2.5 text-sm">
             {demoProfileStrength.done.map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-mist">
+              <li key={item} className="flex items-center gap-2.5 text-ink/75">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -251,7 +253,7 @@ export default async function OverviewPage() {
               <li key={item}>
                 <Link
                   href="/app/profil"
-                  className="flex items-center gap-2.5 text-mist transition hover:text-ink"
+                  className="flex items-center gap-2.5 text-ink/75 transition hover:text-ink"
                 >
                   <span
                     className="h-4 w-4 shrink-0 rounded-full ring-1 ring-ink/25"
@@ -263,21 +265,19 @@ export default async function OverviewPage() {
               </li>
             ))}
           </ul>
-        </div>
+        </section>
 
         {/* Plattformen */}
-        <div className={cardClass}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-lg font-medium text-ink">
-              Platforms
-            </h2>
-            <span className="text-sm text-fog">
-              {store.consent.active
+        <section>
+          <SectionHead
+            title="Platforms"
+            meta={
+              store.consent.active
                 ? "Your alerts are connected"
-                : "19 of 48 actively connected"}
-            </span>
-          </div>
-          <ul className="mt-4 flex flex-col divide-y divide-ink/[0.06]">
+                : "19 of 48 actively connected"
+            }
+          />
+          <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
             {demoPlatforms.map((p) => (
               <li
                 key={p.name}
@@ -286,7 +286,7 @@ export default async function OverviewPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-ink">{p.name}</span>
                   {(matchesByPlatform.get(p.name) ?? 0) > 0 && (
-                    <span className="block text-xs text-fog">
+                    <span className="block text-xs text-ink/50">
                       {matchesByPlatform.get(p.name)}{" "}
                       {matchesByPlatform.get(p.name) === 1 ? "match" : "matches"}
                     </span>
@@ -296,7 +296,7 @@ export default async function OverviewPage() {
                   className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
                     store.consent.active
                       ? "bg-accent/15 text-accent"
-                      : "bg-ink/8 text-mist"
+                      : "bg-ink/[0.06] text-ink/60"
                   }`}
                 >
                   {store.consent.active ? "Alert active" : p.status}
@@ -306,31 +306,27 @@ export default async function OverviewPage() {
           </ul>
           <Link
             href="/app/plattformen"
-            className="mt-4 inline-block text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+            className="mt-3 inline-block text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
           >
             Manage all platforms
           </Link>
-        </div>
+        </section>
       </div>
 
       {/* Score-Verteilung über alle Matches */}
-      <div className={`${cardClass} mt-4`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-medium text-ink">
-            Score distribution
-          </h2>
-          <span className="text-sm text-fog">
-            Average {averageScore}&nbsp;% · {allMatches.length} matches · Demo data
-          </span>
-        </div>
-        <ul className="mt-5 flex flex-col gap-3">
+      <section className="mt-10 border-t border-ink/10 pt-8">
+        <SectionHead
+          title="Score distribution"
+          meta={`Average ${averageScore} %`}
+        />
+        <ul className="mt-5 flex flex-col gap-2.5">
           {scoreBands.map((band) => (
             <li key={band.label} className="flex items-center gap-4">
-              <span className="w-16 shrink-0 text-sm font-medium text-mist">
+              <span className="w-16 shrink-0 text-sm text-ink/60">
                 {band.label}
               </span>
               <span
-                className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10"
+                className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/[0.08]"
                 role="img"
                 aria-label={`${band.count} matches with a score of ${band.label}`}
               >
@@ -347,10 +343,10 @@ export default async function OverviewPage() {
             </li>
           ))}
         </ul>
-      </div>
+      </section>
 
       {/* Latest matches */}
-      <div className={`${cardClass} mt-4`}>
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
             Latest matches
@@ -362,12 +358,12 @@ export default async function OverviewPage() {
             View all matches
           </Link>
         </div>
-        <ul className="mt-3 flex flex-col">
+        <ul className="mt-1 flex flex-col divide-y divide-ink/[0.07]">
           {allMatches.slice(0, 3).map((m) => (
             <MatchRow key={m.id} match={m} />
           ))}
         </ul>
-      </div>
+      </section>
     </>
   );
 }

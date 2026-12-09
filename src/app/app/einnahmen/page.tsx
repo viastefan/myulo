@@ -7,13 +7,30 @@ const eur = new Intl.NumberFormat("en-GB", {
   maximumFractionDigits: 0,
 });
 
-const cardClass =
-  "card-shadow rounded-2xl bg-panel p-6 ring-1 ring-ink/10 sm:p-7";
-
 const statusClass: Record<string, string> = {
-  Open: "bg-ink/8 text-ink",
-  Paid: "bg-ink/10 text-ink",
+  Open: "bg-ink/[0.07] text-ink/70",
+  Paid: "bg-accent/15 text-accent",
 };
+
+function KpiStat({
+  label,
+  value,
+  sub,
+}: {
+  label: string;
+  value: React.ReactNode;
+  sub: string;
+}) {
+  return (
+    <div className="py-5 max-sm:first:pt-0 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+      <p className="font-display text-4xl font-medium tracking-tight text-ink">
+        {value}
+      </p>
+      <p className="mt-2 text-sm font-medium text-ink">{label}</p>
+      <p className="mt-0.5 text-[13px] text-ink/50">{sub}</p>
+    </div>
+  );
+}
 
 export default function EinnahmenPage() {
   const total = demoEarnings.monthly.reduce((sum, m) => sum + m.amount, 0);
@@ -29,56 +46,31 @@ export default function EinnahmenPage() {
         </h1>
         <DemoBadge />
       </div>
-      <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Your revenue from all projects — whichever platform they came
-        from. Demo data.
-      </p>
 
-      {/* Kennzahlen */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className={cardClass}>
-          <p className="text-xs font-medium tracking-wider text-fog uppercase">
-            {demoEarnings.currentMonthLabel}
-          </p>
-          <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
-            {eur.format(demoEarnings.currentMonth)}
-          </p>
-          <p className="mt-1.5 text-sm text-fog">Current month</p>
-        </div>
-        <div className={cardClass}>
-          <p className="text-xs font-medium tracking-wider text-fog uppercase">
-            Outstanding
-          </p>
-          <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
-            {eur.format(demoEarnings.outstanding)}
-          </p>
-          <p className="mt-1.5 text-sm text-fog">
-            {demoEarnings.outstandingCount} open items
-          </p>
-        </div>
-        <div className={cardClass}>
-          <p className="text-xs font-medium tracking-wider text-fog uppercase">
-            Jul – Dec 2026
-          </p>
-          <p className="font-display mt-3 text-3xl font-medium tracking-tight text-ink">
-            {eur.format(total)}
-          </p>
-          <p className="mt-1.5 text-sm text-fog">Last 6 months</p>
-        </div>
+      {/* Kennzahlen als ruhiger Index statt Karten */}
+      <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
+        <KpiStat
+          label={demoEarnings.currentMonthLabel}
+          value={eur.format(demoEarnings.currentMonth)}
+          sub="Current month"
+        />
+        <KpiStat
+          label="Outstanding"
+          value={eur.format(demoEarnings.outstanding)}
+          sub={`${demoEarnings.outstandingCount} open items`}
+        />
+        <KpiStat
+          label="Jul – Dec 2026"
+          value={eur.format(total)}
+          sub="Last 6 months"
+        />
       </div>
 
       {/* Verlauf */}
-      <div className={`${cardClass} mt-4`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-medium text-ink">
-            Trend
-          </h2>
-          <span className="text-sm text-fog">
-            Monthly earnings · Demo data
-          </span>
-        </div>
+      <section className="mt-10">
+        <h2 className="font-display text-lg font-medium text-ink">Trend</h2>
         <figure
-          className="mt-8"
+          className="mt-7"
           role="img"
           aria-label={`Bar chart of monthly demo earnings: ${demoEarnings.monthly
             .map((m) => `${m.label} ${eur.format(m.amount)}`)
@@ -96,7 +88,7 @@ export default function EinnahmenPage() {
                     className={`text-xs whitespace-nowrap ${
                       isCurrent
                         ? "font-medium text-ink"
-                        : "font-medium text-fog"
+                        : "font-medium text-ink/50"
                     }`}
                   >
                     {eur.format(m.amount)}
@@ -114,7 +106,7 @@ export default function EinnahmenPage() {
                     className={`text-xs ${
                       isCurrent
                         ? "font-medium text-ink"
-                        : "font-medium text-fog"
+                        : "font-medium text-ink/50"
                     }`}
                   >
                     {m.label}
@@ -124,30 +116,38 @@ export default function EinnahmenPage() {
             })}
           </div>
         </figure>
-      </div>
+      </section>
 
       {/* Monatsübersicht mit Veränderung zum Vormonat */}
-      <div className={`${cardClass} mt-4`}>
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
             Month by month
           </h2>
-          <span className="text-sm text-fog">Change vs. previous month</span>
+          <span className="text-[13px] text-ink/50">
+            Change vs. previous month
+          </span>
         </div>
-        <ul className="mt-4 flex flex-col divide-y divide-ink/[0.06]">
+        <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
           {demoEarnings.monthly.map((m, i) => {
             const prev = i > 0 ? demoEarnings.monthly[i - 1].amount : null;
             const delta = prev !== null ? m.amount - prev : null;
             return (
               <li
                 key={m.label}
-                className="flex items-baseline justify-between gap-4 py-3 first:pt-1 last:pb-0"
+                className="flex items-baseline justify-between gap-4 py-3"
               >
                 <span className="text-sm font-medium text-ink">
                   {m.label} 2026
                 </span>
                 <span className="flex items-baseline gap-4">
-                  <span className="text-sm text-fog">
+                  <span
+                    className={`text-sm ${
+                      delta !== null && delta > 0
+                        ? "text-accent"
+                        : "text-ink/50"
+                    }`}
+                  >
                     {delta === null
                       ? "—"
                       : `${delta >= 0 ? "+" : "−"}${eur.format(Math.abs(delta))}`}
@@ -160,24 +160,24 @@ export default function EinnahmenPage() {
             );
           })}
         </ul>
-      </div>
+      </section>
 
       {/* Rechnungen & Posten */}
-      <div className={`${cardClass} mt-4`}>
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <h2 className="font-display text-lg font-medium text-ink">
-          Invoices & items
+          Invoices &amp; items
         </h2>
-        <ul className="mt-4 flex flex-col divide-y divide-ink/[0.06]">
+        <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
           {demoEarnings.invoices.map((inv) => (
             <li
               key={inv.id}
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4 first:pt-1 last:pb-0"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5"
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-medium text-ink">
                   {inv.label}
                 </span>
-                <span className="mt-0.5 block truncate text-sm text-fog">
+                <span className="mt-0.5 block truncate text-sm text-ink/55">
                   {inv.project} · {inv.due}
                 </span>
               </span>
@@ -192,13 +192,7 @@ export default function EinnahmenPage() {
             </li>
           ))}
         </ul>
-      </div>
-
-      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-fog">
-        Demo data: in the beta, your real project revenue will flow in
-        here as soon as projects run through Myulo — including open items
-        and due dates.
-      </p>
+      </section>
     </>
   );
 }

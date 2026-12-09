@@ -12,17 +12,17 @@ const steps = [
   {
     n: "1",
     title: "Your platforms send you alerts",
-    text: "You have subscribed to project alerts on freelancermap, GULP, Malt and others. These emails belong to you — Myulo needs no access to the platforms.",
+    text: "You subscribe to project alerts on freelancermap, GULP, Malt and others. The emails are yours — Myulo needs no platform access.",
   },
   {
     n: "2",
     title: "Myulo reads them — only with your consent",
-    text: "You paste an alert email here. Myulo detects the project, rate, skills and start, and scores everything against your profile. Nothing happens without your consent.",
+    text: "You paste an alert email here. Myulo detects project, rate and skills, and scores it against your profile.",
   },
   {
     n: "3",
     title: "The projects land in your one view",
-    text: "Every project appears as a match card with a score and a reason — marked “From your alert”. From there the agent works as everywhere: scoring first, then applying inside your guardrails.",
+    text: "Each project appears as a match with score and reason — marked “From your alert”.",
   },
 ];
 
@@ -99,22 +99,22 @@ export default function AlertsPanel({
   return (
     <>
       {/* So funktioniert das Modell */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
         {steps.map((step) => (
-          <article key={step.n} className="rounded-2xl bg-panel p-5 ring-1 ring-ink/8">
-            <span className="font-display text-2xl font-medium text-ink">
+          <article key={step.n} className="py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+            <span className="font-display text-xl font-medium text-ink/40">
               {step.n}
             </span>
-            <h2 className="font-display mt-3 text-base font-medium text-ink">
+            <h2 className="font-display mt-2.5 text-base font-medium text-ink">
               {step.title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-mist">{step.text}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink/70">{step.text}</p>
           </article>
         ))}
       </div>
 
       {/* Einwilligung */}
-      <section className="mt-6 rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <h2 className="font-display text-lg font-medium text-ink">
           Your consent
         </h2>
@@ -156,27 +156,22 @@ export default function AlertsPanel({
             >
               {consentBusy ? "Saving …" : "Save & activate consent"}
             </button>
-            <p className="mt-3 text-sm text-fog">
-              No tick, no activation — and without activation, no
-              evaluation.
-            </p>
           </>
         )}
         {consentError && (
-          <p className="mt-4 rounded-xl bg-ink/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-ink/10">
+          <p className="mt-4 rounded-xl bg-ink/[0.05] px-4 py-3 text-sm leading-relaxed text-mist">
             {consentError}
           </p>
         )}
       </section>
 
       {/* Alert einfügen */}
-      <section className="mt-6 rounded-2xl bg-panel p-5 ring-1 ring-ink/8 sm:p-6">
+      <section className="mt-10 border-t border-ink/10 pt-8">
         <h2 className="font-display text-lg font-medium text-ink">
           Paste an alert email
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-mist">
-          Copy the text of a project alert email in here — for
-          example from freelancermap, GULP or Malt. Myulo detects the title,
+          Copy a project alert email in here — Myulo detects title,
           platform, rate, skills, start and the link to the job post.
         </p>
         <textarea
@@ -200,17 +195,17 @@ export default function AlertsPanel({
           >
             {parsing ? "Evaluating …" : "Evaluate alert"}
           </button>
-          <span className="text-sm text-fog">
+          <span className="text-sm text-ink/55">
             The result appears below and in your matches.
           </span>
         </div>
         {parseError && (
-          <p className="mt-4 rounded-xl bg-ink/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-ink/10">
+          <p className="mt-4 rounded-xl bg-ink/[0.05] px-4 py-3 text-sm leading-relaxed text-mist">
             {parseError}
           </p>
         )}
         {parseNote && (
-          <p className="mt-4 rounded-xl bg-ink/6 px-4 py-3 text-sm leading-relaxed text-mist ring-1 ring-ink/10">
+          <p className="mt-4 rounded-xl bg-ink/[0.05] px-4 py-3 text-sm leading-relaxed text-mist">
             {parseNote}
           </p>
         )}
