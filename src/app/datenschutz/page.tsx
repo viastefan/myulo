@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import SiteHeader from "@/components/SiteHeader";
-import SiteEnd from "@/components/SiteEnd";
-import LegalNotice from "@/components/LegalNotice";
+import LegalShell, {
+  LegalSection,
+  LegalMailLink,
+} from "@/components/LegalShell";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -11,59 +12,33 @@ export const metadata: Metadata = pageMeta({
   path: "/datenschutz",
 });
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <h2 className="font-display text-xl font-medium text-ink">{title}</h2>
-      <div className="mt-3 flex flex-col gap-3">{children}</div>
-    </div>
-  );
-}
-
 export default function DatenschutzPage() {
   return (
-    <main className="min-h-screen bg-night">
-      <SiteHeader />
-
-      <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
-        <LegalNotice />
-        <h1 className="font-display t-page font-medium text-ink">
-          Privacy Policy
-        </h1>
+    <LegalShell
+      title="Privacy Policy"
+      intro={
         <p className="mt-5 leading-relaxed text-mist">
           Stand: Dezember 2026. Diese Erklärung beschreibt den aktuellen
           MVP-Stand von Myulo – ehrlich und ohne Kleingedrucktes-Theater.
         </p>
-
-        <div className="mt-10 flex flex-col gap-10 leading-relaxed text-mist">
-          <Section title="Controller">
+      }
+    >
+          <LegalSection title="Controller">
             <p>
-              Stefan Dirnberger, Lindenstr. 15, 84036 Kumhausen, E-Mail:{" "}
-              <a
-                href="mailto:stefandirnberger@viawen.com"
-                className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
-              >
-                stefandirnberger@viawen.com
-              </a>
+              Stefan Dirnberger, Lindenstr. 15, 84036 Kumhausen, E-Mail: <LegalMailLink />
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="Hosting">
+          <LegalSection title="Hosting">
             <p>
               Diese Website wird bei Vercel gehostet. Beim Aufruf verarbeitet
               Vercel technisch notwendige Verbindungsdaten (z. B. IP-Adresse,
               Zeitpunkt, abgerufene Seite), um die Seite auszuliefern und
               Missbrauch abzuwehren.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="Waitlist">
+          <LegalSection title="Waitlist">
             <p>
               Wenn du dich in die Warteliste einträgst, speichern wir deinen
               Namen und deine E-Mail-Adresse, um dich zu informieren, sobald
@@ -75,9 +50,9 @@ export default function DatenschutzPage() {
               DSGVO). Du kannst sie jederzeit per E-Mail widerrufen – dann
               löschen wir deinen Eintrag.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="Account and login">
+          <LegalSection title="Account and login">
             <p>
               Bei der Registrierung speichern wir deinen Namen, deine
               E-Mail-Adresse und dein Passwort – das Passwort ausschließlich
@@ -87,9 +62,9 @@ export default function DatenschutzPage() {
               Session-Cookie (httpOnly), das nach 7 Tagen abläuft. Es gibt
               keine Tracking- oder Werbe-Cookies.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="Profile and demo data">
+          <LegalSection title="Profile and demo data">
             <p>
               Die Profil-Angaben in der Webapp (Skills, Tagessatz,
               Verfügbarkeit, Ausschlüsse) werden im aktuellen MVP-Stand nur
@@ -97,26 +72,26 @@ export default function DatenschutzPage() {
               unseren Server übertragen. Die im Dashboard gezeigten Projekte
               und Bewerbungen sind gekennzeichnete Demo-Daten.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="Images and external content">
+          <LegalSection title="Images and external content">
             <p>
               Die Startseite kommt ohne extern eingebundene Fotos aus –
               alle Darstellungen werden direkt im Browser erzeugt. Es
               werden keine Inhalte von Bilderdiensten oder anderen
               Drittanbietern nachgeladen.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="No sharing">
+          <LegalSection title="No sharing">
             <p>
               Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken
               an Dritte weiter. Eine Weitergabe erfolgt nur, wenn wir
               gesetzlich dazu verpflichtet sind.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="Your rights">
+          <LegalSection title="Your rights">
             <p>
               Du hast jederzeit das Recht auf Auskunft, Berichtigung und
               Löschung deiner gespeicherten Daten sowie auf Einschränkung
@@ -124,11 +99,7 @@ export default function DatenschutzPage() {
               an die oben genannte E-Mail-Adresse. Außerdem besteht ein
               Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde.
             </p>
-          </Section>
-        </div>
-      </section>
-
-      <SiteEnd />
-    </main>
+          </LegalSection>
+    </LegalShell>
   );
 }

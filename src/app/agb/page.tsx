@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import SiteHeader from "@/components/SiteHeader";
-import SiteEnd from "@/components/SiteEnd";
-import LegalNotice from "@/components/LegalNotice";
+import LegalShell, { LegalSection } from "@/components/LegalShell";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -11,21 +9,6 @@ export const metadata: Metadata = pageMeta({
   path: "/agb",
 });
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <h2 className="font-display text-xl font-medium text-ink">{title}</h2>
-      <div className="mt-3 flex flex-col gap-3">{children}</div>
-    </div>
-  );
-}
-
 /**
  * AGB — ENTWURF. Aufbau und Inhalte folgen dem Produktstand (Phase 1 +
  * Marktplatz-Grundlagen), die rechtliche Prüfung durch einen Anwalt
@@ -33,33 +16,27 @@ function Section({
  */
 export default function AgbPage() {
   return (
-    <main className="min-h-screen bg-night">
-      <SiteHeader />
-
-      <section className="mx-auto w-full max-w-3xl px-5 pt-20 pb-24 sm:px-8 sm:pt-28">
-        <LegalNotice />
-        <h1 className="font-display t-page font-medium text-ink">
-          Allgemeine Geschäftsbedingungen
-        </h1>
-
+    <LegalShell
+      title="Allgemeine Geschäftsbedingungen"
+      intro={
         <p className="mt-6 card px-5 py-4 text-sm leading-relaxed text-mist">
           <strong className="font-medium text-ink">Entwurf:</strong> Diese
           Bedingungen sind ein Arbeitsentwurf und werden vor dem
           kommerziellen Start anwaltlich geprüft. Es gilt die jeweils hier
           veröffentlichte Fassung.
         </p>
-
-        <div className="mt-10 flex flex-col gap-10 leading-relaxed text-mist">
-          <Section title="§ 1 Geltungsbereich und Anbieter">
+      }
+    >
+          <LegalSection title="§ 1 Geltungsbereich und Anbieter">
             <p>
               Diese Bedingungen gelten für die Nutzung von Myulo, einem
               Angebot von Stefan Dirnberger, Lindenstr. 15, 84036 Kumhausen
               („Myulo"). Myulo ist eine Vermittlungs- und
               Informationsplattform für freiberufliche Projekte in der EU.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 2 Leistungsbeschreibung">
+          <LegalSection title="§ 2 Leistungsbeschreibung">
             <p>
               Myulo sammelt Projektangebote verschiedener Plattformen in
               einer Ansicht, bewertet sie anhand des Nutzerprofils
@@ -75,18 +52,18 @@ export default function AgbPage() {
               Erfolg einer Bewerbung. Der Matching-Score ist eine
               Entscheidungshilfe, keine Zusage.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 3 Konto und Rollen">
+          <LegalSection title="§ 3 Konto und Rollen">
             <p>
               Für die Nutzung ist ein Konto erforderlich (Rolle
               „Freelancer" oder „Client"). Die Angaben bei der
               Registrierung müssen zutreffend sein. Zugangsdaten sind
               vertraulich zu behandeln; ein Konto ist nicht übertragbar.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 4 Regeln für Bewerbungen">
+          <LegalSection title="§ 4 Regeln für Bewerbungen">
             <p>
               Bewerbungen über Myulo unterliegen Mengen- und
               Qualitätsregeln (u. a. Tagesbudget von höchstens 5
@@ -95,9 +72,9 @@ export default function AgbPage() {
               untersagt und können zur Einschränkung oder Sperrung des
               Kontos führen.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 5 Regeln für Projekteinstellungen (Clients)">
+          <LegalSection title="§ 5 Regeln für Projekteinstellungen (Clients)">
             <p>
               Eingestellte Projekte müssen wahrheitsgemäß beschrieben sein
               und mindestens Budgetrahmen, Dauer und gesuchte Fähigkeiten
@@ -106,9 +83,9 @@ export default function AgbPage() {
               verstoßen. Myulo darf Einstellungen prüfen, ablehnen und
               entfernen.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 6 Entgelte">
+          <LegalSection title="§ 6 Entgelte">
             <p>
               Die Grundnutzung und das Einstellen von Projekten sind
               kostenfrei. Kostenpflichtige Zusatzleistungen (z. B. Verified
@@ -116,18 +93,18 @@ export default function AgbPage() {
               Leistungsumfang ausgewiesen; es gelten die dort genannten
               Bedingungen.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 7 Zahlungsabwicklung">
+          <LegalSection title="§ 7 Zahlungsabwicklung">
             <p>
               Vergütungen für vermittelte Projekte werden unmittelbar
               zwischen Freelancer und Auftraggeber abgerechnet. Myulo
               nimmt keine Zahlungen für Projekte entgegen und bietet keine
               Treuhandfunktion an.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 8 Haftung">
+          <LegalSection title="§ 8 Haftung">
             <p>
               Myulo haftet unbeschränkt bei Vorsatz und grober
               Fahrlässigkeit sowie für Schäden aus der Verletzung von
@@ -138,18 +115,18 @@ export default function AgbPage() {
               Projekteinstellungen und Plattformdaten) übernimmt Myulo
               keine Gewähr.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 9 Laufzeit und Kündigung">
+          <LegalSection title="§ 9 Laufzeit und Kündigung">
             <p>
               Das Nutzungsverhältnis kann von beiden Seiten jederzeit
               beendet werden. Bei Verstößen gegen diese Bedingungen kann
               Myulo das Konto nach vorheriger Ankündigung sperren; bei
               schweren Verstößen auch ohne Ankündigung.
             </p>
-          </Section>
+          </LegalSection>
 
-          <Section title="§ 10 Schlussbestimmungen">
+          <LegalSection title="§ 10 Schlussbestimmungen">
             <p>
               Es gilt deutsches Recht. Sollten einzelne Bestimmungen
               unwirksam sein, bleibt die Wirksamkeit der übrigen
@@ -157,11 +134,7 @@ export default function AgbPage() {
               Wirkung für die Zukunft ändern; Änderungen werden den
               Nutzern rechtzeitig angekündigt.
             </p>
-          </Section>
-        </div>
-      </section>
-
-      <SiteEnd />
-    </main>
+          </LegalSection>
+    </LegalShell>
   );
 }
