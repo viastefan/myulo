@@ -182,8 +182,8 @@ export default async function PreisePage() {
             </h3>
             <p className="mt-2 text-base leading-relaxed text-ink/75">
               {de
-                ? "Du setzt die Leitplanken — Mindest-Score und Tageslimit. Der Agent bewirbt sich innerhalb dieser Grenzen oder wartet auf deine Freigabe, wenn du den Freigabe-Modus wählst. Kein Entwurf nutzt je etwas über dein hinterlegtes Profil hinaus."
-                : "You set the guardrails — minimum score and daily limit. The agent applies inside them, or waits for your approval if you choose approval mode. No draft ever uses anything beyond your stored profile."}
+                ? "Du setzt Mindest-Score und Tageslimit. Der Agent bewirbt sich innerhalb dieser Grenzen oder wartet auf deine Freigabe. Entwürfe nutzen nur dein hinterlegtes Profil."
+                : "Minimum score, daily limit — your call. Inside them the agent applies, or waits for your approval. Drafts use only your stored profile."}
             </p>
           </div>
           <div>
@@ -192,8 +192,8 @@ export default async function PreisePage() {
             </h3>
             <p className="mt-2 text-base leading-relaxed text-ink/75">
               {de
-                ? "Der Agent arbeitet in deinen eigenen eingeloggten Sitzungen, gespeist aus deinen Alerts und offiziellen Schnittstellen. Myulo speichert keine Plattform-Passwörter und scrapet nicht."
-                : "The agent works in your own signed-in sessions, fed by your alerts and official interfaces. Myulo stores no platform passwords and does not scrape."}
+                ? "Der Agent arbeitet in deinen eigenen eingeloggten Sitzungen, gespeist aus deinen Alerts und offiziellen Schnittstellen. Keine gespeicherten Plattform-Passwörter, kein Scraping."
+                : "The agent works in your own signed-in sessions, fed by your alerts and official interfaces. No stored platform passwords, no scraping."}
             </p>
           </div>
           <div>

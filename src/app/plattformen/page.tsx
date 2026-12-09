@@ -39,8 +39,8 @@ const platformDetails: {
     src: "/logos/gulp-wordmark.svg",
     logoClass: "h-[17px] w-auto",
     description: {
-      en: "IT projects from large companies, brokered by Randstad Professional. Often long runtimes of 6 to 12 months and many starts at the beginning of a quarter.",
-      de: "IT-Projekte großer Unternehmen, vermittelt von Randstad Professional. Oft lange Laufzeiten von 6 bis 12 Monaten und viele Starts zum Quartalsbeginn.",
+      en: "IT projects from large companies, brokered by Randstad Professional — often long runtimes of 6 to 12 months.",
+      de: "IT-Projekte großer Unternehmen, vermittelt von Randstad Professional — oft lange Laufzeiten von 6 bis 12 Monaten.",
     },
     volume: { en: "~40 new projects per day", de: "~40 neue Projekte pro Tag" },
   },
@@ -49,8 +49,8 @@ const platformDetails: {
     src: "/logos/freelancermap.svg",
     logoClass: "h-[18px] w-auto",
     description: {
-      en: "The largest project board in the DACH region. A large number of postings — all the more reason for a score that filters out the few that fit.",
-      de: "Die größte Projektbörse in der DACH-Region. Viele Ausschreibungen — umso wichtiger ein Score, der die wenigen passenden herausfiltert.",
+      en: "The largest project board in the DACH region. Many postings — all the more reason for a score that filters.",
+      de: "Die größte Projektbörse in der DACH-Region. Viele Ausschreibungen — umso wichtiger ein Score, der filtert.",
     },
     volume: { en: "~120 new projects per day", de: "~120 neue Projekte pro Tag" },
   },
@@ -59,8 +59,8 @@ const platformDetails: {
     src: "/logos/malt.svg",
     logoClass: "h-[18px] w-auto",
     description: {
-      en: "European platform with direct client contact. Strong in design, development and marketing — work often arrives as a direct request.",
-      de: "Europäische Plattform mit direktem Client-Kontakt. Stark in Design, Entwicklung und Marketing — Arbeit kommt oft als direkte Anfrage.",
+      en: "European platform with direct client contact — strong in design, development and marketing.",
+      de: "Europäische Plattform mit direktem Client-Kontakt — stark in Design, Entwicklung und Marketing.",
     },
     volume: { en: "~25 new requests per day", de: "~25 neue Anfragen pro Tag" },
   },
@@ -69,8 +69,8 @@ const platformDetails: {
     src: "/logos/freelance-de-wordmark.png",
     logoClass: "h-[20px] w-auto",
     description: {
-      en: "German project board with many mid-market projects. Your profile here is fed from your master profile — including every change.",
-      de: "Deutsche Projektbörse mit vielen Mittelstands-Projekten. Dein Profil hier wird aus deinem Master-Profil gespeist — inklusive jeder Änderung.",
+      en: "German project board with many mid-market projects. Your profile here is fed from your master profile.",
+      de: "Deutsche Projektbörse mit vielen Mittelstands-Projekten. Dein Profil wird aus deinem Master-Profil gespeist.",
     },
     volume: { en: "~60 new projects per day", de: "~60 neue Projekte pro Tag" },
   },
@@ -277,27 +277,27 @@ export default async function PlattformenPage() {
             </h2>
             <p className="mt-5 max-w-3xl leading-relaxed text-mist">
               {de
-                ? "Du verbindest jede Plattform einmal, in deiner eigenen eingeloggten Sitzung. Der Agent sammelt dann neue Projekte live, bewertet sie gegen dein Profil und bewirbt sich innerhalb deiner Leitplanken — Mindest-Score und Tageslimit, von dir gesetzt. Deine Projekt-Alerts und offizielle Schnittstellen kommen als weitere Kanäle dazu."
-                : "You connect each platform once, in your own signed-in session. The agent then collects new projects live, scores them against your profile, and applies inside your guardrails — minimum score and daily limit, set by you. Your project alerts and official interfaces feed in as additional channels."}
+                ? "Du verbindest jede Plattform einmal, in deiner eigenen eingeloggten Sitzung. Der Agent sammelt neue Projekte live, bewertet sie gegen dein Profil und bewirbt sich innerhalb deiner Leitplanken."
+                : "You connect each platform once, in your own signed-in session. The agent then collects new projects live, scores them against your profile, and applies inside your guardrails."}
             </p>
             <ol className="mt-6 flex max-w-3xl flex-col gap-3 leading-relaxed text-mist">
               <li className="flex gap-3">
                 <span className="font-display font-medium text-ink">1.</span>
-                <span>{de ? "Du verbindest die Plattform einmal, in deiner eigenen Sitzung — kein Passwort verlässt je deinen Browser." : "You connect the platform once, in your own session — no password ever leaves your browser."}</span>
+                <span>{de ? "Einmal verbinden, in deiner eigenen Sitzung — kein Passwort verlässt je deinen Browser." : "Connect once, in your own session — no password ever leaves your browser."}</span>
               </li>
               <li className="flex gap-3">
                 <span className="font-display font-medium text-ink">2.</span>
-                <span>{de ? "Der Agent sammelt neue Projekte live und liest sie als strukturierte Projekte — nichts anderes wird ausgewertet." : "The agent collects new projects live and reads them as structured projects — nothing else is evaluated."}</span>
+                <span>{de ? "Der Agent sammelt neue Projekte live und liest sie als strukturierte Projekte — nichts anderes." : "The agent collects new projects live and reads them as structured projects — nothing else."}</span>
               </li>
               <li className="flex gap-3">
                 <span className="font-display font-medium text-ink">3.</span>
-                <span>{de ? "Jedes Projekt erscheint in deiner Ansicht mit Score und Begründung; über deiner Schwelle bewirbt sich der Agent direkt. Wo eine Plattform eine offizielle API anbietet, läuft die Verbindung auch über sie." : "Every project appears in your view with a score and a reason; above your threshold, the agent applies directly. Where a platform offers an official API, the connection runs through it as well."}</span>
+                <span>{de ? "Jedes Projekt erscheint mit Score und Begründung; über deiner Schwelle bewirbt sich der Agent. Offizielle APIs kommen dazu, wo Plattformen sie anbieten." : "Every project appears with a score and a reason; above your threshold, the agent applies. Official APIs plug in where platforms offer them."}</span>
               </li>
             </ol>
             <p className="mt-6 max-w-3xl leading-relaxed text-mist">
               {de
-                ? "Du schaltest den Agenten selbst ein und kannst ihn jederzeit pausieren oder widerrufen. Myulo scrapet keine Plattform-Websites, speichert keine Plattform-Passwörter und umgeht keine Plattform-Regeln."
-                : "You switch the agent on yourself, and you can pause or revoke it at any time. Myulo does not scrape platform websites, does not store platform passwords, and does not work around platform rules."}
+                ? "Du schaltest den Agenten selbst ein — pausieren oder widerrufen jederzeit. Kein Scraping, keine gespeicherten Plattform-Passwörter, keine Umwege."
+                : "You switch the agent on yourself — pause or revoke it any time. No scraping, no stored platform passwords, no workarounds."}
             </p>
           </div>
         </Reveal>

@@ -18,23 +18,23 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which platforms are included?",
-    a: "The directory lists 48 platforms — project platforms, marketplaces and job boards in the DACH region and internationally. 19 are connected first, including freelancermap, GULP, Malt, freelance.de, Upwork and Fiverr — the agent works in your own session on each of them. The remaining platforms follow in waves; the full list is on the platforms page.",
+    a: "The directory lists 48 platforms — project platforms, marketplaces and job boards, DACH and international. 19 are connected first, including freelancermap, GULP, Malt, freelance.de, Upwork and Fiverr, each in your own session. The rest follow in waves — the full list is on the platforms page.",
   },
   {
     q: "Is this allowed?",
-    a: "Yes, because Myulo works through the front door: the agent runs in your own signed-in session, only after you switch it on yourself, and you can pause or revoke it at any time. It never asks for your platform passwords, and your guardrails — minimum score and daily limit — always apply. Where official interfaces exist, we use them too.",
+    a: "Yes — Myulo works through the front door: the agent runs in your own signed-in session, only after you switch it on, and you can pause or revoke it any time. It never asks for platform passwords, your guardrails always apply, and where official interfaces exist, we use them.",
   },
   {
     q: "How does the scoring work?",
-    a: "Every project receives a score against your profile, with the reasoning written out: matching strengths, gaps, and hard exclusions — for example a mandatory on-site presence when you work remotely — which cap the score. You set the minimum score; projects below it are not applied to.",
+    a: "Every project receives a score against your profile, with the reasoning written out: strengths, gaps, and hard exclusions — like mandatory on-site presence when you work remotely — that cap the score. You set the minimum; below it, no application.",
   },
   {
     q: "Does the agent apply on its own?",
-    a: "Yes — that is the point. You set the guardrails once: minimum score, daily limit (5 by default). Inside them, the agent applies directly in your session. If you prefer to check first, switch to approval mode — then every draft waits for your go-ahead. Either way, a draft only uses the profile you stored; it never invents references or experience.",
+    a: "Yes — that is the point. You set the guardrails once: minimum score and daily limit (5 by default). Inside them, the agent applies directly in your session. Prefer to check first? Approval mode holds every draft for your go-ahead. Drafts only use your stored profile — nothing is invented.",
   },
   {
     q: "How does the match guarantee work?",
-    a: "It is tied to your own threshold — the minimum score you set for your agent. In a paid month, Basic guarantees at least 3 matches above that threshold, Pro at least 5, and on Pro the applications your agent sends count towards the number. If we deliver fewer, the month is free: it is not charged, or it extends free of charge until the matches are there. The guarantee covers matches above your threshold — not replies, interviews or contracts; those always depend on the client.",
+    a: "It is tied to your own threshold. In a paid month, Basic guarantees at least 3 matches above it, Pro at least 5 — and on Pro, your agent's applications count too. Fewer than that, and the month is free: not charged, or extended free of charge until the matches are there. The guarantee covers matches — not replies, interviews or contracts.",
   },
   {
     q: "How does my profile get onto the platforms?",
@@ -58,11 +58,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "Who is Myulo for — and who is it not for?",
-    a: "Myulo is for experienced freelancers in IT and design in the DACH region who are active on several platforms and want to spend their limited applications on the right projects. It is not built for mass applications — the minimum score and the daily cap are deliberate, and approval mode is there if you want to review every draft first.",
+    a: "For experienced freelancers in IT and design in the DACH region, active on several platforms, who want their limited applications spent on the right projects. Not for mass applications — minimum score and daily cap are deliberate, and approval mode is there if you want to review every draft first.",
   },
   {
     q: "What happens when every freelancer uses Myulo?",
-    a: "Then the best fit wins, not the loudest application. Hard exclusions, a minimum score and the daily cap keep the number of applications per project low and relevant. That protects the signal on both sides of the market: freelancers are read, and clients receive applications that match.",
+    a: "Then the best fit wins, not the loudest application. Hard exclusions, a minimum score and the daily cap keep applications per project low and relevant — freelancers get read, and clients receive applications that match.",
   },
 ];
 
@@ -77,23 +77,23 @@ export const faqsDe: Faq[] = [
   },
   {
     q: "Welche Plattformen sind dabei?",
-    a: "Das Verzeichnis listet 48 Plattformen — Projektplattformen, Marktplätze und Jobbörsen in der DACH-Region und international. 19 werden zuerst angebunden, darunter freelancermap, GULP, Malt, freelance.de, Upwork und Fiverr — der Agent arbeitet auf jeder in deiner eigenen Sitzung. Die übrigen folgen in Wellen; die volle Liste steht auf der Plattformen-Seite.",
+    a: "Das Verzeichnis listet 48 Plattformen — Projektplattformen, Marktplätze und Jobbörsen, DACH und international. 19 werden zuerst angebunden, darunter freelancermap, GULP, Malt, freelance.de, Upwork und Fiverr, jede in deiner eigenen Sitzung. Die übrigen folgen in Wellen — die volle Liste steht auf der Plattformen-Seite.",
   },
   {
     q: "Ist das erlaubt?",
-    a: "Ja, weil Myulo durch die Vordertür arbeitet: Der Agent läuft in deiner eigenen eingeloggten Sitzung, erst nachdem du ihn selbst eingeschaltet hast, und du kannst ihn jederzeit pausieren oder widerrufen. Er fragt nie nach deinen Plattform-Passwörtern, und deine Leitplanken — Mindest-Score und Tageslimit — gelten immer. Wo offizielle Schnittstellen existieren, nutzen wir auch sie.",
+    a: "Ja — Myulo arbeitet durch die Vordertür: Der Agent läuft in deiner eigenen eingeloggten Sitzung, erst nachdem du ihn eingeschaltet hast, und du kannst ihn jederzeit pausieren oder widerrufen. Er fragt nie nach Plattform-Passwörtern, deine Leitplanken gelten immer, und wo offizielle Schnittstellen existieren, nutzen wir sie.",
   },
   {
     q: "Wie funktioniert der Score?",
-    a: "Jedes Projekt bekommt einen Score gegen dein Profil, mit ausgeschriebener Begründung: passende Stärken, Lücken und harte Ausschlüsse — etwa Präsenzpflicht, wenn du remote arbeitest — die den Score deckeln. Du setzt den Mindest-Score; auf Projekte darunter wird nicht beworben.",
+    a: "Jedes Projekt bekommt einen Score gegen dein Profil, mit ausgeschriebener Begründung: Stärken, Lücken und harte Ausschlüsse — etwa Präsenzpflicht, wenn du remote arbeitest — die den Score deckeln. Du setzt das Minimum; darunter wird nicht beworben.",
   },
   {
     q: "Bewirbt sich der Agent von allein?",
-    a: "Ja — das ist der Punkt. Du setzt die Leitplanken einmal: Mindest-Score, Tageslimit (Standard 5). Innerhalb dieser Grenzen bewirbt sich der Agent direkt in deiner Sitzung. Willst du vorher prüfen, schalte in den Freigabe-Modus — dann wartet jeder Entwurf auf dein Okay. In beiden Fällen nutzt ein Entwurf nur das Profil, das du hinterlegt hast; er erfindet keine Referenzen oder Erfahrung.",
+    a: "Ja — das ist der Punkt. Du setzt die Leitplanken einmal: Mindest-Score und Tageslimit (Standard 5). Innerhalb dieser Grenzen bewirbt sich der Agent direkt in deiner Sitzung. Willst du vorher prüfen, hält der Freigabe-Modus jeden Entwurf für dein Okay zurück. Entwürfe nutzen nur dein hinterlegtes Profil — nichts wird erfunden.",
   },
   {
     q: "Wie funktioniert die Match-Garantie?",
-    a: "Sie hängt an deiner eigenen Schwelle — dem Mindest-Score, den du für deinen Agenten setzt. In einem bezahlten Monat garantiert Basic mindestens 3 Matches über dieser Schwelle, Pro mindestens 5, und bei Pro zählen die Bewerbungen deines Agenten mit. Liefern wir weniger, ist der Monat frei: Er wird nicht berechnet oder verlängert sich kostenlos, bis die Matches da sind. Die Garantie deckt Matches über deiner Schwelle — nicht Antworten, Gespräche oder Aufträge; die hängen immer vom Client ab.",
+    a: "Sie hängt an deiner eigenen Schwelle. In einem bezahlten Monat garantiert Basic mindestens 3 Matches darüber, Pro mindestens 5 — und bei Pro zählen die Bewerbungen deines Agenten mit. Liefern wir weniger, ist der Monat frei: nicht berechnet oder kostenlos verlängert, bis die Matches da sind. Die Garantie deckt Matches — nicht Antworten, Gespräche oder Aufträge.",
   },
   {
     q: "Wie kommt mein Profil auf die Plattformen?",
@@ -117,11 +117,11 @@ export const faqsDe: Faq[] = [
   },
   {
     q: "Für wen ist Myulo — und für wen nicht?",
-    a: "Myulo ist für erfahrene Freelancer in IT und Design in der DACH-Region, die auf mehreren Plattformen aktiv sind und ihre begrenzten Bewerbungen auf die richtigen Projekte verwenden wollen. Es ist nicht für Massenbewerbungen gebaut — Mindest-Score und Tagesobergrenze sind Absicht, und der Freigabe-Modus ist da, wenn du jeden Entwurf vorher sehen willst.",
+    a: "Für erfahrene Freelancer in IT und Design in der DACH-Region, die auf mehreren Plattformen aktiv sind und ihre begrenzten Bewerbungen auf die richtigen Projekte verwenden wollen. Nicht für Massenbewerbungen — Mindest-Score und Tagesobergrenze sind Absicht, und der Freigabe-Modus ist da, wenn du jeden Entwurf vorher sehen willst.",
   },
   {
     q: "Was passiert, wenn jeder Freelancer Myulo nutzt?",
-    a: "Dann gewinnt die beste Passung, nicht die lauteste Bewerbung. Harte Ausschlüsse, ein Mindest-Score und die Tagesobergrenze halten die Zahl der Bewerbungen pro Projekt klein und relevant. Das schützt das Signal auf beiden Marktseiten: Freelancer werden gelesen, und Clients erhalten Bewerbungen, die passen.",
+    a: "Dann gewinnt die beste Passung, nicht die lauteste Bewerbung. Harte Ausschlüsse, Mindest-Score und Tagesobergrenze halten die Bewerbungen pro Projekt klein und relevant — Freelancer werden gelesen, Clients bekommen Bewerbungen, die passen.",
   },
 ];
 

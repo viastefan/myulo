@@ -253,8 +253,8 @@ function ScoreView() {
               freelancermap · FinTech, Frankfurt · Remote
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-mist">
-              The stack matches your profile 100% (React, TypeScript,
-              Next.js), remote, the start fits your availability.
+              Stack matches 100% — React, TypeScript, Next.js. Remote,
+              and the start fits your availability.
             </p>
           </div>
         </div>
@@ -270,10 +270,6 @@ function ScoreView() {
               <li className="flex gap-2.5">
                 <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
                 <span>React and TypeScript at the level the post asks for</span>
-              </li>
-              <li className="flex gap-2.5">
-                <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
-                <span>Fully remote — your stored preference</span>
               </li>
               <li className="flex gap-2.5">
                 <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
@@ -314,19 +310,17 @@ function DraftView() {
         <div className="mt-5 text-[15px] leading-relaxed text-mist">
           <p>Dear Sir or Madam,</p>
           <p className="mt-3">
-            for your “Senior React Developer” project I bring exactly the
-            experience your job post asks for: for seven years I have been
-            building web applications with React and TypeScript, since
-            2023 as a freelance developer for clients in the DACH region.
+            for your “Senior React Developer” project I bring seven years
+            of experience with React and TypeScript — since 2023 as a
+            freelance developer for clients in the DACH region.
           </p>
           <p className="mt-3">
-            Most recently I helped build a Next.js platform for a FinTech —
-            including server-side rendering, integrating several payment
-            and KYC providers and a component-based design system.
+            Most recently I helped build a Next.js platform for a FinTech,
+            including server-side rendering and a component-based design
+            system.
           </p>
           <p className="mt-3">
-            I work fully remote, I am available from January and open to a
-            runtime of six months with an option to extend.
+            I work fully remote and am available from January.
           </p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3 pt-1">
@@ -435,8 +429,8 @@ export default async function Home() {
             </p>
             <p className="font-display t-h2 t-statement mt-10 text-ink">
               {de
-                ? "Eine Web-App für erfahrene IT- und Design-Freelancer in der DACH-Region — 48 Plattformen, eine bewertete Ansicht."
-                : "A web app for experienced IT and design freelancers in the DACH region — 48 platforms, one scored view."}
+                ? "Für erfahrene IT- und Design-Freelancer in der DACH-Region."
+                : "For experienced IT and design freelancers in the DACH region."}
             </p>
           </div>
         </Reveal>
@@ -787,7 +781,7 @@ export default async function Home() {
               </span>
             </div>
             <p className="mt-5 flex max-w-2xl items-center gap-2.5 text-mist">
-              <CheckIcon />
+              <CheckIcon className="w-5 shrink-0 text-accent" />
               <span>
                 3 matches found — applications run inside your guardrails:
                 from 80%, at most 5 a day.
@@ -803,8 +797,8 @@ export default async function Home() {
           <Reveal>
             <h2 className={headingClass}>
               {de
-                ? "Vertrauen statt Masse. Clients in der ganzen EU posten direkt auf Myulo — auch einen Zwei-Tage-Fix — und Freelancer bewerben sich mit einem Klick: höchstens 5 Bewerbungen pro Tag, nur über deinem Score, jeder Entwurf aus der echten Ausschreibung."
-                : "Trust over volume. Clients across the EU post directly on Myulo — even a two-day fix — and freelancers apply in one click: at most 5 applications a day, only above your score, every draft from the real job post."}
+                ? "Vertrauen statt Masse. Clients in der ganzen EU posten direkt auf Myulo — auch einen Zwei-Tage-Fix — und Freelancer bewerben sich mit einem Klick: höchstens 5 pro Tag, nur über deinem Score."
+                : "Trust over volume. Clients across the EU post directly on Myulo — even a two-day fix — and freelancers apply in one click: at most 5 a day, only above your score."}
             </h2>
           </Reveal>
         </div>
