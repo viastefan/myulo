@@ -4,6 +4,30 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DirectApplication, DirectJob } from "@/lib/market";
 import { LogoGlyph } from "@/components/LogoMark";
+import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
+import { ScoreDetail } from "@/components/ScoreDetail";
+import { useLang } from "@/components/Lang";
+import {
+  demoMarketFreelancer,
+  flowOrder,
+  newFreelancerRecord,
+  scoreFreelancerForJob,
+  type ScoreBreakdown,
+} from "@/lib/score";
+
+/** Datensatz zu einer Bewerbung: Demo-Freelancer mit Historie, sonst neutraler Neueinstieg. */
+function recordFor(email: string) {
+  return email.trim().toLowerCase() === demoMarketFreelancer.email
+    ? demoMarketFreelancer
+    : { ...newFreelancerRecord, name: "", email };
+}
+
+type ScoredApplication = {
+  application: DirectApplication;
+  breakdown: ScoreBreakdown;
+  score: number;
+  flowRequests: number;
+};
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -22,9 +46,28 @@ function PostingBlock({
   applications: DirectApplication[];
 }) {
   const router = useRouter();
+  const { lang } = useLang();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [sheetApp, setSheetApp] = useState<ScoredApplication | null>(null);
+  const [detailApp, setDetailApp] = useState<ScoredApplication | null>(null);
+
+  // Freelancer-Score je Bewerbung (dieselbe Engine, gespiegelt) und
+  // faire Reihenfolge: Unter Gleichauf-Liegenden (Band ±5) steht
+  // vorne, wer zuletzt weniger Anfragen bekam (konstanter Flow).
+  const scored: ScoredApplication[] = flowOrder(
+    applications.map((a) => {
+      const record = recordFor(a.freelancerEmail);
+      const breakdown = scoreFreelancerForJob(job, record);
+      return {
+        application: a,
+        breakdown,
+        score: breakdown.total,
+        flowRequests: record.requestsLast7Days,
+      };
+    }),
+  );
 
   async function toggleStatus() {
     if (busy) return;
@@ -101,23 +144,70 @@ function PostingBlock({
 
       {open && (
         <div className="mt-5 flex flex-col gap-1.5 rounded-2xl bg-ink/[0.03] px-5 py-2">
-          {applications.length === 0 && (
+          {scored.length === 0 && (
             <p className="py-5 text-[15px] text-mist">
-              No applications yet.
+              {lang === "de" ? "Noch keine Bewerbungen." : "No applications yet."}
             </p>
           )}
-          {applications.map((a) => (
-            <div key={a.id} className="py-4">
-              <p className="font-display text-[15px] font-medium text-ink">
-                {a.freelancerName}
-                <span className="ml-2 text-sm font-normal text-fog">
-                  {formatDate(a.createdAt)}
+          {scored.map(({ application: a, breakdown }) => (
+            <div key={a.id} className="flex items-start gap-4 py-4">
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-[15px] font-medium text-ink">
+                  {a.freelancerName}
+                  <span className="ml-2 text-sm font-normal text-fog">
+                    {formatDate(a.createdAt)}
+                  </span>
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-mist">{a.message}</p>
+              </div>
+              <span className="flex shrink-0 flex-col items-center gap-1">
+                <ScoreRing
+                  score={breakdown.total}
+                  onTap={() =>
+                    setSheetApp({
+                      application: a,
+                      breakdown,
+                      score: breakdown.total,
+                      flowRequests: recordFor(a.freelancerEmail).requestsLast7Days,
+                    })
+                  }
+                />
+                <span className="text-[11px] font-medium tracking-wide text-fog uppercase">
+                  {lang === "de" ? "Passung" : "Fit"}
                 </span>
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-mist">{a.message}</p>
+              </span>
             </div>
           ))}
+          {scored.length > 1 && (
+            <p className="pb-4 text-[13px] leading-relaxed text-fog">
+              {lang === "de"
+                ? "Reihenfolge: Score zuerst — unter Gleichauf-Liegenden verteilt der konstante Flow fair, wer zuletzt weniger Anfragen bekam, steht vorne."
+                : "Order: score first — among equals, the constant flow shares fairly: whoever received fewer requests lately comes first."}
+            </p>
+          )}
         </div>
+      )}
+
+      {sheetApp && (
+        <ScoreSheet
+          title={sheetApp.application.freelancerName}
+          subtitle={job.title}
+          breakdown={sheetApp.breakdown}
+          onClose={() => setSheetApp(null)}
+          onShowDetail={() => {
+            setDetailApp(sheetApp);
+            setSheetApp(null);
+          }}
+        />
+      )}
+      {detailApp && (
+        <ScoreDetail
+          title={detailApp.application.freelancerName}
+          subtitle={job.title}
+          breakdown={detailApp.breakdown}
+          flowRequests={detailApp.flowRequests}
+          onClose={() => setDetailApp(null)}
+        />
       )}
     </article>
   );

@@ -1,4 +1,5 @@
 import { demoEarnings } from "@/lib/data";
+import { getLang } from "@/lib/i18n";
 import DemoBadge from "@/components/DemoBadge";
 
 const eur = new Intl.NumberFormat("en-GB", {
@@ -32,7 +33,9 @@ function KpiStat({
   );
 }
 
-export default function EinnahmenPage() {
+export default async function EinnahmenPage() {
+  const lang = await getLang();
+  const de = lang === "de";
   const total = demoEarnings.monthly.reduce((sum, m) => sum + m.amount, 0);
   const max = Math.max(...demoEarnings.monthly.map((m) => m.amount));
   const currentLabel =
@@ -42,7 +45,7 @@ export default function EinnahmenPage() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display t-h2 font-medium text-ink">
-          Earnings
+          {de ? "Einnahmen" : "Earnings"}
         </h1>
         <DemoBadge />
       </div>
@@ -52,23 +55,23 @@ export default function EinnahmenPage() {
         <KpiStat
           label={demoEarnings.currentMonthLabel}
           value={eur.format(demoEarnings.currentMonth)}
-          sub="Current month"
+          sub={de ? "Aktueller Monat" : "Current month"}
         />
         <KpiStat
-          label="Outstanding"
+          label={de ? "Offen" : "Outstanding"}
           value={eur.format(demoEarnings.outstanding)}
-          sub={`${demoEarnings.outstandingCount} open items`}
+          sub={de ? `${demoEarnings.outstandingCount} offene Posten` : `${demoEarnings.outstandingCount} open items`}
         />
         <KpiStat
-          label="Jul – Dec 2026"
+          label={de ? "Jul – Dez 2026" : "Jul – Dec 2026"}
           value={eur.format(total)}
-          sub="Last 6 months"
+          sub={de ? "Letzte 6 Monate" : "Last 6 months"}
         />
       </div>
 
       {/* Verlauf */}
       <section className="mt-10">
-        <h2 className="font-display text-lg font-medium text-ink">Trend</h2>
+        <h2 className="font-display text-lg font-medium text-ink">{de ? "Verlauf" : "Trend"}</h2>
         <figure
           className="mt-7"
           role="img"
@@ -122,10 +125,10 @@ export default function EinnahmenPage() {
       <section className="mt-10 pt-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
-            Month by month
+            {de ? "Monat für Monat" : "Month by month"}
           </h2>
           <span className="text-[13px] text-ink/50">
-            Change vs. previous month
+            {de ? "Veränderung zum Vormonat" : "Change vs. previous month"}
           </span>
         </div>
         <ul className="mt-2 flex flex-col gap-1.5">
@@ -165,7 +168,7 @@ export default function EinnahmenPage() {
       {/* Rechnungen & Posten */}
       <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
-          Invoices &amp; items
+          {de ? "Rechnungen & Posten" : "Invoices & items"}
         </h2>
         <ul className="mt-2 flex flex-col gap-1.5">
           {demoEarnings.invoices.map((inv) => (
@@ -187,7 +190,7 @@ export default function EinnahmenPage() {
               <span
                 className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ${statusClass[inv.status]}`}
               >
-                {inv.status}
+                {de ? (inv.status === "Paid" ? "Bezahlt" : "Offen") : inv.status}
               </span>
             </li>
           ))}

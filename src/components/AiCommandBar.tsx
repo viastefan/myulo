@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/components/Lang";
 
 /**
  * Die KI-Eingabeleiste — Liquid Glass (Umbau 9. Dez. 2026):
@@ -17,6 +18,8 @@ import { useEffect, useRef, useState } from "react";
  * der Dashboard-Daten, ehrlich als „Quick answer" gekennzeichnet.
  */
 export default function AiCommandBar() {
+  const { lang } = useLang();
+  const de = lang === "de";
   const [prompt, setPrompt] = useState("");
   const [busy, setBusy] = useState(false);
   const [answer, setAnswer] = useState<string | null>(null);
@@ -80,10 +83,19 @@ export default function AiCommandBar() {
         setSource(data.source ?? null);
         setPrompt("");
       } else {
-        setError(data.error ?? "That didn't work just now. Please try again.");
+        setError(
+          data.error ??
+            (de
+              ? "Das hat gerade nicht geklappt. Bitte versuch es noch einmal."
+              : "That didn't work just now. Please try again."),
+        );
       }
     } catch {
-      setError("No connection to the server. Please try again in a moment.");
+      setError(
+        de
+          ? "Keine Verbindung zum Server. Bitte versuch es gleich noch einmal."
+          : "No connection to the server. Please try again in a moment.",
+      );
     } finally {
       setBusy(false);
     }
@@ -103,7 +115,9 @@ export default function AiCommandBar() {
           <div className="liquid-glass pointer-events-auto mb-2.5 rounded-[26px] p-4 sm:p-5">
             {busy ? (
               <p className="text-sm font-light text-mist">
-                Claude is looking at your dashboard …
+                {de
+                  ? "Claude schaut sich dein Dashboard an …"
+                  : "Claude is looking at your dashboard …"}
               </p>
             ) : error ? (
               <div className="flex items-start justify-between gap-4">
@@ -118,8 +132,9 @@ export default function AiCommandBar() {
                   </p>
                   {source === "rule-based" && (
                     <p className="mt-2 text-xs font-light text-fog">
-                      Quick answer from your dashboard data — full Claude
-                      answers start with the beta.
+                      {de
+                        ? "Schnelle Antwort aus deinen Dashboard-Daten — volle Claude-Antworten starten mit der Beta."
+                        : "Quick answer from your dashboard data — full Claude answers start with the beta."}
                     </p>
                   )}
                 </div>
@@ -143,8 +158,8 @@ export default function AiCommandBar() {
             onChange={(e) => setPrompt(e.target.value)}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
-            placeholder="Ask Claude — e.g. “React projects from €700 a day”"
-            aria-label="Ask Claude"
+            placeholder={de ? "Frag Claude — z. B. „React-Projekte ab 700 € pro Tag“" : "Ask Claude — e.g. “React projects from €700 a day”"}
+            aria-label={de ? "Claude fragen" : "Ask Claude"}
             maxLength={500}
             enterKeyHint="send"
             className="min-w-0 flex-1 bg-transparent text-[15px] font-light text-ink outline-none placeholder:font-light placeholder:text-mist/80"
@@ -152,7 +167,7 @@ export default function AiCommandBar() {
           <button
             type="submit"
             disabled={busy || prompt.trim().length < 3}
-            aria-label="Send to Claude"
+            aria-label={de ? "An Claude senden" : "Send to Claude"}
             className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0a5c63] text-white shadow-[0_6px_16px_-6px_rgba(10,92,99,0.7)] transition disabled:opacity-35"
           >
             <svg

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { LogoGlyph } from "@/components/LogoMark";
 import { AppleGlyph } from "@/components/InstallButton";
+import { getLang } from "@/lib/i18n";
 
 
 function AppIcon3D() {
@@ -28,7 +29,9 @@ function AppIcon3D() {
 const storeButtonClass =
   "inline-flex min-h-9 items-center justify-center gap-2 rounded-full bg-ink/[0.06] px-4 py-2 text-sm font-medium text-ink transition hover:bg-ink/[0.1] sm:justify-start";
 
-export default function AppShowcase() {
+export default async function AppShowcase() {
+  const lang = await getLang();
+  const de = lang === "de";
   return (
     <section>
       <div className="shell py-20 sm:py-24">
@@ -39,13 +42,14 @@ export default function AppShowcase() {
             </div>
             <div className="max-w-2xl">
               <h2 className="font-display t-h2 font-medium text-ink">
-                Not placement. Infrastructure — one profile, every
-                platform, scored matches with a reason. The agent applies.
+                {de
+                  ? "Keine Vermittlung. Infrastruktur — ein Profil, jede Plattform, bewertete Matches mit Begründung. Der Agent bewirbt sich."
+                  : "Not placement. Infrastructure — one profile, every platform, scored matches with a reason. The agent applies."}
               </h2>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className={storeButtonClass}>
                   <LogoGlyph tone="petrol" className="h-[16px] w-auto" />
-                  <span>View the web app</span>
+                  <span>{de ? "Web-App ansehen" : "View the web app"}</span>
                 </Link>
                 <Link href="/#warteliste" className={storeButtonClass}>
                   <AppleGlyph className="h-[17px] w-[17px] -translate-y-px text-ink" />

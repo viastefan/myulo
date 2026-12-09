@@ -4,27 +4,40 @@ import { useState } from "react";
 import type { Match } from "@/lib/data";
 import type { AlertConsent } from "@/lib/alerts";
 import MatchList from "@/components/MatchList";
+import { useLang } from "@/components/Lang";
+import type { Bi, Lang } from "@/lib/i18n";
 
-const CONSENT_TEXT =
-  "I consent to Myulo evaluating the project alert emails I paste here. Only these alert emails are processed — no other emails and no access to my inbox. I can revoke this consent at any time with effect for the future.";
+const CONSENT_TEXT: Bi = {
+  en: "I consent to Myulo evaluating the project alert emails I paste here. Only these alert emails are processed — no other emails and no access to my inbox. I can revoke this consent at any time with effect for the future.",
+  de: "Ich willige ein, dass Myulo die Projekt-Alert-Mails auswertet, die ich hier einfüge. Verarbeitet werden nur diese Alert-Mails — keine anderen E-Mails und kein Zugriff auf mein Postfach. Ich kann diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.",
+};
 
-const steps = [
-  {
-    n: "1",
-    title: "Your platforms send you alerts",
-    text: "You subscribe to project alerts on freelancermap, GULP, Malt and others. The emails are yours — Myulo needs no platform access.",
-  },
-  {
-    n: "2",
-    title: "Myulo reads them — only with your consent",
-    text: "You paste an alert email here. Myulo detects project, rate and skills, and scores it against your profile.",
-  },
-  {
-    n: "3",
-    title: "The projects land in your one view",
-    text: "Each project appears as a match with score and reason — marked “From your alert”.",
-  },
-];
+function stepsFor(lang: Lang) {
+  const de = lang === "de";
+  return [
+    {
+      n: "1",
+      title: de ? "Deine Plattformen senden dir Alerts" : "Your platforms send you alerts",
+      text: de
+        ? "Du abonnierst Projekt-Alerts auf freelancermap, GULP, Malt und anderen. Die Mails sind deine — Myulo braucht keinen Plattform-Zugriff."
+        : "You subscribe to project alerts on freelancermap, GULP, Malt and others. The emails are yours — Myulo needs no platform access.",
+    },
+    {
+      n: "2",
+      title: de ? "Myulo liest sie — nur mit deiner Einwilligung" : "Myulo reads them — only with your consent",
+      text: de
+        ? "Du fügst hier eine Alert-Mail ein. Myulo erkennt Projekt, Satz und Skills und bewertet sie gegen dein Profil."
+        : "You paste an alert email here. Myulo detects project, rate and skills, and scores it against your profile.",
+    },
+    {
+      n: "3",
+      title: de ? "Die Projekte landen in deiner einen Ansicht" : "The projects land in your one view",
+      text: de
+        ? "Jedes Projekt erscheint als Match mit Score und Begründung — markiert als „Aus deinem Alert“."
+        : "Each project appears as a match with score and reason — marked “From your alert”.",
+    },
+  ];
+}
 
 export default function AlertsPanel({
   initialConsent,
@@ -33,6 +46,9 @@ export default function AlertsPanel({
   initialConsent: AlertConsent;
   initialMatches: Match[];
 }) {
+  const { lang } = useLang();
+  const de = lang === "de";
+  const steps = stepsFor(lang);
   const [consent, setConsent] = useState<AlertConsent>(initialConsent);
   const [checked, setChecked] = useState(false);
   const [consentBusy, setConsentBusy] = useState(false);
@@ -56,14 +72,14 @@ export default function AlertsPanel({
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         setConsentError(
-          data.error ?? "The consent could not be saved.",
+          data.error ?? (de ? "Die Einwilligung konnte nicht gespeichert werden." : "The consent could not be saved."),
         );
         return;
       }
       setConsent(data.consent as AlertConsent);
       if (!active) setChecked(false);
     } catch {
-      setConsentError("No connection to the server. Please try again in a moment.");
+      setConsentError(de ? "Keine Verbindung zum Server. Bitte versuch es gleich noch einmal." : "No connection to the server. Please try again in a moment.");
     } finally {
       setConsentBusy(false);
     }
@@ -82,7 +98,7 @@ export default function AlertsPanel({
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         setParseError(
-          data.error ?? "The alert email could not be evaluated.",
+          data.error ?? (de ? "Die Alert-Mail konnte nicht ausgewertet werden." : "The alert email could not be evaluated."),
         );
         return;
       }
@@ -90,7 +106,7 @@ export default function AlertsPanel({
       setText("");
       if (data.note) setParseNote(data.note as string);
     } catch {
-      setParseError("No connection to the server. Please try again in a moment.");
+      setParseError(de ? "Keine Verbindung zum Server. Bitte versuch es gleich noch einmal." : "No connection to the server. Please try again in a moment.");
     } finally {
       setParsing(false);
     }
@@ -116,17 +132,20 @@ export default function AlertsPanel({
       {/* Einwilligung */}
       <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
-          Your consent
+          {de ? "Deine Einwilligung" : "Your consent"}
         </h2>
         {consent.active ? (
           <>
             <p className="mt-2 max-w-2xl leading-relaxed text-mist">
-              Active
+              {de ? "Aktiv" : "Active"}
               {consent.at
-                ? ` since ${new Date(consent.at).toLocaleDateString("en-GB")}`
+                ? de
+                  ? ` seit dem ${new Date(consent.at).toLocaleDateString("de-DE")}`
+                  : ` since ${new Date(consent.at).toLocaleDateString("en-GB")}`
                 : ""}
-              . Myulo evaluates the alert emails you paste below —
-              only these, nothing else.
+              {de
+                ? ". Myulo wertet die Alert-Mails aus, die du unten einfügst — nur diese, nichts anderes."
+                : ". Myulo evaluates the alert emails you paste below — only these, nothing else."}
             </p>
             <button
               type="button"
@@ -134,7 +153,7 @@ export default function AlertsPanel({
               disabled={consentBusy}
               className="mt-4 inline-flex min-h-9 items-center rounded-full bg-ink/8 px-4 py-2 text-sm font-medium text-ink transition hover:bg-ink/12 disabled:opacity-50"
             >
-              {consentBusy ? "Saving …" : "Revoke consent"}
+              {consentBusy ? (de ? "Wird gespeichert …" : "Saving …") : de ? "Einwilligung widerrufen" : "Revoke consent"}
             </button>
           </>
         ) : (
@@ -146,7 +165,7 @@ export default function AlertsPanel({
                 onChange={(e) => setChecked(e.target.checked)}
                 className="mt-1 h-4 w-4 shrink-0 accent-current"
               />
-              <span className="leading-relaxed text-mist">{CONSENT_TEXT}</span>
+              <span className="leading-relaxed text-mist">{CONSENT_TEXT[lang]}</span>
             </label>
             <button
               type="button"
@@ -154,7 +173,7 @@ export default function AlertsPanel({
               disabled={!checked || consentBusy}
               className="glass-btn mt-4 inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {consentBusy ? "Saving …" : "Save & activate consent"}
+              {consentBusy ? (de ? "Wird gespeichert …" : "Saving …") : de ? "Einwilligung speichern & aktivieren" : "Save & activate consent"}
             </button>
           </>
         )}
@@ -168,11 +187,12 @@ export default function AlertsPanel({
       {/* Alert einfügen */}
       <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
-          Paste an alert email
+          {de ? "Eine Alert-Mail einfügen" : "Paste an alert email"}
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-mist">
-          Copy a project alert email in here — Myulo detects title,
-          platform, rate, skills, start and the link to the job post.
+          {de
+            ? "Kopiere eine Projekt-Alert-Mail hier hinein — Myulo erkennt Titel, Plattform, Satz, Skills, Start und den Link zur Ausschreibung."
+            : "Copy a project alert email in here — Myulo detects title, platform, rate, skills, start and the link to the job post."}
         </p>
         <textarea
           value={text}
@@ -181,8 +201,12 @@ export default function AlertsPanel({
           disabled={!consent.active || parsing}
           placeholder={
             consent.active
-              ? "Paste the alert email text here …"
-              : "Please activate the consent above first."
+              ? de
+                ? "Füge den Text der Alert-Mail hier ein …"
+                : "Paste the alert email text here …"
+              : de
+                ? "Bitte aktiviere zuerst die Einwilligung oben."
+                : "Please activate the consent above first."
           }
           className="mt-4 w-full rounded-xl bg-night p-4 leading-relaxed text-ink ring-1 ring-ink/15 outline-none placeholder:text-fog focus:ring-ink/40 disabled:opacity-50"
         />
@@ -193,10 +217,10 @@ export default function AlertsPanel({
             disabled={!consent.active || parsing || text.trim().length < 40}
             className="glass-btn inline-flex min-h-9 items-center rounded-full px-5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {parsing ? "Evaluating …" : "Evaluate alert"}
+            {parsing ? (de ? "Wird ausgewertet …" : "Evaluating …") : de ? "Alert auswerten" : "Evaluate alert"}
           </button>
           <span className="text-sm text-ink/55">
-            The result appears below and in your matches.
+            {de ? "Das Ergebnis erscheint unten und in deinen Matches." : "The result appears below and in your matches."}
           </span>
         </div>
         {parseError && (
@@ -215,7 +239,7 @@ export default function AlertsPanel({
       {matches.length > 0 && (
         <>
           <h2 className="font-display mt-10 text-xl font-medium tracking-tight text-ink">
-            From your alerts
+            {de ? "Aus deinen Alerts" : "From your alerts"}
           </h2>
           <MatchList matches={matches} />
         </>

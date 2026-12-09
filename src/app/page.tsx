@@ -10,26 +10,38 @@ import SiteFooter from "@/components/SiteFooter";
 import Reveal from "@/components/Reveal";
 import { LogoGlyph } from "@/components/LogoMark";
 import FaqAccordion from "@/components/FaqAccordion";
-import { faqs } from "@/lib/faqs";
+import { faqsFor } from "@/lib/faqs";
 import { softwareApplicationJsonLd } from "@/lib/seo";
+import { getLang, type Lang } from "@/lib/i18n";
+import { ScoreBars, ScoreRing } from "@/components/ScoreRing";
+import { demoMatches } from "@/lib/data";
 
 const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
 
 const people = [
   {
     img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&h=128&fit=crop&crop=faces",
-    role: "Frontend developer, Munich",
-    focus: "React and Next.js, remote, from January.",
+    role: { en: "Frontend developer, Munich", de: "Frontend-Entwicklerin, München" },
+    focus: {
+      en: "React and Next.js, remote, from January.",
+      de: "React und Next.js, remote, ab Januar.",
+    },
   },
   {
     img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=128&h=128&fit=crop&crop=faces",
-    role: "UX designer, Berlin",
-    focus: "Product design for fintech and SaaS.",
+    role: { en: "UX designer, Berlin", de: "UX-Designer, Berlin" },
+    focus: {
+      en: "Product design for fintech and SaaS.",
+      de: "Produktdesign für FinTech und SaaS.",
+    },
   },
   {
     img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=128&h=128&fit=crop&crop=faces",
-    role: "Backend developer, Hamburg",
-    focus: "Node.js and APIs, from €800/day.",
+    role: { en: "Backend developer, Hamburg", de: "Backend-Entwickler, Hamburg" },
+    focus: {
+      en: "Node.js and APIs, from €800/day.",
+      de: "Node.js und APIs, ab 800 €/Tag.",
+    },
   },
 ];
 
@@ -96,53 +108,81 @@ function PlatformLogo({
 }
 
 /* Pricing tiers — same plans and features as the /preise page, condensed for the homepage */
-const pricingTiers = [
-  {
-    name: "Free",
-    price: "€0",
-    note: "free forever",
-    cta: "Reserve Free",
-    highlighted: false,
-    features: [
-      "1 platform in one view",
-      "Score with a reason",
-      "Daily project overview",
-      "1 application per day",
-    ],
-  },
-  {
-    name: "Basic",
-    guarantee:
-      "At least 3 matches above your threshold every month — or that month is free.",
-    price: "€29",
-    note: "per month",
-    cta: "Reserve Basic",
-    highlighted: true,
-    features: [
-      "All platforms in one view",
-      "Score with a reason",
-      "Drafts written from the job post",
-      "Master profile with sync",
-      "Up to 5 applications per day",
-    ],
-  },
-  {
-    name: "Pro",
-    guarantee:
-      "At least 5 matches above your threshold every month — and the agent's applications count towards it — or that month is free.",
-    price: "€59",
-    note: "per month",
-    cta: "Reserve Pro",
-    highlighted: false,
-    features: [
-      "Everything in Basic",
-      "New matches first",
-      "Follow-up automation",
-      "Reply-rate analytics",
-      "Priority support",
-    ],
-  },
-];
+function pricingTiersFor(lang: Lang) {
+  const de = lang === "de";
+  return [
+    {
+      name: "Free",
+      price: "€0",
+      note: de ? "für immer kostenlos" : "free forever",
+      cta: de ? "Free sichern" : "Reserve Free",
+      highlighted: false,
+      features: de
+        ? [
+            "1 Plattform in einer Ansicht",
+            "Score mit Begründung",
+            "Tägliche Projekt-Übersicht",
+            "1 Bewerbung pro Tag",
+          ]
+        : [
+            "1 platform in one view",
+            "Score with a reason",
+            "Daily project overview",
+            "1 application per day",
+          ],
+    },
+    {
+      name: "Basic",
+      guarantee: de
+        ? "Mindestens 3 Matches über deiner Schwelle jeden Monat — sonst ist der Monat frei."
+        : "At least 3 matches above your threshold every month — or that month is free.",
+      price: "€29",
+      note: de ? "pro Monat" : "per month",
+      cta: de ? "Basic sichern" : "Reserve Basic",
+      highlighted: true,
+      features: de
+        ? [
+            "Alle Plattformen in einer Ansicht",
+            "Score mit Begründung",
+            "Entwürfe aus der Ausschreibung geschrieben",
+            "Master-Profil mit Sync",
+            "Bis zu 5 Bewerbungen pro Tag",
+          ]
+        : [
+            "All platforms in one view",
+            "Score with a reason",
+            "Drafts written from the job post",
+            "Master profile with sync",
+            "Up to 5 applications per day",
+          ],
+    },
+    {
+      name: "Pro",
+      guarantee: de
+        ? "Mindestens 5 Matches über deiner Schwelle jeden Monat — die Bewerbungen des Agenten zählen mit — sonst ist der Monat frei."
+        : "At least 5 matches above your threshold every month — and the agent's applications count towards it — or that month is free.",
+      price: "€59",
+      note: de ? "pro Monat" : "per month",
+      cta: de ? "Pro sichern" : "Reserve Pro",
+      highlighted: false,
+      features: de
+        ? [
+            "Alles aus Basic",
+            "Neue Matches zuerst",
+            "Follow-up-Automatisierung",
+            "Antwortquoten-Analytik",
+            "Prioritäts-Support",
+          ]
+        : [
+            "Everything in Basic",
+            "New matches first",
+            "Follow-up automation",
+            "Reply-rate analytics",
+            "Priority support",
+          ],
+    },
+  ];
+}
 
 
 /* ---------- “What our app does”: real app views, free-standing ----------
@@ -197,23 +237,12 @@ function CollectView() {
 }
 
 function ScoreView() {
+  const example = demoMatches[0];
   return (
     <div className={viewSurface} aria-hidden="true">
       <div className="px-6 py-6 sm:px-7 sm:py-7">
         <div className="flex flex-wrap items-center gap-6">
-          <span className="relative block h-24 w-24 shrink-0">
-            <svg viewBox="0 0 64 64" className="h-24 w-24 -rotate-90">
-              <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
-              <circle
-                cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round"
-                strokeDasharray={169.6} strokeDashoffset={169.6 * 0.06}
-                style={{ stroke: "var(--color-accent)" }}
-              />
-            </svg>
-            <span className="font-display absolute inset-0 flex items-center justify-center text-xl font-medium text-ink">
-              94&nbsp;%
-            </span>
-          </span>
+          <ScoreRing score={example.score} size={96} />
           <div className="min-w-48 flex-1">
             <p className="font-display text-lg font-medium text-ink">
               Senior React Developer
@@ -227,6 +256,11 @@ function ScoreView() {
             </p>
           </div>
         </div>
+        {example.breakdown && (
+          <div className="mt-6">
+            <ScoreBars breakdown={example.breakdown} shown />
+          </div>
+        )}
         <div className="mt-6 grid gap-6 pt-1 sm:grid-cols-2">
           <div>
             <p className="text-sm font-medium text-ink">Strengths</p>
@@ -306,7 +340,10 @@ function DraftView() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const lang = await getLang();
+  const de = lang === "de";
+  const pricingTiers = pricingTiersFor(lang);
   return (
     <main className="min-h-screen bg-night">
       {/* Strukturdaten: SoftwareApplication mit den echten Preisen (GEO/SEO) */}
@@ -329,7 +366,7 @@ export default function Home() {
                   href="/#warteliste"
                   className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
                 >
-                  Join the waitlist
+                  {de ? "Auf die Warteliste" : "Join the waitlist"}
                   <span aria-hidden="true">→</span>
                 </Link>
                 <InstallButton />
@@ -337,7 +374,7 @@ export default function Home() {
                   href="#how-it-works"
                   className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:text-ink/65"
                 >
-                  Learn more
+                  {de ? "Mehr erfahren" : "Learn more"}
                 </Link>
               </div>
             </div>
@@ -368,24 +405,29 @@ export default function Home() {
                 tone="petrol"
                 className="mr-[0.14em] inline h-[0.66em] w-auto [vertical-align:-0.09em]"
               />
-              Myulo reads every project on{" "}
+              {de
+                ? "Myulo liest jedes Projekt auf "
+                : "Myulo reads every project on "}
               {statementPlatforms.map((p, i) => (
                 <span key={p.name}>
                   <PlatformLogo name={p.name} logo={p.logo} h={p.h} index={i} />
                   {i === statementPlatforms.length - 2
-                    ? " and "
+                    ? de
+                      ? " und "
+                      : " and "
                     : i < statementPlatforms.length - 1
                       ? " "
                       : ""}
                 </span>
               ))}{" "}
-              — scores each one against your profile, and brings the ones
-              that fit into one view. The agent applies for you — inside
-              the guardrails you set.
+              {de
+                ? "— bewertet jedes gegen dein Profil und bringt die passenden in eine Ansicht. Der Agent bewirbt sich für dich — innerhalb der Leitplanken, die du setzt."
+                : "— scores each one against your profile, and brings the ones that fit into one view. The agent applies for you — inside the guardrails you set."}
             </p>
             <p className="font-display t-h2 t-statement mt-10 text-ink">
-              A web app for experienced IT and design freelancers in the
-              DACH region — 48 platforms, one scored view.
+              {de
+                ? "Eine Web-App für erfahrene IT- und Design-Freelancer in der DACH-Region — 48 Plattformen, eine bewertete Ansicht."
+                : "A web app for experienced IT and design freelancers in the DACH region — 48 platforms, one scored view."}
             </p>
           </div>
         </Reveal>
@@ -395,7 +437,9 @@ export default function Home() {
       <section className="shell pb-20 sm:pb-24">
         <Reveal>
           <h2 className={headingClass}>
-            Pricing. Launch prices — cancel monthly, no setup fee.
+            {de
+              ? "Preise. Startpreise — monatlich kündbar, keine Einrichtungsgebühr."
+              : "Pricing. Launch prices — cancel monthly, no setup fee."}
           </h2>
         </Reveal>
         {/* Editorial index instead of plan cards: name and price as a
@@ -409,12 +453,12 @@ export default function Home() {
                 className="py-9 sm:py-10"
               >
                 <h3 className="font-display t-h2 max-w-3xl text-ink">
-                  {tier.name} — {tier.price}{" "}
-                  {tier.note === "free forever"
-                    ? "free forever."
-                    : "per month."}
+                  {tier.name} — {tier.price} {tier.note}.
                   {tier.highlighted && (
-                    <span className="text-accent"> Recommended.</span>
+                    <span className="text-accent">
+                      {" "}
+                      {de ? "Empfohlen." : "Recommended."}
+                    </span>
                   )}
                 </h3>
                 <ul className="mt-6 max-w-2xl gap-1.5">
@@ -435,7 +479,9 @@ export default function Home() {
                       <path d="m9 12 2 2 4-4" />
                     </svg>
                     <span>
-                      <span className="font-medium text-ink">Guaranteed.</span>{" "}
+                      <span className="font-medium text-ink">
+                        {de ? "Garantiert." : "Guaranteed."}
+                      </span>{" "}
                       {tier.guarantee}
                     </span>
                   </p>
@@ -460,9 +506,9 @@ export default function Home() {
       <section className="shell py-12 sm:py-14">
         <Reveal>
           <h2 className={headingClass}>
-            The bottleneck isn&apos;t building. AI makes building cheap —
-            what gets scarce is the overview: finding the right project
-            fast, and knowing who to trust.
+            {de
+              ? "Der Engpass ist nicht das Bauen. KI macht Bauen billig — knapp wird der Überblick: das richtige Projekt schnell finden und wissen, wem man vertrauen kann."
+              : "The bottleneck isn't building. AI makes building cheap — what gets scarce is the overview: finding the right project fast, and knowing who to trust."}
           </h2>
         </Reveal>
       </section>
@@ -470,13 +516,17 @@ export default function Home() {
       {/* ---------- What the app does: real app views, free-standing ---------- */}
       <section className="shell py-20 sm:py-24">
         <Reveal>
-          <h2 className={headingClass}>What our app does.</h2>
+          <h2 className={headingClass}>
+            {de ? "Was unsere App macht." : "What our app does."}
+          </h2>
         </Reveal>
         <div className="mt-14 flex flex-col gap-20 sm:mt-16 sm:gap-24">
           <Reveal>
             <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-14">
               <h3 className="font-display t-h2 text-ink">
-                Collect. Every platform&apos;s projects, in one view.
+                {de
+                  ? "Sammeln. Die Projekte aller Plattformen, in einer Ansicht."
+                  : "Collect. Every platform's projects, in one view."}
               </h3>
               <CollectView />
             </div>
@@ -487,14 +537,18 @@ export default function Home() {
                 <ScoreView />
               </div>
               <h3 className="font-display t-h2 order-1 text-ink lg:order-2">
-                Score. A score and a reason for every project.
+                {de
+                  ? "Score. Ein Score und eine Begründung für jedes Projekt."
+                  : "Score. A score and a reason for every project."}
               </h3>
             </div>
           </Reveal>
           <Reveal>
             <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-14">
               <h3 className="font-display t-h2 text-ink">
-                Draft. Drafted from the job post — sent inside your guardrails.
+                {de
+                  ? "Entwurf. Aus der Ausschreibung geschrieben — gesendet innerhalb deiner Leitplanken."
+                  : "Draft. Drafted from the job post — sent inside your guardrails."}
               </h3>
               <DraftView />
             </div>
@@ -507,11 +561,43 @@ export default function Home() {
         <MatchDemo />
       </Reveal>
 
+      {/* ---------- Score & Flow: die Kernbotschaft — aus Zufall wird ein konstanter Flow ---------- */}
+      <section className="shell py-20 sm:py-24">
+        <Reveal>
+          <h2 className={headingClass}>
+            {de
+              ? "Mit KI kann heute fast jeder fast alles. Entscheidend ist, wer angefragt wird — Myulo macht aus Zufall einen konstanten Flow und verteilt Anfragen fair unter Gleichen."
+              : "With AI, almost anyone can do almost anything. What decides is who gets asked — Myulo turns chance into a constant flow and shares requests fairly among equals."}
+          </h2>
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="mt-12 flex flex-wrap items-center gap-8 rounded-[24px] bg-panel p-6 sm:p-8">
+            <ScoreRing score={demoMatches[0].score} size={120} />
+            <div className="min-w-56 flex-1">
+              {demoMatches[0].breakdown && (
+                <ScoreBars breakdown={demoMatches[0].breakdown} shown showWeights />
+              )}
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={200}>
+          <Link
+            href="/docs/score"
+            className="mt-8 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+          >
+            {de ? "So entsteht dein Score" : "How your score is built"}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </Reveal>
+      </section>
+
       {/* ---------- Who it's for (sits flush under the demo surface) ---------- */}
       <section>
         <div className="shell py-20 sm:py-24">
           <Reveal>
-            <h2 className={headingClass}>Be found, don&apos;t search.</h2>
+            <h2 className={headingClass}>
+            {de ? "Gefunden werden, statt zu suchen." : "Be found, don't search."}
+          </h2>
           </Reveal>
           {/* Editorial index instead of cards: quiet rows on the base
               surface, hairline separators, photo left, role and focus as
@@ -519,13 +605,13 @@ export default function Home() {
           <div className="mt-10  sm:mt-12">
             {people.map((person) => (
               <article
-                key={person.role}
+                key={person.role.en}
                 className="flex items-center gap-5 py-7 sm:gap-8 sm:py-9"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={person.img}
-                  alt={person.role}
+                  alt={person.role[lang]}
                   width={64}
                   height={64}
                   loading="lazy"
@@ -533,10 +619,10 @@ export default function Home() {
                 />
                 <div className="min-w-0">
                   <h3 className="font-display t-h2 text-ink">
-                    {person.role}
+                    {person.role[lang]}
                   </h3>
                   <p className="font-display t-h2 text-fog">
-                    {person.focus}
+                    {person.focus[lang]}
                   </p>
                 </div>
               </article>
@@ -549,13 +635,15 @@ export default function Home() {
       <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className={headingClass}>
-            Profile from a CV or link — the AI builds it for you.
+            {de
+              ? "Profil aus Lebenslauf oder Link — die KI baut es für dich."
+              : "Profile from a CV or link — the AI builds it for you."}
           </h2>
           <Link
             href="/login"
             className="mt-8 inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
           >
-            See what the web app looks like
+            {de ? "So sieht die Web-App aus" : "See what the web app looks like"}
           </Link>
         </Reveal>
         <Reveal delay={120} className="h-full">
@@ -616,7 +704,9 @@ export default function Home() {
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>
-              One profile. Every platform. Changes flow to every platform.
+              {de
+                ? "Ein Profil. Jede Plattform. Änderungen fließen auf jede Plattform."
+                : "One profile. Every platform. Changes flow to every platform."}
             </h2>
             <div className="mt-10 flex flex-wrap gap-2.5">
               {platforms.map((p) => (
@@ -635,7 +725,9 @@ export default function Home() {
       {/* ---------- How it works: 4 steps ---------- */}
       <section id="how-it-works" className="shell scroll-mt-20 py-20 sm:py-24">
         <Reveal>
-          <h2 className={headingClass}>How it works</h2>
+          <h2 className={headingClass}>
+            {de ? "So funktioniert es" : "How it works"}
+          </h2>
         </Reveal>
         <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Step 1: profile */}
@@ -661,8 +753,8 @@ export default function Home() {
                 </div>
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">01</p>
-              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Create your profile once</h3>
-              <p className="mt-2 leading-relaxed text-mist">60 seconds, parsed by AI.</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Profil einmal erstellen" : "Create your profile once"}</h3>
+              <p className="mt-2 leading-relaxed text-mist">{de ? "60 Sekunden, von der KI ausgewertet." : "60 seconds, parsed by AI."}</p>
             </div>
           </Reveal>
           {/* Step 2: connect */}
@@ -683,25 +775,19 @@ export default function Home() {
                 <span className="font-display rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-night">One view</span>
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">02</p>
-              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Connect your platforms</h3>
-              <p className="mt-2 leading-relaxed text-mist">The agent works in your own session.</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Plattformen verbinden" : "Connect your platforms"}</h3>
+              <p className="mt-2 leading-relaxed text-mist">{de ? "Der Agent arbeitet in deiner eigenen Sitzung." : "The agent works in your own session."}</p>
             </div>
           </Reveal>
           {/* Step 3: scored matches */}
           <Reveal delay={160} className="h-full">
             <div className={cardClass}>
               <div className="flex h-28 items-center justify-center sm:h-32" aria-hidden="true">
-                <span className="relative block h-16 w-16 sm:h-20 sm:w-20">
-                  <svg viewBox="0 0 64 64" className="h-16 w-16 -rotate-90 sm:h-20 sm:w-20">
-                    <circle cx="32" cy="32" r="27" fill="none" className="ring-track" strokeWidth="5" />
-                    <circle cx="32" cy="32" r="27" fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={169.6} strokeDashoffset={169.6 * 0.11} style={{ stroke: "var(--color-accent)" }} />
-                  </svg>
-                  <span className="font-display absolute inset-0 flex items-center justify-center text-base font-medium text-ink">89&nbsp;%</span>
-                </span>
+                <ScoreRing score={89} size={72} />
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">03</p>
-              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">Get scored matches</h3>
-              <p className="mt-2 leading-relaxed text-mist">Every project, with a reason you can read.</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Bewertete Matches erhalten" : "Get scored matches"}</h3>
+              <p className="mt-2 leading-relaxed text-mist">{de ? "Jedes Projekt, mit einer Begründung zum Nachlesen." : "Every project, with a reason you can read."}</p>
             </div>
           </Reveal>
           {/* Step 4: the agent applies */}
@@ -719,8 +805,8 @@ export default function Home() {
                 </div>
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">04</p>
-              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">The agent applies</h3>
-              <p className="mt-2 leading-relaxed text-mist">Inside your guardrails: minimum score, daily limit.</p>
+              <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Der Agent bewirbt sich" : "The agent applies"}</h3>
+              <p className="mt-2 leading-relaxed text-mist">{de ? "Innerhalb deiner Leitplanken: Mindest-Score, Tageslimit." : "Inside your guardrails: minimum score, daily limit."}</p>
             </div>
           </Reveal>
         </div>
@@ -728,8 +814,9 @@ export default function Home() {
         <Reveal>
           <div className="mt-16 sm:mt-20">
             <h3 className="font-display t-h2 max-w-3xl text-ink">
-              Or just say what you need. The agent turns it into matches
-              and applications.
+              {de
+                ? "Oder sag einfach, was du brauchst. Der Agent macht daraus Matches und Bewerbungen."
+                : "Or just say what you need. The agent turns it into matches and applications."}
             </h3>
             <div
               aria-hidden="true"
@@ -761,10 +848,9 @@ export default function Home() {
         <div className="shell py-20 sm:py-24">
           <Reveal>
             <h2 className={headingClass}>
-              Trust over volume. Clients across the EU post directly on
-              Myulo — even a two-day fix — and freelancers apply in one
-              click: at most 5 applications a day, only above your score,
-              every draft from the real job post.
+              {de
+                ? "Vertrauen statt Masse. Clients in der ganzen EU posten direkt auf Myulo — auch einen Zwei-Tage-Fix — und Freelancer bewerben sich mit einem Klick: höchstens 5 Bewerbungen pro Tag, nur über deinem Score, jeder Entwurf aus der echten Ausschreibung."
+                : "Trust over volume. Clients across the EU post directly on Myulo — even a two-day fix — and freelancers apply in one click: at most 5 applications a day, only above your score, every draft from the real job post."}
             </h2>
           </Reveal>
         </div>
@@ -775,11 +861,13 @@ export default function Home() {
       <section>
         <div className="shell py-20 sm:py-24">
           <Reveal>
-            <h2 className={headingClass}>Questions, honestly answered</h2>
+            <h2 className={headingClass}>
+              {de ? "Fragen, ehrlich beantwortet" : "Questions, honestly answered"}
+            </h2>
           </Reveal>
           <Reveal delay={100}>
             <div className="mt-10 sm:mt-12">
-              <FaqAccordion items={faqs} />
+              <FaqAccordion items={faqsFor(lang)} />
             </div>
           </Reveal>
         </div>
@@ -790,7 +878,9 @@ export default function Home() {
         <Reveal>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              Join the waitlist. We email you when the beta starts.
+              {de
+                ? "Auf die Warteliste. Wir schreiben dir, wenn die Beta startet."
+                : "Join the waitlist. We email you when the beta starts."}
             </h2>
             <div className="mt-9">
               <WaitlistForm variant="hero" />
@@ -806,16 +896,16 @@ export default function Home() {
       <section className="shell py-20 text-center sm:py-28">
         <Reveal>
           <h2 className="font-display t-hero mx-auto max-w-3xl font-medium text-ink">
-            Every platform.
+            {de ? "Jede Plattform." : "Every platform."}
             <br />
-            One view.
+            {de ? "Eine Ansicht." : "One view."}
           </h2>
           <div className="mt-9 flex justify-center">
             <Link
               href="/#warteliste"
               className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
             >
-              Join the waitlist
+              {de ? "Auf die Warteliste" : "Join the waitlist"}
               <span aria-hidden="true">→</span>
             </Link>
           </div>

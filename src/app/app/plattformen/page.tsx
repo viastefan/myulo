@@ -1,5 +1,9 @@
 import Link from "next/link";
 import platformsData from "@/data/platforms.json";
+import { getLang, type Lang } from "@/lib/i18n";
+import AccountAssistant, {
+  type AssistPlatform,
+} from "@/components/AccountAssistant";
 
 type Platform = {
   id: string;
@@ -15,15 +19,33 @@ type Platform = {
   logo?: string;
 };
 
-const groups: { key: string; title: string }[] = [
-  { key: "dach", title: "DACH" },
-  { key: "international", title: "International" },
-  { key: "nische", title: "Niches" },
-];
+function groupsFor(lang: Lang): { key: string; title: string }[] {
+  return [
+    { key: "dach", title: "DACH" },
+    { key: "international", title: "International" },
+    { key: "nische", title: lang === "de" ? "Nischen" : "Niches" },
+  ];
+}
 
 const platforms = platformsData.platforms as Platform[];
 
-function PlatformRow({ platform }: { platform: Platform }) {
+const CORE_IDS = [
+  "freelancermap",
+  "gulp-randstad-professional",
+  "malt",
+  "freelance-de",
+  "upwork",
+  "fiverr",
+];
+
+function PlatformRow({
+  platform,
+  lang,
+}: {
+  platform: Platform;
+  lang: Lang;
+}) {
+  const de = lang === "de";
   const isActive = platform.wave === 1 || platform.wave === 2;
   const isApiPlatform =
     platform.id === "freelancer-com" || platform.id === "remoteok";
@@ -59,35 +81,41 @@ function PlatformRow({ platform }: { platform: Platform }) {
         {isActive ? (
           <>
             <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
-              {isApiPlatform ? "API connection" : "Alert connection"}
+              {isApiPlatform
+                ? de
+                  ? "API-Verbindung"
+                  : "API connection"
+                : de
+                  ? "Alert-Verbindung"
+                  : "Alert connection"}
             </span>
             {isApiPlatform ? (
               <Link
                 href="/app/agent"
                 className="glass-btn inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
               >
-                Connect via API
+                {de ? "Per API verbinden" : "Connect via API"}
               </Link>
             ) : (
               <Link
                 href="/app/alerts"
                 className="glass-btn inline-flex min-h-9 items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
               >
-                Connect via alert
+                {de ? "Per Alert verbinden" : "Connect via alert"}
               </Link>
             )}
           </>
         ) : (
           <>
             <span className="rounded-full bg-ink/[0.06] px-3 py-1 text-xs font-medium text-ink/55">
-              Coming soon
+              {de ? "Kommt bald" : "Coming soon"}
             </span>
             <button
               type="button"
               disabled
               className="inline-flex min-h-9 cursor-not-allowed items-center justify-center rounded-full bg-ink/[0.06] px-4 py-2 text-sm font-medium text-ink/40"
             >
-              Connection coming soon
+              {de ? "Verbindung kommt bald" : "Connection coming soon"}
             </button>
           </>
         )}
@@ -96,22 +124,36 @@ function PlatformRow({ platform }: { platform: Platform }) {
   );
 }
 
-export default function PlattformenPage() {
+export default async function PlattformenPage() {
+  const lang = await getLang();
+  const de = lang === "de";
+  const groups = groupsFor(lang);
   const activeCount = platforms.filter(
     (p) => p.wave === 1 || p.wave === 2,
   ).length;
+  const corePlatforms: AssistPlatform[] = CORE_IDS.map((id) =>
+    platforms.find((p) => p.id === id),
+  )
+    .filter((p) => p !== undefined)
+    .map((p) => ({ id: p.id, name: p.name, logo: p.logo }));
   return (
     <>
       <h1 className="font-display t-h2 font-medium text-ink">
-        Your platforms
+        {de ? "Deine Plattformen" : "Your platforms"}
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        Connect once — new projects arrive via your own alerts. No
-        scraping, no passwords.
+        {de
+          ? "Einmal verbinden — neue Projekte kommen über deine eigenen Alerts. Kein Scraping, keine Passwörter."
+          : "Connect once — new projects arrive via your own alerts. No scraping, no passwords."}
       </p>
-      <p className="mt-5 flex items-center gap-2 text-sm font-medium text-ink">
+
+      <AccountAssistant platforms={corePlatforms} />
+
+      <p className="mt-8 flex items-center gap-2 text-sm font-medium text-ink">
         <span className="h-2 w-2 rounded-full bg-accent" />
-        {activeCount} of {platforms.length} platforms actively connected
+        {de
+          ? `${activeCount} von ${platforms.length} Plattformen aktiv verbunden`
+          : `${activeCount} of ${platforms.length} platforms actively connected`}
       </p>
 
       {groups.map((group) => {
@@ -125,12 +167,16 @@ export default function PlattformenPage() {
               </h2>
               <span className="text-[13px] text-ink/50">
                 {items.length}{" "}
-                {items.length === 1 ? "platform" : "platforms"}
+                {items.length === 1
+                  ? "Plattform"
+                  : de
+                    ? "Plattformen"
+                    : "platforms"}
               </span>
             </div>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {items.map((platform) => (
-                <PlatformRow key={platform.id} platform={platform} />
+                <PlatformRow key={platform.id} platform={platform} lang={lang} />
               ))}
             </ul>
           </section>

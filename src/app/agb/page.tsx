@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import LegalNotice from "@/components/LegalNotice";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -36,6 +37,7 @@ export default function AgbPage() {
       <SiteHeader />
 
       <section className="mx-auto w-full max-w-3xl px-5 pt-20 pb-24 sm:px-8 sm:pt-28">
+        <LegalNotice />
         <h1 className="font-display t-page font-medium text-ink">
           Allgemeine Geschäftsbedingungen
         </h1>

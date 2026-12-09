@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLang } from "@/components/Lang";
+import { CATEGORIES, type CategoryKey } from "@/lib/categories";
 
 type Category = "project" | "quick";
 type Status = "idle" | "sending" | "error" | "done";
@@ -12,7 +14,10 @@ type Status = "idle" | "sending" | "error" | "done";
  */
 export default function PostJobForm() {
   const router = useRouter();
+  const { lang } = useLang();
+  const de = lang === "de";
   const [category, setCategory] = useState<Category>("project");
+  const [field, setField] = useState<CategoryKey>("web");
   const [title, setTitle] = useState("");
   const [company, setCompany] = useState("");
   const [description, setDescription] = useState("");
@@ -41,6 +46,7 @@ export default function PostJobForm() {
           company,
           description,
           category,
+          field,
           duration,
           remote,
           budgetMin: Number(budgetMin),
@@ -89,10 +95,10 @@ export default function PostJobForm() {
           />
         </svg>
         <p className="font-display mt-5 text-xl font-semibold text-ink">
-          Your job is live.
+          {de ? "Dein Job ist live." : "Your job is live."}
         </p>
         <p className="mt-1.5 max-w-xs text-[15px] leading-relaxed text-mist">
-          Matching freelancers see it in their view right away.
+          {de ? "Passende Freelancer sehen ihn sofort in ihrer Ansicht." : "Matching freelancers see it in their view right away."}
         </p>
       </div>
     );
@@ -103,12 +109,12 @@ export default function PostJobForm() {
       <div
         className="grid grid-cols-2 gap-1 rounded-full bg-ink/[0.04] p-1 ring-1 ring-ink/10"
         role="group"
-        aria-label="Job type"
+        aria-label={de ? "Job-Typ" : "Job type"}
       >
         {(
           [
-            { value: "project", label: "Project" },
-            { value: "quick", label: "Quick job" },
+            { value: "project", label: de ? "Projekt" : "Project" },
+            { value: "quick", label: "Quick Job" },
           ] as { value: Category; label: string }[]
         ).map((opt) => (
           <button
@@ -127,26 +133,39 @@ export default function PostJobForm() {
         ))}
       </div>
 
+      <select
+        value={field}
+        onChange={(e) => setField(e.target.value as CategoryKey)}
+        aria-label={de ? "Projektkategorie" : "Project category"}
+        className="h-[52px] w-full appearance-none rounded-xl bg-ink/[0.04] px-4 text-base text-ink ring-1 ring-ink/10 transition hover:ring-ink/20 focus:bg-transparent focus:ring-ink/40 focus:outline-none [&>option]:bg-panel"
+      >
+        {CATEGORIES.map((c) => (
+          <option key={c.key} value={c.key}>
+            {c.label[lang]}
+          </option>
+        ))}
+      </select>
+
       <input
         type="text"
         required
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder={category === "quick" ? "What needs doing? e.g. Fix our checkout" : "Job title, e.g. React dashboard for …"}
+        placeholder={category === "quick" ? (de ? "Was ist zu tun? z. B. Checkout reparieren" : "What needs doing? e.g. Fix our checkout") : de ? "Job-Titel, z. B. React-Dashboard für …" : "Job title, e.g. React dashboard for …"}
         className={inputClass}
       />
       <input
         type="text"
         value={company}
         onChange={(e) => setCompany(e.target.value)}
-        placeholder="Your company, e.g. Logistics startup, Munich"
+        placeholder={de ? "Deine Firma, z. B. Logistik-Startup, München" : "Your company, e.g. Logistics startup, Munich"}
         className={inputClass}
       />
       <textarea
         required
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        placeholder="Briefly: what is it about, what should the result be?"
+        placeholder={de ? "Kurz: Worum geht es, was soll das Ergebnis sein?" : "Briefly: what is it about, what should the result be?"}
         rows={4}
         className="w-full resize-none rounded-xl bg-ink/[0.04] px-4 py-3.5 text-base text-ink ring-1 ring-ink/10 transition placeholder:text-fog hover:ring-ink/20 focus:bg-transparent focus:ring-ink/40 focus:outline-none"
       />
@@ -156,7 +175,7 @@ export default function PostJobForm() {
           required
           value={duration}
           onChange={(e) => setDuration(e.target.value)}
-          placeholder={category === "quick" ? "Duration, e.g. 2 days" : "Duration, e.g. 3 months"}
+          placeholder={category === "quick" ? (de ? "Dauer, z. B. 2 Tage" : "Duration, e.g. 2 days") : de ? "Dauer, z. B. 3 Monate" : "Duration, e.g. 3 months"}
           className={inputClass}
         />
         <input
@@ -175,7 +194,7 @@ export default function PostJobForm() {
           max={10000}
           value={budgetMin}
           onChange={(e) => setBudgetMin(e.target.value)}
-          placeholder="Day rate from, €"
+          placeholder={de ? "Tagessatz von, €" : "Day rate from, €"}
           className={inputClass}
         />
         <input
@@ -185,7 +204,7 @@ export default function PostJobForm() {
           max={10000}
           value={budgetMax}
           onChange={(e) => setBudgetMax(e.target.value)}
-          placeholder="Day rate to, €"
+          placeholder={de ? "Tagessatz bis, €" : "Day rate to, €"}
           className={inputClass}
         />
       </div>
@@ -194,7 +213,7 @@ export default function PostJobForm() {
         required
         value={skills}
         onChange={(e) => setSkills(e.target.value)}
-        placeholder="Skills, comma-separated — e.g. React, TypeScript"
+        placeholder={de ? "Skills, kommagetrennt — z. B. React, TypeScript" : "Skills, comma-separated — e.g. React, TypeScript"}
         className={inputClass}
       />
 
@@ -203,7 +222,7 @@ export default function PostJobForm() {
         disabled={status === "sending"}
         className="mt-2 inline-flex h-[52px] w-full items-center justify-center rounded-full bg-ink px-5 text-base font-medium text-night transition hover:bg-ink/85 disabled:opacity-60"
       >
-        {status === "sending" ? "One moment …" : "Post the job"}
+        {status === "sending" ? (de ? "Einen Moment …" : "One moment …") : de ? "Job posten" : "Post the job"}
       </button>
       {status === "error" && (
         <p className="pt-1 text-sm text-error" role="alert">

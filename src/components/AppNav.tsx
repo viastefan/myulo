@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { demoMatches } from "@/lib/data";
+import { useLang } from "@/components/Lang";
+import type { Bi } from "@/lib/i18n";
 
 /**
  * App-Navigation — eine Informationsarchitektur, zwei Oberflächen:
@@ -16,34 +18,34 @@ import { demoMatches } from "@/lib/data";
  * als „More areas"-Liste auf der Übersicht. Client-Tabs:
  * Home, Job posten, Postings, Profil.
  */
-type NavItem = { href: string; label: string; badge: string | null };
+type NavItem = { href: string; label: Bi; badge: string | null };
 
 const freelancerItems: NavItem[] = [
-  { href: "/app", label: "Overview", badge: null },
-  { href: "/app/agent", label: "Agent", badge: null },
+  { href: "/app", label: { de: "Übersicht", en: "Overview" }, badge: null },
+  { href: "/app/agent", label: { de: "Agent", en: "Agent" }, badge: null },
   {
     href: "/app/matches",
-    label: "Matches",
+    label: { de: "Matches", en: "Matches" },
     badge: String(demoMatches.length),
   },
-  { href: "/app/bewerbungen", label: "Applications", badge: null },
-  { href: "/app/einnahmen", label: "Earnings", badge: null },
-  { href: "/app/plattformen", label: "Platforms", badge: null },
-  { href: "/app/alerts", label: "Alerts", badge: null },
-  { href: "/app/profil", label: "Profile", badge: null },
+  { href: "/app/bewerbungen", label: { de: "Bewerbungen", en: "Applications" }, badge: null },
+  { href: "/app/einnahmen", label: { de: "Einnahmen", en: "Earnings" }, badge: null },
+  { href: "/app/plattformen", label: { de: "Plattformen", en: "Platforms" }, badge: null },
+  { href: "/app/alerts", label: { de: "Alerts", en: "Alerts" }, badge: null },
+  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, badge: null },
 ];
 
 const clientItems: NavItem[] = [
-  { href: "/app", label: "Overview", badge: null },
-  { href: "/app/posten", label: "Post a job", badge: null },
-  { href: "/app/postings", label: "Your postings", badge: null },
-  { href: "/app/profil", label: "Profile", badge: null },
+  { href: "/app", label: { de: "Übersicht", en: "Overview" }, badge: null },
+  { href: "/app/posten", label: { de: "Job posten", en: "Post a job" }, badge: null },
+  { href: "/app/postings", label: { de: "Deine Postings", en: "Your postings" }, badge: null },
+  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, badge: null },
 ];
 
 export function itemsFor(admin: boolean, role: "freelancer" | "client" = "freelancer") {
   const base = role === "client" ? clientItems : freelancerItems;
   return admin
-    ? [...base, { href: "/app/admin", label: "Admin", badge: null as string | null }]
+    ? [...base, { href: "/app/admin", label: { de: "Admin", en: "Admin" } as Bi, badge: null as string | null }]
     : base;
 }
 
@@ -60,6 +62,7 @@ export function AppSidebarNav({
   role?: "freelancer" | "client";
 }) {
   const pathname = usePathname();
+  const { lang } = useLang();
   return (
     <nav className="mt-10 flex flex-col gap-1" aria-label="App navigation">
       {itemsFor(admin, role).map((item) => {
@@ -75,7 +78,7 @@ export function AppSidebarNav({
                 : "text-mist hover:bg-ink/5 hover:text-ink"
             }`}
           >
-            {item.label}
+            {item.label[lang]}
             {item.badge && (
               <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-night">
                 {item.badge}
@@ -215,18 +218,18 @@ export { initialsOf };
 
 /* ---------- Mobile Kopfzeile: Titel links, Glocke + Avatar rechts ---------- */
 
-const titleByPath: { prefix: string; title: string }[] = [
-  { prefix: "/app/matches", title: "Matches" },
-  { prefix: "/app/bewerbungen", title: "Applications" },
-  { prefix: "/app/agent", title: "Agent" },
-  { prefix: "/app/alerts", title: "Alerts" },
-  { prefix: "/app/einnahmen", title: "Earnings" },
-  { prefix: "/app/plattformen", title: "Platforms" },
-  { prefix: "/app/posten", title: "Post a job" },
-  { prefix: "/app/postings", title: "Your postings" },
-  { prefix: "/app/profil", title: "Profile" },
-  { prefix: "/app/admin", title: "Admin" },
-  { prefix: "/app", title: "Overview" },
+const titleByPath: { prefix: string; title: Bi }[] = [
+  { prefix: "/app/matches", title: { de: "Matches", en: "Matches" } },
+  { prefix: "/app/bewerbungen", title: { de: "Bewerbungen", en: "Applications" } },
+  { prefix: "/app/agent", title: { de: "Agent", en: "Agent" } },
+  { prefix: "/app/alerts", title: { de: "Alerts", en: "Alerts" } },
+  { prefix: "/app/einnahmen", title: { de: "Einnahmen", en: "Earnings" } },
+  { prefix: "/app/plattformen", title: { de: "Plattformen", en: "Platforms" } },
+  { prefix: "/app/posten", title: { de: "Job posten", en: "Post a job" } },
+  { prefix: "/app/postings", title: { de: "Deine Postings", en: "Your postings" } },
+  { prefix: "/app/profil", title: { de: "Profil", en: "Profile" } },
+  { prefix: "/app/admin", title: { de: "Admin", en: "Admin" } },
+  { prefix: "/app", title: { de: "Übersicht", en: "Overview" } },
 ];
 
 function initialsOf(name: string): string {
@@ -244,8 +247,10 @@ export function AppMobileTopBar({
   role?: "freelancer" | "client";
 }) {
   const pathname = usePathname();
+  const { lang } = useLang();
   const title =
-    titleByPath.find((t) => isActive(pathname, t.prefix))?.title ?? "Myulo";
+    titleByPath.find((t) => isActive(pathname, t.prefix))?.title[lang] ??
+    "Myulo";
   const newMatches = demoMatches.filter((m) => m.status === "New").length;
   return (
     <div className="flex h-[52px] items-center justify-between gap-3 px-5">
@@ -287,24 +292,24 @@ export function AppMobileTopBar({
 
 type Tab = {
   href: string;
-  label: string;
+  label: Bi;
   Icon: (p: IconProps) => React.ReactNode;
   badge?: number;
 };
 
 const freelancerTabs: Tab[] = [
-  { href: "/app", label: "Home", Icon: HomeIcon },
-  { href: "/app/matches", label: "Matches", Icon: TargetIcon, badge: demoMatches.length },
-  { href: "/app/bewerbungen", label: "Applications", Icon: PlaneIcon },
-  { href: "/app/agent", label: "Agent", Icon: AgentIcon },
-  { href: "/app/profil", label: "Profile", Icon: PersonIcon },
+  { href: "/app", label: { de: "Start", en: "Home" }, Icon: HomeIcon },
+  { href: "/app/matches", label: { de: "Matches", en: "Matches" }, Icon: TargetIcon, badge: demoMatches.length },
+  { href: "/app/bewerbungen", label: { de: "Bewerbungen", en: "Applications" }, Icon: PlaneIcon },
+  { href: "/app/agent", label: { de: "Agent", en: "Agent" }, Icon: AgentIcon },
+  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, Icon: PersonIcon },
 ];
 
 const clientTabs: Tab[] = [
-  { href: "/app", label: "Home", Icon: HomeIcon },
-  { href: "/app/posten", label: "Post a job", Icon: PlusIcon },
-  { href: "/app/postings", label: "Postings", Icon: ListIcon },
-  { href: "/app/profil", label: "Profile", Icon: PersonIcon },
+  { href: "/app", label: { de: "Start", en: "Home" }, Icon: HomeIcon },
+  { href: "/app/posten", label: { de: "Job posten", en: "Post a job" }, Icon: PlusIcon },
+  { href: "/app/postings", label: { de: "Postings", en: "Postings" }, Icon: ListIcon },
+  { href: "/app/profil", label: { de: "Profil", en: "Profile" }, Icon: PersonIcon },
 ];
 
 export function AppTabBar({
@@ -313,6 +318,7 @@ export function AppTabBar({
   role?: "freelancer" | "client";
 }) {
   const pathname = usePathname();
+  const { lang } = useLang();
   const tabs = role === "client" ? clientTabs : freelancerTabs;
   const activeIndex = Math.max(
     0,
@@ -381,7 +387,7 @@ export function AppTabBar({
               <span
                 className={`text-[11px] leading-none ${active ? "font-semibold" : "font-medium"}`}
               >
-                {tab.label}
+                {tab.label[lang]}
               </span>
             </Link>
           );

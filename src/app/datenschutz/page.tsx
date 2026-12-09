@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import LegalNotice from "@/components/LegalNotice";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -31,6 +32,7 @@ export default function DatenschutzPage() {
       <SiteHeader />
 
       <section className="mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-8">
+        <LegalNotice />
         <h1 className="font-display t-page font-medium text-ink">
           Privacy Policy
         </h1>

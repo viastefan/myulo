@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLang } from "@/components/Lang";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -46,6 +47,8 @@ function SuccessCheck() {
 }
 
 export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
+  const { lang } = useLang();
+  const de = lang === "de";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -83,8 +86,9 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
       <div className="flex max-w-xl flex-col items-start gap-5">
         <SuccessCheck />
         <p className="font-display t-h2 text-ink">
-          You&apos;re in. We&apos;ll email you as soon as your beta spot
-          opens up.
+          {de
+            ? "Du bist dabei. Wir schreiben dir, sobald dein Beta-Platz frei wird."
+            : "You're in. We'll email you as soon as your beta spot opens up."}
         </p>
       </div>
     );
@@ -99,9 +103,9 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Your email address"
+            placeholder={de ? "Deine E-Mail-Adresse" : "Your email address"}
             autoComplete="email"
-            aria-label="Email address for the waitlist"
+            aria-label={de ? "E-Mail-Adresse für die Warteliste" : "Email address for the waitlist"}
             className="min-h-10 min-w-0 flex-1 bg-transparent px-4 py-2 text-base text-ink placeholder:text-ink focus:outline-none"
           />
           <button
@@ -109,12 +113,20 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
             disabled={status === "sending"}
             className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium whitespace-nowrap text-night transition hover:bg-ink/85 disabled:opacity-60"
           >
-            {status === "sending" ? "One moment …" : "Save my spot"}
+            {status === "sending"
+              ? de
+                ? "Einen Moment …"
+                : "One moment …"
+              : de
+                ? "Platz sichern"
+                : "Save my spot"}
           </button>
         </div>
         {status === "error" && (
           <p className="mt-3 text-sm text-error">
-            That didn&apos;t work. Please try again.
+            {de
+              ? "Das hat nicht geklappt. Bitte versuch es noch einmal."
+              : "That didn't work. Please try again."}
           </p>
         )}
       </form>
@@ -132,7 +144,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Your name"
+          placeholder={de ? "Dein Name" : "Your name"}
           autoComplete="name"
           className={inputClass}
         />
@@ -141,7 +153,7 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email address"
+          placeholder={de ? "E-Mail-Adresse" : "Email address"}
           autoComplete="email"
           className={inputClass}
         />
@@ -151,11 +163,19 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
         disabled={status === "sending"}
         className="inline-flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85 disabled:opacity-60"
       >
-        {status === "sending" ? "Saving …" : "Save my spot on the waitlist"}
+        {status === "sending"
+          ? de
+            ? "Wird gespeichert …"
+            : "Saving …"
+          : de
+            ? "Meinen Platz auf der Warteliste sichern"
+            : "Save my spot on the waitlist"}
       </button>
       {status === "error" && (
         <p className="text-sm text-error">
-          That didn&apos;t work. Please try again.
+          {de
+            ? "Das hat nicht geklappt. Bitte versuch es noch einmal."
+            : "That didn't work. Please try again."}
         </p>
       )}
     </form>

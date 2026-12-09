@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/anthropic";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import { loadAlertStore, addAlertMatch } from "@/lib/alerts";
@@ -10,6 +11,7 @@ import {
 } from "@/lib/alert-parse";
 import { sampleProfile, type MatchResult } from "@/lib/ai";
 import type { Match } from "@/lib/data";
+import { categoryForSkills } from "@/lib/categories";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -23,6 +25,12 @@ export const maxDuration = 30;
  */
 
 export async function POST(req: Request) {
+  if (!rateLimit("alerts-parse:" + clientIp(req), 10, 10 * 60_000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429 },
+    );
+  }
   const cookieStore = await cookies();
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
   if (!user) {
@@ -96,6 +104,7 @@ export async function POST(req: Request) {
           score: data.result.score,
           reason: data.result.reason || scored.reason,
           source: "ki",
+          breakdown: data.result.breakdown ?? scored.breakdown,
         };
       }
     }
@@ -115,7 +124,8 @@ export async function POST(req: Request) {
     meta: buildMeta(parsed) || "Details in der Ausschreibung",
     platform: parsed.platform || "Alert",
     score: scored.score,
-    scoreParts: scored.parts,
+    breakdown: scored.breakdown,
+    category: categoryForSkills(parsed.skills),
     reason: scored.reason,
     status: "New",
     jobText: text.slice(0, 8_000),

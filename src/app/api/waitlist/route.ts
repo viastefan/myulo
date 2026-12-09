@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/anthropic";
 import { promises as fs } from "fs";
 import path from "path";
 import os from "os";
@@ -78,6 +79,12 @@ async function storeInTmpFile(signup: Signup): Promise<void> {
 }
 
 export async function POST(req: Request) {
+  if (!rateLimit("waitlist:" + clientIp(req), 5, 10 * 60_000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429 },
+    );
+  }
   let payload: { name?: string; email?: string };
   try {
     payload = await req.json();

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/anthropic";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import {
@@ -18,6 +19,12 @@ export const runtime = "nodejs";
  */
 
 export async function POST(req: Request) {
+  if (!rateLimit("apply:" + clientIp(req), 20, 10 * 60_000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429 },
+    );
+  }
   const cookieStore = await cookies();
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
   if (!user) {

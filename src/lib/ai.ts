@@ -27,6 +27,8 @@ export type MatchResult = {
   strengths: string[];
   gaps: string[];
   caps: string[];
+  /** Vollständiger Breakdown der zentralen Score-Engine (lib/score.ts). */
+  breakdown?: import("./score").ScoreBreakdown;
 };
 
 /** Sample profile for demo and dashboard (the founder's real profile). */

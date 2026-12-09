@@ -6,8 +6,31 @@ const scryptAsync = promisify(scrypt);
 export const SESSION_COOKIE = "myulo_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 Tage
 
-const SECRET =
-  process.env.AUTH_SECRET || "myulo-mvp-secret-in-vercel-ersetzen";
+/**
+ * Session-Secret (Härtung, Masterplan Kap. 16): Erste Wahl ist
+ * AUTH_SECRET. Fehlt es, wird das Secret aus dem serverseitigen
+ * BLOB_READ_WRITE_TOKEN abgeleitet — stabil über alle Instanzen,
+ * nicht erratbar, kein neues Secret nötig. Ein hartcodierter Fallback
+ * wäre öffentlich bekannt (stand im Code) und damit wertlos; er ist
+ * entfernt. Nur lokal (Dev, ohne Blob) gilt ein fester Dev-Wert.
+ * Empfehlung bleibt: eigenes AUTH_SECRET in Vercel setzen.
+ */
+const SECRET = (() => {
+  if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET;
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
+  if (blobToken) {
+    return createHash("sha256")
+      .update(`myulo-session:${blobToken}`)
+      .digest("hex");
+  }
+  if (process.env.NODE_ENV === "production") {
+    console.warn(
+      "[auth] Neither AUTH_SECRET nor BLOB_READ_WRITE_TOKEN is set — using a per-process random secret; sessions will not survive restarts.",
+    );
+    return randomBytes(32).toString("hex");
+  }
+  return "myulo-dev-secret";
+})();
 
 export type UserRole = "freelancer" | "client";
 

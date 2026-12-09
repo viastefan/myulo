@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import SupportChat from "@/components/SupportChat";
 import { LogoLockup, LogoGlyph } from "@/components/LogoMark";
+import { LangToggle, useLang } from "@/components/Lang";
 
 type Mode = "login" | "register";
 type Role = "freelancer" | "client";
@@ -18,6 +19,8 @@ type Status = "idle" | "sending" | "error";
  */
 export default function LoginPage() {
   const router = useRouter();
+  const { lang } = useLang();
+  const de = lang === "de";
   const [mode, setMode] = useState<Mode>("login");
   const [role, setRole] = useState<Role>("freelancer");
   const [name, setName] = useState("");
@@ -83,9 +86,12 @@ export default function LoginPage() {
         <Link href="/" className="flex items-center" aria-label="Myulo – back to the homepage">
           <LogoLockup />
         </Link>
-        <Link href="/" className="px-2 text-sm text-mist transition hover:text-ink">
-          Back to the homepage
-        </Link>
+        <span className="flex items-center gap-2">
+          <LangToggle />
+          <Link href="/" className="px-2 text-sm text-mist transition hover:text-ink">
+            {de ? "Zur Startseite" : "Back to the homepage"}
+          </Link>
+        </span>
       </header>
 
       <section className="flex flex-1 items-center justify-center px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
@@ -94,12 +100,22 @@ export default function LoginPage() {
             <LogoGlyph tone="petrol" className="h-[38px] w-auto" />
           </p>
           <h1 className="font-display mt-5 text-[29px] leading-[36px] font-medium tracking-[-0.01em] text-ink">
-            {mode === "login" ? "Welcome back." : "Create your account."}
+            {mode === "login"
+              ? de
+                ? "Willkommen zurück."
+                : "Welcome back."
+              : de
+                ? "Erstelle dein Konto."
+                : "Create your account."}
           </h1>
           <p className="mt-2.5 text-[15px] leading-relaxed text-mist">
             {mode === "login"
-              ? "Sign in to the web app. It shows the current state of Myulo, with demo data."
-              : "Create an account to see the current state of the web app, with demo data."}
+              ? de
+                ? "Melde dich in der Web-App an. Sie zeigt den aktuellen Stand von Myulo, mit Demo-Daten."
+                : "Sign in to the web app. It shows the current state of Myulo, with demo data."
+              : de
+                ? "Erstelle ein Konto, um den aktuellen Stand der Web-App zu sehen, mit Demo-Daten."
+                : "Create an account to see the current state of the web app, with demo data."}
           </p>
 
           <form onSubmit={submit} className="mt-7 flex flex-col gap-2.5">
@@ -113,7 +129,7 @@ export default function LoginPage() {
                   {(
                     [
                       { value: "freelancer", label: "Freelancer" },
-                      { value: "client", label: "Client" },
+                      { value: "client", label: de ? "Auftraggeber" : "Client" },
                     ] as { value: Role; label: string }[]
                   ).map((opt) => (
                     <button
@@ -136,7 +152,7 @@ export default function LoginPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={de ? "Dein Name" : "Your name"}
                   autoComplete="name"
                   className={inputClass}
                 />
@@ -147,7 +163,7 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email address"
+              placeholder={de ? "E-Mail-Adresse" : "Email address"}
               autoComplete="email"
               className={inputClass}
             />
@@ -157,7 +173,7 @@ export default function LoginPage() {
               minLength={mode === "register" ? 8 : undefined}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
+              placeholder={de ? "Passwort" : "Password"}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               className={inputClass}
             />
@@ -167,10 +183,16 @@ export default function LoginPage() {
               className="mt-1.5 inline-flex h-[46px] w-full items-center justify-center rounded-full bg-ink px-5 text-[15px] font-medium text-night transition hover:bg-ink/85 disabled:opacity-60"
             >
               {status === "sending"
-                ? "One moment …"
+                ? de
+                  ? "Einen Moment …"
+                  : "One moment …"
                 : mode === "login"
-                  ? "Sign in"
-                  : "Create account"}
+                  ? de
+                    ? "Anmelden"
+                    : "Sign in"
+                  : de
+                    ? "Konto erstellen"
+                    : "Create account"}
             </button>
             {status === "error" && (
               <p className="pt-1 text-sm text-error" role="alert">
@@ -182,37 +204,45 @@ export default function LoginPage() {
           <p className="mt-6 text-sm text-mist">
             {mode === "login" ? (
               <>
-                New to Myulo?{" "}
+                {de ? "Neu bei Myulo?" : "New to Myulo?"}{" "}
                 <button
                   type="button"
                   onClick={() => switchMode("register")}
                   className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
                 >
-                  Create an account
+                  {de ? "Konto erstellen" : "Create an account"}
                 </button>
               </>
             ) : (
               <>
-                Already have an account?{" "}
+                {de ? "Hast du schon ein Konto?" : "Already have an account?"}{" "}
                 <button
                   type="button"
                   onClick={() => switchMode("login")}
                   className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
                 >
-                  Sign in
+                  {de ? "Anmelden" : "Sign in"}
                 </button>
               </>
             )}
           </p>
 
+          {mode === "register" && (
+            <p className="mt-5 rounded-2xl bg-ink/[0.04] px-4 py-3 text-sm leading-relaxed text-mist">
+              {de
+                ? "Danach baust du dein Profil in einem 60-Sekunden-Chat — keine Formular-Batterie, einfach antworten wie in einer Nachricht."
+                : "Afterwards you build your profile in a 60-second chat — no form battery, just answer like in a message."}
+            </p>
+          )}
+
           <div className="mt-10 pt-2">
             <p className="text-xs font-medium tracking-wider text-fog uppercase">
-              Demo access
+              {de ? "Demo-Zugang" : "Demo access"}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-mist">
-              Freelancer demo — <span className="font-medium text-ink">demo@myulo.de</span>{" "}
+              {de ? "Freelancer-Demo" : "Freelancer demo"} — <span className="font-medium text-ink">demo@myulo.de</span>{" "}
               / <span className="font-medium text-ink">myulo-demo</span>.
-              Client demo — <span className="font-medium text-ink">client@myulo.de</span>{" "}
+              {de ? " Client-Demo" : " Client demo"} — <span className="font-medium text-ink">client@myulo.de</span>{" "}
               / <span className="font-medium text-ink">myulo-client</span>.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -221,14 +251,14 @@ export default function LoginPage() {
                 onClick={fillDemo}
                 className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
               >
-                Use the freelancer demo
+                {de ? "Freelancer-Demo nutzen" : "Use the freelancer demo"}
               </button>
               <button
                 type="button"
                 onClick={fillClientDemo}
                 className="inline-flex h-[38px] items-center rounded-full bg-ink/6 px-4 text-sm font-medium text-ink transition hover:bg-ink/10"
               >
-                Use the client demo
+                {de ? "Client-Demo nutzen" : "Use the client demo"}
               </button>
             </div>
           </div>

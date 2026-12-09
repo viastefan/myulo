@@ -2,15 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { LangToggle, useLang } from "@/components/Lang";
+import type { Bi } from "@/lib/i18n";
 
-const navLinks = [
-  { href: "/plattformen", label: "Platforms" },
-  { href: "/preise", label: "Pricing" },
-  { href: "/docs", label: "Docs" },
-  { href: "/faq", label: "FAQ" },
+const navLinks: { href: string; label: Bi }[] = [
+  { href: "/plattformen", label: { de: "Plattformen", en: "Platforms" } },
+  { href: "/preise", label: { de: "Preise", en: "Pricing" } },
+  { href: "/docs", label: { de: "Doku", en: "Docs" } },
+  { href: "/faq", label: { de: "FAQ", en: "FAQ" } },
 ];
 
 export default function SiteHeader() {
+  const { lang } = useLang();
+  const de = lang === "de";
   /* open = Zielzustand der Animation, mounted = Panel ist im DOM.
      Beim Schließen läuft erst die Ausfahr-Animation, dann wird ausgehängt. */
   const [open, setOpen] = useState(false);
@@ -77,25 +81,26 @@ export default function SiteHeader() {
                 href={link.href}
                 className="text-sm font-medium text-mist transition hover:text-ink/60"
               >
-                {link.label}
+                {link.label[lang]}
               </Link>
             ))}
           </nav>
         </div>
 
-        {/* Rechts: Anmelden + Primär-CTA (Desktop), Burger nur mobil */}
+        {/* Rechts: Sprache, Anmelden + Primär-CTA (Desktop), Burger nur mobil */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <LangToggle />
           <Link
             href="/login"
             className="px-2 py-1.5 text-sm font-medium text-ink transition hover:opacity-60"
           >
-            Sign in
+            {de ? "Anmelden" : "Sign in"}
           </Link>
           <Link
             href="/#warteliste"
             className="ml-1 hidden min-h-9 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night transition hover:bg-ink/85 md:inline-flex"
           >
-            Join the waitlist
+            {de ? "Auf die Warteliste" : "Join the waitlist"}
           </Link>
 
           {/* Burger: feine, dünne Striche, kleines Ziel — nur mobil */}
@@ -151,7 +156,7 @@ export default function SiteHeader() {
                     onClick={closeMenu}
                     className="font-display flex min-h-[52px] items-center text-base font-medium text-ink"
                   >
-                    {link.label}
+                    {link.label[lang]}
                   </Link>
                 ))}
                 <Link
@@ -159,7 +164,7 @@ export default function SiteHeader() {
                   onClick={closeMenu}
                   className="font-display flex min-h-[52px] items-center text-base font-medium text-ink"
                 >
-                  Sign in
+                  {de ? "Anmelden" : "Sign in"}
                 </Link>
               </div>
               <div className="pt-5">
@@ -168,7 +173,7 @@ export default function SiteHeader() {
                   onClick={closeMenu}
                   className="flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
                 >
-                  Join the waitlist
+                  {de ? "Auf die Warteliste" : "Join the waitlist"}
                 </Link>
               </div>
             </div>

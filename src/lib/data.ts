@@ -4,6 +4,9 @@
  * Will later be replaced by real alert evaluation.
  */
 
+import { buildBreakdown, type ScoreBreakdown } from "./score";
+import type { CategoryKey } from "./categories";
+
 export type Match = {
   id: string;
   title: string;
@@ -21,8 +24,11 @@ export type Match = {
   directJobId?: string;
   /** For direct jobs: small, fast task ("Quick Job"). */
   quick?: boolean;
-  /** Teilwerte (0–100) für die Score-Erklärung im Bottom Sheet: Skills, Verfügbarkeit, Budget. */
-  scoreParts?: { skills: number; availability: number; budget: number };
+  /** Vollständiger Score-Breakdown der zentralen Engine (lib/score.ts):
+   * sechs Komponenten mit Teilwerten, Gewichten und Limitern. */
+  breakdown?: ScoreBreakdown;
+  /** Einheitliche Filter-Kategorie (Mapping der Anbieter-Kategorien, lib/categories.ts). */
+  category?: CategoryKey;
   /** Link to the original job post (from the alert email). */
   link?: string;
   /** The parser could not detect everything — the user should check the details. */
@@ -36,8 +42,11 @@ export const demoMatches: Match[] = [
     company: "FinTech, Frankfurt",
     meta: "Remote · Starts January · 6 months",
     platform: "freelancermap",
+    category: "web",
     score: 94,
-    scoreParts: { skills: 100, availability: 95, budget: 90 },
+    breakdown: buildBreakdown({
+      skills: 100, trust: 94, availability: 96, budget: 88, reliability: 90, locale: 90,
+    }),
     reason:
       "The stack matches your profile 100% (React, TypeScript, Next.js), remote, the start fits your availability.",
     status: "Draft ready",
@@ -50,8 +59,11 @@ export const demoMatches: Match[] = [
     company: "Retail group, Cologne",
     meta: "Remote · 6 months · Extension possible",
     platform: "GULP",
+    category: "web",
     score: 89,
-    scoreParts: { skills: 92, availability: 85, budget: 88 },
+    breakdown: buildBreakdown({
+      skills: 92, trust: 90, availability: 84, budget: 88, reliability: 90, locale: 84,
+    }),
     reason:
       "Next.js and e-commerce experience from your profile. One point off: occasional on-site meetings in Cologne.",
     status: "Sent",
@@ -64,8 +76,11 @@ export const demoMatches: Match[] = [
     company: "SaaS provider, Munich",
     meta: "Hybrid Munich · Starts now · 12 months",
     platform: "Malt",
+    category: "backend",
     score: 86,
-    scoreParts: { skills: 95, availability: 60, budget: 92 },
+    breakdown: buildBreakdown({
+      skills: 95, trust: 92, availability: 58, budget: 92, reliability: 90, locale: 76,
+    }),
     reason:
       "The fullstack stack fits, the runtime is attractive. Points off for the hybrid model — you stored “remote only”.",
     status: "Reply received",
@@ -78,8 +93,11 @@ export const demoMatches: Match[] = [
     company: "Insurance, Hamburg",
     meta: "Remote · Starts February · 4 months",
     platform: "freelance.de",
+    category: "design",
     score: 82,
-    scoreParts: { skills: 88, availability: 90, budget: 55 },
+    breakdown: buildBreakdown({
+      skills: 88, trust: 90, availability: 90, budget: 45, reliability: 88, locale: 86,
+    }),
     reason:
       "Design system and UI experience on record. Points off: the offered day rate is below your stored range.",
     status: "New",

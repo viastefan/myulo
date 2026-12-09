@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { pageMeta } from "@/lib/seo";
+import { getLang } from "@/lib/i18n";
 
 export const metadata: Metadata = pageMeta({
   title: "Support",
@@ -11,7 +12,9 @@ export const metadata: Metadata = pageMeta({
   path: "/support",
 });
 
-export default function SupportPage() {
+export default async function SupportPage() {
+  const lang = await getLang();
+  const de = lang === "de";
   return (
     <main className="min-h-screen bg-night">
       <SiteHeader />
@@ -22,8 +25,9 @@ export default function SupportPage() {
             Support
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist">
-            Write to us and a person answers — usually within one working
-            day. For most questions, the docs are faster.
+            {de
+              ? "Schreib uns, und ein Mensch antwortet — meist innerhalb eines Werktages. Für die meisten Fragen ist die Doku schneller."
+              : "Write to us and a person answers — usually within one working day. For most questions, the docs are faster."}
           </p>
         </div>
 
@@ -32,10 +36,13 @@ export default function SupportPage() {
             href="mailto:stefandirnberger@viawen.com"
             className="press flex flex-col rounded-[24px] bg-[#0a5c63] p-6 text-white"
           >
-            <span className="font-display text-lg font-medium">Email us</span>
+            <span className="font-display text-lg font-medium">
+              {de ? "Schreib uns" : "Email us"}
+            </span>
             <span className="mt-2 text-sm leading-relaxed text-white/80">
-              stefandirnberger@viawen.com — for everything: account,
-              postings, billing, feedback.
+              {de
+                ? "stefandirnberger@viawen.com — für alles: Konto, Postings, Abrechnung, Feedback."
+                : "stefandirnberger@viawen.com — for everything: account, postings, billing, feedback."}
             </span>
           </a>
           <Link
@@ -43,11 +50,12 @@ export default function SupportPage() {
             className="press flex flex-col rounded-[24px] bg-panel p-6"
           >
             <span className="font-display text-lg font-medium text-ink">
-              Documentation
+              {de ? "Dokumentation" : "Documentation"}
             </span>
             <span className="mt-2 text-sm leading-relaxed text-mist">
-              Getting started, matching, the agent, direct jobs and the
-              Trust Record — explained shortly.
+              {de
+                ? "Erste Schritte, Matching, der Agent, Direkt-Jobs und der Trust Record — kurz erklärt."
+                : "Getting started, matching, the agent, direct jobs and the Trust Record — explained shortly."}
             </span>
           </Link>
           <Link
@@ -58,21 +66,21 @@ export default function SupportPage() {
               FAQ
             </span>
             <span className="mt-2 text-sm leading-relaxed text-mist">
-              The most common questions about cost, connections and how
-              Myulo works.
+              {de
+                ? "Die häufigsten Fragen zu Kosten, Verbindungen und wie Myulo funktioniert."
+                : "The most common questions about cost, connections and how Myulo works."}
             </span>
           </Link>
         </div>
 
         <div className="mt-12 max-w-3xl">
           <h2 className="font-display text-xl font-medium text-ink">
-            The support chat on every page
+            {de ? "Der Support-Chat auf jeder Seite" : "The support chat on every page"}
           </h2>
           <p className="mt-3 leading-relaxed text-mist">
-            The “Support” button at the bottom right answers the most
-            common questions immediately and takes your message when it
-            can’t. Nothing you write there is lost — it reaches the same
-            inbox as the email above.
+            {de
+              ? "Der „Support“-Button unten rechts beantwortet die häufigsten Fragen sofort und nimmt deine Nachricht entgegen, wenn er es nicht kann. Nichts, was du dort schreibst, geht verloren — es erreicht dasselbe Postfach wie die E-Mail oben."
+              : "The “Support” button at the bottom right answers the most common questions immediately and takes your message when it can’t. Nothing you write there is lost — it reaches the same inbox as the email above."}
           </p>
         </div>
       </section>

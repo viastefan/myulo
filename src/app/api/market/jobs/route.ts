@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/anthropic";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import {
@@ -8,6 +9,7 @@ import {
   setJobStatus,
   type DirectJobCategory,
 } from "@/lib/market";
+import { CATEGORIES, type CategoryKey } from "@/lib/categories";
 
 export const runtime = "nodejs";
 
@@ -33,6 +35,12 @@ function cleanBudget(value: unknown): number | null {
 }
 
 export async function POST(req: Request) {
+  if (!rateLimit("jobs-post:" + clientIp(req), 10, 10 * 60_000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429 },
+    );
+  }
   const user = await currentUser();
   if (!user) {
     return NextResponse.json({ ok: false, error: "Not signed in." }, { status: 401 });
@@ -51,6 +59,12 @@ export async function POST(req: Request) {
   const remote = cleanText(payload.remote, 60) || "Remote";
   const category: DirectJobCategory =
     payload.category === "quick" ? "quick" : "project";
+  // Projektkategorie (Filterprofil): nur bekannte Schlüssel übernehmen.
+  const field: CategoryKey | undefined = CATEGORIES.some(
+    (c) => c.key === payload.field,
+  )
+    ? (payload.field as CategoryKey)
+    : undefined;
   const budgetMin = cleanBudget(payload.budgetMin);
   const budgetMax = cleanBudget(payload.budgetMax);
   const skills = (typeof payload.skills === "string" ? payload.skills : "")
@@ -100,6 +114,7 @@ export async function POST(req: Request) {
     budgetMax,
     skills,
     category,
+    field,
     duration,
     remote,
   });
@@ -107,6 +122,12 @@ export async function POST(req: Request) {
 }
 
 export async function PATCH(req: Request) {
+  if (!rateLimit("jobs-patch:" + clientIp(req), 20, 10 * 60_000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429 },
+    );
+  }
   const user = await currentUser();
   if (!user) {
     return NextResponse.json({ ok: false, error: "Not signed in." }, { status: 401 });

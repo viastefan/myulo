@@ -12,6 +12,7 @@ import {
 } from "@/components/AppNav";
 import { demoMatches } from "@/lib/data";
 import ThemeToggle from "@/components/ThemeToggle";
+import { LangToggle, useLang } from "@/components/Lang";
 
 /**
  * Desktop-Sidebar — hochwertig und einklappbar:
@@ -33,6 +34,7 @@ export default function AppSidebar({
   role?: "freelancer" | "client";
 }) {
   const pathname = usePathname();
+  const { lang } = useLang();
   const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
@@ -109,7 +111,7 @@ export default function AppSidebar({
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              title={collapsed ? item.label : undefined}
+              title={collapsed ? item.label[lang] : undefined}
               className={`press flex items-center rounded-full py-2.5 text-sm font-medium transition ${
                 collapsed ? "justify-center px-0" : "justify-between px-3.5"
               } ${
@@ -125,7 +127,7 @@ export default function AppSidebar({
                     className="h-[20px] w-[20px] shrink-0"
                   />
                 )}
-                {!collapsed && <span className="whitespace-nowrap">{item.label}</span>}
+                {!collapsed && <span className="whitespace-nowrap">{item.label[lang]}</span>}
               </span>
               {!collapsed && item.badge && (
                 <span
@@ -151,6 +153,7 @@ export default function AppSidebar({
         )}
         <div className={`flex items-center gap-1 ${collapsed ? "flex-col" : ""}`}>
           <ThemeToggle />
+          {!collapsed && <LangToggle />}
           <button
             type="button"
             onClick={toggle}
@@ -175,7 +178,7 @@ export default function AppSidebar({
         <form action="/api/auth/logout" method="post">
           <button
             type="submit"
-            title={collapsed ? "Sign out" : undefined}
+            title={collapsed ? (lang === "de" ? "Abmelden" : "Sign out") : undefined}
             className={`press flex w-full items-center rounded-full py-2 text-sm font-medium text-mist transition hover:bg-ink/5 hover:text-ink ${
               collapsed ? "justify-center px-0" : "px-3"
             }`}
@@ -185,7 +188,7 @@ export default function AppSidebar({
               <path d="M16 16.5 20.5 12 16 7.5" />
               <path d="M20.5 12H9.5" />
             </svg>
-            {!collapsed && <span className="ml-2.5">Sign out</span>}
+            {!collapsed && <span className="ml-2.5">{lang === "de" ? "Abmelden" : "Sign out"}</span>}
           </button>
         </form>
       </div>

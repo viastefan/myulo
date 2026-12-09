@@ -8,6 +8,10 @@ import {
   rateLimit,
 } from "@/lib/anthropic";
 import type { AiProfile, MatchResult } from "@/lib/ai";
+import {
+  buildBreakdown,
+  type ScoreComponentKey,
+} from "@/lib/score";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -21,18 +25,19 @@ Approach:
    - The project starts before the freelancer's availability.
    - The offered day rate is below the profile's minimum day rate (minRateDay, otherwise rateDay).
    - The job post contradicts a point in the profile's "exclusions".
-3. Calculate the score 0–100 with this weighting: skills 40%, rate fit 25%, timing (start/runtime) 20%, industry & project history 15%.
+3. Rate each of the six score components 0–100 (the server combines them with fixed weights — skills 30%, experience & trust record 20%, availability & start 15%, budget fit 15%, reliability & response behaviour 10%, language & region 10%): skills (required skills vs. profile), trust (experience and industry/history fit), availability (start and working model vs. availability), budget (offered rate vs. profile rate), reliability (how proven the profile is for this kind of engagement — judge conservatively), locale (language and EU region fit).
 
 Reply EXCLUSIVELY with a JSON object:
-{"score":87,"reason":"One short English sentence on why it fits (or not).","strengths":["Bullet point"],"gaps":["Bullet point"],"caps":["Hard exclusion, if it capped the score"]}
+{"score":87,"parts":{"skills":90,"trust":80,"availability":85,"budget":70,"reliability":75,"locale":95},"reason":"One short English sentence on why it fits (or not).","strengths":["Bullet point"],"gaps":["Bullet point"],"caps":["Hard exclusion, if it capped the score"]}
 Rules: strengths and gaps 2–4 short English bullet points each. caps is an empty array if no hard exclusion applied. No text outside the JSON.`;
 
 /**
  * Regelbasierter Fallback, solange kein Claude-API-Key konfiguriert ist:
- * dieselbe Gewichtung wie das System-Prompt (Skills 40 / Satz 25 /
- * Timing 20 / Branche 15), harte Ausschlüsse deckeln auf 30. So bleibt
- * die öffentliche Demo jederzeit funktionsfähig; die Antwort ist ehrlich
- * als Schätzung gekennzeichnet (source: "rule-based").
+ * Komponenten-Werte 0–100, Gesamtergebnis über die zentrale Engine
+ * (lib/score.ts — Skills 30 / Trust 20 / Verfügbarkeit 15 / Budget 15 /
+ * Zuverlässigkeit 10 / Sprache & Region 10), harte Ausschlüsse deckeln
+ * auf 30. So bleibt die öffentliche Demo jederzeit funktionsfähig; die
+ * Antwort ist ehrlich als Schätzung gekennzeichnet (source: "rule-based").
  */
 function ruleBasedMatch(profile: AiProfile, jobText: string): MatchResult {
   const text = jobText.toLowerCase();
@@ -48,17 +53,20 @@ function ruleBasedMatch(profile: AiProfile, jobText: string): MatchResult {
   };
   const matched = profile.skills.filter((s) => skillHit(s.name));
   const missing = profile.skills.filter((s) => !skillHit(s.name));
-  const skillScore =
+  const skillsValue =
     profile.skills.length > 0
-      ? (matched.length / profile.skills.length) * 40
+      ? Math.round((matched.length / profile.skills.length) * 100)
       : 0;
 
   const rateMatch = jobText.match(/€\s?(\d{3,4})|(\d{3,4})\s?€/);
   const offered = rateMatch ? Number(rateMatch[1] ?? rateMatch[2]) : null;
   const floor = profile.minRateDay ?? profile.rateDay;
-  let rateScore = 15; // kein Satz genannt → neutral
+  let budgetValue = 60; // kein Satz genannt → neutral
   if (offered && profile.rateDay) {
-    rateScore = offered >= profile.rateDay ? 25 : (offered / profile.rateDay) * 25;
+    budgetValue =
+      offered >= profile.rateDay
+        ? 100
+        : Math.round((offered / profile.rateDay) * 100);
     if (floor && offered < floor) {
       caps.push("The offered day rate is below your minimum — score capped.");
     }
@@ -73,31 +81,45 @@ function ruleBasedMatch(profile: AiProfile, jobText: string): MatchResult {
     profile.availability.toLowerCase().includes(m),
   );
   const jobMonth = Object.keys(months).find((m) => text.includes(m));
-  let timingScore = 14;
+  let availabilityValue = 70;
   if (jobMonth) {
     if (availMonth && months[jobMonth] < months[availMonth]) {
       caps.push("The project starts before your availability — score capped.");
+      availabilityValue = 20;
     } else {
-      timingScore = 19;
+      availabilityValue = 95;
     }
   }
 
   const industryHit = profile.industries.some((i) =>
     text.includes(i.toLowerCase()),
   );
-  const industryScore = industryHit ? 15 : 7;
 
-  if (
-    profile.remote === "remote" &&
+  const onSiteRequired =
     /(on-site|onsite|vor ort|presence required)/.test(text) &&
-    !text.includes("remote")
-  ) {
+    !text.includes("remote");
+  if (profile.remote === "remote" && onSiteRequired) {
     caps.push("The post requires on-site presence; your profile says remote only — score capped.");
   }
+  const localeValue = onSiteRequired
+    ? 45
+    : text.includes("hybrid")
+      ? 70
+      : text.includes("remote")
+        ? 92
+        : 70;
 
-  let score = Math.round(skillScore + rateScore + timingScore + industryScore);
-  if (caps.length > 0) score = Math.min(score, 30);
-  score = Math.max(0, Math.min(100, score));
+  const breakdown = buildBreakdown(
+    {
+      skills: skillsValue,
+      trust: industryHit ? 90 : 55,
+      availability: availabilityValue,
+      budget: budgetValue,
+      reliability: 75, // neutraler Basiswert — Verhaltensdaten entstehen erst über Zeit
+      locale: localeValue,
+    },
+    { cap: caps.length > 0 ? 30 : undefined },
+  );
 
   const strengths = matched
     .slice(0, 4)
@@ -118,7 +140,7 @@ function ruleBasedMatch(profile: AiProfile, jobText: string): MatchResult {
       ? `Estimate: ${matched.map((s) => s.name).slice(0, 3).join(", ")} from your profile appear in the post${industryHit ? ", and the industry fits" : ""}.`
       : "Estimate: little overlap between the post and your profile skills.";
 
-  return { score, reason, strengths, gaps, caps };
+  return { score: breakdown.total, reason, strengths, gaps, caps, breakdown };
 }
 
 export async function POST(req: Request) {
@@ -178,10 +200,33 @@ export async function POST(req: Request) {
       user,
       maxTokens: 1024,
     });
-    const parsed = extractJson<Partial<MatchResult>>(raw);
+    const parsed = extractJson<
+      Partial<MatchResult> & {
+        parts?: Partial<Record<ScoreComponentKey, number>>;
+      }
+    >(raw);
+    const caps = Array.isArray(parsed.caps)
+      ? parsed.caps.filter((s) => typeof s === "string")
+      : [];
+    // Komponenten kommen von Claude, das Gesamtergebnis rechnet die
+    // zentrale Engine — so sind KI- und Regel-Strecke identisch aufgebaut.
+    const breakdown = parsed.parts
+      ? buildBreakdown(
+          {
+            skills: parsed.parts.skills ?? 0,
+            trust: parsed.parts.trust ?? 0,
+            availability: parsed.parts.availability ?? 0,
+            budget: parsed.parts.budget ?? 0,
+            reliability: parsed.parts.reliability ?? 0,
+            locale: parsed.parts.locale ?? 0,
+          },
+          { cap: caps.length > 0 ? 30 : undefined },
+        )
+      : undefined;
     const result: MatchResult = {
-      score:
-        typeof parsed.score === "number"
+      score: breakdown
+        ? breakdown.total
+        : typeof parsed.score === "number"
           ? Math.max(0, Math.min(100, Math.round(parsed.score)))
           : 0,
       reason: typeof parsed.reason === "string" ? parsed.reason : "",
@@ -191,9 +236,8 @@ export async function POST(req: Request) {
       gaps: Array.isArray(parsed.gaps)
         ? parsed.gaps.filter((s) => typeof s === "string")
         : [],
-      caps: Array.isArray(parsed.caps)
-        ? parsed.caps.filter((s) => typeof s === "string")
-        : [],
+      caps,
+      breakdown,
     };
     return NextResponse.json({ ok: true, result });
   } catch (err) {

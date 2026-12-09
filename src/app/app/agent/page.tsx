@@ -7,6 +7,7 @@ import { demoApplications, demoMatches } from "@/lib/data";
 import platformData from "@/data/platforms.json";
 import DemoBadge from "@/components/DemoBadge";
 import AgentSettings from "@/components/AgentSettings";
+import { getLang } from "@/lib/i18n";
 
 export const metadata = { title: "Agent" };
 
@@ -22,6 +23,8 @@ type ActivityItem = {
  * aus den vorhandenen Match-/Bewerbungsdaten abgeleitet (Demo).
  */
 export default async function AgentPage() {
+  const lang = await getLang();
+  const de = lang === "de";
   const cookieStore = await cookies();
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
   const email = user?.email ?? "";
@@ -74,13 +77,14 @@ export default async function AgentPage() {
     <>
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="font-display t-page text-ink">
-          Your agent works in your session.
+          {de ? "Dein Agent arbeitet in deiner Sitzung." : "Your agent works in your session."}
         </h1>
         <DemoBadge />
       </div>
       <p className="mt-3 max-w-xl leading-relaxed text-mist">
-        Connect each platform once — the agent collects new projects live,
-        scores them and applies directly, inside your guardrails.
+        {de
+          ? "Verbinde jede Plattform einmal — der Agent sammelt neue Projekte live, bewertet sie und bewirbt sich direkt, innerhalb deiner Leitplanken."
+          : "Connect each platform once — the agent collects new projects live, scores them and applies directly, inside your guardrails."}
       </p>
 
       <div className="mt-8">
@@ -90,13 +94,14 @@ export default async function AgentPage() {
       <section className="mt-6 rounded-[28px] bg-panel p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
-            Match guarantee
+            {de ? "Match-Garantie" : "Match guarantee"}
           </h2>
-          <span className="text-[13px] text-ink/50">Pro target</span>
+          <span className="text-[13px] text-ink/50">{de ? "Pro-Ziel" : "Pro target"}</span>
         </div>
         <p className="mt-2 font-display text-xl font-medium text-ink">
-          {guaranteeDelivered} of {GUARANTEE_TARGETS.pro} matches above
-          your {settings.minScore}% threshold — delivered this month.
+          {de
+            ? `${guaranteeDelivered} von ${GUARANTEE_TARGETS.pro} Matches über deiner ${settings.minScore}-%-Schwelle — diesen Monat geliefert.`
+            : `${guaranteeDelivered} of ${GUARANTEE_TARGETS.pro} matches above your ${settings.minScore}% threshold — delivered this month.`}
         </p>
         <div
           className="mt-4 h-1.5 overflow-hidden rounded-full bg-ink/[0.08]"
@@ -109,15 +114,15 @@ export default async function AgentPage() {
           />
         </div>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
-          If a paid month ends below the target, that month is free — it
-          extends until the matches are there. Matches only, never replies
-          or contracts.
+          {de
+            ? "Endet ein bezahlter Monat unter dem Ziel, ist dieser Monat frei — er verlängert sich, bis die Matches da sind. Nur Matches, niemals Antworten oder Aufträge."
+            : "If a paid month ends below the target, that month is free — it extends until the matches are there. Matches only, never replies or contracts."}
         </p>
       </section>
 
       <section className="mt-6 rounded-[28px] bg-panel p-5 sm:p-6">
         <h2 className="font-display text-lg font-medium text-ink">
-          Latest activity
+          {de ? "Letzte Aktivität" : "Latest activity"}
         </h2>
         <ul className="mt-2 gap-1.5">
           {activity.map((item, i) => (
@@ -129,7 +134,14 @@ export default async function AgentPage() {
                 }`}
               />
               <span className="w-36 shrink-0 text-sm font-medium text-ink">
-                {item.kind}
+                {de
+                  ? {
+                      Scored: "Bewertet",
+                      "Draft prepared": "Entwurf erstellt",
+                      "Application sent": "Bewerbung gesendet",
+                      "Reply received": "Antwort erhalten",
+                    }[item.kind]
+                  : item.kind}
               </span>
               <span className="min-w-0 truncate text-sm text-mist">
                 {item.text}
@@ -138,8 +150,9 @@ export default async function AgentPage() {
           ))}
         </ul>
         <p className="mt-3 text-[13px] text-ink/50">
-          Demo data — your real activity appears here as soon as the agent
-          runs in your sessions.
+          {de
+            ? "Demo-Daten — deine echte Aktivität erscheint hier, sobald der Agent in deinen Sitzungen läuft."
+            : "Demo data — your real activity appears here as soon as the agent runs in your sessions."}
         </p>
       </section>
     </>

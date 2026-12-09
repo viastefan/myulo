@@ -7,9 +7,10 @@ import {
   demoApplications,
   demoEarnings,
   demoMatches,
-  demoProfileStrength,
   type Match,
 } from "@/lib/data";
+import { computeProfileScore, demoMarketFreelancer } from "@/lib/score";
+import { getLang } from "@/lib/i18n";
 import {
   allApplications,
   allJobs,
@@ -87,7 +88,7 @@ const platformLogoFiles: { name: string; src: string; cls: string }[] = [
   { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[19px]" },
 ];
 
-function MatchRow({ match }: { match: Match }) {
+function MatchRow({ match, de }: { match: Match; de: boolean }) {
   return (
     <li>
       <Link
@@ -100,7 +101,7 @@ function MatchRow({ match }: { match: Match }) {
           </span>
           <span className="mt-0.5 block truncate text-sm text-ink/55">
             {match.company} · {match.platform}
-            {match.origin === "alert" ? " · From your alert" : ""}
+            {match.origin === "alert" ? (de ? " · Aus deinem Alert" : " · From your alert") : ""}
           </span>
         </span>
         <ScoreRing score={match.score} size={40} />
@@ -112,6 +113,8 @@ function MatchRow({ match }: { match: Match }) {
 export default async function OverviewPage() {
   const cookieStore = await cookies();
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
+  const lang = await getLang();
+  const de = lang === "de";
 
   // Client-Bento (Phase 2): Posten ist die Hauptaktion, daneben die Zahlen.
   if (user?.role === "client") {
@@ -124,7 +127,7 @@ export default async function OverviewPage() {
     return (
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-display t-h2 font-medium text-ink">Overview</h1>
+          <h1 className="font-display t-h2 font-medium text-ink">{de ? "Übersicht" : "Overview"}</h1>
           <DemoBadge />
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -135,28 +138,28 @@ export default async function OverviewPage() {
               </svg>
             </span>
             <p className="font-display mt-4 text-[22px] leading-tight font-semibold">
-              Post a job
+              {de ? "Job posten" : "Post a job"}
             </p>
-            <TileLabel light>Live in a minute — also small, quick jobs</TileLabel>
+            <TileLabel light>{de ? "In einer Minute live — auch kleine, schnelle Jobs" : "Live in a minute — also small, quick jobs"}</TileLabel>
           </Tile>
           <Tile href="/app/postings" className="min-h-[168px]">
             <BigNumber>{openCount}</BigNumber>
-            <TileLabel>Open postings · {ownJobs.length} in total</TileLabel>
+            <TileLabel>{de ? `Offene Postings · ${ownJobs.length} insgesamt` : `Open postings · ${ownJobs.length} in total`}</TileLabel>
           </Tile>
           <Tile href="/app/postings" className="min-h-[168px]">
             <BigNumber>{received.length}</BigNumber>
-            <TileLabel>Applications received, from verified profiles</TileLabel>
+            <TileLabel>{de ? "Bewerbungen erhalten, von verifizierten Profilen" : "Applications received, from verified profiles"}</TileLabel>
           </Tile>
           <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6 lg:col-span-4">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-display text-lg font-medium text-ink">Your postings</h2>
+              <h2 className="font-display text-lg font-medium text-ink">{de ? "Deine Postings" : "Your postings"}</h2>
               <Link href="/app/postings" className="text-sm font-medium text-[#0a5c63]">
-                View all
+                {de ? "Alle ansehen" : "View all"}
               </Link>
             </div>
             {ownJobs.length === 0 ? (
               <p className="mt-3 text-[15px] text-mist">
-                Nothing posted yet — your first job takes a minute.
+                {de ? "Noch nichts gepostet — dein erster Job dauert eine Minute." : "Nothing posted yet — your first job takes a minute."}
               </p>
             ) : (
               <ul className="mt-3 flex flex-col gap-2">
@@ -181,7 +184,7 @@ export default async function OverviewPage() {
                             : "bg-ink/8 text-mist"
                         }`}
                       >
-                        {j.status === "open" ? "Open" : "Closed"}
+                        {j.status === "open" ? (de ? "Offen" : "Open") : de ? "Geschlossen" : "Closed"}
                       </span>
                     </Link>
                   </li>
@@ -200,6 +203,18 @@ export default async function OverviewPage() {
   const agentSettings = user ? await loadAgentSettings(user.email) : null;
   const allMatches = [...store.matches, ...demoMatches];
   const topMatch = [...allMatches].sort((a, b) => b.score - a.score)[0];
+  const demoScore = computeProfileScore({
+    skills: demoMarketFreelancer.skills,
+    hasRate: true,
+    hasStart: true,
+    remoteFlexible: false,
+    industries: 3,
+    verifiedProjects: demoMarketFreelancer.verifiedProjects,
+    responseRate: demoMarketFreelancer.responseRate,
+    requestsLast7Days: demoMarketFreelancer.requestsLast7Days,
+    hasPhoto: false,
+    hasReferences: false,
+  });
   const newCount = allMatches.filter((m) => m.status === "New").length;
   const openApplications = demoApplications.filter(
     (a) => a.status === "Draft ready" || a.status === "Sent",
@@ -245,8 +260,8 @@ export default async function OverviewPage() {
               <ScoreRing score={topMatch.score} size={54} />
             </div>
             <TileLabel>
-              Top match today · {topMatch.platform}
-              {topMatch.origin === "direct" ? " · Direct on Myulo" : ""}
+              {de ? "Top-Match heute" : "Top match today"} · {topMatch.platform}
+              {topMatch.origin === "direct" ? (de ? " · Direkt auf Myulo" : " · Direct on Myulo") : ""}
             </TileLabel>
           </Tile>
         )}
@@ -254,7 +269,7 @@ export default async function OverviewPage() {
         {/* Neue Matches */}
         <Tile href="/app/matches" className="min-h-[150px]">
           <BigNumber>{newCount}</BigNumber>
-          <TileLabel>New matches since yesterday</TileLabel>
+          <TileLabel>{de ? "Neue Matches seit gestern" : "New matches since yesterday"}</TileLabel>
         </Tile>
 
         {/* Agent-Status */}
@@ -264,12 +279,22 @@ export default async function OverviewPage() {
             className={`h-3 w-3 rounded-full ${agentSettings?.enabled ? "bg-[#1e8e3e]" : "bg-ink/25"}`}
           />
           <p className="font-display mt-3 text-[19px] leading-snug font-semibold text-ink">
-            {agentSettings?.enabled ? "Agent active" : "Agent paused"}
+            {agentSettings?.enabled
+              ? de
+                ? "Agent aktiv"
+                : "Agent active"
+              : de
+                ? "Agent pausiert"
+                : "Agent paused"}
           </p>
           <TileLabel>
             {agentSettings?.enabled
-              ? `From ${agentSettings.minScore}% · max. ${agentSettings.dailyLimit} per day`
-              : "Switch it on and set your guardrails"}
+              ? de
+                ? `Ab ${agentSettings.minScore} % · max. ${agentSettings.dailyLimit} pro Tag`
+                : `From ${agentSettings.minScore}% · max. ${agentSettings.dailyLimit} per day`
+              : de
+                ? "Schalte ihn ein und setze deine Leitplanken"
+                : "Switch it on and set your guardrails"}
           </TileLabel>
         </Tile>
 
@@ -277,7 +302,8 @@ export default async function OverviewPage() {
         <Tile href="/app/bewerbungen" className="min-h-[150px]">
           <BigNumber>{openApplications}</BigNumber>
           <TileLabel>
-            Open applications{replies > 0 ? ` · ${replies} with a reply` : ""}
+            {de ? "Offene Bewerbungen" : "Open applications"}
+            {replies > 0 ? (de ? ` · ${replies} mit Antwort` : ` · ${replies} with a reply`) : ""}
           </TileLabel>
         </Tile>
 
@@ -285,8 +311,9 @@ export default async function OverviewPage() {
         <Tile href="/app/einnahmen" className="min-h-[150px]">
           <BigNumber>{eur.format(demoEarnings.currentMonth)}</BigNumber>
           <TileLabel>
-            Earned in {demoEarnings.currentMonthLabel.split(" ")[0]} ·{" "}
-            {eur.format(demoEarnings.outstanding)} outstanding
+            {de
+              ? `Verdient im ${demoEarnings.currentMonthLabel.split(" ")[0]} · ${eur.format(demoEarnings.outstanding)} offen`
+              : `Earned in ${demoEarnings.currentMonthLabel.split(" ")[0]} · ${eur.format(demoEarnings.outstanding)} outstanding`}
           </TileLabel>
         </Tile>
 
@@ -305,8 +332,12 @@ export default async function OverviewPage() {
           </div>
           <TileLabel>
             {store.consent.active
-              ? "Your alerts are connected — 48 platforms, one view"
-              : "19 of 48 platforms actively connected"}
+              ? de
+                ? "Deine Alerts sind verbunden — 48 Plattformen, eine Ansicht"
+                : "Your alerts are connected — 48 platforms, one view"
+              : de
+                ? "19 von 48 Plattformen aktiv verbunden"
+                : "19 of 48 platforms actively connected"}
           </TileLabel>
         </Tile>
 
@@ -314,22 +345,30 @@ export default async function OverviewPage() {
         <Tile href="/app/alerts" className="min-h-[150px]">
           <BigNumber>{store.matches.length}</BigNumber>
           <TileLabel>
-            Projects from your alerts
-            {store.consent.active ? " · consent active" : " · consent off"}
+            {de ? "Projekte aus deinen Alerts" : "Projects from your alerts"}
+            {store.consent.active
+              ? de
+                ? " · Zustimmung aktiv"
+                : " · consent active"
+              : de
+                ? " · Zustimmung aus"
+                : " · consent off"}
           </TileLabel>
         </Tile>
 
-        {/* Profilstärke */}
+        {/* Profil-Score: Ring statt Balken — ein Score-Element überall */}
         <Tile href="/app/profil" className="min-h-[150px]">
-          <BigNumber>{demoProfileStrength.percent}%</BigNumber>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10">
-            <div
-              className="h-full rounded-full bg-[#0a5c63]"
-              style={{ width: `${demoProfileStrength.percent}%` }}
-            />
-          </div>
+          <span className="flex items-center gap-4">
+            <ScoreRing score={demoScore.breakdown.total} size={54} />
+            <span className="font-display text-lg font-medium text-ink">
+              {demoScore.level.label[lang]}
+            </span>
+          </span>
           <TileLabel>
-            Profile strength · {demoProfileStrength.open.length} open items
+            {lang === "de" ? "Dein Score" : "Your score"}
+            {demoScore.levers[0]
+              ? ` · ${lang === "de" ? "nächster Hebel" : "next lever"}: ${demoScore.levers[0].label[lang]}`
+              : ""}
           </TileLabel>
         </Tile>
 
@@ -337,18 +376,18 @@ export default async function OverviewPage() {
         <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6 lg:col-span-4">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-display text-lg font-medium text-ink">
-              Latest matches
+              {de ? "Neueste Matches" : "Latest matches"}
             </h2>
             <Link
               href="/app/matches"
               className="text-sm font-medium text-[#0a5c63]"
             >
-              View all
+              {de ? "Alle ansehen" : "View all"}
             </Link>
           </div>
           <ul className="mt-3 flex flex-col gap-2">
             {allMatches.slice(0, 3).map((m) => (
-              <MatchRow key={m.id} match={m} />
+              <MatchRow key={m.id} match={m} de={de} />
             ))}
           </ul>
         </div>
@@ -356,14 +395,14 @@ export default async function OverviewPage() {
 
       {/* Weitere Bereiche (nur mobil): was nicht in der Tab-Bar steht */}
       <section className="mt-8 md:hidden">
-        <h2 className="font-display text-lg font-medium text-ink">More areas</h2>
+        <h2 className="font-display text-lg font-medium text-ink">{de ? "Weitere Bereiche" : "More areas"}</h2>
         <div className="mt-3 flex flex-col gap-2">
           {[
-            { href: "/app/alerts", label: "Alerts", hint: "Your platform alerts, scored" },
-            { href: "/app/einnahmen", label: "Earnings", hint: "What your projects brought in" },
-            { href: "/app/plattformen", label: "Platforms", hint: "48 platforms, one connection each" },
+            { href: "/app/alerts", label: "Alerts", hint: de ? "Deine Plattform-Alerts, bewertet" : "Your platform alerts, scored" },
+            { href: "/app/einnahmen", label: de ? "Einnahmen" : "Earnings", hint: de ? "Was deine Projekte eingebracht haben" : "What your projects brought in" },
+            { href: "/app/plattformen", label: de ? "Plattformen" : "Platforms", hint: de ? "48 Plattformen, je eine Verbindung" : "48 platforms, one connection each" },
             ...(isAdminEmail(user?.email ?? "")
-              ? [{ href: "/app/admin", label: "Admin", hint: "Waitlist and operations" }]
+              ? [{ href: "/app/admin", label: "Admin", hint: de ? "Warteliste und Betrieb" : "Waitlist and operations" }]
               : []),
           ].map((row) => (
             <Link

@@ -1,32 +1,59 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/components/Lang";
+import type { Lang } from "@/lib/i18n";
 
 const SUPPORT_AVATAR =
   "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=128&h=128&fit=crop&crop=faces";
 
-const faqs = [
-  {
-    q: "What is Myulo?",
-    a: "Myulo collects the projects of all major freelancer platforms in one view, scores them against your profile and writes the application along with them. The agent applies inside the guardrails you set — minimum score and daily limit.",
-  },
-  {
-    q: "What does it cost?",
-    a: "Free is free forever (1 platform). Basic is €29 a month for every platform including application drafts, Pro is €59 with prioritised matches. Cancel monthly.",
-  },
-  {
-    q: "How does the connection work?",
-    a: "You set up your normal project alerts on your platforms (e.g. GULP, freelancermap, Malt) and forward them to your personal Myulo address. No scraping, no password with us — your accounts stay safe.",
-  },
-  {
-    q: "When does it start?",
-    a: "Myulo hasn't launched yet. The waitlist is open — we'll email you as soon as the beta starts.",
-  },
-];
+function faqsFor(lang: Lang) {
+  if (lang === "de") {
+    return [
+      {
+        q: "Was ist Myulo?",
+        a: "Myulo sammelt die Projekte aller großen Freelancer-Plattformen in einer Ansicht, bewertet sie gegen dein Profil und schreibt die Bewerbung gleich mit. Der Agent bewirbt sich innerhalb deiner Leitplanken — Mindest-Score und Tageslimit.",
+      },
+      {
+        q: "Was kostet es?",
+        a: "Free ist für immer kostenlos (1 Plattform). Basic kostet 29 € im Monat für jede Plattform inklusive Bewerbungsentwürfen, Pro 59 € mit priorisierten Matches. Monatlich kündbar.",
+      },
+      {
+        q: "Wie funktioniert die Verbindung?",
+        a: "Du richtest deine normalen Projekt-Alerts auf deinen Plattformen ein (z. B. GULP, freelancermap, Malt) und leitest sie an deine persönliche Myulo-Adresse weiter. Kein Scraping, kein Passwort bei uns — deine Konten bleiben sicher.",
+      },
+      {
+        q: "Wann geht es los?",
+        a: "Myulo ist noch nicht gestartet. Die Warteliste ist offen — wir schreiben dir, sobald die Beta startet.",
+      },
+    ];
+  }
+  return [
+    {
+      q: "What is Myulo?",
+      a: "Myulo collects the projects of all major freelancer platforms in one view, scores them against your profile and writes the application along with them. The agent applies inside the guardrails you set — minimum score and daily limit.",
+    },
+    {
+      q: "What does it cost?",
+      a: "Free is free forever (1 platform). Basic is €29 a month for every platform including application drafts, Pro is €59 with prioritised matches. Cancel monthly.",
+    },
+    {
+      q: "How does the connection work?",
+      a: "You set up your normal project alerts on your platforms (e.g. GULP, freelancermap, Malt) and forward them to your personal Myulo address. No scraping, no password with us — your accounts stay safe.",
+    },
+    {
+      q: "When does it start?",
+      a: "Myulo hasn't launched yet. The waitlist is open — we'll email you as soon as the beta starts.",
+    },
+  ];
+}
 
 type ChatMessage = { from: "user" | "support"; text: string };
 
 export default function SupportChat() {
+  const { lang } = useLang();
+  const de = lang === "de";
+  const faqs = faqsFor(lang);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -55,7 +82,9 @@ export default function SupportChat() {
       { from: "user", text },
       {
         from: "support",
-        text: "Thanks for your message — we've noted it and will get back to you by email. For anything urgent, write to stefandirnberger@viawen.com.",
+        text: de
+          ? "Danke für deine Nachricht — wir haben sie notiert und melden uns per E-Mail. Für Dringendes schreib an stefandirnberger@viawen.com."
+          : "Thanks for your message — we've noted it and will get back to you by email. For anything urgent, write to stefandirnberger@viawen.com.",
       },
     ]);
     setDraft("");
@@ -79,10 +108,10 @@ export default function SupportChat() {
               />
               <div>
                 <p className="font-display text-base font-medium text-ink">
-                  Questions? We&apos;re happy to help.
+                  {de ? "Fragen? Wir helfen gern." : "Questions? We're happy to help."}
                 </p>
                 <p className="mt-0.5 text-xs text-fog">
-                  The most common answers at a glance.
+                  {de ? "Die häufigsten Antworten auf einen Blick." : "The most common answers at a glance."}
                 </p>
               </div>
             </div>
@@ -183,8 +212,8 @@ export default function SupportChat() {
                   }
                 }}
                 rows={1}
-                placeholder="Write your message …"
-                aria-label="Your message to support"
+                placeholder={de ? "Schreib deine Nachricht …" : "Write your message …"}
+                aria-label={de ? "Deine Nachricht an den Support" : "Your message to support"}
                 className="max-h-[132px] min-h-10 min-w-0 flex-1 resize-none rounded-2xl bg-ink/5 px-4 py-2.5 text-sm leading-relaxed text-ink ring-1 ring-ink/10 outline-none placeholder:text-fog focus:ring-ink/35"
               />
               <button
@@ -209,7 +238,7 @@ export default function SupportChat() {
               </button>
             </div>
             <p className="mt-2.5 px-1 text-xs leading-relaxed text-fog">
-              Or email us directly:{" "}
+              {de ? "Oder schreib uns direkt: " : "Or email us directly: "}
               <a
                 href="mailto:stefandirnberger@viawen.com"
                 className="font-medium text-mist underline decoration-ink/40 underline-offset-4 transition hover:decoration-ink"

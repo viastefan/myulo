@@ -8,6 +8,8 @@ import {
   websiteJsonLd,
 } from "@/lib/seo";
 import SwRegister from "@/components/SwRegister";
+import { LangProvider } from "@/components/Lang";
+import { getLang } from "@/lib/i18n";
 import "./globals.css";
 
 /* Eine Schrift für alles: Inter Tight – wie in den Instagram-Posts.
@@ -89,12 +91,13 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const lang = await getLang();
   return (
     <html
-      lang="en"
+      lang={lang}
       className={interTight.variable}
       suppressHydrationWarning
     >
@@ -120,7 +123,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
+        <LangProvider initial={lang}>{children}</LangProvider>
         <SwRegister />
       </body>
     </html>

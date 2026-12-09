@@ -31,6 +31,8 @@ export type DirectJob = {
   budgetMax: number;
   skills: string[];
   category: DirectJobCategory;
+  /** Einheitliche Filter-Kategorie (lib/categories.ts); wird aus den Skills abgeleitet, wenn nicht gesetzt. */
+  field?: CategoryKey;
   /** Freitext: „2 days", „6 weeks", „3 months" … */
   duration: string;
   /** Freitext: „Remote", „Hybrid, Munich" … */
@@ -75,6 +77,7 @@ export const seedJobs: DirectJob[] = [
     budgetMax: 750,
     skills: ["React", "TypeScript"],
     category: "quick",
+    field: "web",
     duration: "1–2 days",
     remote: "Remote",
     status: "open",
@@ -93,6 +96,7 @@ export const seedJobs: DirectJob[] = [
     budgetMax: 850,
     skills: ["React", "TypeScript", "Next.js"],
     category: "project",
+    field: "web",
     duration: "3 months",
     remote: "Remote",
     status: "open",
@@ -111,6 +115,7 @@ export const seedJobs: DirectJob[] = [
     budgetMax: 700,
     skills: ["Next.js", "Tailwind CSS"],
     category: "quick",
+    field: "web",
     duration: "2–3 days",
     remote: "Remote",
     status: "open",
@@ -129,10 +134,89 @@ export const seedJobs: DirectJob[] = [
     budgetMax: 800,
     skills: ["Node.js", "TypeScript"],
     category: "project",
+    field: "backend",
     duration: "6 weeks",
     remote: "Hybrid, Hamburg",
     status: "open",
     createdAt: "2026-12-07T09:00:00.000Z",
+    seed: true,
+  },
+  // Nicht-IT-Seeds (Paket „Alle Freelancer-Jobs“): Die Kategorie-Welt ist
+  // über IT hinaus offen — Score-System gilt unverändert für alle.
+  {
+    id: "seed-quick-umzug",
+    title: "Umzugshelfer mit Führerschein für Wohnungsumzug in München",
+    description:
+      "Wir ziehen am Samstag eine 3-Zimmer-Wohnung innerhalb von München um (Sendling → Schwabing). Gesucht: ein zuverlässiger Helfer mit Führerschein Klasse B, der den Transporter fährt und beim Tragen und der Möbelmontage hilft. Verpflegung und Trinkgeld inklusive.",
+    company: "Familie Berger, München",
+    clientName: "Demo client",
+    clientEmail: "seed-client-4@myulo.de",
+    budgetMin: 200,
+    budgetMax: 280,
+    skills: ["Führerschein Klasse B", "Möbelmontage", "Körperliche Belastbarkeit"],
+    category: "quick",
+    field: "umzug",
+    duration: "1 day",
+    remote: "On-site, Munich",
+    status: "open",
+    createdAt: "2026-12-09T09:15:00.000Z",
+    seed: true,
+  },
+  {
+    id: "seed-project-reinigung",
+    title: "Büroreinigung zweimal pro Woche (Landshut)",
+    description:
+      "Unser Büro (ca. 240 m², 12 Arbeitsplätze, Küche, zwei Sanitärbereiche) braucht eine zuverlässige Reinigungskraft, zweimal pro Woche abends nach 18 Uhr. Material wird gestellt. Langfristige Zusammenarbeit gewünscht, Rechnung oder Minijob — beides möglich.",
+    company: "Kanzlei am Isartor, Landshut",
+    clientName: "Demo client",
+    clientEmail: "seed-client-5@myulo.de",
+    budgetMin: 160,
+    budgetMax: 220,
+    skills: ["Büroreinigung", "Zuverlässigkeit"],
+    category: "project",
+    field: "reinigung",
+    duration: "2 days / week, ongoing",
+    remote: "On-site, Landshut",
+    status: "open",
+    createdAt: "2026-12-08T16:40:00.000Z",
+    seed: true,
+  },
+  {
+    id: "seed-quick-messe",
+    title: "Messebetreuung für drei Tage auf der Fachmesse in München",
+    description:
+      "Für unseren Stand auf einer Fachmesse suchen wir eine freundliche Betreuung: Besucher empfangen, Gespräche führen, Leads erfassen. Englisch sicher, Erfahrung als Hostess oder im Service willkommen. Einweisung am ersten Morgen, Outfit wird gestellt.",
+    company: "Maschinenbau GmbH, Augsburg",
+    clientName: "Demo client",
+    clientEmail: "seed-client-6@myulo.de",
+    budgetMin: 220,
+    budgetMax: 300,
+    skills: ["Messebetreuung", "Englisch", "Gastgeber-Erfahrung"],
+    category: "quick",
+    field: "events",
+    duration: "3 days",
+    remote: "On-site, Munich",
+    status: "open",
+    createdAt: "2026-12-09T06:50:00.000Z",
+    seed: true,
+  },
+  {
+    id: "seed-project-uebersetzung",
+    title: "Fachübersetzung DE → EN für unsere Produktdokumentation",
+    description:
+      "Unsere Produktdokumentation (ca. 180 Seiten, IT-/Software-Kontext) soll von Deutsch nach Englisch übersetzt werden — fachlich sauber, terminologisch konsistent, mit CAT-Tool. Zeitraum zwei Wochen, vollständig remote, Rückfragen direkt an unser Produktteam.",
+    company: "Softwarehaus, Regensburg",
+    clientName: "Demo client",
+    clientEmail: "seed-client-7@myulo.de",
+    budgetMin: 350,
+    budgetMax: 450,
+    skills: ["Übersetzung DE–EN", "Fachtexte IT", "CAT-Tools"],
+    category: "project",
+    field: "text",
+    duration: "2 weeks",
+    remote: "Remote",
+    status: "open",
+    createdAt: "2026-12-08T12:20:00.000Z",
     seed: true,
   },
 ];
@@ -154,30 +238,38 @@ export const seedApplications: DirectApplication[] = [
   },
 ];
 
-/* ---------- Score: dieselbe Profil-Basis wie die Demo-Matches ---------- */
+/* ---------- Score: zentrale Engine (lib/score.ts) ----------
+ * Direkt-Jobs werden mit denselben sechs Komponenten bewertet wie
+ * alle anderen Matches — Teilwerte kommen aus der Engine, nicht aus
+ * einer eigenen Formel. Profil-Basis = der Demo-Freelancer-Datensatz. */
 
-const PROFILE_SKILLS = ["React", "TypeScript", "Next.js", "Node.js", "Tailwind CSS"];
+import {
+  buildBreakdown,
+  demoMarketFreelancer,
+  type ScoreBreakdown,
+} from "./score";
+import { categoryForSkills, type CategoryKey } from "./categories";
 
 export function scoreDirectJob(job: DirectJob): {
   score: number;
   reason: string;
-  parts: { skills: number; availability: number; budget: number };
+  breakdown: ScoreBreakdown;
 } {
   const wanted = job.skills.map((s) => s.toLowerCase());
-  const matched = PROFILE_SKILLS.filter((s) => wanted.includes(s.toLowerCase()));
+  const matched = demoMarketFreelancer.skills.filter((s) =>
+    wanted.includes(s.toLowerCase()),
+  );
   const ratio = wanted.length > 0 ? matched.length / wanted.length : 0;
-  let score = 55 + Math.round(ratio * 35);
-  if (job.budgetMax >= 700) score += 7;
-  else if (job.budgetMax >= 600) score += 4;
-  else if (job.budgetMax < 500) score -= 5;
-  if (job.remote.toLowerCase().startsWith("remote")) score += 3;
-  score = Math.max(40, Math.min(97, score));
+  const remote = job.remote.toLowerCase();
 
-  const parts = {
+  const breakdown = buildBreakdown({
     skills: Math.round(ratio * 100),
-    availability: job.remote.toLowerCase().startsWith("remote")
+    // Client-Seite des Trust Record: Seed-Clients sind als Demo
+    // etabliert markiert, neue Clients starten mit einem Basiswert.
+    trust: job.seed ? 82 : 68,
+    availability: remote.startsWith("remote")
       ? 95
-      : job.remote.toLowerCase().includes("hybrid")
+      : remote.includes("hybrid")
         ? 65
         : 45,
     budget:
@@ -188,7 +280,9 @@ export function scoreDirectJob(job: DirectJob): {
           : job.budgetMax >= 500
             ? 60
             : 38,
-  };
+    reliability: job.seed ? 88 : 75,
+    locale: remote.startsWith("remote") ? 92 : 78,
+  });
 
   const skillPart =
     matched.length > 0
@@ -199,7 +293,7 @@ export function scoreDirectJob(job: DirectJob): {
       ? `a quick job (${job.duration}) that fits between projects`
       : `a ${job.duration} engagement`;
   const reason = `Posted directly on Myulo. ${skillPart} — ${timePart}, day rate €${job.budgetMin}–€${job.budgetMax} inside your range.`;
-  return { score, reason, parts };
+  return { score: breakdown.total, reason, breakdown };
 }
 
 /** Direkt-Job in die gemeinsame Match-Form bringen. */
@@ -207,7 +301,7 @@ export function directJobToMatch(
   job: DirectJob,
   appliedJobIds: Set<string>,
 ): Match {
-  const { score, reason, parts } = scoreDirectJob(job);
+  const { score, reason, breakdown } = scoreDirectJob(job);
   return {
     id: `direct-${job.id}`,
     title: job.title,
@@ -215,10 +309,11 @@ export function directJobToMatch(
     meta: `${job.remote} · ${job.duration} · €${job.budgetMin}–€${job.budgetMax} / day`,
     platform: "Myulo",
     score,
-    scoreParts: parts,
+    breakdown,
     reason,
     status: appliedJobIds.has(job.id) ? "Sent" : "New",
     jobText: job.description,
+    category: job.field ?? categoryForSkills(job.skills),
     origin: "direct",
     directJobId: job.id,
     quick: job.category === "quick",

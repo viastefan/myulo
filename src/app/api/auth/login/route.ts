@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/anthropic";
 import {
   SESSION_COOKIE,
   createSessionToken,
@@ -10,6 +11,12 @@ import {
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  if (!rateLimit("login:" + clientIp(req), 10, 10 * 60_000)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429 },
+    );
+  }
   let payload: { email?: string; password?: string };
   try {
     payload = await req.json();

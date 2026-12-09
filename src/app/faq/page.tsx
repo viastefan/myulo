@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import FaqAccordion from "@/components/FaqAccordion";
-import { faqs } from "@/lib/faqs";
+import { faqs, faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
+import { getLang } from "@/lib/i18n";
 
 export const metadata: Metadata = pageMeta({
   title: "FAQ",
@@ -22,7 +23,8 @@ const faqJsonLd = {
   })),
 };
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const lang = await getLang();
   return (
     <main className="min-h-screen bg-night">
       <script
@@ -33,12 +35,13 @@ export default function FaqPage() {
 
       <section className="shell pt-20 pb-20 sm:pt-32 sm:pb-24">
         <h1 className="font-display t-page max-w-3xl text-ink">
-          Questions, honestly answered — how Myulo works, what it costs,
-          and what it deliberately does not do.
+          {lang === "de"
+            ? "Fragen, ehrlich beantwortet — wie Myulo funktioniert, was es kostet und was es bewusst nicht tut."
+            : "Questions, honestly answered — how Myulo works, what it costs, and what it deliberately does not do."}
         </h1>
 
         <div className="mt-12 max-w-4xl">
-          <FaqAccordion items={faqs} />
+          <FaqAccordion items={faqsFor(lang)} />
         </div>
       </section>
 

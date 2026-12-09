@@ -1,10 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Match } from "@/lib/data";
 import { sampleProfile } from "@/lib/ai";
 import { LogoGlyph } from "@/components/LogoMark";
 import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
+import { ScoreDetail } from "@/components/ScoreDetail";
+import { useLang } from "@/components/Lang";
+import { componentLabel, pickBi, topPart } from "@/lib/score";
+import {
+  CATEGORIES,
+  categoryForSkills,
+  categoryLabel,
+  type CategoryKey,
+} from "@/lib/categories";
 
 /**
  * Match-Liste — feste Karten-Anatomie (Design-Entscheidung 4):
@@ -57,6 +66,7 @@ function MatchCard({
   index: number;
   onScoreTap: (m: Match) => void;
 }) {
+  const { lang } = useLang();
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -138,7 +148,11 @@ function MatchCard({
             {match.platform}
           </p>
         </div>
-        <ScoreRing score={match.score} onTap={() => onScoreTap(match)} />
+        {match.breakdown ? (
+          <ScoreRing score={match.score} onTap={() => onScoreTap(match)} />
+        ) : (
+          <ScoreRing score={match.score} />
+        )}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -147,6 +161,18 @@ function MatchCard({
         >
           {statusLabel}
         </span>
+        {match.category && (
+          <span className="rounded-full bg-ink/8 px-3 py-1.5 text-xs font-medium text-mist">
+            {pickBi(lang, categoryLabel(match.category))}
+          </span>
+        )}
+        {match.breakdown && (
+          <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
+            {lang === "de" ? "Stärkste Seite" : "Strongest"}:{" "}
+            {pickBi(lang, componentLabel(topPart(match.breakdown).key))} ·{" "}
+            {topPart(match.breakdown).value}
+          </span>
+        )}
         {isDirect && (
           <span className="rounded-full bg-[#0a5c63]/10 px-3 py-1.5 text-xs font-medium text-[#0a5c63]">
             Direct on Myulo
@@ -229,20 +255,55 @@ function MatchCard({
 }
 
 export default function MatchList({ matches }: { matches: Match[] }) {
+  const { lang } = useLang();
   const [status, setStatus] = useState("All");
   const [platform, setPlatform] = useState("All");
+  const [category, setCategory] = useState<CategoryKey | "All">("All");
+  const [onlyMine, setOnlyMine] = useState(false);
+  const [myCategories, setMyCategories] = useState<CategoryKey[]>([]);
   const [sort, setSort] = useState<"best" | "lowest">("best");
   const [query, setQuery] = useState("");
   const [sheetMatch, setSheetMatch] = useState<Match | null>(null);
+  const [detailMatch, setDetailMatch] = useState<Match | null>(null);
+
+  // Filterprofil aus dem gespeicherten Profil: Die Kategorien des
+  // Nutzers werden aus seinen Skills abgeleitet (Mapping wie bei den
+  // Anbietern, lib/categories.ts) — „Mein Profil" zeigt nur diese.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("myulo-profile");
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { skills?: string };
+      const skills = (parsed.skills ?? "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (skills.length > 0) {
+        const cats = new Set<CategoryKey>();
+        for (const s of skills) cats.add(categoryForSkills([s]));
+        cats.add(categoryForSkills(skills));
+        setMyCategories([...cats]);
+      }
+    } catch {
+      // kein Profil gespeichert — Filter bleibt neutral
+    }
+  }, []);
 
   const statuses = Array.from(new Set(matches.map((m) => m.status)));
   const platforms = Array.from(new Set(matches.map((m) => m.platform)));
+  const categories = CATEGORIES.filter((c) =>
+    matches.some((m) => m.category === c.key),
+  );
   const q = query.trim().toLowerCase();
   const visible = matches
     .filter(
       (m) =>
         (status === "All" || m.status === status) &&
         (platform === "All" || m.platform === platform) &&
+        (category === "All" || m.category === category) &&
+        (!onlyMine ||
+          myCategories.length === 0 ||
+          (m.category !== undefined && myCategories.includes(m.category))) &&
         (q === "" ||
           `${m.title} ${m.company} ${m.platform} ${m.jobText}`
             .toLowerCase()
@@ -333,6 +394,39 @@ export default function MatchList({ matches }: { matches: Match[] }) {
           </button>
         </span>
       </div>
+      <div
+        className="mt-2 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label={lang === "de" ? "Kategorien filtern" : "Filter by category"}
+      >
+        <button
+          type="button"
+          onClick={() => setOnlyMine((v) => !v)}
+          aria-pressed={onlyMine}
+          className={chip(onlyMine)}
+        >
+          {lang === "de" ? "Nur mein Profil" : "My profile only"}
+        </button>
+        <button
+          type="button"
+          onClick={() => setCategory("All")}
+          aria-pressed={category === "All"}
+          className={chip(category === "All")}
+        >
+          {lang === "de" ? "Alle Kategorien" : "All categories"}
+        </button>
+        {categories.map((c) => (
+          <button
+            key={c.key}
+            type="button"
+            onClick={() => setCategory(c.key)}
+            aria-pressed={category === c.key}
+            className={chip(category === c.key)}
+          >
+            {pickBi(lang, c.label)}
+          </button>
+        ))}
+      </div>
       <p className="mt-3 text-sm text-fog" aria-live="polite">
         {visible.length} of {matches.length} matches
       </p>
@@ -352,8 +446,27 @@ export default function MatchList({ matches }: { matches: Match[] }) {
           </div>
         )}
       </div>
-      {sheetMatch && (
-        <ScoreSheet match={sheetMatch} onClose={() => setSheetMatch(null)} />
+      {sheetMatch?.breakdown && (
+        <ScoreSheet
+          title={sheetMatch.title}
+          subtitle={`${sheetMatch.company} · ${sheetMatch.platform}${sheetMatch.score >= 90 ? (lang === "de" ? " · Top-Match" : " · Top match") : ""}`}
+          breakdown={sheetMatch.breakdown}
+          reason={sheetMatch.reason}
+          onClose={() => setSheetMatch(null)}
+          onShowDetail={() => {
+            setDetailMatch(sheetMatch);
+            setSheetMatch(null);
+          }}
+        />
+      )}
+      {detailMatch?.breakdown && (
+        <ScoreDetail
+          title={detailMatch.title}
+          subtitle={`${detailMatch.company} · ${detailMatch.platform}`}
+          breakdown={detailMatch.breakdown}
+          reason={detailMatch.reason}
+          onClose={() => setDetailMatch(null)}
+        />
       )}
     </div>
   );

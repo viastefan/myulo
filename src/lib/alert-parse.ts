@@ -5,14 +5,15 @@
  * eingefügt hat (seine eigenen Alerts, mit seiner Einwilligung).
  * Kein Scraping, kein Plattform-Zugriff – reine Textauswertung.
  *
- * Der regelbasierte Score spiegelt die Gewichtung der KI-Matching-Route
- * (/api/match): Skills 40 %, Satz-Fit 25 %, Timing 20 %, Branche 15 %,
- * harte Ausschlüsse deckeln auf max. 30. Er ist der verlässliche
- * Fallback, wenn die KI-Strecke nicht verfügbar ist.
+ * Der regelbasierte Score läuft über die zentrale Score-Engine
+ * (lib/score.ts): sechs Komponenten mit fester Gewichtung, harte
+ * Ausschlüsse deckeln auf max. 30. Er ist der verlässliche Fallback,
+ * wenn die KI-Strecke nicht verfügbar ist.
  */
 
 import type { AiProfile } from "./ai";
 import { sampleProfile } from "./ai";
+import { buildBreakdown, type ScoreBreakdown } from "./score";
 
 export type ParsedAlert = {
   title: string;
@@ -42,8 +43,8 @@ export type ScoredAlert = {
   score: number;
   reason: string;
   source: "rule-based" | "ki";
-  /** Teilwerte 0–100 für die Score-Erklärung (Skills, Verfügbarkeit, Budget). */
-  parts?: { skills: number; availability: number; budget: number };
+  /** Vollständiger Breakdown der zentralen Score-Engine (lib/score.ts). */
+  breakdown?: ScoreBreakdown;
 };
 
 /* ---------------- Plattform-Erkennung ---------------- */
@@ -428,51 +429,41 @@ export function scoreAlertRuleBased(
       .some((part) => profileTokens.has(part.replace(/[^a-z0-9+#]/g, "")));
   });
 
-  // Skills: 40 %
-  let skillScore: number;
-  if (parsed.skills.length === 0) {
-    skillScore = 14;
-  } else {
-    skillScore = Math.round(
-      40 * (matchedSkills.length / parsed.skills.length),
-    );
-  }
+  // Komponenten-Werte 0–100 für die zentrale Engine (lib/score.ts).
+  const skillsValue =
+    parsed.skills.length === 0
+      ? 35
+      : Math.round((matchedSkills.length / parsed.skills.length) * 100);
 
-  // Satz-Fit: 25 %
   const minRate = profile.minRateDay ?? profile.rateDay ?? null;
-  let rateScore: number;
   let rateCapped = false;
+  let budgetValue: number;
   if (parsed.rateDay === null) {
-    rateScore = 12;
+    budgetValue = 48;
   } else if (minRate !== null && parsed.rateDay < minRate) {
-    rateScore = 4;
+    budgetValue = 16;
     rateCapped = true;
   } else {
-    rateScore = 25;
+    budgetValue = 100;
   }
 
-  // Timing: 20 %
-  let timingScore: number;
-  if (parsed.startBeforeAvailability) {
-    timingScore = 4;
-  } else if (parsed.startLabel) {
-    timingScore = 20;
-  } else {
-    timingScore = 12;
-  }
+  const availabilityValue = parsed.startBeforeAvailability
+    ? 20
+    : parsed.startLabel
+      ? 100
+      : 60;
 
-  // Branche: 15 %
+  // Branche wirkt als Erfahrungs-/Historie-Signal (Trust-Komponente).
   const lowerJob = jobText.toLowerCase();
-  let industryScore = 5;
+  let industryHit = false;
   for (const industry of profile.industries) {
     const keywords = INDUSTRY_KEYWORDS[industry] ?? [industry.toLowerCase()];
     if (keywords.some((k) => lowerJob.includes(k))) {
-      industryScore = 15;
+      industryHit = true;
       break;
     }
   }
-
-  let score = skillScore + rateScore + timingScore + industryScore;
+  const trustValue = industryHit ? 90 : 55;
 
   // Harte Ausschlüsse → Deckel 30 (wie in /api/match).
   const caps: string[] = [];
@@ -491,7 +482,28 @@ export function scoreAlertRuleBased(
       `The offered rate is below your minimum day rate of €${minRate}.`,
     );
   }
-  if (caps.length > 0) score = Math.min(score, 30);
+  // Gesamtergebnis über die Engine; harte Ausschlüsse deckeln auf 30.
+  // Die Teilwerte bleiben ungedeckelt sichtbar — die Balken zeigen,
+  // welche Komponente einen schwachen Score verursacht.
+  const breakdown = buildBreakdown(
+    {
+      skills: skillsValue,
+      trust: trustValue,
+      availability: availabilityValue,
+      budget: budgetValue,
+      reliability: 75, // neutraler Basiswert — Verhaltensdaten entstehen erst über Zeit
+      locale:
+        parsed.remoteMode === "remote"
+          ? 92
+          : parsed.remoteMode === "hybrid"
+            ? 70
+            : parsed.remoteMode === "onsite"
+              ? 45
+              : 70,
+    },
+    { cap: caps.length > 0 ? 30 : undefined },
+  );
+  const score = breakdown.total;
 
   // Begründung (Deutsch, aus den stärksten Signalen gebaut).
   const strengths: string[] = [];
@@ -525,17 +537,7 @@ export function scoreAlertRuleBased(
       "Few concrete signals in the alert email — the score is based on partial information, please check the job post.";
   }
 
-  const finalScore = Math.max(0, Math.min(100, score));
-  // Teilwerte aus den Komponenten (Skills 40, Satz 25, Timing 20) auf 0–100
-  // normiert — bewusst NICHT mit dem Gesamtdeckel skaliert: Die Balken
-  // sollen zeigen, welche Komponente einen schwachen Score verursacht.
-  const parts = {
-    skills: Math.round((skillScore / 40) * 100),
-    availability: Math.round((timingScore / 20) * 100),
-    budget: Math.round((rateScore / 25) * 100),
-  };
-
-  return { score: finalScore, reason, source: "rule-based", parts };
+  return { score, reason, source: "rule-based", breakdown };
 }
 
 /** Baut die Meta-Zeile einer Match-Karte aus den Parser-Feldern. */

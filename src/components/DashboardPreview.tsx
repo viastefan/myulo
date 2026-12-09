@@ -1,32 +1,40 @@
-const RING_C = 169.6; // circumference of the score ring (r = 27)
+import { getLang, type Bi } from "@/lib/i18n";
+import { ScoreRing as SharedScoreRing } from "@/components/ScoreRing";
 
 /* Real photos (Unsplash, free licence) as round profile pictures – no initial placeholders. */
 const avatar = (id: string) =>
   `https://images.unsplash.com/${id}?q=80&w=128&h=128&fit=crop&crop=faces`;
 
-const matches = [
+const matches: {
+  title: string;
+  facts: Bi;
+  platform: string;
+  score: number;
+  status: Bi;
+  img: string;
+}[] = [
   {
     title: "Senior React Developer",
-    facts: "Finaro AG · Remote · 6 months · €780 / day",
+    facts: { en: "Finaro AG · Remote · 6 months · €780 / day", de: "Finaro AG · Remote · 6 Monate · 780 € / Tag" },
     platform: "freelancermap",
     score: 94,
-    status: "Draft ready",
+    status: { en: "Draft ready", de: "Entwurf bereit" },
     img: avatar("photo-1494790108377-be9c29b29330"),
   },
   {
     title: "Next.js Frontend for E-Commerce Platform",
-    facts: "Nordhandel GmbH · Remote · 6 months · €720 / day",
+    facts: { en: "Nordhandel GmbH · Remote · 6 months · €720 / day", de: "Nordhandel GmbH · Remote · 6 Monate · 720 € / Tag" },
     platform: "GULP",
     score: 89,
-    status: "Sent",
+    status: { en: "Sent", de: "Gesendet" },
     img: avatar("photo-1507003211169-0a1dd7228f2d"),
   },
   {
     title: "TypeScript Fullstack — Platform Team",
-    facts: "Cloudfair GmbH · Hybrid Munich · €800 / day",
+    facts: { en: "Cloudfair GmbH · Hybrid Munich · €800 / day", de: "Cloudfair GmbH · Hybrid München · 800 € / Tag" },
     platform: "Malt",
     score: 86,
-    status: "Reply received",
+    status: { en: "Reply received", de: "Antwort erhalten" },
     img: avatar("photo-1438761681033-6461ffad8d80"),
   },
 ];
@@ -42,40 +50,9 @@ const platformLogos: Record<string, { src: string; cls: string }> = {
 };
 
 function ScoreRing({ score, platform }: { score: number; platform: string }) {
-  const target = RING_C * (1 - score / 100);
   return (
     <span className="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-24">
-      <span className="relative block h-14 w-14 sm:h-16 sm:w-16">
-        <svg viewBox="0 0 64 64" className="h-14 w-14 -rotate-90 sm:h-16 sm:w-16">
-          <circle
-            cx="32"
-            cy="32"
-            r="27"
-            fill="none"
-            className="ring-track"
-            strokeWidth="5"
-          />
-          <circle
-            cx="32"
-            cy="32"
-            r="27"
-            fill="none"
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeDasharray={RING_C}
-            className="score-ring-fg"
-            style={
-              {
-                "--ring-target": target,
-                stroke: "#0a5c63",
-              } as React.CSSProperties
-            }
-          />
-        </svg>
-        <span className="font-display absolute inset-0 flex items-center justify-center text-sm font-medium text-ink sm:text-base">
-          {score}&nbsp;%
-        </span>
-      </span>
+      <SharedScoreRing score={score} size={56} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={platformLogos[platform].src}
@@ -94,17 +71,21 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
  * staging: masthead, the scored matches and the “application ready” note.
  * Works in both themes via the token system.
  */
-export default function DashboardPreview() {
+export default async function DashboardPreview() {
+  const lang = await getLang();
+  const de = lang === "de";
   return (
     <div className="preview-card overflow-hidden rounded-[20px] bg-panel text-left ring-1 ring-ink/10">
       <div className="px-5 pt-8 pb-7 sm:px-10 sm:pt-11 sm:pb-9">
         {/* Masthead: big, quiet editorial title — the count as plain meta text */}
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <h3 className="font-display t-h2 text-ink">
-            Your matches today
+            {de ? "Deine Matches heute" : "Your matches today"}
           </h3>
           <p className="pb-0.5 text-sm text-fog">
-            3 of 128 projects match your profile
+            {de
+              ? "3 von 128 Projekten passen zu deinem Profil"
+              : "3 of 128 projects match your profile"}
           </p>
         </div>
 
@@ -129,9 +110,9 @@ export default function DashboardPreview() {
                 <h4 className="font-display text-lg leading-snug font-medium text-ink sm:text-xl">
                   {m.title}
                 </h4>
-                <p className="mt-1 text-sm text-fog">{m.facts}</p>
+                <p className="mt-1 text-sm text-fog">{m.facts[lang]}</p>
                 <p className="mt-2 text-[11px] font-medium tracking-wider text-accent uppercase">
-                  {m.status}
+                  {m.status[lang]}
                 </p>
               </div>
               <ScoreRing score={m.score} platform={m.platform} />
@@ -143,11 +124,11 @@ export default function DashboardPreview() {
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-1 pt-6">
           <p className="min-w-0 text-[15px] leading-relaxed text-ink">
             <span className="font-display font-medium">
-              Application ready.
+              {de ? "Bewerbung bereit." : "Application ready."}
             </span>
           </p>
           <span className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
-            Agent applies for you
+            {de ? "Agent bewirbt sich für dich" : "Agent applies for you"}
           </span>
         </div>
       </div>

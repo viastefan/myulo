@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLang } from "@/components/Lang";
 
 /* The browser's install event (Chrome/Edge/Android). */
 type InstallPromptEvent = Event & {
@@ -31,6 +32,8 @@ export function AppleGlyph({ className = "" }: { className?: string }) {
  * the Apple glyph small on the left of the label, in the text's own colour.
  */
 export default function InstallButton({ className = "" }: { className?: string }) {
+  const { lang } = useLang();
+  const de = lang === "de";
   const promptRef = useRef<InstallPromptEvent | null>(null);
   const [showHelp, setShowHelp] = useState(false);
   const router = useRouter();
@@ -76,18 +79,32 @@ export default function InstallButton({ className = "" }: { className?: string }
         className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-ink/5 px-4 py-2 text-sm font-medium text-ink/65 transition hover:bg-ink/10 hover:text-ink ${className}`}
       >
         <AppleGlyph className="h-[14px] w-[14px] shrink-0" />
-        Install web app
+        {de ? "Web-App installieren" : "Install web app"}
       </button>
       {showHelp && (
         <span className="absolute top-full left-0 z-30 mt-2 block w-72 rounded-2xl bg-panel p-4 text-left shadow-[0_24px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-ink/10">
           <span className="block text-sm leading-relaxed text-mist">
-            On iPhone, tap{" "}
-            <span className="font-medium text-ink">Share</span> in Safari,
-            then{" "}
-            <span className="font-medium text-ink">
-              “Add to Home Screen”
-            </span>{" "}
-            — Myulo then sits on your home screen and opens like an app.
+            {de ? (
+              <>
+                Tippe auf dem iPhone in Safari auf{" "}
+                <span className="font-medium text-ink">Teilen</span>, dann auf{" "}
+                <span className="font-medium text-ink">
+                  „Zum Home-Bildschirm“
+                </span>{" "}
+                — Myulo liegt dann auf deinem Home-Bildschirm und öffnet sich
+                wie eine App.
+              </>
+            ) : (
+              <>
+                On iPhone, tap{" "}
+                <span className="font-medium text-ink">Share</span> in Safari,
+                then{" "}
+                <span className="font-medium text-ink">
+                  “Add to Home Screen”
+                </span>{" "}
+                — Myulo then sits on your home screen and opens like an app.
+              </>
+            )}
           </span>
         </span>
       )}

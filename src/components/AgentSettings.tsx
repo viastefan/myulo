@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { AgentSettings as Settings } from "@/lib/agent";
+import { useLang } from "@/components/Lang";
 
 export type CorePlatform = { id: string; name: string; logo: string };
 
@@ -17,6 +18,8 @@ export default function AgentSettings({
   initial: Settings;
   corePlatforms: CorePlatform[];
 }) {
+  const { lang } = useLang();
+  const de = lang === "de";
   const [enabled, setEnabled] = useState(initial.enabled);
   const [minScore, setMinScore] = useState(initial.minScore);
   const [dailyLimit, setDailyLimit] = useState(initial.dailyLimit);
@@ -52,19 +55,23 @@ export default function AgentSettings({
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-medium text-ink">
-              Agent {enabled ? "active" : "paused"}
+              Agent {enabled ? (de ? "aktiv" : "active") : de ? "pausiert" : "paused"}
             </h2>
             <p className="mt-1 text-sm text-mist">
               {enabled
-                ? "Working in your sessions, inside your guardrails."
-                : "Switch the agent on — it only ever runs when you say so."}
+                ? de
+                  ? "Arbeitet in deinen Sitzungen, innerhalb deiner Leitplanken."
+                  : "Working in your sessions, inside your guardrails."
+                : de
+                  ? "Schalte den Agenten ein — er läuft nur, wenn du es sagst."
+                  : "Switch the agent on — it only ever runs when you say so."}
             </p>
           </div>
           <button
             type="button"
             role="switch"
             aria-checked={enabled}
-            aria-label="Agent on or off"
+            aria-label={de ? "Agent ein oder aus" : "Agent on or off"}
             onClick={() => setEnabled((v) => !v)}
             className={`relative h-7 w-12 shrink-0 rounded-full transition ${
               enabled ? "bg-accent" : "bg-ink/20"
@@ -84,7 +91,7 @@ export default function AgentSettings({
               htmlFor="agent-min-score"
               className="text-sm font-medium text-ink"
             >
-              Minimum score — {minScore}%
+              {de ? "Mindest-Score" : "Minimum score"} — {minScore}%
             </label>
             <input
               id="agent-min-score"
@@ -97,7 +104,7 @@ export default function AgentSettings({
               className="mt-3 w-full accent-accent"
             />
             <p className="mt-1.5 text-xs text-fog">
-              Below this score, the agent never applies.
+              {de ? "Unter diesem Score bewirbt sich der Agent nie." : "Below this score, the agent never applies."}
             </p>
           </div>
           <div>
@@ -105,7 +112,7 @@ export default function AgentSettings({
               htmlFor="agent-daily-limit"
               className="text-sm font-medium text-ink"
             >
-              Daily limit
+              {de ? "Tageslimit" : "Daily limit"}
             </label>
             <select
               id="agent-daily-limit"
@@ -115,21 +122,21 @@ export default function AgentSettings({
             >
               {[1, 3, 5, 10, 15].map((n) => (
                 <option key={n} value={n}>
-                  {n} application{n === 1 ? "" : "s"} per day
+                  {de ? `${n} Bewerbung${n === 1 ? "" : "en"} pro Tag` : `${n} application${n === 1 ? "" : "s"} per day`}
                 </option>
               ))}
             </select>
             <p className="mt-1.5 text-xs text-fog">
-              Quality over volume — 5 is the sensible default.
+              {de ? "Qualität vor Masse — 5 ist der sinnvolle Standard." : "Quality over volume — 5 is the sensible default."}
             </p>
           </div>
           <div>
-            <span className="text-sm font-medium text-ink">Mode</span>
+            <span className="text-sm font-medium text-ink">{de ? "Modus" : "Mode"}</span>
             <div className="mt-3 grid grid-cols-2 gap-1 rounded-full bg-night p-1 ring-1 ring-ink/10">
               {(
                 [
-                  { value: "auto", label: "Automatic" },
-                  { value: "approval", label: "Approval" },
+                  { value: "auto", label: de ? "Automatisch" : "Automatic" },
+                  { value: "approval", label: de ? "Freigabe" : "Approval" },
                 ] as const
               ).map((opt) => (
                 <button
@@ -149,8 +156,12 @@ export default function AgentSettings({
             </div>
             <p className="mt-1.5 text-xs text-fog">
               {mode === "auto"
-                ? "The agent applies directly, inside your guardrails."
-                : "Every draft waits for your go-ahead first."}
+                ? de
+                  ? "Der Agent bewirbt sich direkt, innerhalb deiner Leitplanken."
+                  : "The agent applies directly, inside your guardrails."
+                : de
+                  ? "Jeder Entwurf wartet zuerst auf dein Okay."
+                  : "Every draft waits for your go-ahead first."}
             </p>
           </div>
         </div>
@@ -159,11 +170,14 @@ export default function AgentSettings({
       {/* Sessions per platform */}
       <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
-          Your sessions — {connectedCount} of {corePlatforms.length} connected
+          {de
+            ? `Deine Sitzungen — ${connectedCount} von ${corePlatforms.length} verbunden`
+            : `Your sessions — ${connectedCount} of ${corePlatforms.length} connected`}
         </h2>
         <p className="mt-1 text-sm text-ink/70">
-          The agent works in your own signed-in session on each platform.
-          No platform passwords are stored.
+          {de
+            ? "Der Agent arbeitet auf jeder Plattform in deiner eigenen eingeloggten Sitzung. Es werden keine Plattform-Passwörter gespeichert."
+            : "The agent works in your own signed-in session on each platform. No platform passwords are stored."}
         </p>
         <ul className="mt-3 gap-1.5">
           {corePlatforms.map((p) => {
@@ -193,7 +207,7 @@ export default function AgentSettings({
                       : "bg-ink text-night hover:opacity-85"
                   }`}
                 >
-                  {connected ? "Connected" : "Connect"}
+                  {connected ? (de ? "Verbunden" : "Connected") : de ? "Verbinden" : "Connect"}
                 </button>
               </li>
             );
@@ -208,14 +222,14 @@ export default function AgentSettings({
           disabled={state === "saving"}
           className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-medium text-night transition hover:opacity-85 disabled:opacity-50"
         >
-          {state === "saving" ? "Saving …" : "Save settings"}
+          {state === "saving" ? (de ? "Wird gespeichert …" : "Saving …") : de ? "Einstellungen speichern" : "Save settings"}
         </button>
         {state === "saved" && (
-          <p className="text-sm text-accent">Saved — the agent works by these rules.</p>
+          <p className="text-sm text-accent">{de ? "Gespeichert — der Agent arbeitet nach diesen Regeln." : "Saved — the agent works by these rules."}</p>
         )}
         {state === "error" && (
           <p className="text-sm text-error">
-            Saving didn't work. Please try again.
+            {de ? "Speichern hat nicht geklappt. Bitte versuch es noch einmal." : "Saving didn't work. Please try again."}
           </p>
         )}
       </div>
