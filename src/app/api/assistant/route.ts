@@ -12,6 +12,12 @@ import {
 import { loadAlertStore } from "@/lib/alerts";
 import { loadAgentSettings } from "@/lib/agent";
 import {
+  allApplications,
+  allJobs,
+  directJobToMatch,
+  loadMarketStore,
+} from "@/lib/market";
+import {
   demoApplications,
   demoEarnings,
   demoMatches,
@@ -175,7 +181,20 @@ export async function POST(req: Request) {
   const history = sanitizeHistory(payload.history);
 
   const store = await loadAlertStore(user.email);
-  const matches = [...store.matches, ...demoMatches];
+  // Dieselbe Match-Menge wie in der Chat-Ansicht: Alerts + Direkt-Jobs
+  // des Marktplatzes + Demo-Daten — sonst widersprechen sich die
+  // Zahlen im Chat und die eingebetteten Karten.
+  const market = await loadMarketStore();
+  const email = user.email.trim().toLowerCase();
+  const appliedJobIds = new Set(
+    allApplications(market)
+      .filter((a) => a.freelancerEmail === email)
+      .map((a) => a.jobId),
+  );
+  const directMatches = allJobs(market)
+    .filter((j) => j.status === "open" && j.clientEmail !== email)
+    .map((j) => directJobToMatch(j, appliedJobIds));
+  const matches = [...store.matches, ...directMatches, ...demoMatches];
   const matchIds = relevantMatchIds(prompt, matches);
 
   // Ohne Key: regelbasierte Antwort aus denselben Daten, ehrlich markiert.

@@ -92,12 +92,7 @@ export function ProjectCard({ match }: { match: Match }) {
           {de ? "Erledigt" : "Done"}
         </span>
       ) : (
-        <span className="flex shrink-0 items-center gap-3">
-          <span className="chip-petrol px-2.5 py-1 text-[11px]">
-            {statusText[match.status][lang]}
-          </span>
-          <ScoreRing score={match.score} size={42} />
-        </span>
+        <ScoreRing score={match.score} size={42} />
       )}
     </button>
   );
@@ -198,7 +193,12 @@ export function ProjectExplain({ match }: { match: Match }) {
           </h3>
           <p className="mt-1 text-sm text-mist">
             {match.company} · {isDirect ? "Direct on Myulo" : match.platform}
-            {match.meta ? ` · ${match.meta}` : ""}
+            {match.meta ? ` · ${match.meta}` : ""} ·{" "}
+            {applied && isDirect
+              ? de
+                ? "Bewerbung gesendet"
+                : "Application sent"
+              : statusText[match.status][lang]}
           </p>
         </div>
         <ScoreRing score={match.score} size={56} />
