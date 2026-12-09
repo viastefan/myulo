@@ -10,6 +10,19 @@
 - Every project gets a match score with a written reason. The freelancer sets the rules — minimum score, daily limit, automatic mode or approval mode. In automatic mode the agent applies on its own inside those guardrails; in approval mode nothing is sent without the freelancer's approval. Quality over volume, no mass applications.
 - Match guarantee: paid plans guarantee a minimum number of matches above the freelancer's personal score threshold per month — at least 3 on Basic, at least 5 on Pro — or that month is free.
 
+## Trust Record
+
+- The Trust Record is Myulo's verified, portable project history for freelancers: proof of real projects, durations and industries instead of promises — "Verified work history for freelancers. Proof, not promises."
+- Clients can check a freelancer's record before hiring: a Verified Check costs €79; agencies that check regularly use the €299 agency plan. Posting jobs is free, and there is no fee on the work itself — Myulo earns on verification, not on volume.
+- Status (December 2026): the Trust Record is in preparation; the first verified records are planned for Q1 2027. Details: https://myulo-r48e.vercel.app/docs/trust-record
+
+## Roadmap
+
+- Phase 1 (launch core, in beta): platform aggregation and applications with guardrails.
+- Phase 2 (from Q2 2027): a direct marketplace where clients post jobs on Myulo — including small, quick jobs — and freelancers apply in one click. The foundations (roles, postings, quick jobs) are already built.
+- "Works with Claude": users can also drive Myulo from their own AI assistant chat (fetch matches, get drafts, approve actions) — same budgets, same score limits. Details: https://myulo-r48e.vercel.app/docs/claude
+- Full roadmap: https://myulo-r48e.vercel.app/roadmap
+
 ## Platforms
 
 Myulo covers 48 platforms in one view, including:
@@ -35,6 +48,11 @@ Details: https://myulo-r48e.vercel.app/preise
 - Platforms: https://myulo-r48e.vercel.app/plattformen
 - Pricing: https://myulo-r48e.vercel.app/preise
 - FAQ: https://myulo-r48e.vercel.app/faq
+- Blog (German articles on matching, the score and the agent's guardrails): https://myulo-r48e.vercel.app/blog
+- Documentation: https://myulo-r48e.vercel.app/docs
+- Roadmap: https://myulo-r48e.vercel.app/roadmap
+- About Myulo: https://myulo-r48e.vercel.app/ueber-myulo
+- Support: https://myulo-r48e.vercel.app/support
 - Log in / join the waitlist: https://myulo-r48e.vercel.app/login
 
 ## Facts

@@ -17,7 +17,7 @@ Das Problem ist nicht der Aufwand allein. Wer unter Zeitdruck zwölf Portale üb
 
 ## Eine Ansicht statt zwölf Postfächer
 
-Myulo sammelt Projekte aller angebundenen Plattformen — darunter freelancermap, GULP, Malt, freelance.de, Upwork und Fiverr — und führt sie in einer Ansicht zusammen. Du legst dein Profil einmal an, und Myulo gleicht jedes neue Projekt dagegen ab: mit einem Score und einer Begründung, die du lesen kannst, bevor du irgendetwas tust.
+Myulo sammelt Projekte aller angebundenen Plattformen — darunter freelancermap, GULP, Malt, freelance.de, Upwork und Fiverr — und führt sie in einer Ansicht zusammen. [Die vollständige Liste steht auf der Plattformen-Seite](/plattformen). Du legst dein Profil einmal an, und Myulo gleicht jedes neue Projekt dagegen ab: mit einem Score und einer Begründung, die du lesen kannst, bevor du irgendetwas tust.
 
 Der Abgleich läuft in deiner eigenen angemeldeten Sitzung, so wie du selbst durch die Plattformen gehen würdest — nur dass Myulo es jeden Tag tut, auch an den Tagen, an denen du in einem Projekt steckst und keine Zeit zum Suchen hast.
 
@@ -45,4 +45,4 @@ Nein. Du pflegst ein Master-Profil bei Myulo. Daraus werden die Angaben für die
 
 ### Kostet Myulo für Freelancer etwas?
 
-Es gibt einen kostenlosen Einstieg. Bezahlte Pläne erweitern vor allem Umfang und Garantien — bezahlt wird bei Myulo nie pro Bewerbung, damit das System keinen Anreiz zum Massenversand hat.
+Es gibt einen kostenlosen Einstieg. Bezahlte Pläne erweitern vor allem Umfang und Garantien — bezahlt wird bei Myulo nie pro Bewerbung, damit das System keinen Anreiz zum Massenversand hat. [Die Preise im Detail](/preise)

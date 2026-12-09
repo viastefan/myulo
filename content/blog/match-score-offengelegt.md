@@ -14,7 +14,7 @@ order: 2
 Der Score setzt sich aus denselben Bausteinen zusammen, nach denen erfahrene Freelancer selbst entscheiden würden:
 
 - **Skills (30 %):** Wie gut decken sich die geforderten Fähigkeiten mit deinem Profil — nicht nur, ob ein Stichwort vorkommt, sondern wie zentral es in deiner Arbeit ist.
-- **Erfahrung und Vertrauen (20 %):** Deine Projekthistorie und dein Trust Record, die verifizierte Historie deiner abgeschlossenen Arbeit.
+- **Erfahrung und Vertrauen (20 %):** Deine Projekthistorie und dein [Trust Record](/docs/trust-record), die verifizierte Historie deiner abgeschlossenen Arbeit.
 - **Verfügbarkeit (15 %):** Passt der Starttermin zu deinem Kalender — ein perfektes Projekt zum falschen Zeitpunkt ist kein Match.
 - **Budget-Fit (15 %):** Liegt das Projektbudget in dem Rahmen, den du für deine Arbeit gesetzt hast.
 - **Zuverlässigkeit (10 %):** Wie verlässlich du in bisherigen Projekten geliefert hast — Antwortverhalten und abgeschlossene Arbeit statt Versprechen.
@@ -34,7 +34,7 @@ Ein Score, den niemand nachvollziehen kann, ist ein Verkaufsargument, keine Ents
 
 > Der Score ist eine Entscheidungshilfe mit offengelegter Begründung. Kein Versprechen, kein Orakel.
 
-Dazu gehört auch, was der Score nicht misst: Er sagt nichts darüber, ob ein Auftraggeber antwortet oder dich auswählt. Unsere Match-Garantie zählt deshalb Matches — also Projekte, die nach dieser Rechnung zu dir passen — und nicht Antworten oder Zuschläge. Alles andere wäre eine Zahl, die wir nicht halten können.
+Dazu gehört auch, was der Score nicht misst: Er sagt nichts darüber, ob ein Auftraggeber antwortet oder dich auswählt. Unsere [Match-Garantie](/preise) zählt deshalb Matches — also Projekte, die nach dieser Rechnung zu dir passen — und nicht Antworten oder Zuschläge. Alles andere wäre eine Zahl, die wir nicht halten können.
 
 ## Häufige Fragen
 

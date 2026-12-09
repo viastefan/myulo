@@ -30,11 +30,19 @@ export function pageMeta(opts: {
       url: opts.path,
       title: fullTitle,
       description: opts.description,
+      /* Explizit gesetzt (SEO-Fix 10. Dez. 2026): Sobald eine Seite ihr
+         eigenes openGraph-Objekt definiert, fällt das OG-Bild aus der
+         Datei-Konvention (src/app/opengraph-image.tsx) weg — ohne diese
+         Angabe hatten alle Unterseiten live kein og:image. */
+      images: [
+        { url: "/opengraph-image", width: 1200, height: 630, alt: OG_IMAGE_ALT },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description: opts.description,
+      images: ["/opengraph-image"],
     },
   };
 }

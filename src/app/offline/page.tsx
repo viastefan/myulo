@@ -4,6 +4,7 @@ import { LogoLockup } from "@/components/LogoMark";
 export const metadata: Metadata = {
   title: "Offline",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/offline" },
 };
 
 /** Offline-Shell der PWA: ruhig, ein Satz, ein Weg zurück. */

@@ -4,9 +4,12 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { SESSION_COOKIE, verifySessionToken, isAdminEmail } from "@/lib/auth";
 
-/** Der eingeloggte Bereich gehört nicht in den Index. */
+/** Der eingeloggte Bereich gehört nicht in den Index. Die Canonical
+ *  zeigt auf /app selbst statt auf die geerbte Startseite (SEO-Fix
+ *  10. Dez. 2026). */
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
+  alternates: { canonical: "/app" },
 };
 import { AppMobileTopBar } from "@/components/AppNav";
 import AppSidebar from "@/components/AppSidebar";
