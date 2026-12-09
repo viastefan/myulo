@@ -25,7 +25,7 @@ export default async function AppLayout({
   const role = user.role === "client" ? "client" : "freelancer";
 
   return (
-    <div className="flex min-h-screen">
+    <div className="app-scope flex min-h-screen">
       {/* Sidebar (Desktop): einklappbar, Schriftzug + Glocke/Avatar oben */}
       <AppSidebar
         name={user.name}

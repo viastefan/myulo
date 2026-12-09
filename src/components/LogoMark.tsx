@@ -47,18 +47,20 @@ export default function LogoMark({ className = "h-7 w-7" }: { className?: string
 }
 
 /**
- * Logo-Lockup OHNE Hintergrund: nur das Herz-M plus Wortmarke, eng beieinander,
- * als eine Einheit auf gleicher Zeilenhöhe. Das Zeichen läuft über tone="brand"
- * (Lightmode Petrol, Darkmode Weiß), die Wortmarke bleibt in ink.
+ * Logo-Lockup OHNE Hintergrund und ohne Container: nur das Herz-M plus
+ * Wortmarke, eng beieinander, als eine Einheit auf gleicher Zeilenhöhe.
+ * Das Zeichen läuft über tone="brand" (Lightmode Akzent-Grün auf der
+ * Website, Darkmode Weiß), die Wortmarke bleibt in ink.
+ * Eine Stufe größer als früher (Nutzer-Vorgabe 9. Dez. 2026).
  */
 export function LogoLockup({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-[6px] text-ink ${className}`}
+      className={`inline-flex items-center gap-2 text-ink ${className}`}
       aria-hidden="true"
     >
-      <LogoGlyph tone="brand" className="h-[14px] w-auto shrink-0" />
-      <span className="font-display text-[15px] leading-none font-bold tracking-[-0.015em]">
+      <LogoGlyph tone="brand" className="h-[19px] w-auto shrink-0" />
+      <span className="font-display text-[17px] leading-none font-bold tracking-[-0.015em]">
         Myulo
       </span>
     </span>

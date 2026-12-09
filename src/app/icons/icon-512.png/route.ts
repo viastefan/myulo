@@ -1,8 +1,8 @@
-import { tileIcon } from "@/lib/icon-image";
+import { bareIcon } from "@/lib/icon-image";
 
 export const runtime = "nodejs";
 
-/** Manifest-Icon 512×512 — zur Laufzeit generiert (kein Binär-Asset im Repo). */
+/** Manifest-Icon 512×512 — weiße Glyphe auf Transparenz, kein Kachel-Container. */
 export function GET() {
-  return tileIcon(512);
+  return bareIcon(512);
 }

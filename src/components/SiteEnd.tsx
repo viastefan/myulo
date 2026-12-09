@@ -1,16 +1,17 @@
 import SupportChat from "@/components/SupportChat";
+import SiteFooter from "@/components/SiteFooter";
 
 /**
- * Seitenende OHNE Fußzeile (Masterbrand-Umbau): Die Website hat keinen
- * Footer mehr — alle Links (Produkt, Doku, Rechtliches, Social) stehen
- * im Menü oben rechts im Kopfbereich. Die Seite endet mit dem letzten
- * Inhalt plus ruhigem Abstand; hier bleibt nur der Abstand selbst und
- * die schwebende Support-Pille, die bisher über den Footer mitlief.
+ * Seitenende: großer Apple-artiger Footer (SiteFooter) plus die
+ * schwebende Support-Pille. Der Footer wurde am 9. Dez. 2026 erst
+ * entfernt und auf Nutzerwunsch noch am selben Tag in dieser
+ * ausgearbeiteten Form zurückgebaut — das Menü oben rechts behält
+ * seine Links zusätzlich.
  */
 export default function SiteEnd() {
   return (
     <>
-      <div aria-hidden="true" className="h-20 sm:h-28" />
+      <SiteFooter />
       <SupportChat />
     </>
   );

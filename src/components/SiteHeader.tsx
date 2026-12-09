@@ -4,21 +4,113 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LangToggle, useLang } from "@/components/Lang";
 import { ThemeSwitch } from "@/components/ThemeToggle";
+import { LogoGlyph } from "@/components/LogoMark";
 import type { Bi } from "@/lib/i18n";
 
 /**
- * Kopfzeile OHNE eigene Navigations-Leiste (Masterbrand-Umbau):
- * Links der Schriftzug, rechts Sprache, Anmelden, Wartelisten-CTA und
- * der Menü-Knopf — die GESAMTE Navigation steht im Menü oben rechts,
- * auf jeder Bildschirmgröße. Ins Menü sind auch die Links gewandert,
- * die früher in der Fußzeile standen (Produkt, Doku, Rechtliches,
- * Social) — die Website hat keinen Footer mehr.
+ * Kopfzeile (Neuaufbau 9. Dez. 2026): schmaler als früher, Logo OHNE
+ * Container — nur Herz-M-Glyphe (in ink: Weiß auf dunklen Flächen,
+ * Fast-Schwarz auf hellen) plus Schriftzug, eine Stufe größer.
+ * Das Menü oben rechts ist komplett neu: ein großes Panel, das vom
+ * Header nach unten aufklappt (volle Breite, ruhige Animation,
+ * Backdrop dahinter). Hauptpunkte groß mit Icon und einem erklärenden
+ * Satz; Doku/Rechtliches/Social klein und zurückgenommen in einer
+ * Seiten-Spalte bzw. Kleinzeile. KEINE Trennlinien im Panel — nur eine
+ * einzige Linie ganz unten am Panel-Ende. Hell/Dunkel als sichtbarer
+ * Schalter im Panel-Fuß.
  */
-const mainLinks: { href: string; label: Bi }[] = [
-  { href: "/plattformen", label: { de: "Plattformen", en: "Platforms" } },
-  { href: "/preise", label: { de: "Preise", en: "Pricing" } },
-  { href: "/faq", label: { de: "FAQ", en: "FAQ" } },
-  { href: "/roadmap", label: { de: "Roadmap", en: "Roadmap" } },
+
+type MainItem = {
+  href: string;
+  title: Bi;
+  sentence: Bi;
+  icon: React.ReactNode;
+};
+
+const iconProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: "h-6 w-6",
+  "aria-hidden": true,
+} as const;
+
+const mainItems: MainItem[] = [
+  {
+    href: "/plattformen",
+    title: { de: "Plattformen", en: "Platforms" },
+    sentence: {
+      de: "48 Plattformen in einer Ansicht — GULP, freelancermap, Malt und mehr.",
+      en: "48 platforms in one view — GULP, freelancermap, Malt and more.",
+    },
+    icon: (
+      <svg {...iconProps}>
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 13 9 5 9-5" />
+      </svg>
+    ),
+  },
+  {
+    href: "/preise",
+    title: { de: "Preise", en: "Pricing" },
+    sentence: {
+      de: "Free, Basic und Pro — monatlich kündbar, mit Match-Garantie.",
+      en: "Free, Basic and Pro — cancel monthly, with a match guarantee.",
+    },
+    icon: (
+      <svg {...iconProps}>
+        <path d="M12.6 3.6 21 12a2.1 2.1 0 0 1 0 3l-6 6a2.1 2.1 0 0 1-3 0L3.6 12.6A2.1 2.1 0 0 1 3 11.1V5a2 2 0 0 1 2-2h6.1c.5 0 1.1.2 1.5.6Z" />
+        <circle cx="8" cy="8" r="1.4" />
+      </svg>
+    ),
+  },
+  {
+    href: "/login",
+    title: { de: "Web-App", en: "Web app" },
+    sentence: {
+      de: "Dein Dashboard: Matches, Bewerbungen und Profil an einem Ort.",
+      en: "Your dashboard: matches, applications and profile in one place.",
+    },
+    icon: (
+      <svg {...iconProps}>
+        <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
+        <path d="M3 9.5h18" />
+        <path d="M6 7h.01M8.5 7h.01" />
+      </svg>
+    ),
+  },
+  {
+    href: "/faq",
+    title: { de: "FAQ", en: "FAQ" },
+    sentence: {
+      de: "Antworten zu Score, Agent und Datenschutz — ehrlich und kurz.",
+      en: "Answers on scoring, the agent and privacy — honest and short.",
+    },
+    icon: (
+      <svg {...iconProps}>
+        <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" />
+        <path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.5c1.4 0 2.5 1 2.5 2.3 0 1.7-2.4 2-2.4 3.4" />
+        <path d="M12 16.8h.01" />
+      </svg>
+    ),
+  },
+  {
+    href: "/roadmap",
+    title: { de: "Roadmap", en: "Roadmap" },
+    sentence: {
+      de: "Was schon live ist — und was als Nächstes kommt.",
+      en: "What is already live — and what comes next.",
+    },
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
+      </svg>
+    ),
+  },
 ];
 
 const groups: {
@@ -76,7 +168,7 @@ export default function SiteHeader() {
   function closeMenu() {
     if (timer.current) window.clearTimeout(timer.current);
     setOpen(false);
-    timer.current = window.setTimeout(() => setMounted(false), 320);
+    timer.current = window.setTimeout(() => setMounted(false), 340);
   }
 
   function toggleMenu() {
@@ -103,21 +195,23 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-night/75 backdrop-blur-md">
-      <div className="relative z-40 mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-5 sm:h-16 sm:px-8 lg:px-10">
-        {/* Schriftzug links — keine Inline-Navigation mehr */}
+      <div className="relative z-40 mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between px-5 sm:h-14 sm:px-8 lg:px-12">
+        {/* Logo OHNE Container: nur Glyphe (ink) + Schriftzug, eine Stufe größer */}
         <Link
           href="/"
-          className="font-display shrink-0 text-[19px] font-semibold tracking-[-0.01em] text-ink"
+          className="flex shrink-0 items-center gap-2 text-ink"
           aria-label="Myulo – back to the homepage"
           onClick={() => {
             if (mounted) closeMenu();
           }}
         >
-          Myulo
+          <LogoGlyph tone="current" className="h-[21px] w-auto shrink-0" />
+          <span className="font-display text-[20px] leading-none font-bold tracking-[-0.015em]">
+            Myulo
+          </span>
         </Link>
 
-        {/* Rechts: Sprache, Anmelden, Primär-CTA und der Menü-Knopf
-            (auf jeder Größe — das Menü trägt die ganze Navigation) */}
+        {/* Rechts: Sprache, Anmelden, Primär-CTA und der Menü-Knopf */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LangToggle />
           <Link
@@ -168,86 +262,94 @@ export default function SiteHeader() {
             }`}
           />
 
-          {/* Menü-Panel: mobil volle Breite unter dem Header, ab sm eine
-              ruhige Karte oben rechts. Fährt weich aus und wieder ein. */}
+          {/* Menü-Panel NEU: großflächig in voller Breite unter dem Header,
+              fährt ruhig nach unten auf. Keine Trennlinien — nur eine
+              einzige Linie ganz unten am Panel-Ende. */}
           <nav
-            className={`absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-night shadow-[0_32px_56px_-20px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out sm:inset-x-auto sm:top-[calc(100%+8px)] sm:right-5 sm:w-[min(430px,calc(100vw-2.5rem))] sm:rounded-[24px] sm:ring-1 sm:ring-ink/10 lg:right-[max(1.25rem,calc((100vw-1200px)/2+2.5rem))] ${
+            className={`absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto bg-night shadow-[0_40px_64px_-24px_rgba(0,0,0,0.55)] transition-all duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               open
                 ? "translate-y-0 opacity-100"
-                : "pointer-events-none -translate-y-2 opacity-0"
+                : "pointer-events-none -translate-y-3 opacity-0"
             }`}
             aria-label="Main navigation"
           >
-            <div className="w-full px-5 pt-2 pb-6 sm:px-6">
-              {/* Haupt-Navigation */}
-              <div>
-                {mainLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={closeMenu}
-                    className="font-display flex min-h-[52px] items-center text-base font-medium text-ink"
-                  >
-                    {link.label[lang]}
-                  </Link>
-                ))}
-                <Link
-                  href="/login"
-                  onClick={closeMenu}
-                  className="font-display flex min-h-[52px] items-center text-base font-medium text-ink"
-                >
-                  {de ? "Anmelden" : "Sign in"}
-                </Link>
+            <div className="mx-auto w-full max-w-[1440px] px-5 pt-8 pb-0 sm:px-8 sm:pt-10 lg:px-12">
+              <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_230px] lg:gap-16">
+                {/* Hauptpunkte: groß, mit Grafik und einem erklärenden Satz */}
+                <div>
+                  {mainItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMenu}
+                      className="group flex items-start gap-4 py-3.5 sm:gap-5 sm:py-4"
+                    >
+                      <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-ink/[0.05] text-ink transition group-hover:bg-ink/[0.09] sm:h-12 sm:w-12">
+                        {item.icon}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="font-display block text-[24px] leading-tight font-medium text-ink sm:text-[27px]">
+                          {item.title[lang]}
+                        </span>
+                        <span className="mt-1 block max-w-md text-[14.5px] leading-relaxed text-fog">
+                          {item.sentence[lang]}
+                        </span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Sekundäres: klein und zurückgenommen — Spalte rechts,
+                    mobil als ruhige Kleinspalten unter den Hauptpunkten */}
+                <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-1 lg:gap-9 lg:pt-4">
+                  {groups.map((group) => (
+                    <div key={group.title.en}>
+                      <p className="text-[11px] font-medium tracking-[0.14em] text-fog uppercase">
+                        {group.title[lang]}
+                      </p>
+                      <ul className="mt-2.5">
+                        {group.links.map((link) => (
+                          <li key={link.href}>
+                            {link.external ? (
+                              <a
+                                href={link.href}
+                                onClick={closeMenu}
+                                className="inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
+                              >
+                                {link.label[lang]}
+                              </a>
+                            ) : (
+                              <Link
+                                href={link.href}
+                                onClick={closeMenu}
+                                className="inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
+                              >
+                                {link.label[lang]}
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              {/* Gruppen: Doku, Rechtliches, Social — früher Fußzeile,
-                  jetzt hier im Menü auffindbar */}
-              {groups.map((group) => (
-                <div key={group.title.en} className="pt-6">
-                  <p className="text-xs font-medium tracking-wider text-fog uppercase">
-                    {group.title[lang]}
-                  </p>
-                  <ul className="mt-2 grid grid-cols-2 gap-x-4">
-                    {group.links.map((link) => (
-                      <li key={link.href}>
-                        {link.external ? (
-                          <a
-                            href={link.href}
-                            onClick={closeMenu}
-                            className="inline-block py-2 text-sm font-medium text-mist transition hover:text-ink"
-                          >
-                            {link.label[lang]}
-                          </a>
-                        ) : (
-                          <Link
-                            href={link.href}
-                            onClick={closeMenu}
-                            className="inline-block py-2 text-sm font-medium text-mist transition hover:text-ink"
-                          >
-                            {link.label[lang]}
-                          </Link>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-
-              <div className="pt-5">
+              {/* Panel-Fuß: Wartelisten-CTA, Hell/Dunkel-Schalter, Copyright */}
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-9 pb-7">
                 <Link
                   href="/#warteliste"
                   onClick={closeMenu}
-                  className="flex min-h-9 items-center justify-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+                  className="inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
                 >
                   {de ? "Auf die Warteliste" : "Join the waitlist"}
                 </Link>
+                <ThemeSwitch />
+                <p className="ml-auto text-[13px] text-fog">© 2026 Myulo</p>
               </div>
 
-              {/* Fuß des Menüs: Erscheinungsbild + Copyright */}
-              <div className="flex items-center justify-between pt-6">
-                <p className="text-sm text-fog">© 2026 Myulo</p>
-                <ThemeSwitch />
-              </div>
+              {/* Die EINZIGE Linie des Panels: ganz unten am Ende */}
+              <div aria-hidden="true" className="h-px w-full bg-ink/10" />
             </div>
           </nav>
         </>

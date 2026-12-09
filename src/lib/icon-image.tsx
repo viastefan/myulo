@@ -32,7 +32,9 @@ function glyphImg(color: string, height: number) {
  *  (Zeichen ~54 % der Kachelhöhe, rundum Luft), dazu eine feine Ringlinie,
  *  damit die weiße Kachel auf hellen Flächen lesbar bleibt. square=true für
  *  Apple (dort maskiert das System selbst); maskable=true rendert die
- *  vollflächige Android-Fassung mit kleinerem Zeichen in der Safe-Zone. */
+ *  vollflächige Android-Fassung mit kleinerem Zeichen in der Safe-Zone.
+ *  Wird nur noch für das Social-Bild-Umfeld/App-Kontexte genutzt — die
+ *  Browser-Favicons laufen über bareIcon (unten). */
 export function tileIcon(
   size: number,
   opts?: { square?: boolean; maskable?: boolean },
@@ -66,6 +68,38 @@ export function tileIcon(
 export async function tileIconPngBuffer(size: number): Promise<Buffer> {
   const res = tileIcon(size);
   return Buffer.from(await res.arrayBuffer());
+}
+
+/** Das Favicon der neuen Linie (Nutzer-Vorgabe 9. Dez. 2026): NUR die
+ *  Herz-M-Glyphe in WEISS, GROSS — kein Hintergrund, keine Kachel, kein
+ *  Rand. Standard: transparent (Browser-Tab). Mit bg="#000000" die
+ *  schwarze Vollfläche für Apple-Touch- und Maskable-Icons (dort füllt
+ *  das System sonst selbst auf); die Glyphe bleibt auch dort weiß und
+ *  groß, nur mit der technisch nötigen Safe-Zone. */
+export function bareIcon(
+  size: number,
+  opts?: { bg?: string; glyphWidth?: number },
+) {
+  const glyphW = Math.round(size * (opts?.glyphWidth ?? 0.92));
+  const glyphH = Math.round(glyphW / GLYPH_RATIO);
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: opts?.bg ?? "transparent",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+        <img src={glyphDataUri("#ffffff")} width={glyphW} height={glyphH} />
+      </div>
+    ),
+    { width: size, height: size },
+  );
 }
 
 /** Das Social-Bild (1200×630): helle Fassung — Herz-M in Petrol auf Weiß,

@@ -39,3 +39,15 @@ Die Logos in den runden Blasen sind die Markenzeichen der jeweiligen
 Plattformen und liegen als Dateien im Repo unter `public/logos/`
 (freelancermap, GULP, Malt, Upwork, Fiverr, freelance.de) — unverändert
 in den echten Markenfarben, wie überall auf der Seite.
+
+## Ergänzung Verdichtung (9. Dez. 2026, abends) — weitere Mini-Porträts (Unsplash, faces-Crop)
+- photo-1547425260-76bcadfb4f2c
+- photo-1552058544-f2b08422138a
+- photo-1519699047748-de8e457a634e
+- photo-1520813792240-56fc4a3765a7
+- photo-1492562080023-ab3db95bfbce
+- photo-1531384441138-2736e62e0919
+- photo-1541101767792-f9b2b1c4f127
+- photo-1489424731084-a5d8b219a5bb
+- photo-1529626455594-4ff0802cfb7e
+- photo-1488161628813-04466f872be2

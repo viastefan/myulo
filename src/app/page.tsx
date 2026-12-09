@@ -238,55 +238,123 @@ function CollectView() {
   );
 }
 
+const jobQualifications = [
+  { label: "React — 6+ years, senior level", ok: true },
+  { label: "TypeScript — daily driver", ok: true },
+  { label: "Next.js — SSR and design systems", ok: true },
+  { label: "GraphQL — your profile lists REST only", ok: false },
+];
+
+const jobChips = ["Frontend", "FinTech", "Remote", "€780 / day", "6 months"];
+
+const jobAvatars = [
+  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=64&h=64&fit=crop&crop=faces",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=64&h=64&fit=crop&crop=faces",
+  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=64&h=64&fit=crop&crop=faces",
+];
+
+/* Job-Detail im Produkt-Stil (ausgebaut, Nutzer-Auftrag 9. Dez. 2026):
+   großes Plattform-Logo, Score-Ring, Kategorie-Chips, abgehakte
+   Qualifikationen mit ehrlicher Lücke, Avatar-Stapel der passenden
+   Profile und die Score-Aufschlüsselung — lesbar groß wie in der App. */
 function ScoreView() {
   const example = demoMatches[0];
   return (
     <div className={viewSurface} aria-hidden="true">
       <div className="px-6 py-6 sm:px-7 sm:py-7">
-        <div className="flex flex-wrap items-center gap-6">
-          <ScoreRing score={example.score} size={96} />
-          <div className="min-w-48 flex-1">
-            <p className="font-display text-lg font-medium text-ink">
-              Senior React Developer
-            </p>
-            <p className="mt-1 text-sm text-fog">
-              freelancermap · FinTech, Frankfurt · Remote
-            </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-mist">
-              Stack matches 100% — React, TypeScript, Next.js. Remote,
-              and the start fits your availability.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <span className="inline-flex items-center rounded-xl bg-white px-3.5 py-2.5 ring-1 ring-ink/10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logos/freelancermap.svg"
+              alt=""
+              loading="lazy"
+              className="partner-logo-strong h-[19px] w-auto"
+            />
+          </span>
+          <ScoreRing score={example.score} size={84} />
+        </div>
+        <p className="font-display mt-5 text-[22px] leading-tight font-medium text-ink">
+          Senior React Developer
+        </p>
+        <p className="mt-1.5 text-sm text-fog">
+          FinTech, Frankfurt · Remote · Starts January · 6 months
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {jobChips.map((chip) => (
+            <span
+              key={chip}
+              className="rounded-full bg-ink/[0.05] px-3 py-1.5 text-xs font-medium text-mist"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+        <p className="mt-5 text-[15px] leading-relaxed text-mist">
+          Why it fits: the stack matches your profile 100% — React,
+          TypeScript, Next.js. Remote, and the start fits your
+          availability. One honest gap, named before the client finds it.
+        </p>
+        <div className="mt-6">
+          <p className="text-sm font-medium text-ink">
+            What the post asks for
+          </p>
+          <ul className="mt-3 flex flex-col gap-2.5">
+            {jobQualifications.map((q) => (
+              <li
+                key={q.label}
+                className="flex items-center gap-3 text-[15px] text-mist"
+              >
+                {q.ok ? (
+                  <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-petrol">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth={3.2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-[12px] w-[12px]"
+                      aria-hidden="true"
+                    >
+                      <path d="M4.5 12.5 L 10 18 L 19.5 6.5" />
+                    </svg>
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-ink/[0.07] text-[13px] font-medium text-fog"
+                  >
+                    –
+                  </span>
+                )}
+                <span>{q.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-6 flex items-center gap-3.5">
+          <span className="flex -space-x-2.5">
+            {jobAvatars.map((src) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={src}
+                src={src}
+                alt=""
+                loading="lazy"
+                className="h-8 w-8 rounded-full object-cover ring-2 ring-panel"
+              />
+            ))}
+          </span>
+          <p className="text-sm text-fog">
+            12 profiles match this post — requests rotate fairly among them
+          </p>
         </div>
         {example.breakdown && (
-          <div className="mt-6">
+          <div className="mt-7">
             <ScoreBars breakdown={example.breakdown} shown />
           </div>
         )}
-        <div className="mt-6 grid gap-6 pt-1 sm:grid-cols-2">
-          <div>
-            <p className="text-sm font-medium text-ink">Strengths</p>
-            <ul className="mt-2.5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
-              <li className="flex gap-2.5">
-                <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
-                <span>React and TypeScript at the level the post asks for</span>
-              </li>
-              <li className="flex gap-2.5">
-                <CheckIcon className="mt-0.5 w-4 shrink-0 text-accent" />
-                <span>Day rate inside your range</span>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm font-medium text-ink">Gaps</p>
-            <ul className="mt-2.5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
-              <li className="flex gap-2.5">
-                <span aria-hidden="true" className="mt-0.5 shrink-0 text-fog">–</span>
-                <span>GraphQL is mentioned; your profile lists REST only</span>
-              </li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
   );
@@ -351,9 +419,13 @@ export default async function Home() {
       />
       <SiteHeader />
 
-      {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below ---------- */}
+      {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below.
+          Feinschliff (Vercel-Sprache): feines Haarlinien-Raster hinter dem
+          Hero, zu den Rändern auslaufend; extrem ruhige Typo, viel Luft,
+          die Produkt-Ansicht als einzige, präzise Produkt-Andeutung. ---------- */}
       <section className="relative overflow-hidden">
-        <div className="shell relative pt-20 sm:pt-36">
+        <div aria-hidden="true" className="hero-grid absolute inset-0" />
+        <div className="shell relative pt-20 sm:pt-32">
           <Reveal>
             <div className="max-w-4xl">
               <RotatingHeadline />
@@ -461,45 +533,52 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      {/* ---------- What the app does: real app views, free-standing ---------- */}
+      {/* ---------- What the app does: EIN Fließtext links neben dem
+          Container (Nutzer-Vorgabe 9. Dez. 2026 — keine gestapelten
+          Einzel-Headlines mehr), darunter Job-Detail und Entwurf. ---------- */}
       <section className="shell py-20 sm:py-24">
         <Reveal>
           <h2 className={headingClass}>
             {de ? "Was unsere App macht." : "What our app does."}
           </h2>
         </Reveal>
-        <div className="mt-14 flex flex-col gap-20 sm:mt-16 sm:gap-24">
-          <Reveal>
-            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-14">
-              <h3 className="font-display t-h2 text-ink">
+        <Reveal>
+          <div className="mt-12 grid items-center gap-10 sm:mt-14 lg:grid-cols-[minmax(0,24rem)_1fr] lg:gap-16">
+            <div className="t-sub text-mist">
+              <p>
+                <strong className="font-medium text-ink">
+                  {de ? "Sammeln. " : "Collect. "}
+                </strong>
                 {de
-                  ? "Sammeln. Die Projekte aller Plattformen, in einer Ansicht."
-                  : "Collect. Every platform's projects, in one view."}
-              </h3>
-              <CollectView />
+                  ? "Die Projekte aller Plattformen landen in einer Ansicht — GULP, freelancermap, Malt, freelance.de, Upwork und Fiverr, live aus deinen eigenen Sitzungen gelesen, entdoppelt und nach Passung sortiert statt nach Einstellzeit."
+                  : "Every platform's projects land in one view — GULP, freelancermap, Malt, freelance.de, Upwork and Fiverr, read live from your own sessions, deduplicated and sorted by fit, not by posting time."}
+              </p>
+              <p className="mt-5">
+                <strong className="font-medium text-ink">
+                  {de ? "Bewerten. " : "Score. "}
+                </strong>
+                {de
+                  ? "Jedes Projekt bekommt einen Score gegen dein Profil — mit ausgeschriebener Begründung: was passt, was fehlt und welche harte Regel den Score deckelt. Du liest das Warum, bevor du entscheidest."
+                  : "Every project gets a score against your profile, with the reasoning written out: what matches, what is missing, and which hard rule caps it. You read the why before you decide."}
+              </p>
+              <p className="mt-5">
+                <strong className="font-medium text-ink">
+                  {de ? "Entwerfen. " : "Draft. "}
+                </strong>
+                {de
+                  ? "Für Projekte über deiner Schwelle schreibt Myulo die Bewerbung aus der Ausschreibung selbst — in deiner Stimme, aus deinem Profil, nichts erfunden. Du gibst jeden Entwurf frei oder lässt den Agenten innerhalb deiner Leitplanken senden."
+                  : "For the projects above your threshold, Myulo writes the application from the job post itself — in your voice, from your profile, nothing invented. You approve each draft, or let the agent send inside your guardrails."}
+              </p>
             </div>
+            <CollectView />
+          </div>
+        </Reveal>
+        <div className="mt-14 grid items-start gap-6 sm:mt-16 lg:grid-cols-2">
+          <Reveal className="h-full">
+            <ScoreView />
           </Reveal>
-          <Reveal>
-            <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(0,21rem)] lg:gap-14">
-              <div className="order-2 lg:order-1">
-                <ScoreView />
-              </div>
-              <h3 className="font-display t-h2 order-1 text-ink lg:order-2">
-                {de
-                  ? "Score. Ein Score und eine Begründung für jedes Projekt."
-                  : "Score. A score and a reason for every project."}
-              </h3>
-            </div>
-          </Reveal>
-          <Reveal>
-            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-14">
-              <h3 className="font-display t-h2 text-ink">
-                {de
-                  ? "Entwurf. Aus der Ausschreibung geschrieben — gesendet innerhalb deiner Leitplanken."
-                  : "Draft. Drafted from the job post — sent inside your guardrails."}
-              </h3>
-              <DraftView />
-            </div>
+          <Reveal delay={120} className="h-full">
+            <DraftView />
           </Reveal>
         </div>
       </section>
@@ -519,13 +598,58 @@ export default async function Home() {
           </h2>
         </Reveal>
         <Reveal delay={120}>
-          <div className="mt-12 flex flex-wrap items-center gap-8 rounded-[24px] bg-panel p-6 sm:p-8">
-            <ScoreRing score={demoMatches[0].score} size={120} />
+          <div className="mt-12 flex flex-wrap items-center gap-8 rounded-[24px] bg-panel p-6 ring-1 ring-ink/10 sm:p-8">
+            <div className="flex flex-col items-center gap-2.5">
+              <ScoreRing score={demoMatches[0].score} size={120} />
+              <p className="text-[13px] text-fog">
+                {de ? "Beispiel-Score, live gerechnet" : "Example score, computed live"}
+              </p>
+            </div>
             <div className="min-w-56 flex-1">
               {demoMatches[0].breakdown && (
                 <ScoreBars breakdown={demoMatches[0].breakdown} shown showWeights />
               )}
             </div>
+          </div>
+        </Reveal>
+        {/* So läuft das Matching: drei ruhige Schritte unter dem Panel */}
+        <Reveal delay={160}>
+          <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {[
+              {
+                n: "01",
+                title: de ? "Score mit Begründung" : "A score with a reason",
+                text: de
+                  ? "Sechs Komponenten, offen gewichtet — Skills, Erfahrung, Verfügbarkeit, Budget, Zuverlässigkeit, Sprache und Region."
+                  : "Six components, openly weighted — skills, experience, availability, budget, reliability, language and region.",
+              },
+              {
+                n: "02",
+                title: de ? "Fair verteilt unter Gleichen" : "Shared fairly among equals",
+                text: de
+                  ? "Innerhalb eines ±5-Punkte-Bands entscheidet nicht der Zufall: Wer zuletzt weniger Anfragen bekam, ist zuerst dran."
+                  : "Inside a ±5-point band it is not chance that decides: whoever received fewer requests recently goes first.",
+              },
+              {
+                n: "03",
+                title: de ? "Garantie zählt mit" : "The guarantee counts",
+                text: de
+                  ? "Basic garantiert 3 Matches über deiner Schwelle im Monat, Pro 5 — sonst ist der Monat frei."
+                  : "Basic guarantees 3 matches above your threshold each month, Pro 5 — or the month is free.",
+              },
+            ].map((step) => (
+              <div key={step.n}>
+                <p className="font-display text-sm font-medium text-petrol">
+                  {step.n}
+                </p>
+                <h3 className="font-display mt-2 text-[17px] font-medium text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-fog">
+                  {step.text}
+                </p>
+              </div>
+            ))}
           </div>
         </Reveal>
         <Reveal delay={200}>
@@ -579,7 +703,9 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------- Profile creation with AI ---------- */}
+      {/* ---------- Profile creation with AI: eigener Erklär-Abschnitt
+          mit Ablauf in Schritten, ehrlicher Daten-Notiz und App-CTA
+          (Feinschliff 9. Dez. 2026) ---------- */}
       <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className={headingClass}>
@@ -587,11 +713,73 @@ export default async function Home() {
               ? "Profil aus Lebenslauf oder Link — die KI baut es für dich."
               : "Profile from a CV or link — the AI builds it for you."}
           </h2>
+          <ol className="mt-10 flex flex-col gap-7">
+            {[
+              {
+                n: "01",
+                title: de
+                  ? "Lebenslauf hochladen oder LinkedIn-Link einfügen"
+                  : "Upload your CV or paste your LinkedIn link",
+                text: de
+                  ? "Ein PDF oder ein Link genügt — kein Formular, kein Abtippen deiner Stationen."
+                  : "A PDF or a link is enough — no form, no re-typing your history.",
+              },
+              {
+                n: "02",
+                title: de
+                  ? "Die KI liest Skills und Erfahrung aus"
+                  : "The AI reads out skills and experience",
+                text: de
+                  ? "Technologien mit Jahren, Rollen, Tagessatz, Verfügbarkeit und Sprachen werden erkannt und sortiert."
+                  : "Technologies with years, roles, day rate, availability and languages are recognised and sorted.",
+              },
+              {
+                n: "03",
+                title: de ? "Entwurf prüfen und anpassen" : "Review and adjust the draft",
+                text: de
+                  ? "Du siehst alles vorab. Nichts geht ungeprüft in dein Profil — du änderst, was nicht stimmt."
+                  : "You see everything first. Nothing enters your profile unchecked — you fix what is wrong.",
+              },
+              {
+                n: "04",
+                title: de
+                  ? "Fertig in 60 Sekunden — mit erster Score-Schätzung"
+                  : "Done in 60 seconds — with a first score estimate",
+                text: de
+                  ? "Dein Master-Profil steht, und Myulo schätzt sofort, wie du gegen echte Projekte abschneidest."
+                  : "Your master profile is ready, and Myulo immediately estimates how you score against real projects.",
+              },
+            ].map((step) => (
+              <li key={step.n} className="flex gap-5">
+                <span className="font-display pt-0.5 text-sm font-medium text-petrol">
+                  {step.n}
+                </span>
+                <span>
+                  <span className="font-display block text-[17px] font-medium text-ink">
+                    {step.title}
+                  </span>
+                  <span className="mt-1 block max-w-md text-[15px] leading-relaxed text-fog">
+                    {step.text}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-9 max-w-md text-[13.5px] leading-relaxed text-fog">
+            {de
+              ? "Ehrlich zu deinen Daten: Dein Lebenslauf bleibt in deinem privaten Profil-Speicher und wird nur für dein Profil ausgewertet — kein Verkauf, keine Weitergabe an Dritte. Details in der "
+              : "Honestly, about your data: your CV stays in your private profile store and is only parsed for your profile — never sold, never passed to third parties. Details in the "}
+            <Link href="/datenschutz" className="text-mist underline decoration-ink/25 underline-offset-4 transition hover:text-ink">
+              {de ? "Datenschutzerklärung" : "privacy policy"}
+            </Link>
+            .
+          </p>
           <Link
             href="/login"
-            className="mt-8 inline-flex min-h-9 items-center rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+            className="mt-8 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
           >
-            {de ? "So sieht die Web-App aus" : "See what the web app looks like"}
+            {de ? "Profil in der App erstellen" : "Create your profile in the app"}
+            <span aria-hidden="true">→</span>
           </Link>
         </Reveal>
         <Reveal delay={120} className="h-full">
@@ -815,47 +1003,44 @@ export default async function Home() {
           </Reveal>
           <Reveal delay={100}>
             <div className="mt-10 sm:mt-12">
-              <FaqAccordion items={faqsFor(lang)} />
+              {/* Startseite: nur die 5 wichtigsten Fragen, größer gesetzt —
+                  der volle Katalog steht auf /faq (Feinschliff). */}
+              <FaqAccordion items={faqsFor(lang).slice(0, 5)} large />
             </div>
           </Reveal>
+          <Reveal delay={140}>
+            <Link
+              href="/faq"
+              className="mt-9 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+            >
+              {de ? "Alle Fragen ansehen" : "See all questions"}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </Reveal>
         </div>
-      </section>
-
-      {/* ---------- Waitlist at the bottom ---------- */}
-      <section id="warteliste" className="shell scroll-mt-24 py-20 sm:py-24">
-        <Reveal>
-          <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {de
-                ? "Auf die Warteliste. Wir schreiben dir, wenn die Beta startet."
-                : "Join the waitlist. We email you when the beta starts."}
-            </h2>
-            <div className="mt-9">
-              <WaitlistForm variant="hero" />
-            </div>
-          </div>
-        </Reveal>
       </section>
 
       {/* ---------- App section: last content section before the closing call ---------- */}
       <AppShowcase />
 
-      {/* ---------- Closing: one big line, one button ---------- */}
-      <section className="shell py-20 text-center sm:py-28">
+      {/* ---------- Closing + Waitlist in EINEM Abschnitt (zusammengeführt,
+          Nutzer-Vorgabe 9. Dez. 2026): die Aussage „Every platform. One
+          view." trägt direkt die Wartelisten-Anmeldung — kein doppelter
+          Abschnitt mehr. Anker #warteliste bleibt für alle CTAs. ---------- */}
+      <section id="warteliste" className="shell scroll-mt-24 py-20 text-center sm:py-28">
         <Reveal>
           <h2 className="font-display t-hero mx-auto max-w-3xl font-medium text-ink">
             {de ? "Jede Plattform." : "Every platform."}
             <br />
             {de ? "Eine Ansicht." : "One view."}
           </h2>
-          <div className="mt-9 flex justify-center">
-            <Link
-              href="/#warteliste"
-              className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
-            >
-              {de ? "Auf die Warteliste" : "Join the waitlist"}
-              <span aria-hidden="true">→</span>
-            </Link>
+          <p className="t-sub mx-auto mt-6 max-w-xl text-mist">
+            {de
+              ? "Auf die Warteliste — wir schreiben dir, wenn die Beta startet. Kostenlos und unverbindlich."
+              : "Join the waitlist — we email you when the beta starts. Free and non-binding."}
+          </p>
+          <div className="mx-auto mt-9 max-w-xl text-left">
+            <WaitlistForm variant="hero" />
           </div>
         </Reveal>
       </section>

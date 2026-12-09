@@ -18,13 +18,17 @@ import { LogoGlyph } from "@/components/LogoMark";
  * prefers-reduced-motion statisch). Die Verbindungslinien bleiben
  * draußen.
  *
+ * Verdichtung + Feinschliff (Nutzer-Auftrag 9. Dez. 2026, abends):
+ * noch enger und reicher — Desktop 29 Elemente, Mobil 18 — und die
+ * dicken weißen Ringe sind weg: Alle Kreise tragen nur noch eine
+ * feine 1-px-Linie (ring-ink/10).
+ *
  * Positionen rechnerisch geprüft (Bounding-Box über die effektiven
  * Radien = halbe Größe + Ring + volle Animations-Amplitude): Auf
  * keiner Breite überlappt ein Element ein anderes und nichts läuft
- * aus der Fläche — Desktop (576–1120 px, Höhe 400): kleinster
- * Oberflächen-Abstand 3,5 px (Paare mit Hintergrund-Minis),
- * Vordergrund-Paare ≥ 5,3 px. Mobil (320–560 px, Höhe 340):
- * 3,3 px bzw. ≥ 5,4 px.
+ * aus der Fläche — Desktop (576–1344 px, Höhe 440): kleinster
+ * Paar-Abstand 4,9 px, kleinster Rand-Abstand 3,4 px.
+ * Mobil (320–560 px, Höhe 400): 3,5 px bzw. 2,4 px.
  *
  * Farbwelt bleibt Myulo: Lightmode, Petrol/Schwarz — die dunkle
  * Lila-Welt des Vorbilds wird bewusst NICHT übernommen.
@@ -70,6 +74,12 @@ const desktopNodes: Node[] = [
   { kind: "mini", img: face("photo-1580489944761-15a19d654956"), x: 71, y: 38, size: 40, f: { amp: 4, dur: 5.8, delay: -4 } },
   { kind: "mini", img: face("photo-1607746882042-944635dfe10e"), x: 42.3, y: 70.2, size: 38, f: { amp: 3, dur: 9.5, delay: -0.9 } },
   { kind: "mini", img: face("photo-1595152772835-219674b2a8a6"), x: 60.8, y: 22.4, size: 36, f: { amp: 3, dur: 9.1, delay: -3.8 } },
+  { kind: "mini", img: face("photo-1547425260-76bcadfb4f2c"), x: 58, y: 6.5, size: 34, f: { amp: 3, dur: 8.8, delay: -0.7 } },
+  { kind: "mini", img: face("photo-1552058544-f2b08422138a"), x: 62.5, y: 47, size: 34, f: { amp: 3, dur: 7.9, delay: -3.6 } },
+  { kind: "mini", img: face("photo-1519699047748-de8e457a634e"), x: 41.5, y: 53, size: 34, f: { amp: 3, dur: 9.2, delay: -1.4 } },
+  { kind: "mini", img: face("photo-1520813792240-56fc4a3765a7"), x: 20.5, y: 50, size: 34, f: { amp: 3, dur: 8.4, delay: -4.9 } },
+  { kind: "mini", img: face("photo-1492562080023-ab3db95bfbce"), x: 40, y: 20, size: 34, f: { amp: 3, dur: 7.6, delay: -2.8 } },
+  { kind: "mini", img: face("photo-1531384441138-2736e62e0919"), x: 79, y: 77, size: 34, f: { amp: 3, dur: 8.1, delay: -5.5 } },
 ];
 
 /** Mobil-Anordnung: weniger Elemente als Desktop, aber ebenfalls reich. */
@@ -80,14 +90,18 @@ const mobileNodes: Node[] = [
   { kind: "portrait", img: face("photo-1544005313-94ddf0286df2"), x: 51.1, y: 87.2, size: 68, f: { amp: 5, dur: 8.5, delay: -2.7 } },
   { kind: "portrait", img: face("photo-1506794778202-cad84cf45f1d"), x: 86.2, y: 88.1, size: 64, f: { amp: 4, dur: 8.1, delay: -5.6 } },
   { kind: "logo", logo: "/logos/freelancermap.svg", name: "freelancermap", x: 53, y: 13.4, size: 80, f: { amp: 4, dur: 7.7, delay: -2.5 } },
-  { kind: "logo", logo: "/logos/malt.svg", name: "Malt", x: 86.4, y: 39.6, size: 76, f: { amp: 4, dur: 7.3, delay: -5.4 } },
+  { kind: "logo", logo: "/logos/malt.svg", name: "Malt", x: 85.2, y: 39.6, size: 76, f: { amp: 4, dur: 7.3, delay: -5.4 } },
   { kind: "logo", logo: "/logos/gulp-wordmark.svg", name: "GULP", x: 34.4, y: 65, size: 76, f: { amp: 5, dur: 6.9, delay: -2.3 } },
-  { kind: "logo", logo: "/logos/upwork.svg", name: "Upwork", x: 87, y: 13.1, size: 72, f: { amp: 4, dur: 6.5, delay: -5.2 } },
+  { kind: "logo", logo: "/logos/upwork.svg", name: "Upwork", x: 85.8, y: 13.1, size: 72, f: { amp: 4, dur: 6.5, delay: -5.2 } },
   { kind: "counter", x: 48.9, y: 40.9, size: 78, f: { amp: 5, dur: 6.1, delay: -2.1 } },
   { kind: "myulo", x: 23.4, y: 90.4, size: 56, f: { amp: 4, dur: 5.7, delay: -5 } },
-  { kind: "mini", img: face("photo-1517841905240-472988babdf9"), x: 92.3, y: 69.1, size: 38, f: { amp: 3, dur: 9.4, delay: -1.9 } },
+  { kind: "mini", img: face("photo-1517841905240-472988babdf9"), x: 91.5, y: 69.1, size: 38, f: { amp: 3, dur: 9.4, delay: -1.9 } },
   { kind: "mini", img: face("photo-1580489944761-15a19d654956"), x: 15, y: 75.1, size: 36, f: { amp: 3, dur: 9, delay: -4.8 } },
   { kind: "mini", img: face("photo-1607746882042-944635dfe10e"), x: 69.4, y: 27.4, size: 34, f: { amp: 3, dur: 8.6, delay: -1.7 } },
+  { kind: "mini", img: face("photo-1541101767792-f9b2b1c4f127"), x: 7, y: 62, size: 32, f: { amp: 3, dur: 8.3, delay: -1.2 } },
+  { kind: "mini", img: face("photo-1489424731084-a5d8b219a5bb"), x: 92.5, y: 56, size: 32, f: { amp: 3, dur: 7.8, delay: -4.4 } },
+  { kind: "mini", img: face("photo-1529626455594-4ff0802cfb7e"), x: 29.5, y: 32, size: 32, f: { amp: 3, dur: 9.3, delay: -2.6 } },
+  { kind: "mini", img: face("photo-1488161628813-04466f872be2"), x: 7, y: 84.5, size: 32, f: { amp: 3, dur: 8.7, delay: -5.1 } },
 ];
 
 function floatStyle(n: Node): CSSProperties {
@@ -114,7 +128,7 @@ function MosaicField({ nodes, className }: { nodes: Node[]; className: string })
               alt=""
               loading="lazy"
               style={{ ...pos, width: n.size, height: n.size }}
-              className="mosaic-float card-shadow absolute rounded-full object-cover ring-4 ring-white"
+              className="mosaic-float card-shadow absolute rounded-full object-cover ring-1 ring-ink/10"
             />
           );
         }
@@ -127,7 +141,7 @@ function MosaicField({ nodes, className }: { nodes: Node[]; className: string })
               alt=""
               loading="lazy"
               style={{ ...pos, width: n.size, height: n.size }}
-              className="mosaic-float card-shadow absolute rounded-full object-cover opacity-55 ring-2 ring-white/80"
+              className="mosaic-float card-shadow absolute rounded-full object-cover opacity-55 ring-1 ring-ink/10"
             />
           );
         }
@@ -171,8 +185,8 @@ function MosaicField({ nodes, className }: { nodes: Node[]; className: string })
 export default function NetworkMosaic() {
   return (
     <>
-      <MosaicField nodes={mobileNodes} className="h-[340px] sm:hidden" />
-      <MosaicField nodes={desktopNodes} className="hidden h-[400px] sm:block" />
+      <MosaicField nodes={mobileNodes} className="h-[400px] sm:hidden" />
+      <MosaicField nodes={desktopNodes} className="hidden h-[440px] sm:block" />
     </>
   );
 }

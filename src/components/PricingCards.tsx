@@ -2,14 +2,14 @@ import Link from "next/link";
 
 /**
  * Preise als Karten (Design-Paket Preise, Masterplan Kap. 13/Preise):
- * Jede Stufe eine eigene Box, die empfohlene Stufe dezent in Petrol
- * hervorgehoben (Ring + Badge), Feature-Haken als runde Petrol-Chips
- * mit weißem Haken (Icon-Chip wie ein App-Icon, kein nacktes Zeichen),
- * straffer Listen-Rhythmus, Feature-Text 16 px in voller Schriftfarbe —
- * auch mobil klar lesbar (keine blassen Grautöne für echte Inhalte).
- * Muster aus der Dribbble-Recherche (Referenz-Notiz im Masterplan):
- * eine Stufe gewinnt sichtbar, große Preis-Ziffer als Anker, Karten
- * mit großzügigem Abstand als getrennte Entscheidungen.
+ * Jede Stufe eine eigene Box, die empfohlene Stufe sichtbar angehoben
+ * (Ring + Badge + Lift-Schatten, auf Desktop leicht vergrößert),
+ * Feature-Haken als runde Akzent-Chips mit weißem Haken (Icon-Chip wie
+ * ein App-Icon, kein nacktes Zeichen), straffer Listen-Rhythmus.
+ * Hierarchie (Feinschliff 9. Dez. 2026): Preis-Ziffer als großer Anker,
+ * Stufenname ruhig darüber, Laufzeit-Notiz dezent in fog, Feature-Text
+ * 15 px. Der Akzent läuft über das petrol-Token — auf der Website ist
+ * das seit dem Farbwechsel das neue Grün.
  */
 
 export type PriceTier = {
@@ -22,8 +22,8 @@ export type PriceTier = {
   features: string[];
 };
 
-/** Runder Petrol-Chip mit weißem Haken — das Feature-Zeichen überall. */
-export function PriceCheck({ className = "h-6 w-6" }: { className?: string }) {
+/** Runder Akzent-Chip mit weißem Haken — das Feature-Zeichen überall. */
+export function PriceCheck({ className = "h-[22px] w-[22px]" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
@@ -58,8 +58,8 @@ export default function PricingCards({
           key={tier.name}
           className={
             tier.highlighted
-              ? "flex flex-col rounded-[28px] bg-petrol/[0.05] p-7 ring-2 ring-petrol sm:p-8"
-              : "flex flex-col rounded-[28px] bg-panel p-7 sm:p-8"
+              ? "flex flex-col rounded-[28px] bg-petrol/[0.05] p-7 shadow-[var(--shadow-lift)] ring-2 ring-petrol sm:p-8 lg:-translate-y-2"
+              : "flex flex-col rounded-[28px] bg-panel p-7 ring-1 ring-ink/10 sm:p-8"
           }
         >
           {tier.highlighted && (
@@ -67,14 +67,14 @@ export default function PricingCards({
               {de ? "Empfohlen" : "Recommended"}
             </span>
           )}
-          <h3 className="font-display text-lg font-semibold text-ink">
+          <h3 className="font-display text-[17px] font-medium text-ink">
             {tier.name}
           </h3>
           <p className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-[44px] leading-none font-semibold tracking-tight text-ink">
+            <span className="font-display text-[52px] leading-none font-semibold tracking-tight text-ink">
               {tier.price}
             </span>
-            <span className="text-[15px] font-medium text-ink/60">
+            <span className="text-[14px] font-medium text-fog">
               {tier.note}
             </span>
           </p>
@@ -83,7 +83,7 @@ export default function PricingCards({
             {tier.features.map((f) => (
               <li key={f} className="flex items-center gap-3">
                 <PriceCheck />
-                <span className="text-base leading-snug text-ink">{f}</span>
+                <span className="text-[15px] leading-snug text-ink">{f}</span>
               </li>
             ))}
           </ul>

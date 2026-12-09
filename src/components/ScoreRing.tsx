@@ -6,17 +6,18 @@ import { componentLabel, pickBi } from "@/lib/score";
 import { useLang } from "@/components/Lang";
 
 /**
- * DAS Score-Element des Produkts: Petrol-Ring mit feinem Verlauf,
+ * DAS Score-Element des Produkts: Farb-Ring mit feinem Verlauf
+ * (Website: Grün, App: Petrol — über die Akzent-Token gesteuert),
  * Zahl als echter Text in der Mitte, zählt beim ersten Sichtbarwerden
  * in ~600 ms hoch, der Ring zeichnet sich mit. EIN System, zwei
  * Größen: kompakt (46 px, Listen) und groß (Held: Detailansicht,
  * Profil, Website). Kein zweites Score-Format irgendwo sonst.
  */
 
-/* Petrol läuft über das zentrale Token (--color-petrol in globals.css,
-   per style gesetzt, weil SVG-Attribute keine var()-Werte lesen);
-   die hellere Stufe ist der Verlaufspartner desselben Farbtons. */
-const PETROL_LIGHT = "#2e8b94";
+/* Der Score-Ton läuft über die zentralen Token (--color-petrol /
+   --color-petrol-light in globals.css, per style gesetzt, weil
+   SVG-Attribute keine var()-Werte lesen): auf der Website das neue
+   Grün, in der App (.app-scope) weiter Petrol. */
 const R = 19;
 const CIRC = 2 * Math.PI * R;
 
@@ -71,7 +72,7 @@ export function ScoreRing({
       >
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={PETROL_LIGHT} />
+            <stop offset="0%" style={{ stopColor: "var(--color-petrol-light)" }} />
             <stop offset="100%" style={{ stopColor: "var(--color-petrol)" }} />
           </linearGradient>
         </defs>

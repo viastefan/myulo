@@ -8,7 +8,14 @@ import type { Faq } from "@/lib/faqs";
  * Höhen-Animation über das Grid-Rows-Verfahren, Plus-Zeichen rotiert
  * zum Schließen-Symbol. Erster Eintrag ist initial offen.
  */
-export default function FaqAccordion({ items }: { items: Faq[] }) {
+export default function FaqAccordion({
+  items,
+  large = false,
+}: {
+  items: Faq[];
+  /** Startseite: Fragen eine Stufe größer und besser lesbar. */
+  large?: boolean;
+}) {
   const [open, setOpen] = useState(0);
 
   return (
@@ -26,7 +33,11 @@ export default function FaqAccordion({ items }: { items: Faq[] }) {
                 id={`faq-button-${i}`}
                 className="flex w-full items-center justify-between gap-6 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
               >
-                <span className="font-display text-[15px] font-medium text-ink">
+                <span
+                  className={`font-display font-medium text-ink ${
+                    large ? "text-[19px] leading-snug sm:text-[21px]" : "text-[15px]"
+                  }`}
+                >
                   {f.q}
                 </span>
                 <span

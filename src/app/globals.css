@@ -9,8 +9,14 @@
   --color-panel-3: #171717;
   /* Sparsamer Farb-Akzent: nur Grün für Scores, positive Status und Haken. Kein Lila, kein Braun. */
   --color-accent: #45b76a;
-  /* Markenfarbe Petrol — in beiden Themes identisch (Token statt Hex-Hardcodes). */
-  --color-petrol: #0a5c63;
+  /* Akzent-Token (Name aus dem Bestand): Auf der WEBSITE ist das seit dem
+     Farbwechsel (9. Dez. 2026) ein kräftiges GRÜN — Petrol/Blau ist auf der
+     Website komplett gestrichen (Preise, Score, Highlights, Links).
+     Die Web-App (/app) behält das echte Petrol: Ihr Layout setzt die
+     beiden Werte über .app-scope (unten) auf die Petrol-Werte zurück.
+     Darkmode trägt die hellere Stufe, Lightmode die tiefere. */
+  --color-petrol: #34c26e;
+  --color-petrol-light: #5fd68d;
   /* Radius-System: Karten 24, Kacheln 20, Pills voll rund. */
   --radius-card: 24px;
   --radius-tile: 20px;
@@ -23,10 +29,11 @@
   /* "ink" = Vordergrund-Farbe: Weiß im Darkmode, fast Schwarz im Lightmode.
      Alle Haarlinien/Overlays/Text laufen über ink und kippen sauber mit. */
   --color-ink: #ffffff;
-  /* Keine graue Schrift: Meta- und Fließtext laufen in voller Schriftfarbe.
-     Grau gibt es nur noch für Borders und Hintergründe (über ink-Overlays). */
-  --color-mist: #ffffff;
-  --color-fog: #ffffff;
+  /* Text-Hierarchie (Nutzer-Vorgabe 9. Dez. 2026): Haupt-Aussagen in ink,
+     erläuternde Sätze eine Stufe ruhiger in mist, Meta-/Sekundärinfos
+     dezent in fog — Apple-Grauwerte, damit nicht alles gleich laut steht. */
+  --color-mist: #c9c9ce;
+  --color-fog: #8e8e94;
   --font-display: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
 }
@@ -38,11 +45,23 @@
   --color-panel-2: #eaeaeb;
   --color-panel-3: #ebebec;
   --color-accent: #1e8e3e;
+  /* Website-Grün, Lightmode-Stufe (tiefer für Kontrast auf Weiß). */
+  --color-petrol: #0b8a44;
+  --color-petrol-light: #2cae5f;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 36px -20px rgba(0, 0, 0, 0.14);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.05), 0 28px 48px -22px rgba(0, 0, 0, 0.2);
   --color-ink: #0a0a0a;
-  --color-mist: #0a0a0a;
-  --color-fog: #0a0a0a;
+  --color-mist: #3d3d42;
+  --color-fog: #6e6e76;
+}
+
+/* Web-App-Scope (/app): Hier gilt weiter das echte Marken-Petrol —
+   der Grün-Wechsel betrifft nur die Website. Das App-Layout trägt
+   diese Klasse an seiner Wurzel; alle Akzent-Utilities und die
+   Score-Ring-Verläufe lesen die Token von hier. */
+.app-scope {
+  --color-petrol: #0a5c63;
+  --color-petrol-light: #2e8b94;
 }
 
 html {
@@ -78,7 +97,7 @@ body {
    stehen; großzügige, ruhige Seitenränder. */
 .shell {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -89,7 +108,7 @@ body {
 }
 @media (min-width: 1024px) {
   .shell {
-    padding-inline: 2.5rem;
+    padding-inline: 3rem;
   }
 }
 
@@ -194,6 +213,30 @@ body {
    Zeilenhöhe für mehrzeilige Aussagen. */
 .t-statement {
   line-height: 1.34;
+}
+
+/* Feine Typo-Abstufung unterhalb der Headlines (Feinschliff 9. Dez. 2026):
+   Erläuternde Sätze laufen in .t-sub — eine Stufe kleiner als die
+   Haupt-Aussagen, mit ruhiger Zeilenhöhe. Meta-/Sekundärtext nutzt
+   text-sm/text-[13px] in fog. Headline-Skala und Zeilenabstände der
+   Headlines bleiben unverändert. */
+.t-sub {
+  font-size: clamp(1.06rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+/* ---------- Hero-Raster (Vercel-Sprache): feine Haarlinien als ruhiges
+   Gitter hinter dem Hero, zu den Rändern hin auslaufend. Nur Linien in
+   5 % ink — keine Flächen, keine Farbe. ---------- */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
 }
 
 /* (Früher: .lead-Einleitungsabsätze unter Headlines — per Text-Regel
