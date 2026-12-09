@@ -255,8 +255,26 @@ body {
   stroke-dashoffset: var(--ring-target, 0);
 }
 
-/* (Früher: float-slow-Dauer-Schweben für Deko-Elemente — entfernt,
-   Motion gibt es nur noch, wo sie einen Ablauf erklärt.) */
+/* ---------- Netzwerk-Mosaik: sanftes Schweben aller Blasen ----------
+   Jedes Element trägt eigene --float-amp/-dur/-delay-Werte (inline aus
+   der Komponente). Die Keyframes enthalten die Zentrierung
+   translate(-50%, -50%), damit Positionierung und Schweben aus einer
+   Transform-Quelle kommen. Kleine Amplituden (3–7 px), ruhige Kurven —
+   die Positionen sind inkl. vollem Animations-Ausschlag
+   überlappungsfrei gerechnet. Reduced Motion: statisch zentriert. */
+@keyframes mosaic-float {
+  from {
+    transform: translate(-50%, calc(-50% - var(--float-amp, 5px)));
+  }
+  to {
+    transform: translate(-50%, calc(-50% + var(--float-amp, 5px)));
+  }
+}
+.mosaic-float {
+  animation: mosaic-float var(--float-dur, 7s) ease-in-out var(--float-delay, 0s)
+    infinite alternate;
+  will-change: transform;
+}
 
 /* ---------- Support-Chat-Panel ---------- */
 @keyframes pop-in {
@@ -602,6 +620,10 @@ body {
   .animate-page-in,
   .animate-row-in {
     animation: none;
+  }
+  .mosaic-float {
+    animation: none;
+    transform: translate(-50%, -50%);
   }
   .press:active {
     transform: none;
