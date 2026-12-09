@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 type Category = "project" | "quick";
-type Status = "idle" | "sending" | "error";
+type Status = "idle" | "sending" | "error" | "done";
 
 /**
  * Job posten (Client, Phase 2) — bewusst schlank wie eine iOS-App:
@@ -52,12 +52,50 @@ export default function PostJobForm() {
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "That didn't work.");
       }
-      router.push("/app/postings");
-      router.refresh();
+      // Erfolgs-Moment: Petrol-Häkchen zeichnet sich, dann geht es weiter.
+      setStatus("done");
+      window.setTimeout(() => {
+        router.push("/app/postings");
+        router.refresh();
+      }, 1400);
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "That didn't work.");
     }
+  }
+
+  if (status === "done") {
+    return (
+      <div className="mt-8 flex max-w-xl flex-col items-center rounded-[28px] bg-panel px-6 py-14 text-center">
+        <svg viewBox="0 0 52 52" className="h-16 w-16" aria-hidden="true">
+          <circle
+            cx="26"
+            cy="26"
+            r="24"
+            fill="none"
+            stroke="#0a5c63"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            className="success-circle"
+          />
+          <path
+            d="M15.5 27.5 23 35l13.5-15"
+            fill="none"
+            stroke="#0a5c63"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="success-check"
+          />
+        </svg>
+        <p className="font-display mt-5 text-xl font-semibold text-ink">
+          Your job is live.
+        </p>
+        <p className="mt-1.5 max-w-xs text-[15px] leading-relaxed text-mist">
+          Matching freelancers see it in their view right away.
+        </p>
+      </div>
+    );
   }
 
   return (

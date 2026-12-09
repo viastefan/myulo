@@ -12,11 +12,11 @@ export default function FaqAccordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState(0);
 
   return (
-    <div className="border-t border-ink/8">
+    <div className="flex flex-col gap-2">
       {items.map((f, i) => {
         const isOpen = open === i;
         return (
-          <div key={f.q} className="border-b border-ink/8">
+          <div key={f.q} className="rounded-[22px] bg-panel px-5 sm:px-6">
             <h3>
               <button
                 type="button"

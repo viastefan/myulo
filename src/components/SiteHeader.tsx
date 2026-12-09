@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { LogoLockup } from "@/components/LogoMark";
 
 const navLinks = [
   { href: "/plattformen", label: "Platforms" },
   { href: "/preise", label: "Pricing" },
+  { href: "/docs", label: "Docs" },
   { href: "/faq", label: "FAQ" },
 ];
 
@@ -55,20 +55,20 @@ export default function SiteHeader() {
   }, [mounted]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/8 bg-night/75 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-night/75 backdrop-blur-md">
       <div className="relative z-40 mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-5 sm:h-16 sm:px-8 lg:px-10">
         {/* Logo links, daneben die Desktop-Navigation (Cursor-Muster:
             ruhige Text-Links in der Kopfzeile statt Burger auf Desktop) */}
         <div className="flex items-center gap-10">
           <Link
             href="/"
-            className="flex shrink-0 items-center"
+            className="font-display shrink-0 text-[19px] font-semibold tracking-[-0.01em] text-ink"
             aria-label="Myulo – back to the homepage"
             onClick={() => {
               if (mounted) closeMenu();
             }}
           >
-            <LogoLockup />
+            Myulo
           </Link>
           <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
             {navLinks.map((link) => (

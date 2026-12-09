@@ -116,7 +116,7 @@ export default function PlattformenPage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="shell pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <section className="shell pt-20 pb-20 sm:pt-32 sm:pb-24">
         {/* Minimal header, one step larger — the logos stand right below it */}
         <Reveal>
           <h1 className="font-display t-hero max-w-4xl text-ink">
@@ -157,17 +157,17 @@ export default function PlattformenPage() {
         {/* One large container in the homepage demo's surface language —
             inside it, everything is editorial: prose, hairlines, quiet lists. */}
         <Reveal>
-          <div className="mt-14 rounded-[20px] bg-panel px-5 py-10 ring-1 ring-ink/10 sm:px-10 sm:py-12">
+          <div className="mt-14 px-1 py-2 sm:px-2">
             <h2 className="font-display t-h2 text-ink">
               Connected first — 19 platforms feed your view from launch,
               the rest follow in waves.
             </h2>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col gap-3">
               {platformDetails.map((p) => (
                 <article
                   key={p.name}
-                  className="border-t border-ink/10 py-7 first:border-t-0 first:pt-0 last:pb-0"
+                  className="rounded-[24px] bg-panel p-5 sm:p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -205,7 +205,7 @@ export default function PlattformenPage() {
                         {entries.length} platforms — {g.note}
                       </span>
                     </h3>
-                    <ul className="mt-4 divide-y divide-ink/6 border-y border-ink/6">
+                    <ul className="mt-4 flex flex-col gap-2">
                       {entries.map((p) => (
                         <li
                           key={p.name}

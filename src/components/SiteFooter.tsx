@@ -10,7 +10,20 @@ const columns = [
       { href: "/plattformen", label: "Platforms" },
       { href: "/preise", label: "Pricing" },
       { href: "/faq", label: "FAQ" },
+      { href: "/roadmap", label: "Roadmap" },
       { href: "/login", label: "Sign in" },
+    ],
+    external: false,
+  },
+  {
+    title: "Docs",
+    links: [
+      { href: "/docs", label: "Documentation" },
+      { href: "/docs/erste-schritte", label: "Getting started" },
+      { href: "/docs/clients", label: "For clients" },
+      { href: "/docs/trust-record", label: "Trust Record" },
+      { href: "/support", label: "Support" },
+      { href: "/ueber-myulo", label: "About Myulo" },
     ],
     external: false,
   },
@@ -28,6 +41,7 @@ const columns = [
     links: [
       { href: "/impressum", label: "Imprint" },
       { href: "/datenschutz", label: "Privacy Policy" },
+      { href: "/agb", label: "Terms" },
     ],
     external: false,
   },
@@ -36,8 +50,8 @@ const columns = [
 export default function SiteFooter() {
   return (
     <>
-      <footer className="border-t border-ink/[0.06]">
-        <div className="shell grid gap-10 py-12 sm:grid-cols-[1fr_auto_auto_auto] sm:gap-14 lg:gap-20">
+      <footer className="bg-panel/60">
+        <div className="shell grid gap-10 py-12 sm:grid-cols-[1fr_auto_auto] sm:gap-14 lg:grid-cols-[1fr_auto_auto_auto_auto] lg:gap-16">
           <div>
             <p className="flex items-center">
               <LogoLockup />
@@ -76,14 +90,14 @@ export default function SiteFooter() {
             </nav>
           ))}
         </div>
-        <div className="border-t border-ink/[0.06]">
+        <div>
           <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
             <p className="text-sm text-fog">© 2026 Myulo</p>
             <ThemeSwitch />
           </div>
         </div>
         {/* Legal small print: full container width, left-aligned, quiet 11px text */}
-        <div className="border-t border-ink/[0.06]">
+        <div>
           <div className="shell py-6 text-[11px] leading-relaxed text-fog">
             <p>
               Myulo is a web application operated by Stefan Dirnberger

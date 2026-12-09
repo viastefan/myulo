@@ -115,6 +115,7 @@ export async function POST(req: Request) {
     meta: buildMeta(parsed) || "Details in der Ausschreibung",
     platform: parsed.platform || "Alert",
     score: scored.score,
+    scoreParts: scored.parts,
     reason: scored.reason,
     status: "New",
     jobText: text.slice(0, 8_000),

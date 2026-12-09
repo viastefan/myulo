@@ -32,9 +32,9 @@ export default async function BewerbungenPage() {
           <h1 className="font-display t-h2 font-medium text-ink">
             Direct applications on Myulo
           </h1>
-          <div className="mt-6 flex flex-col divide-y divide-ink/[0.07] border-t border-ink/10">
+          <div className="mt-6 flex flex-col gap-3">
             {own.map((a) => (
-              <div key={a.id} className="flex flex-wrap items-baseline justify-between gap-2 py-5">
+              <div key={a.id} className="flex flex-wrap items-baseline justify-between gap-2 rounded-[24px] bg-panel p-5 sm:p-6">
                 <div className="min-w-0">
                   <p className="font-display text-[15px] font-medium text-ink">
                     {a.jobTitle}

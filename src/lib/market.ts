@@ -10,7 +10,7 @@
  * nutzererstellte Jobs und alle Bewerbungen im Store.
  */
 
-import { createHash, randomUUID } from "crypto";
+import { randomUUID } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import os from "os";
@@ -158,7 +158,11 @@ export const seedApplications: DirectApplication[] = [
 
 const PROFILE_SKILLS = ["React", "TypeScript", "Next.js", "Node.js", "Tailwind CSS"];
 
-export function scoreDirectJob(job: DirectJob): { score: number; reason: string } {
+export function scoreDirectJob(job: DirectJob): {
+  score: number;
+  reason: string;
+  parts: { skills: number; availability: number; budget: number };
+} {
   const wanted = job.skills.map((s) => s.toLowerCase());
   const matched = PROFILE_SKILLS.filter((s) => wanted.includes(s.toLowerCase()));
   const ratio = wanted.length > 0 ? matched.length / wanted.length : 0;
@@ -169,6 +173,23 @@ export function scoreDirectJob(job: DirectJob): { score: number; reason: string 
   if (job.remote.toLowerCase().startsWith("remote")) score += 3;
   score = Math.max(40, Math.min(97, score));
 
+  const parts = {
+    skills: Math.round(ratio * 100),
+    availability: job.remote.toLowerCase().startsWith("remote")
+      ? 95
+      : job.remote.toLowerCase().includes("hybrid")
+        ? 65
+        : 45,
+    budget:
+      job.budgetMax >= 700
+        ? 92
+        : job.budgetMax >= 600
+          ? 78
+          : job.budgetMax >= 500
+            ? 60
+            : 38,
+  };
+
   const skillPart =
     matched.length > 0
       ? `${matched.join(", ")} from your profile match${matched.length === 1 ? "es" : ""} the brief`
@@ -178,7 +199,7 @@ export function scoreDirectJob(job: DirectJob): { score: number; reason: string 
       ? `a quick job (${job.duration}) that fits between projects`
       : `a ${job.duration} engagement`;
   const reason = `Posted directly on Myulo. ${skillPart} — ${timePart}, day rate €${job.budgetMin}–€${job.budgetMax} inside your range.`;
-  return { score, reason };
+  return { score, reason, parts };
 }
 
 /** Direkt-Job in die gemeinsame Match-Form bringen. */
@@ -186,7 +207,7 @@ export function directJobToMatch(
   job: DirectJob,
   appliedJobIds: Set<string>,
 ): Match {
-  const { score, reason } = scoreDirectJob(job);
+  const { score, reason, parts } = scoreDirectJob(job);
   return {
     id: `direct-${job.id}`,
     title: job.title,
@@ -194,6 +215,7 @@ export function directJobToMatch(
     meta: `${job.remote} · ${job.duration} · €${job.budgetMin}–€${job.budgetMax} / day`,
     platform: "Myulo",
     score,
+    scoreParts: parts,
     reason,
     status: appliedJobIds.has(job.id) ? "Sent" : "New",
     jobText: job.description,
@@ -203,9 +225,21 @@ export function directJobToMatch(
   };
 }
 
-/* ---------- Persistenz ---------- */
+/* ---------- Persistenz ----------
+ * Ein Blob pro Job und pro Bewerbung (market/jobs/<id>.json,
+ * market/applications/<id>.json) — dasselbe Muster wie Nutzer- und
+ * Agent-Daten. Bewusst KEINE gemeinsame Store-Datei: Deren
+ * Read-Modify-Write auf einem Pfad hat auf Produktion Daten verloren
+ * (zeitversetzt gelesene, veraltete Stände haben neuere überschrieben).
+ * Neue Pfade sind schreib-einmalig und damit frei von diesem Rennen;
+ * nur der Status eines Jobs überschreibt seinen eigenen Pfad (Inhalt
+ * ändert sich sonst nie). Lokal (ohne Blob-Token) liegt alles in einer
+ * tmp-Datei — ein Prozess, kein Rennen. */
 
-const STORE_KEY = "market/store.json";
+const JOBS_PREFIX = "market/jobs/";
+const APPS_PREFIX = "market/applications/";
+const jobKey = (id: string) => `${JOBS_PREFIX}${id}.json`;
+const appKey = (id: string) => `${APPS_PREFIX}${id}.json`;
 
 function tmpFile(): string {
   return path.join(os.tmpdir(), "myulo-market-store.json");
@@ -219,26 +253,31 @@ function emptyStore(): MarketStore {
   return { jobs: [], applications: [] };
 }
 
-export async function loadMarketStore(): Promise<MarketStore> {
-  if (blobAvailable()) {
-    try {
-      const { get } = await import("@vercel/blob");
-      const result = await get(STORE_KEY, { access: "private" });
-      if (result && result.statusCode === 200 && result.stream) {
-        const text = await new Response(result.stream).text();
-        const parsed = JSON.parse(text) as MarketStore;
-        return {
-          jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
-          applications: Array.isArray(parsed.applications)
-            ? parsed.applications
-            : [],
-        };
-      }
-    } catch {
-      // Fällt unten auf den leeren Store zurück.
+async function readBlobJson<T>(key: string): Promise<T | null> {
+  try {
+    const { get } = await import("@vercel/blob");
+    const result = await get(key, { access: "private" });
+    if (result && result.statusCode === 200 && result.stream) {
+      const text = await new Response(result.stream).text();
+      return JSON.parse(text) as T;
     }
-    return emptyStore();
+  } catch {
+    // Einzelner Datensatz nicht lesbar — überspringen statt alles zu verlieren.
   }
+  return null;
+}
+
+async function writeBlobJson(key: string, value: unknown): Promise<void> {
+  const { put } = await import("@vercel/blob");
+  await put(key, JSON.stringify(value, null, 2), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+  });
+}
+
+async function loadTmpStore(): Promise<MarketStore> {
   try {
     const text = await fs.readFile(tmpFile(), "utf8");
     const parsed = JSON.parse(text) as MarketStore;
@@ -251,19 +290,32 @@ export async function loadMarketStore(): Promise<MarketStore> {
   }
 }
 
-export async function saveMarketStore(store: MarketStore): Promise<void> {
-  const body = JSON.stringify(store, null, 2);
-  if (blobAvailable()) {
-    const { put } = await import("@vercel/blob");
-    await put(STORE_KEY, body, {
-      access: "private",
-      contentType: "application/json",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-    });
-    return;
+async function saveTmpStore(store: MarketStore): Promise<void> {
+  await fs.writeFile(tmpFile(), JSON.stringify(store, null, 2), "utf8");
+}
+
+export async function loadMarketStore(): Promise<MarketStore> {
+  if (!blobAvailable()) return loadTmpStore();
+  try {
+    const { list } = await import("@vercel/blob");
+    const [jobList, appList] = await Promise.all([
+      list({ prefix: JOBS_PREFIX, limit: 1000 }),
+      list({ prefix: APPS_PREFIX, limit: 1000 }),
+    ]);
+    const jobs = (
+      await Promise.all(
+        jobList.blobs.map((b) => readBlobJson<DirectJob>(b.pathname)),
+      )
+    ).filter((j): j is DirectJob => j !== null);
+    const applications = (
+      await Promise.all(
+        appList.blobs.map((b) => readBlobJson<DirectApplication>(b.pathname)),
+      )
+    ).filter((a): a is DirectApplication => a !== null);
+    return { jobs, applications };
+  } catch {
+    return emptyStore();
   }
-  await fs.writeFile(tmpFile(), body, "utf8");
 }
 
 /** Alle Jobs: Seeds + Nutzer-Jobs (Nutzer-Version gewinnt bei gleicher ID). */
@@ -288,15 +340,20 @@ export function findJob(store: MarketStore, id: string): DirectJob | null {
 export async function createJob(
   input: Omit<DirectJob, "id" | "createdAt" | "status">,
 ): Promise<DirectJob> {
-  const store = await loadMarketStore();
   const job: DirectJob = {
     ...input,
     id: randomUUID(),
     status: "open",
     createdAt: new Date().toISOString(),
   };
+  if (blobAvailable()) {
+    // Neuer Pfad, kein vorheriges Lesen nötig — kein Schreib-Rennen.
+    await writeBlobJson(jobKey(job.id), job);
+    return job;
+  }
+  const store = await loadTmpStore();
   store.jobs.push(job);
-  await saveMarketStore(store);
+  await saveTmpStore(store);
   return job;
 }
 
@@ -305,21 +362,26 @@ export async function setJobStatus(
   job: DirectJob,
   status: "open" | "closed",
 ): Promise<void> {
+  const updated: DirectJob = { ...job, status };
+  if (blobAvailable()) {
+    // Überschreibt nur den eigenen Pfad des Jobs (auch für Seed-Jobs:
+    // deren Override-Kopie liegt dann unter ihrer Seed-ID).
+    await writeBlobJson(jobKey(job.id), updated);
+    return;
+  }
   const idx = store.jobs.findIndex((j) => j.id === job.id);
   if (idx >= 0) {
-    store.jobs[idx] = { ...store.jobs[idx], status };
+    store.jobs[idx] = updated;
   } else {
-    // Seed-Job: als Override-Kopie in den Store übernehmen.
-    store.jobs.push({ ...job, status, seed: true });
+    store.jobs.push(updated);
   }
-  await saveMarketStore(store);
+  await saveTmpStore(store);
 }
 
 export async function createApplication(
   job: DirectJob,
   freelancer: { email: string; name: string },
 ): Promise<DirectApplication> {
-  const store = await loadMarketStore();
   const application: DirectApplication = {
     id: randomUUID(),
     jobId: job.id,
@@ -332,12 +394,12 @@ export async function createApplication(
     status: "Sent",
     createdAt: new Date().toISOString(),
   };
+  if (blobAvailable()) {
+    await writeBlobJson(appKey(application.id), application);
+    return application;
+  }
+  const store = await loadTmpStore();
   store.applications.push(application);
-  await saveMarketStore(store);
+  await saveTmpStore(store);
   return application;
-}
-
-/** Hash-Helfer (derzeit ungenutzt, für spätere Store-Schlüssel). */
-export function emailDigest(email: string): string {
-  return createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
 }

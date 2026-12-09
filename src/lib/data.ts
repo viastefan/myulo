@@ -21,6 +21,8 @@ export type Match = {
   directJobId?: string;
   /** For direct jobs: small, fast task ("Quick Job"). */
   quick?: boolean;
+  /** Teilwerte (0–100) für die Score-Erklärung im Bottom Sheet: Skills, Verfügbarkeit, Budget. */
+  scoreParts?: { skills: number; availability: number; budget: number };
   /** Link to the original job post (from the alert email). */
   link?: string;
   /** The parser could not detect everything — the user should check the details. */
@@ -35,6 +37,7 @@ export const demoMatches: Match[] = [
     meta: "Remote · Starts January · 6 months",
     platform: "freelancermap",
     score: 94,
+    scoreParts: { skills: 100, availability: 95, budget: 90 },
     reason:
       "The stack matches your profile 100% (React, TypeScript, Next.js), remote, the start fits your availability.",
     status: "Draft ready",
@@ -48,6 +51,7 @@ export const demoMatches: Match[] = [
     meta: "Remote · 6 months · Extension possible",
     platform: "GULP",
     score: 89,
+    scoreParts: { skills: 92, availability: 85, budget: 88 },
     reason:
       "Next.js and e-commerce experience from your profile. One point off: occasional on-site meetings in Cologne.",
     status: "Sent",
@@ -61,6 +65,7 @@ export const demoMatches: Match[] = [
     meta: "Hybrid Munich · Starts now · 12 months",
     platform: "Malt",
     score: 86,
+    scoreParts: { skills: 95, availability: 60, budget: 92 },
     reason:
       "The fullstack stack fits, the runtime is attractive. Points off for the hybrid model — you stored “remote only”.",
     status: "Reply received",
@@ -74,6 +79,7 @@ export const demoMatches: Match[] = [
     meta: "Remote · Starts February · 4 months",
     platform: "freelance.de",
     score: 82,
+    scoreParts: { skills: 88, availability: 90, budget: 55 },
     reason:
       "Design system and UI experience on record. Points off: the offered day rate is below your stored range.",
     status: "New",

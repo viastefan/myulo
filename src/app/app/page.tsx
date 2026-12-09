@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
+import { SESSION_COOKIE, isAdminEmail, verifySessionToken } from "@/lib/auth";
 import { loadAlertStore } from "@/lib/alerts";
 import { loadAgentSettings } from "@/lib/agent";
 import {
   demoApplications,
   demoEarnings,
   demoMatches,
-  demoPlatforms,
   demoProfileStrength,
   type Match,
 } from "@/lib/data";
@@ -17,6 +16,8 @@ import {
   loadMarketStore,
 } from "@/lib/market";
 import DemoBadge from "@/components/DemoBadge";
+import { ScoreRing } from "@/components/ScoreRing";
+import { LogoGlyph } from "@/components/LogoMark";
 
 const eur = new Intl.NumberFormat("en-GB", {
   style: "currency",
@@ -24,57 +25,74 @@ const eur = new Intl.NumberFormat("en-GB", {
   maximumFractionDigits: 0,
 });
 
-/** Kennzahl im Editorial-Index: grosse Zahl, darunter ruhige Beschriftung. */
-function KpiStat({
-  label,
-  value,
-  sub,
-}: {
-  label: string;
-  value: React.ReactNode;
-  sub: string;
-}) {
-  return (
-    <div className="py-5 max-sm:first:pt-0 sm:px-6 sm:first:pl-0 sm:last:pr-0">
-      <p className="font-display text-4xl font-medium tracking-tight text-ink">
-        {value}
-      </p>
-      <p className="mt-2 text-sm font-medium text-ink">{label}</p>
-      <p className="mt-0.5 text-[13px] text-ink/50">{sub}</p>
-    </div>
-  );
-}
-
-function PipelineStat({
+/**
+ * Übersicht als Bento-Raster (Design-Neustart 9. Dez. 2026):
+ * Jede Kachel EINE Sache, unterschiedliche Größen nach Wichtigkeit,
+ * großzügige Abstände, keine Linien — Überblick auf einen Blick
+ * statt Listen-Wüste. Mobil 2 Spalten, Desktop 4.
+ */
+function Tile({
   href,
-  value,
-  label,
+  className = "",
+  children,
+  petrol = false,
 }: {
   href: string;
-  value: number;
-  label: string;
+  className?: string;
+  children: React.ReactNode;
+  petrol?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className="group -mx-2 rounded-xl px-2 py-2 transition hover:bg-ink/[0.04]"
+      className={`press flex flex-col rounded-[28px] p-5 sm:p-6 ${
+        petrol ? "bg-[#0a5c63] text-white" : "bg-panel"
+      } ${className}`}
     >
-      <p className="font-display text-3xl font-medium tracking-tight text-ink">
-        {value}
-      </p>
-      <p className="mt-1 text-sm text-ink/60 transition group-hover:text-ink">
-        {label}
-      </p>
+      {children}
     </Link>
   );
 }
+
+function TileLabel({
+  children,
+  light = false,
+}: {
+  children: React.ReactNode;
+  light?: boolean;
+}) {
+  return (
+    <p
+      className={`mt-auto pt-4 text-[13px] font-medium ${light ? "text-white/75" : "text-mist"}`}
+    >
+      {children}
+    </p>
+  );
+}
+
+function BigNumber({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="font-display text-[38px] leading-none font-semibold tracking-tight text-ink">
+      {children}
+    </p>
+  );
+}
+
+const platformLogoFiles: { name: string; src: string; cls: string }[] = [
+  { name: "freelancermap", src: "/logos/freelancermap.svg", cls: "h-[22px]" },
+  { name: "GULP", src: "/logos/gulp-wordmark.svg", cls: "h-[15px]" },
+  { name: "Malt", src: "/logos/malt.svg", cls: "h-[22px]" },
+  { name: "freelance.de", src: "/logos/freelance-de-wordmark.png", cls: "h-[19px]" },
+  { name: "Upwork", src: "/logos/upwork.svg", cls: "h-[21px]" },
+  { name: "Fiverr", src: "/logos/fiverr.svg", cls: "h-[19px]" },
+];
 
 function MatchRow({ match }: { match: Match }) {
   return (
     <li>
       <Link
         href="/app/matches"
-        className="flex items-center gap-4 py-3.5 transition"
+        className="press flex items-center gap-4 rounded-[20px] bg-ink/[0.03] px-4 py-3.5"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium text-ink">
@@ -85,26 +103,9 @@ function MatchRow({ match }: { match: Match }) {
             {match.origin === "alert" ? " · From your alert" : ""}
           </span>
         </span>
-        <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
-          {match.score}&nbsp;%
-        </span>
+        <ScoreRing score={match.score} size={40} />
       </Link>
     </li>
-  );
-}
-
-function SectionHead({
-  title,
-  meta,
-}: {
-  title: string;
-  meta?: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 className="font-display text-lg font-medium text-ink">{title}</h2>
-      {meta ? <span className="text-[13px] text-ink/50">{meta}</span> : null}
-    </div>
   );
 }
 
@@ -112,8 +113,7 @@ export default async function OverviewPage() {
   const cookieStore = await cookies();
   const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
 
-  // Client-Sicht (Phase 2): ruhige Übersicht über die eigenen Postings —
-  // ein klares Element pro Ansicht statt voller Listen.
+  // Client-Bento (Phase 2): Posten ist die Hauptaktion, daneben die Zahlen.
   if (user?.role === "client") {
     const market = await loadMarketStore();
     const email = user.email.trim().toLowerCase();
@@ -127,57 +127,82 @@ export default async function OverviewPage() {
           <h1 className="font-display t-h2 font-medium text-ink">Overview</h1>
           <DemoBadge />
         </div>
-        <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-2 sm:divide-x sm:divide-ink/10">
-          <KpiStat
-            label="Open postings"
-            value={openCount}
-            sub={`${ownJobs.length} in total`}
-          />
-          <KpiStat
-            label="Applications received"
-            value={received.length}
-            sub="From verified Myulo profiles"
-          />
-        </div>
-        <div className="mt-10">
-          <Link
-            href="/app/posten"
-            className="inline-flex min-h-[52px] items-center rounded-full bg-ink px-6 text-base font-medium text-night transition hover:bg-ink/85"
-          >
-            Post a job
-          </Link>
-          <Link
-            href="/app/postings"
-            className="ml-3 inline-flex min-h-[52px] items-center rounded-full bg-ink/6 px-6 text-base font-medium text-ink transition hover:bg-ink/10"
-          >
-            Your postings
-          </Link>
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Tile href="/app/posten" petrol className="col-span-2 min-h-[168px]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+            <p className="font-display mt-4 text-[22px] leading-tight font-semibold">
+              Post a job
+            </p>
+            <TileLabel light>Live in a minute — also small, quick jobs</TileLabel>
+          </Tile>
+          <Tile href="/app/postings" className="min-h-[168px]">
+            <BigNumber>{openCount}</BigNumber>
+            <TileLabel>Open postings · {ownJobs.length} in total</TileLabel>
+          </Tile>
+          <Tile href="/app/postings" className="min-h-[168px]">
+            <BigNumber>{received.length}</BigNumber>
+            <TileLabel>Applications received, from verified profiles</TileLabel>
+          </Tile>
+          <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6 lg:col-span-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="font-display text-lg font-medium text-ink">Your postings</h2>
+              <Link href="/app/postings" className="text-sm font-medium text-[#0a5c63]">
+                View all
+              </Link>
+            </div>
+            {ownJobs.length === 0 ? (
+              <p className="mt-3 text-[15px] text-mist">
+                Nothing posted yet — your first job takes a minute.
+              </p>
+            ) : (
+              <ul className="mt-3 flex flex-col gap-2">
+                {ownJobs.slice(0, 3).map((j) => (
+                  <li key={j.id}>
+                    <Link
+                      href="/app/postings"
+                      className="press flex items-center gap-3 rounded-[18px] bg-ink/[0.03] px-4 py-3"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[15px] font-medium text-ink">
+                          {j.title}
+                        </span>
+                        <span className="mt-0.5 block truncate text-[13px] text-mist">
+                          {j.remote} · {j.duration} · €{j.budgetMin}–€{j.budgetMax} / day
+                        </span>
+                      </span>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
+                          j.status === "open"
+                            ? "bg-[#1e8e3e]/15 text-[#1e8e3e]"
+                            : "bg-ink/8 text-mist"
+                        }`}
+                      >
+                        {j.status === "open" ? "Open" : "Closed"}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       </>
     );
   }
+
   const store = user
     ? await loadAlertStore(user.email)
     : { consent: { active: false, at: null }, matches: [] };
   const agentSettings = user ? await loadAgentSettings(user.email) : null;
   const allMatches = [...store.matches, ...demoMatches];
-  const matchesByPlatform = new Map<string, number>();
-  for (const m of allMatches) {
-    matchesByPlatform.set(m.platform, (matchesByPlatform.get(m.platform) ?? 0) + 1);
-  }
-  const scoreBands = [
-    { label: "90–100", count: allMatches.filter((m) => m.score >= 90).length },
-    { label: "80–89", count: allMatches.filter((m) => m.score >= 80 && m.score < 90).length },
-    { label: "70–79", count: allMatches.filter((m) => m.score >= 70 && m.score < 80).length },
-    { label: "Below 70", count: allMatches.filter((m) => m.score < 70).length },
-  ];
-  const maxBand = Math.max(1, ...scoreBands.map((b) => b.count));
-  const averageScore =
-    allMatches.length > 0
-      ? Math.round(allMatches.reduce((sum, m) => sum + m.score, 0) / allMatches.length)
-      : 0;
+  const topMatch = [...allMatches].sort((a, b) => b.score - a.score)[0];
+  const newCount = allMatches.filter((m) => m.status === "New").length;
   const openApplications = demoApplications.filter(
-    (a) => a.status !== "Rejected",
+    (a) => a.status === "Draft ready" || a.status === "Sent",
   ).length;
   const replies = demoApplications.filter(
     (a) => a.status === "Reply received",
@@ -186,233 +211,178 @@ export default async function OverviewPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display t-h2 font-medium text-ink">
-          Overview
-        </h1>
+        <h1 className="font-display t-h2 font-medium text-ink">Overview</h1>
         <DemoBadge />
       </div>
 
-      {agentSettings && (
-        <Link
-          href="/app/agent"
-          className="mt-6 flex max-w-xl items-center gap-3 rounded-full bg-panel py-2.5 pr-5 pl-4 ring-1 ring-ink/8 transition hover:ring-ink/20"
-        >
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {/* Top-Match: die größte Kachel */}
+        {topMatch && (
+          <Tile href="/app/matches" className="col-span-2 min-h-[190px]">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                {topMatch.origin === "direct" ? (
+                  <LogoGlyph tone="petrol" className="h-9 w-9" />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={
+                      platformLogoFiles.find(
+                        (l) => l.name === topMatch.platform,
+                      )?.src ?? "/logos/freelancermap.svg"
+                    }
+                    alt={topMatch.platform}
+                    className="h-[26px] w-auto max-w-[130px] object-contain"
+                  />
+                )}
+                <p className="font-display mt-4 text-[21px] leading-snug font-semibold text-ink">
+                  {topMatch.title}
+                </p>
+                <p className="mt-1 truncate text-sm text-mist">
+                  {topMatch.company} · {topMatch.meta}
+                </p>
+              </div>
+              <ScoreRing score={topMatch.score} size={54} />
+            </div>
+            <TileLabel>
+              Top match today · {topMatch.platform}
+              {topMatch.origin === "direct" ? " · Direct on Myulo" : ""}
+            </TileLabel>
+          </Tile>
+        )}
+
+        {/* Neue Matches */}
+        <Tile href="/app/matches" className="min-h-[150px]">
+          <BigNumber>{newCount}</BigNumber>
+          <TileLabel>New matches since yesterday</TileLabel>
+        </Tile>
+
+        {/* Agent-Status */}
+        <Tile href="/app/agent" className="min-h-[150px]">
           <span
             aria-hidden="true"
-            className={`h-2 w-2 shrink-0 rounded-full ${
-              agentSettings.enabled ? "bg-accent" : "bg-ink/25"
-            }`}
+            className={`h-3 w-3 rounded-full ${agentSettings?.enabled ? "bg-[#1e8e3e]" : "bg-ink/25"}`}
           />
-          <span className="min-w-0 flex-1 truncate text-sm text-ink">
-            {agentSettings.enabled
-              ? `Agent active — applies from ${agentSettings.minScore}% · max. ${agentSettings.dailyLimit} per day`
-              : "Agent paused — switch it on and set your guardrails"}
-          </span>
-          <span aria-hidden="true" className="shrink-0 text-sm text-ink/50">
-            →
-          </span>
-        </Link>
-      )}
-
-      {/* Kennzahlen als ruhiger Index statt Karten */}
-      <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
-        <KpiStat
-          label={`Earnings · ${demoEarnings.currentMonthLabel.split(" ")[0]}`}
-          value={eur.format(demoEarnings.currentMonth)}
-          sub="Current month"
-        />
-        <KpiStat
-          label="Outstanding"
-          value={eur.format(demoEarnings.outstanding)}
-          sub={`${demoEarnings.outstandingCount} open items`}
-        />
-        <div className="py-5 max-sm:last:pb-0 sm:px-6 sm:last:pr-0">
-          <p className="font-display text-xl leading-snug font-medium tracking-tight text-ink">
-            {demoEarnings.lastProject.title}
+          <p className="font-display mt-3 text-[19px] leading-snug font-semibold text-ink">
+            {agentSettings?.enabled ? "Agent active" : "Agent paused"}
           </p>
-          <p className="mt-2 text-sm font-medium text-ink">Latest project</p>
-          <p className="mt-0.5 text-[13px] text-ink/50">
-            {eur.format(demoEarnings.lastProject.amount)} ·{" "}
-            {demoEarnings.lastProject.company}
-          </p>
-        </div>
-      </div>
+          <TileLabel>
+            {agentSettings?.enabled
+              ? `From ${agentSettings.minScore}% · max. ${agentSettings.dailyLimit} per day`
+              : "Switch it on and set your guardrails"}
+          </TileLabel>
+        </Tile>
 
-      {/* Pipeline */}
-      <section className="mt-10">
-        <SectionHead title="Your pipeline" />
-        <div className="mt-3 grid grid-cols-3 gap-2 max-sm:grid-cols-1">
-          <PipelineStat
-            href="/app/matches"
-            value={allMatches.length}
-            label="Active matches"
-          />
-          <PipelineStat
-            href="/app/bewerbungen"
-            value={openApplications}
-            label="Open applications"
-          />
-          <PipelineStat
-            href="/app/bewerbungen"
-            value={replies}
-            label="Replies received"
-          />
-        </div>
-      </section>
+        {/* Bewerbungen */}
+        <Tile href="/app/bewerbungen" className="min-h-[150px]">
+          <BigNumber>{openApplications}</BigNumber>
+          <TileLabel>
+            Open applications{replies > 0 ? ` · ${replies} with a reply` : ""}
+          </TileLabel>
+        </Tile>
 
-      <div className="mt-10 grid gap-x-12 gap-y-10 border-t border-ink/10 pt-8 lg:grid-cols-2">
-        {/* Profile strength */}
-        <section>
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-lg font-medium text-ink">
-              Profile strength
-            </h2>
-            <span className="font-display text-lg font-medium text-ink">
-              {demoProfileStrength.percent}&nbsp;%
-            </span>
+        {/* Einnahmen */}
+        <Tile href="/app/einnahmen" className="min-h-[150px]">
+          <BigNumber>{eur.format(demoEarnings.currentMonth)}</BigNumber>
+          <TileLabel>
+            Earned in {demoEarnings.currentMonthLabel.split(" ")[0]} ·{" "}
+            {eur.format(demoEarnings.outstanding)} outstanding
+          </TileLabel>
+        </Tile>
+
+        {/* Plattformen: große Logos, frei stehend */}
+        <Tile href="/app/plattformen" className="col-span-2 min-h-[150px]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+            {platformLogoFiles.map((l) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={l.name}
+                src={l.src}
+                alt={l.name}
+                className={`${l.cls} w-auto object-contain`}
+              />
+            ))}
           </div>
-          <div
-            className="mt-4 h-1 overflow-hidden rounded-full bg-ink/10"
-            role="img"
-            aria-label={`Profile strength ${demoProfileStrength.percent} percent (demo data)`}
-          >
+          <TileLabel>
+            {store.consent.active
+              ? "Your alerts are connected — 48 platforms, one view"
+              : "19 of 48 platforms actively connected"}
+          </TileLabel>
+        </Tile>
+
+        {/* Alerts */}
+        <Tile href="/app/alerts" className="min-h-[150px]">
+          <BigNumber>{store.matches.length}</BigNumber>
+          <TileLabel>
+            Projects from your alerts
+            {store.consent.active ? " · consent active" : " · consent off"}
+          </TileLabel>
+        </Tile>
+
+        {/* Profilstärke */}
+        <Tile href="/app/profil" className="min-h-[150px]">
+          <BigNumber>{demoProfileStrength.percent}%</BigNumber>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10">
             <div
-              className="h-full rounded-full bg-ink"
+              className="h-full rounded-full bg-[#0a5c63]"
               style={{ width: `${demoProfileStrength.percent}%` }}
             />
           </div>
-          <ul className="mt-5 flex flex-col gap-2.5 text-sm">
-            {demoProfileStrength.done.map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-ink/75">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="w-4 shrink-0 text-accent"
-                >
-                  <path d="M4.5 12.5 L 10 18 L 19.5 6.5" />
-                </svg>
-                {item}
-              </li>
-            ))}
-            {demoProfileStrength.open.map((item) => (
-              <li key={item}>
-                <Link
-                  href="/app/profil"
-                  className="flex items-center gap-2.5 text-ink/75 transition hover:text-ink"
-                >
-                  <span
-                    className="h-4 w-4 shrink-0 rounded-full ring-1 ring-ink/25"
-                    aria-hidden="true"
-                  />
-                  {item}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <TileLabel>
+            Profile strength · {demoProfileStrength.open.length} open items
+          </TileLabel>
+        </Tile>
 
-        {/* Plattformen */}
-        <section>
-          <SectionHead
-            title="Platforms"
-            meta={
-              store.consent.active
-                ? "Your alerts are connected"
-                : "19 of 48 actively connected"
-            }
-          />
-          <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
-            {demoPlatforms.map((p) => (
-              <li
-                key={p.name}
-                className="flex items-center justify-between gap-3 py-2.5"
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-ink">{p.name}</span>
-                  {(matchesByPlatform.get(p.name) ?? 0) > 0 && (
-                    <span className="block text-xs text-ink/50">
-                      {matchesByPlatform.get(p.name)}{" "}
-                      {matchesByPlatform.get(p.name) === 1 ? "match" : "matches"}
-                    </span>
-                  )}
-                </span>
-                <span
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${
-                    store.consent.active
-                      ? "bg-accent/15 text-accent"
-                      : "bg-ink/[0.06] text-ink/60"
-                  }`}
-                >
-                  {store.consent.active ? "Alert active" : p.status}
-                </span>
-              </li>
+        {/* Letzte Matches, breit */}
+        <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6 lg:col-span-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="font-display text-lg font-medium text-ink">
+              Latest matches
+            </h2>
+            <Link
+              href="/app/matches"
+              className="text-sm font-medium text-[#0a5c63]"
+            >
+              View all
+            </Link>
+          </div>
+          <ul className="mt-3 flex flex-col gap-2">
+            {allMatches.slice(0, 3).map((m) => (
+              <MatchRow key={m.id} match={m} />
             ))}
           </ul>
-          <Link
-            href="/app/plattformen"
-            className="mt-3 inline-block text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
-          >
-            Manage all platforms
-          </Link>
-        </section>
+        </div>
       </div>
 
-      {/* Score-Verteilung über alle Matches */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
-        <SectionHead
-          title="Score distribution"
-          meta={`Average ${averageScore} %`}
-        />
-        <ul className="mt-5 flex flex-col gap-2.5">
-          {scoreBands.map((band) => (
-            <li key={band.label} className="flex items-center gap-4">
-              <span className="w-16 shrink-0 text-sm text-ink/60">
-                {band.label}
+      {/* Weitere Bereiche (nur mobil): was nicht in der Tab-Bar steht */}
+      <section className="mt-8 md:hidden">
+        <h2 className="font-display text-lg font-medium text-ink">More areas</h2>
+        <div className="mt-3 flex flex-col gap-2">
+          {[
+            { href: "/app/alerts", label: "Alerts", hint: "Your platform alerts, scored" },
+            { href: "/app/einnahmen", label: "Earnings", hint: "What your projects brought in" },
+            { href: "/app/plattformen", label: "Platforms", hint: "48 platforms, one connection each" },
+            ...(isAdminEmail(user?.email ?? "")
+              ? [{ href: "/app/admin", label: "Admin", hint: "Waitlist and operations" }]
+              : []),
+          ].map((row) => (
+            <Link
+              key={row.href}
+              href={row.href}
+              className="press flex items-center justify-between gap-3 rounded-[20px] bg-panel px-5 py-4"
+            >
+              <span>
+                <span className="block font-display text-[15px] font-medium text-ink">
+                  {row.label}
+                </span>
+                <span className="mt-0.5 block text-[13px] text-mist">{row.hint}</span>
               </span>
-              <span
-                className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/[0.08]"
-                role="img"
-                aria-label={`${band.count} matches with a score of ${band.label}`}
-              >
-                <span
-                  className={`block h-full rounded-full ${
-                    band.label === "90–100" ? "bg-accent" : "bg-ink/25"
-                  }`}
-                  style={{ width: `${Math.round((band.count / maxBand) * 100)}%` }}
-                />
-              </span>
-              <span className="w-8 shrink-0 text-right font-display text-sm font-medium text-ink">
-                {band.count}
-              </span>
-            </li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0 text-fog" aria-hidden="true">
+                <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />
+              </svg>
+            </Link>
           ))}
-        </ul>
-      </section>
-
-      {/* Latest matches */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-lg font-medium text-ink">
-            Latest matches
-          </h2>
-          <Link
-            href="/app/matches"
-            className="text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
-          >
-            View all matches
-          </Link>
         </div>
-        <ul className="mt-1 flex flex-col divide-y divide-ink/[0.07]">
-          {allMatches.slice(0, 3).map((m) => (
-            <MatchRow key={m.id} match={m} />
-          ))}
-        </ul>
       </section>
     </>
   );

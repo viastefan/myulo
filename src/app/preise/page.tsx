@@ -107,7 +107,7 @@ export default function PreisePage() {
     <main className="min-h-screen bg-night">
       <SiteHeader />
 
-      <section className="shell pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <section className="shell pt-20 pb-20 sm:pt-32 sm:pb-24">
         <h1 className="font-display t-page max-w-3xl text-ink">
           Pricing. The launch prices — you pay nothing before launch,
           cancel monthly, no setup fee.
@@ -116,11 +116,11 @@ export default function PreisePage() {
         {/* Editorial index instead of plan cards — same pattern as the
             homepage: name and price as a headline sentence, features as
             hairline rows, Basic marked typographically as recommended. */}
-        <div className="mt-12 border-y border-ink/10">
+        <div className="mt-12 ">
           {tiers.map((tier) => (
             <article
               key={tier.name}
-              className="border-b border-ink/10 py-9 last:border-b-0 sm:py-10"
+              className="py-9 sm:py-10"
             >
               <h2 className="font-display t-h2 max-w-2xl text-ink">
                 {tier.name} — {tier.price}{" "}
@@ -129,7 +129,7 @@ export default function PreisePage() {
                   <span className="text-accent"> Recommended.</span>
                 )}
               </h2>
-              <ul className="mt-6 max-w-2xl divide-y divide-ink/8">
+              <ul className="mt-6 max-w-2xl gap-1.5">
                 {tier.features.map((f) => (
                   <li
                     key={f}
@@ -170,16 +170,16 @@ export default function PreisePage() {
           Side by side
         </h2>
         <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-[560px] border-y border-ink/10 text-left">
+          <table className="w-full min-w-[560px]  text-left">
             <thead>
-              <tr className="border-b border-ink/8 text-sm">
+              <tr className="text-sm">
                 <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-medium text-fog">Feature</th>
                 <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Free</th>
                 <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Basic</th>
                 <th className="px-6 py-3.5 first:pl-0 last:pr-0 font-display font-medium text-ink">Pro</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink/6">
+            <tbody className="gap-1.5">
               {comparison.map((row) => (
                 <tr key={row.label}>
                   <td className="px-6 py-3.5 first:pl-0 last:pr-0 font-medium text-ink">{row.label}</td>

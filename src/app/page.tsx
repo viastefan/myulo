@@ -172,7 +172,7 @@ function CollectView() {
         {collectRows.map((r) => (
           <div
             key={r.title}
-            className="flex items-center gap-4 border-b border-ink/8 py-4 last:border-b-0 sm:gap-5"
+            className="flex items-center gap-4 py-4 sm:gap-5"
           >
             <span className="hidden w-28 shrink-0 items-center sm:flex">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -227,7 +227,7 @@ function ScoreView() {
             </p>
           </div>
         </div>
-        <div className="mt-6 grid gap-6 border-t border-ink/8 pt-5 sm:grid-cols-2">
+        <div className="mt-6 grid gap-6 pt-1 sm:grid-cols-2">
           <div>
             <p className="text-sm font-medium text-ink">Strengths</p>
             <ul className="mt-2.5 flex flex-col gap-2 text-sm leading-relaxed text-mist">
@@ -293,7 +293,7 @@ function DraftView() {
             runtime of six months with an option to extend.
           </p>
         </div>
-        <div className="mt-6 flex flex-wrap gap-3 border-t border-ink/8 pt-5">
+        <div className="mt-6 flex flex-wrap gap-3 pt-1">
           <span className="inline-flex min-h-9 items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-night">
             Sent by your agent
           </span>
@@ -320,7 +320,7 @@ export default function Home() {
 
       {/* ---------- Hero: rotating headline and one button row only — the statement is its own section below ---------- */}
       <section className="relative overflow-hidden">
-        <div className="shell relative pt-14 sm:pt-24">
+        <div className="shell relative pt-20 sm:pt-36">
           <Reveal>
             <div className="max-w-4xl">
               <RotatingHeadline />
@@ -402,11 +402,11 @@ export default function Home() {
             headline sentence, features as hairline rows (news-index
             pattern), Basic marked typographically as recommended. */}
         <Reveal>
-          <div className="mt-10 border-y border-ink/10">
+          <div className="mt-10 ">
             {pricingTiers.map((tier) => (
               <article
                 key={tier.name}
-                className="border-b border-ink/10 py-9 last:border-b-0 sm:py-10"
+                className="py-9 sm:py-10"
               >
                 <h3 className="font-display t-h2 max-w-3xl text-ink">
                   {tier.name} — {tier.price}{" "}
@@ -417,7 +417,7 @@ export default function Home() {
                     <span className="text-accent"> Recommended.</span>
                   )}
                 </h3>
-                <ul className="mt-6 max-w-2xl divide-y divide-ink/8">
+                <ul className="mt-6 max-w-2xl gap-1.5">
                   {tier.features.map((f) => (
                     <li
                       key={f}
@@ -516,11 +516,11 @@ export default function Home() {
           {/* Editorial index instead of cards: quiet rows on the base
               surface, hairline separators, photo left, role and focus as
               sentences in the same large type (text rule). */}
-          <div className="mt-10 border-y border-ink/10 sm:mt-12">
+          <div className="mt-10  sm:mt-12">
             {people.map((person) => (
               <article
                 key={person.role}
-                className="flex items-center gap-5 border-b border-ink/10 py-7 last:border-b-0 sm:gap-8 sm:py-9"
+                className="flex items-center gap-5 py-7 sm:gap-8 sm:py-9"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

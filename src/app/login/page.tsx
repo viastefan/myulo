@@ -205,7 +205,7 @@ export default function LoginPage() {
             )}
           </p>
 
-          <div className="mt-10 border-t border-ink/8 pt-6">
+          <div className="mt-10 pt-2">
             <p className="text-xs font-medium tracking-wider text-fog uppercase">
               Demo access
             </p>

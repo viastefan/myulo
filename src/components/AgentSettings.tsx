@@ -78,7 +78,7 @@ export default function AgentSettings({
           </button>
         </div>
 
-        <div className="mt-6 grid gap-6 border-t border-ink/8 pt-6 sm:grid-cols-3">
+        <div className="mt-6 grid gap-6 pt-2 sm:grid-cols-3">
           <div>
             <label
               htmlFor="agent-min-score"
@@ -157,7 +157,7 @@ export default function AgentSettings({
       </section>
 
       {/* Sessions per platform */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
           Your sessions — {connectedCount} of {corePlatforms.length} connected
         </h2>
@@ -165,7 +165,7 @@ export default function AgentSettings({
           The agent works in your own signed-in session on each platform.
           No platform passwords are stored.
         </p>
-        <ul className="mt-3 divide-y divide-ink/[0.07]">
+        <ul className="mt-3 gap-1.5">
           {corePlatforms.map((p) => {
             const connected = Boolean(sessions[p.id]);
             return (

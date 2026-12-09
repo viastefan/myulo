@@ -5,7 +5,7 @@ import { loadAdminData } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
-const sectionClass = "mt-10 border-t border-ink/10 pt-8";
+const sectionClass = "mt-10 pt-2";
 const fmt = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
@@ -40,7 +40,7 @@ export default async function AdminPage() {
       </p>
 
       {!data.storageConnected && (
-        <div className="mt-8 border-y border-ink/10 py-6">
+        <div className="mt-8 rounded-[24px] bg-panel p-5 sm:p-6">
           <h2 className="font-display text-lg font-medium text-ink">
             Storage not connected yet
           </h2>
@@ -59,7 +59,7 @@ export default async function AdminPage() {
         </div>
       )}
 
-      <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
         {[
           { label: "Waitlist signups", value: data.waitlist.length },
           { label: "Registered users", value: data.users.length },
@@ -67,7 +67,7 @@ export default async function AdminPage() {
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="py-5 max-sm:first:pt-0 sm:px-6 sm:first:pl-0 sm:last:pr-0"
+            className="rounded-[24px] bg-panel p-5 sm:p-6"
           >
             <p className="font-display text-4xl font-medium tracking-tight text-ink">
               {kpi.value}
@@ -84,7 +84,7 @@ export default async function AdminPage() {
         {data.waitlist.length === 0 ? (
           <p className="mt-3 text-mist">No signups stored yet.</p>
         ) : (
-          <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
+          <ul className="mt-2 flex flex-col gap-1.5">
             {data.waitlist.map((e) => (
               <li
                 key={`${e.email}-${e.ts}`}
@@ -112,7 +112,7 @@ export default async function AdminPage() {
         {data.users.length === 0 ? (
           <p className="mt-3 text-mist">No registered users stored yet.</p>
         ) : (
-          <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
+          <ul className="mt-2 flex flex-col gap-1.5">
             {data.users.map((u) => (
               <li
                 key={u.email}

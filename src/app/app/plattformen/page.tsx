@@ -28,29 +28,34 @@ function PlatformRow({ platform }: { platform: Platform }) {
   const isApiPlatform =
     platform.id === "freelancer-com" || platform.id === "remoteok";
   return (
-    <li className="flex flex-wrap items-start gap-x-6 gap-y-3 py-5">
-      <div className="min-w-0 flex-1 basis-64">
-        <div className="flex items-center gap-3">
-          {platform.logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={platform.logo}
-              alt=""
-              className="h-5 w-auto max-w-24 shrink-0 object-contain partner-logo-strong"
-            />
-          ) : null}
-          <h3 className="font-display truncate text-lg font-medium text-ink">
+    <li className="flex flex-col rounded-[24px] bg-panel p-5 sm:p-6">
+      {/* Logo gross und frei stehend — kein Hintergrund, Originalfarben. */}
+      <div className="flex min-h-[36px] items-center">
+        {platform.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={platform.logo}
+            alt={platform.name}
+            className="max-h-9 w-auto max-w-[150px] object-contain partner-logo-strong"
+          />
+        ) : (
+          <h3 className="font-display text-xl font-semibold text-ink">
             {platform.name}
           </h3>
-        </div>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">
-          {platform.description}
-        </p>
-        <p className="mt-1.5 text-[13px] text-ink/50">
-          {platform.category} · {platform.volume}
-        </p>
+        )}
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-2.5">
+      {platform.logo ? (
+        <h3 className="font-display mt-3 text-[15px] font-medium text-ink">
+          {platform.name}
+        </h3>
+      ) : null}
+      <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
+        {platform.description}
+      </p>
+      <p className="mt-1.5 text-[13px] text-ink/50">
+        {platform.category} · {platform.volume}
+      </p>
+      <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5">
         {isActive ? (
           <>
             <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
@@ -123,7 +128,7 @@ export default function PlattformenPage() {
                 {items.length === 1 ? "platform" : "platforms"}
               </span>
             </div>
-            <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07] border-t border-ink/10">
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {items.map((platform) => (
                 <PlatformRow key={platform.id} platform={platform} />
               ))}

@@ -172,7 +172,7 @@ export default function ProfilPage() {
       </section>
 
       {/* Fill in with AI */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-10 pt-2">
         <p className="font-display text-[15px] font-medium text-ink">
           Fill in with AI
         </p>

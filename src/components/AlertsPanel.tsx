@@ -99,9 +99,9 @@ export default function AlertsPanel({
   return (
     <>
       {/* So funktioniert das Modell */}
-      <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
         {steps.map((step) => (
-          <article key={step.n} className="py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+          <article key={step.n} className="rounded-[24px] bg-panel p-5 sm:p-6">
             <span className="font-display text-xl font-medium text-ink/40">
               {step.n}
             </span>
@@ -114,7 +114,7 @@ export default function AlertsPanel({
       </div>
 
       {/* Einwilligung */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
           Your consent
         </h2>
@@ -166,7 +166,7 @@ export default function AlertsPanel({
       </section>
 
       {/* Alert einfügen */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
           Paste an alert email
         </h2>

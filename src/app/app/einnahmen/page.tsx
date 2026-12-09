@@ -22,7 +22,7 @@ function KpiStat({
   sub: string;
 }) {
   return (
-    <div className="py-5 max-sm:first:pt-0 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+    <div className="rounded-[24px] bg-panel p-5 sm:p-6">
       <p className="font-display text-4xl font-medium tracking-tight text-ink">
         {value}
       </p>
@@ -48,7 +48,7 @@ export default function EinnahmenPage() {
       </div>
 
       {/* Kennzahlen als ruhiger Index statt Karten */}
-      <div className="mt-9 grid border-y border-ink/10 max-sm:divide-y max-sm:divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
         <KpiStat
           label={demoEarnings.currentMonthLabel}
           value={eur.format(demoEarnings.currentMonth)}
@@ -119,7 +119,7 @@ export default function EinnahmenPage() {
       </section>
 
       {/* Monatsübersicht mit Veränderung zum Vormonat */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-10 pt-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
             Month by month
@@ -128,7 +128,7 @@ export default function EinnahmenPage() {
             Change vs. previous month
           </span>
         </div>
-        <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
+        <ul className="mt-2 flex flex-col gap-1.5">
           {demoEarnings.monthly.map((m, i) => {
             const prev = i > 0 ? demoEarnings.monthly[i - 1].amount : null;
             const delta = prev !== null ? m.amount - prev : null;
@@ -163,11 +163,11 @@ export default function EinnahmenPage() {
       </section>
 
       {/* Rechnungen & Posten */}
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-10 pt-2">
         <h2 className="font-display text-lg font-medium text-ink">
           Invoices &amp; items
         </h2>
-        <ul className="mt-2 flex flex-col divide-y divide-ink/[0.07]">
+        <ul className="mt-2 flex flex-col gap-1.5">
           {demoEarnings.invoices.map((inv) => (
             <li
               key={inv.id}

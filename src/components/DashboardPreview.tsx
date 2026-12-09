@@ -67,7 +67,7 @@ function ScoreRing({ score, platform }: { score: number; platform: string }) {
             style={
               {
                 "--ring-target": target,
-                stroke: "var(--color-accent)",
+                stroke: "#0a5c63",
               } as React.CSSProperties
             }
           />
@@ -140,7 +140,7 @@ export default function DashboardPreview() {
         </div>
 
         {/* Editorial callout: the application is already drafted */}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink/8 px-1 pt-6">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-1 pt-6">
           <p className="min-w-0 text-[15px] leading-relaxed text-ink">
             <span className="font-display font-medium">
               Application ready.

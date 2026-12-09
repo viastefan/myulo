@@ -25,18 +25,12 @@ export default function DemoApplications() {
         for your go-ahead. Demo data.
       </p>
 
-      <div className="mt-8 border-t border-ink/10">
-        <div className="hidden grid-cols-[1fr_140px_150px_170px] gap-4 border-b border-ink/10 py-3 text-xs font-medium tracking-wider text-ink/50 uppercase sm:grid">
-          <span>Project</span>
-          <span>Platform</span>
-          <span>Sent</span>
-          <span>Status</span>
-        </div>
-        <div className="divide-y divide-ink/[0.07]">
+      <div className="mt-6">
+        <div className="flex flex-col gap-3">
           {demoApplications.map((a) => {
             const isOpen = openId === a.id;
             return (
-              <div key={a.id} className="py-5">
+              <div key={a.id} className="rounded-[24px] bg-panel p-5 sm:p-6">
                 <div className="grid gap-2 sm:grid-cols-[1fr_140px_150px_170px] sm:gap-4">
                   <p className="font-display font-medium text-ink">{a.project}</p>
                   <p className="text-sm text-mist">{a.platform}</p>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DirectApplication, DirectJob } from "@/lib/market";
+import { LogoGlyph } from "@/components/LogoMark";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -51,7 +52,7 @@ function PostingBlock({
   }
 
   return (
-    <article className="border-t border-ink/10 py-6 first:border-t-0 first:pt-2">
+    <article className="animate-row-in rounded-[24px] bg-panel p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-display text-lg font-medium text-ink sm:text-xl">
@@ -99,7 +100,7 @@ function PostingBlock({
       )}
 
       {open && (
-        <div className="mt-5 flex flex-col divide-y divide-ink/[0.07] rounded-xl bg-panel px-5">
+        <div className="mt-5 flex flex-col gap-1.5 rounded-2xl bg-ink/[0.03] px-5 py-2">
           {applications.length === 0 && (
             <p className="py-5 text-[15px] text-mist">
               No applications yet.
@@ -131,13 +132,19 @@ export default function MyPostings({
 }) {
   if (jobs.length === 0) {
     return (
-      <p className="mt-8 text-mist">
-        Nothing posted yet — your first job takes a minute.
-      </p>
+      <div className="mt-8 flex flex-col items-center rounded-[28px] bg-panel px-6 py-14 text-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0a5c63]/10">
+          <LogoGlyph tone="petrol" className="h-7 w-7" />
+        </span>
+        <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-mist">
+          Nothing posted yet — your first job takes a minute, also a small
+          quick one.
+        </p>
+      </div>
     );
   }
   return (
-    <div className="mt-6 flex flex-col">
+    <div className="mt-6 flex flex-col gap-3">
       {jobs.map((job) => (
         <PostingBlock
           key={job.id}

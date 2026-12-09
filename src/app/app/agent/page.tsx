@@ -87,7 +87,7 @@ export default async function AgentPage() {
         <AgentSettings initial={settings} corePlatforms={corePlatforms} />
       </div>
 
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-6 rounded-[28px] bg-panel p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
             Match guarantee
@@ -115,11 +115,11 @@ export default async function AgentPage() {
         </p>
       </section>
 
-      <section className="mt-10 border-t border-ink/10 pt-8">
+      <section className="mt-6 rounded-[28px] bg-panel p-5 sm:p-6">
         <h2 className="font-display text-lg font-medium text-ink">
           Latest activity
         </h2>
-        <ul className="mt-2 divide-y divide-ink/[0.07]">
+        <ul className="mt-2 gap-1.5">
           {activity.map((item, i) => (
             <li key={i} className="flex items-center gap-3 py-3.5">
               <span

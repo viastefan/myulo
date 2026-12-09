@@ -142,7 +142,7 @@ export default function MatchDemo() {
             </div>
 
             {/* Beispiel-Profil als ruhige redaktionelle Zeilen — keine Chip-Wand */}
-            <div className="mt-9 border-t border-ink/10 pt-6">
+            <div className="mt-9 pt-2">
               <div className="flex items-center gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

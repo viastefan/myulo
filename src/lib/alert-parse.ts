@@ -42,6 +42,8 @@ export type ScoredAlert = {
   score: number;
   reason: string;
   source: "rule-based" | "ki";
+  /** Teilwerte 0–100 für die Score-Erklärung (Skills, Verfügbarkeit, Budget). */
+  parts?: { skills: number; availability: number; budget: number };
 };
 
 /* ---------------- Plattform-Erkennung ---------------- */
@@ -523,7 +525,17 @@ export function scoreAlertRuleBased(
       "Few concrete signals in the alert email — the score is based on partial information, please check the job post.";
   }
 
-  return { score: Math.max(0, Math.min(100, score)), reason, source: "rule-based" };
+  const finalScore = Math.max(0, Math.min(100, score));
+  // Teilwerte aus den Komponenten (Skills 40, Satz 25, Timing 20) auf 0–100
+  // normiert — bewusst NICHT mit dem Gesamtdeckel skaliert: Die Balken
+  // sollen zeigen, welche Komponente einen schwachen Score verursacht.
+  const parts = {
+    skills: Math.round((skillScore / 40) * 100),
+    availability: Math.round((timingScore / 20) * 100),
+    budget: Math.round((rateScore / 25) * 100),
+  };
+
+  return { score: finalScore, reason, source: "rule-based", parts };
 }
 
 /** Baut die Meta-Zeile einer Match-Karte aus den Parser-Feldern. */
