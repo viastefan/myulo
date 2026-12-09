@@ -43,6 +43,7 @@ type TokenFile = { tokens: StoredToken[] };
  * verzögerter Schreibzugriff einen Widerruf zurückdrehen.
  */
 type TokenRecord = {
+  id?: string;
   email: string;
   hash: string;
   name: string;
@@ -50,8 +51,81 @@ type TokenRecord = {
   revoked?: boolean;
 };
 
-function recordKey(id: string): string {
+/** Einzel-Datensätze liegen UNTER dem Nutzer-Präfix — so kann die
+ * Token-Liste per Prefix-Listing (Blob `list` bzw. Temp-Verzeichnis)
+ * alle Datensätze eines Kontos aufzählen, ohne je eine geteilte
+ * Datei lesen zu müssen. */
+function recordPrefix(email: string): string {
+  const digest = createHash("sha256")
+    .update(email.trim().toLowerCase())
+    .digest("hex");
+  return `apitokens/user/${digest}/tokens/`;
+}
+
+function recordKey(email: string, id: string): string {
+  return `${recordPrefix(email)}${id}.json`;
+}
+
+/** Alt-Schlüssel aus der ersten Fix-Stufe (wenige Stunden alt) —
+ * bleibt als Lese-Fallback bestehen. */
+function legacyRecordKey(id: string): string {
   return `apitokens/token/${id}.json`;
+}
+
+async function readRecord(
+  email: string,
+  id: string,
+): Promise<TokenRecord | null> {
+  return (
+    (await readJson<TokenRecord>(recordKey(email, id))) ??
+    (await readJson<TokenRecord>(legacyRecordKey(id)))
+  );
+}
+
+/** Alle Einzel-Datensätze eines Kontos aufzählen (ohne geteilte
+ * Datei): Blob per Prefix-Listing, lokal über das Temp-Verzeichnis. */
+async function listRecords(email: string): Promise<TokenRecord[]> {
+  const prefix = recordPrefix(email);
+  try {
+    if (blobAvailable()) {
+      const { list } = await import("@vercel/blob");
+      const result = await list({ prefix, limit: 1000 });
+      const records = await Promise.all(
+        result.blobs.map(async (b) => {
+          const r = await readJson<TokenRecord>(b.pathname);
+          if (r && !r.id) {
+            r.id = b.pathname.split("/").pop()?.replace(/\.json$/, "");
+          }
+          return r;
+        }),
+      );
+      return records.filter((r): r is TokenRecord => r !== null);
+    }
+    const dir = os.tmpdir();
+    const names = await fs.readdir(dir);
+    const dashedPrefix = `myulo-${prefix.replace(/\//g, "-")}`;
+    const mine = names.filter(
+      (n) => n.startsWith(dashedPrefix) && !n.includes(".tmp"),
+    );
+    const records = await Promise.all(
+      mine.map(async (n) => {
+        try {
+          const r = JSON.parse(
+            await fs.readFile(path.join(dir, n), "utf8"),
+          ) as TokenRecord;
+          if (!r.id) {
+            r.id = n.slice(dashedPrefix.length).replace(/\.json$/, "");
+          }
+          return r;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    return records.filter((r): r is TokenRecord => r !== null);
+  } catch {
+    return [];
+  }
 }
 
 /** Index-Eintrag pro Token-Hash. Trägt auch lastUsedAt — bewusst
@@ -192,25 +266,40 @@ async function loadFile(email: string): Promise<TokenFile> {
 }
 
 export async function listApiTokens(email: string): Promise<ApiTokenMeta[]> {
-  const file = await loadFile(email);
-  // lastUsedAt steht im Index (siehe TokenIndex) — Nutzer-Datei ist
-  // nur der Fallback für Alt-Einträge aus der Stufe-B-Zeit.
-  // Widerrufene Einzel-Datensätze fliegen aus der Liste, selbst wenn
-  // die Nutzer-Datei den Eintrag (Rennen) noch zeigt.
+  // Quelle 1: die Einzel-Datensätze (per Prefix aufgezählt,
+  // rennfrei). Quelle 2: die Nutzer-Datei für Alt-Tokens ohne
+  // Datensatz. Widerrufene Datensätze fliegen raus, selbst wenn
+  // die Nutzer-Datei den Eintrag (Rennen) noch zeigt; Datensätze,
+  // deren Datei-Eintrag in einem Rennen verloren ging, erscheinen
+  // trotzdem — die Liste ist damit gegen beide Richtungen dicht.
+  const [file, records] = await Promise.all([
+    loadFile(email),
+    listRecords(email),
+  ]);
+  const revokedIds = new Set(
+    records.filter((r) => r.revoked && r.id).map((r) => r.id as string),
+  );
+  const byId = new Map<string, { name: string; createdAt: string; hash: string; lastUsedAt: string | null }>();
+  for (const t of file.tokens) {
+    if (revokedIds.has(t.id)) continue;
+    byId.set(t.id, { name: t.name, createdAt: t.createdAt, hash: t.hash, lastUsedAt: t.lastUsedAt });
+  }
+  for (const r of records) {
+    if (r.revoked || !r.id || byId.has(r.id)) continue;
+    byId.set(r.id, { name: r.name, createdAt: r.createdAt, hash: r.hash, lastUsedAt: null });
+  }
   const entries = await Promise.all(
-    file.tokens.map(async (t) => {
-      const record = await readJson<TokenRecord>(recordKey(t.id));
-      if (record?.revoked) return null;
-      const index = await readJson<TokenIndex>(indexKey(t.hash));
+    [...byId.entries()].map(async ([id, v]) => {
+      const index = await readJson<TokenIndex>(indexKey(v.hash));
       return {
-        id: t.id,
-        name: t.name,
-        createdAt: t.createdAt,
-        lastUsedAt: index?.lastUsedAt ?? t.lastUsedAt,
+        id,
+        name: v.name,
+        createdAt: v.createdAt,
+        lastUsedAt: index?.lastUsedAt ?? v.lastUsedAt,
       };
     }),
   );
-  return entries.filter((e): e is ApiTokenMeta => e !== null);
+  return entries.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
 export async function createApiToken(
@@ -219,7 +308,15 @@ export async function createApiToken(
 ): Promise<{ token: string; meta: ApiTokenMeta } | { error: string }> {
   return withUserWriteLock(email, async () => {
     const file = await loadFile(email);
-    if (file.tokens.length >= MAX_TOKENS_PER_USER) {
+    // Limit gegen die Vereinigungsmenge aus Datei + Datensätzen
+    // prüfen — ein im Rennen verlorener Datei-Eintrag darf kein
+    // sechstes Token durchrutschen lassen.
+    const records = await listRecords(email);
+    const activeIds = new Set(file.tokens.map((t) => t.id));
+    for (const r of records) {
+      if (!r.revoked && r.id) activeIds.add(r.id);
+    }
+    if (activeIds.size >= MAX_TOKENS_PER_USER) {
       return { error: `At most ${MAX_TOKENS_PER_USER} tokens per account.` };
     }
     const plaintext = `myulo_${randomBytes(24).toString("hex")}`;
@@ -230,11 +327,12 @@ export async function createApiToken(
       lastUsedAt: null,
     };
     const hash = hashToken(plaintext);
-    // Einzel-Datensatz ZUERST: Ab hier ist das Token prüfbar,
-    // auch wenn der Nutzer-Datei-Schreibzugriff danach in einem
-    // instanzübergreifenden Rennen untergeht (dann fehlt es nur
-    // in der Liste, nicht in der Prüfung).
-    await writeJson(recordKey(meta.id), {
+    // Einzel-Datensatz ZUERST: Ab hier ist das Token prüfbar und
+    // in der Liste auffindbar, auch wenn der Nutzer-Datei-
+    // Schreibzugriff danach in einem instanzübergreifenden
+    // Rennen untergeht.
+    await writeJson(recordKey(email, meta.id), {
+      id: meta.id,
       email: email.trim().toLowerCase(),
       hash,
       name: meta.name,
@@ -257,14 +355,21 @@ export async function createApiToken(
 /** Einzel-Datensatz als widerrufen markieren (eigener Schlüssel,
  * kein Read-Modify-Write auf geteilten Dateien). */
 async function revokeRecord(id: string, email: string, hash: string): Promise<void> {
-  const existing = await readJson<TokenRecord>(recordKey(id));
-  await writeJson(recordKey(id), {
+  const existing = await readRecord(email, id);
+  const body = {
+    id,
     email,
     hash,
     name: existing?.name ?? "",
     createdAt: existing?.createdAt ?? "",
     revoked: true,
-  } satisfies TokenRecord);
+  } satisfies TokenRecord;
+  await writeJson(recordKey(email, id), body);
+  // Alt-Schlüssel aus der ersten Fix-Stufe sicherheitshalber
+  // ebenfalls als widerrufen markieren, falls dort ein Datensatz liegt.
+  if (await readJson<TokenRecord>(legacyRecordKey(id))) {
+    await writeJson(legacyRecordKey(id), body);
+  }
 }
 
 export async function deleteAllApiTokens(email: string): Promise<void> {
@@ -301,7 +406,7 @@ export async function revokeApiToken(
     // widerrufen.
     const record = target
       ? null
-      : await readJson<TokenRecord>(recordKey(id));
+      : await readRecord(email, id);
     const hash = target?.hash ?? (record && !record.revoked ? record.hash : null);
     if (!hash) return false;
     // Widerruf ZUERST im Einzel-Datensatz (der Prüfpfad liest ihn
@@ -335,7 +440,7 @@ export async function verifyApiToken(
   // Primärquelle: der Einzel-Datensatz des Tokens (eigener
   // Schlüssel, rennfrei). Existiert er, entscheidet er allein:
   // Hash + Besitzer müssen stimmen, revoked sperrt sofort.
-  const record = await readJson<TokenRecord>(recordKey(index.id));
+  const record = await readRecord(index.email, index.id);
   if (record) {
     if (record.revoked || record.hash !== hash || record.email !== index.email) {
       return null;
