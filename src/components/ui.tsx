@@ -107,8 +107,8 @@ export function EmptyState({
     <div
       className={`card flex flex-col items-center px-6 py-12 text-center ${className}`}
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-petrol/10">
-        <span className="h-3 w-3 rounded-full bg-petrol" aria-hidden="true" />
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-berry/10">
+        <span className="h-3 w-3 rounded-full bg-berry" aria-hidden="true" />
       </span>
       {title && (
         <p className="font-display mt-4 text-[17px] font-semibold text-ink">

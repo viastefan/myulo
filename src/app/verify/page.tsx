@@ -12,7 +12,7 @@ function Spinner() {
   return (
     <span
       aria-hidden="true"
-      className="mt-6 block h-8 w-8 animate-spin rounded-full border-[3px] border-petrol/25 border-t-petrol"
+      className="mt-6 block h-8 w-8 animate-spin rounded-full border-[3px] border-berry/25 border-t-berry"
     />
   );
 }

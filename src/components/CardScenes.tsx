@@ -128,7 +128,7 @@ export function ScoreScene({ size }: { size?: "lg" }) {
           strokeLinecap="round"
           strokeDasharray={RING_C}
           strokeDashoffset={RING_C * (1 - value / 100)}
-          style={{ stroke: "var(--color-accent)" }}
+          style={{ stroke: "var(--color-berry)" }}
         />
       </svg>
       <span className={`font-display absolute inset-0 flex items-center justify-center font-medium text-ink tabular-nums ${lg ? "text-3xl" : "text-xl"}`}>

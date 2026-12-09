@@ -321,7 +321,7 @@ function ScoreView() {
                 className="flex items-center gap-3 text-[15px] text-mist"
               >
                 {q.ok ? (
-                  <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-accent">
+                  <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-berry">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -683,7 +683,7 @@ export default async function Home() {
               },
             ].map((step) => (
               <div key={step.n}>
-                <p className="font-display text-sm font-medium text-accent">
+                <p className="font-display text-sm font-medium text-berry">
                   {step.n}
                 </p>
                 <h3 className="font-display mt-2 text-[17px] font-medium text-ink">
@@ -797,7 +797,7 @@ export default async function Home() {
               },
             ].map((step) => (
               <li key={step.n} className="flex gap-5">
-                <span className="font-display pt-0.5 text-sm font-medium text-accent">
+                <span className="font-display pt-0.5 text-sm font-medium text-berry">
                   {step.n}
                 </span>
                 <span>
@@ -1015,7 +1015,7 @@ export default async function Home() {
               </span>
             </div>
             <p className="mt-5 flex max-w-2xl items-center gap-2.5 text-mist">
-              <CheckIcon className="w-5 shrink-0 text-accent" />
+              <CheckIcon className="w-5 shrink-0 text-berry" />
               <span>
                 3 matches found — applications run inside your guardrails:
                 from 80%, at most 5 a day.

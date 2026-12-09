@@ -7,17 +7,17 @@
   --color-panel: #0a0a0a;
   --color-panel-2: #0d0d0d;
   --color-panel-3: #171717;
-  /* Hauptfarbe der Website (Nutzer-Korrektur 9. Dez. 2026, 20:58 Uhr):
-     Das helle Signalgrün ist gestrichen. Der Akzent ist jetzt direkt
-     aus dem dunklen Gradient-Grün der Reveal-Fläche abgeleitet —
-     tiefes Salbei (#43553d) als Anker, die Akzent-Stufen laufen
-     zwischen Anker und Glow-Salbei (#73806c): ruhig, edel, auf Creme
-     wie auf der dunklen Fläche tragfähig. Er trägt Preise, Score-
-     Elemente, Haken und Markierungen. Dazu als ZWEITE Akzentfarbe
-     ein tiefes Himbeer-Burgund (berry), fast Richtung Rosa, aber
-     gedeckt — nur sparsam: Live-Punkt, Scroll-Markierung, das eine
-     besondere Badge. In der App (.app-scope) zeigen alle Farb-Token
-     weiter auf Monochrom-Werte. */
+  /* Hauptfarbe der Website (Nutzer-Korrekturen 9. Dez. 2026, 20:58 +
+     21:21 Uhr): Das Salbei ist als Akzent gestrichen — KEIN Button
+     trägt jemals Grün (Buttons laufen über ink/night: schwarz/weiß),
+     und auch Score-Elemente, Haken, Schritt-Nummern und Markierungen
+     laufen jetzt über das tiefe Himbeer-Burgund (berry, #8a2a44-Familie).
+     Grün existiert auf der Website nur noch als Beimischung oben im
+     Scroll-Gradient, dessen Fläche überwiegend burgund-getönt ist.
+     Die accent-Token bleiben als technische Stufen bestehen (u. a.
+     für die dunklen Zonen oben auf der Seite, dort auf Burgund-Stufen
+     gesetzt); in der App (.app-scope) zeigen alle Farb-Token weiter
+     auf Monochrom-Werte. */
   --color-accent: #9caf92;
   --color-accent-light: #bcc9b0;
   --color-berry: #b85f78;
@@ -199,9 +199,13 @@ body {
 .btn-primary:hover {
   opacity: 0.88;
 }
+/* Button-Regel (Nutzer-Korrektur 9. Dez. 2026, 21:21 Uhr): KEIN Button
+   trägt jemals Grün — auch die petrol-Variante läuft deshalb exakt wie
+   der Primär-Button über ink/night (Lightmode schwarz, Darkmode weiß).
+   In der App (.app-scope) war die Variante ohnehin monochrom. */
 .btn-petrol {
-  background: var(--color-petrol);
-  color: #ffffff;
+  background: var(--color-ink);
+  color: var(--color-night);
 }
 .btn-petrol:hover {
   opacity: 0.9;
@@ -259,13 +263,16 @@ body {
 }
 
 /* Petrol-Chip: ruhige Marken-Markierung (Status, „Direct on Myulo“ …). */
+/* Chip (früher petrol): läuft seit der Farb-Korrektur (9. Dez. 2026,
+   21:21 Uhr) über das Burgund — in der App (.app-scope) ist das berry-
+   Token monochrom, der Chip bleibt dort grau. */
 .chip-petrol {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-petrol) 10%, transparent);
-  color: var(--color-petrol);
+  background: color-mix(in srgb, var(--color-berry) 10%, transparent);
+  color: var(--color-berry);
   font-weight: 500;
 }
 
@@ -332,7 +339,7 @@ body {
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse 62% 100% at 50% 0%,
-    color-mix(in srgb, var(--color-petrol-light) 30%, transparent),
+    color-mix(in srgb, var(--color-berry-light) 26%, transparent),
     transparent 70%
   );
   filter: blur(12px);
@@ -359,13 +366,17 @@ body {
   inset-inline: 0;
   top: 0;
   height: clamp(470px, 74vh, 650px);
+  /* Farb-Korrektur (9. Dez. 2026, 21:21 Uhr): die dunkle Startzone ist
+     jetzt burgund-getöntes Fast-Schwarz statt grünlich — sie läuft wie
+     bisher in einem langen, weichen Verlauf nach unten ins Creme aus,
+     keine harte Kante. */
   background: linear-gradient(
     180deg,
-    #0c0f0a 0%,
-    #12160f 40%,
-    rgba(18, 22, 15, 0.9) 62%,
-    rgba(18, 22, 15, 0.48) 82%,
-    rgba(18, 22, 15, 0) 100%
+    #0d0a0d 0%,
+    #150f13 40%,
+    rgba(21, 15, 19, 0.9) 62%,
+    rgba(21, 15, 19, 0.48) 82%,
+    rgba(21, 15, 19, 0) 100%
   );
   pointer-events: none;
 }
@@ -377,12 +388,12 @@ body {
   --color-ink: #f2f3ee;
   --color-mist: #c9ccc0;
   --color-fog: #9aa08c;
-  --color-night: #12160f;
-  --color-panel: #1b1f18;
-  --color-panel-2: #22271e;
-  --color-panel-3: #2a3024;
-  --color-accent: #9caf92;
-  --color-accent-light: #bcc9b0;
+  --color-night: #150f13;
+  --color-panel: #1f181d;
+  --color-panel-2: #292027;
+  --color-panel-3: #332931;
+  --color-accent: #cf8296;
+  --color-accent-light: #dfa9b8;
   --color-berry: #cf8296;
   --color-berry-light: #dfa9b8;
 }
@@ -394,12 +405,12 @@ body {
   --color-ink: #f2f3ee;
   --color-mist: #c9ccc0;
   --color-fog: #9aa08c;
-  --color-night: #12160f;
-  --color-panel: #1b1f18;
-  --color-panel-2: #22271e;
-  --color-panel-3: #2a3024;
-  --color-accent: #9caf92;
-  --color-accent-light: #bcc9b0;
+  --color-night: #150f13;
+  --color-panel: #1f181d;
+  --color-panel-2: #292027;
+  --color-panel-3: #332931;
+  --color-accent: #cf8296;
+  --color-accent-light: #dfa9b8;
   --color-berry: #cf8296;
   --color-berry-light: #dfa9b8;
   background: transparent;
@@ -408,14 +419,18 @@ body {
 }
 
 /* ---------- Gradient Reveal (Scroll-Flow): Eine dunkle Fläche mit
-   weicher salbeigrüner Verlaufskante zieht beim Scrollen vom Hero in
-   den zweiten Abschnitt — der Abschnitt wird dunkel (grünliches
-   Fast-Schwarz), seine Unterkante läuft weich ins Creme des dritten
-   Abschnitts aus. --reveal (0..1) setzt die ScrollFlow-Komponente
-   scroll-gekoppelt; die Text-Tokens des Inhalts mischen synchron von
-   dunkel nach hell, damit nie Text auf gleichfarbigem Grund steht.
-   Im Darkmode ist die Fläche nur eine Nuance tiefer als der Grund —
-   der Effekt bleibt als ruhiger Glow lesbar. ---------- */
+   weicher Verlaufskante zieht beim Scrollen vom Hero in den zweiten
+   Abschnitt — der Abschnitt wird dunkel, seine Unterkante läuft weich
+   ins Creme des dritten Abschnitts aus. --reveal (0..1) setzt die
+   ScrollFlow-Komponente scroll-gekoppelt; die Text-Tokens des Inhalts
+   mischen synchron von dunkel nach hell, damit nie Text auf
+   gleichfarbigem Grund steht.
+   Farb-Korrektur (Nutzer, 9. Dez. 2026, 21:21/21:22 Uhr): Die Fläche
+   ist jetzt überwiegend BURGUND-getöntes Fast-Schwarz — Grün bleibt
+   nur als Beimischung ganz oben, wo die Fläche an die Hero-Zone
+   anschließt. NIEMALS scharfe Kanten: Die Fläche federt oben über
+   eine Maske ein und löst sich nach unten über einen langen Alpha-
+   Verlauf in den hellen Grund auf (Referenz: Annnimate-Screens). ---------- */
 .scroll-flow {
   --reveal: 0;
   --edge-o: 0;
@@ -425,11 +440,11 @@ body {
   inset: 0;
   background: linear-gradient(
     180deg,
-    #242b1f 0%,
-    #161a13 16%,
-    #11140e 52%,
-    #11140e 88%,
-    rgba(17, 20, 14, 0) 100%
+    #25241c 0%,
+    #20141a 14%,
+    #170e13 38%,
+    #170e13 72%,
+    rgba(23, 14, 19, 0) 100%
   );
   clip-path: inset(0 0 calc((1 - var(--reveal)) * 100%) 0);
   /* Weiche Oberkante (Nutzer-Korrektur 9. Dez. 2026): KEINE harte Kante
@@ -453,8 +468,8 @@ body {
   transform: translateY(-50%);
   background: radial-gradient(
     ellipse 55% 100% at 50% 50%,
-    rgba(115, 128, 108, 0.55),
-    rgba(88, 107, 79, 0.26) 45%,
+    rgba(207, 130, 150, 0.5),
+    rgba(138, 42, 68, 0.27) 45%,
     transparent 72%
   );
   filter: blur(28px);
@@ -512,8 +527,11 @@ body {
    Darkmode die helle Fassung (Weiß) — Petrol auf Schwarz wäre zu dunkel
    und das Zeichen würde untergehen. Auf weißen Kacheln/Chips gilt weiter
    tone="petrol" (LogoMark), dort bleibt es in beiden Modi Petrol. */
+/* Marken-Glyphe auf der Seitenfläche: seit der Farb-Korrektur
+   (9. Dez. 2026, 21:21 Uhr) Fast-Schwarz/Weiß statt Salbei — Grün
+   bleibt nur noch als Beimischung im Scroll-Gradient. */
 .glyph-brand {
-  color: var(--color-petrol);
+  color: var(--color-ink);
 }
 [data-theme="dark"] .glyph-brand {
   color: #ffffff;
@@ -672,8 +690,8 @@ body {
     0 32px 56px -28px rgba(20, 23, 17, 0.22);
 }
 
-/* Einmaliger, ruhiger Lichtlauf in Salbei über die Produkt-Karte, sobald
-   sie eingeblendet wird — danach steht die Karte still. */
+/* Einmaliger, ruhiger Lichtlauf in Burgund über die Produkt-Karte,
+   sobald sie eingeblendet wird — danach steht die Karte still. */
 .preview-card::after {
   content: "";
   position: absolute;
@@ -681,7 +699,7 @@ body {
   background: linear-gradient(
     105deg,
     transparent 42%,
-    color-mix(in srgb, var(--color-petrol-light) 16%, transparent) 50%,
+    color-mix(in srgb, var(--color-berry-light) 14%, transparent) 50%,
     transparent 58%
   );
   transform: translateX(-110%);

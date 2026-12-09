@@ -167,7 +167,7 @@ function NodeInner({ n }: { n: Node }) {
     return (
       <span
         style={{ ...style, fontSize: Math.round(n.size * 0.25) }}
-        className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-accent font-display font-semibold text-white"
+        className="mosaic-float card-shadow flex h-full w-full items-center justify-center rounded-full bg-berry font-display font-semibold text-white"
       >
         +48
       </span>

@@ -123,7 +123,7 @@ export default async function DashboardPreview() {
                   {m.title}
                 </h4>
                 <p className="mt-1 text-sm text-fog">{m.facts[lang]}</p>
-                <p className="mt-2 text-[11px] font-medium tracking-wider text-accent uppercase">
+                <p className="mt-2 text-[11px] font-medium tracking-wider text-berry uppercase">
                   {m.status[lang]}
                 </p>
               </div>

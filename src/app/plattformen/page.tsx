@@ -290,15 +290,15 @@ export default async function PlattformenPage() {
             </p>
             <ol className="mt-6 flex max-w-3xl flex-col gap-3 leading-relaxed text-mist">
               <li className="flex gap-3">
-                <span className="font-display font-medium text-petrol">1.</span>
+                <span className="font-display font-medium text-berry">1.</span>
                 <span>{de ? "Einmal verbinden, in deiner eigenen Sitzung — kein Passwort verlässt je deinen Browser." : "Connect once, in your own session — no password ever leaves your browser."}</span>
               </li>
               <li className="flex gap-3">
-                <span className="font-display font-medium text-petrol">2.</span>
+                <span className="font-display font-medium text-berry">2.</span>
                 <span>{de ? "Der Agent sammelt neue Projekte live und liest sie als strukturierte Projekte — nichts anderes." : "The agent collects new projects live and reads them as structured projects — nothing else."}</span>
               </li>
               <li className="flex gap-3">
-                <span className="font-display font-medium text-petrol">3.</span>
+                <span className="font-display font-medium text-berry">3.</span>
                 <span>{de ? "Jedes Projekt erscheint mit Score und Begründung; über deiner Schwelle bewirbt sich der Agent. Offizielle APIs kommen dazu, wo Plattformen sie anbieten." : "Every project appears with a score and a reason; above your threshold, the agent applies. Official APIs plug in where platforms offer them."}</span>
               </li>
             </ol>

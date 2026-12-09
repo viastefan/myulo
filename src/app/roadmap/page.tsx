@@ -87,7 +87,7 @@ export default async function RoadmapPage() {
               <div className="flex items-start gap-5">
                 <span
                   aria-hidden="true"
-                  className="font-display shrink-0 text-[26px] leading-none font-medium text-petrol"
+                  className="font-display shrink-0 text-[26px] leading-none font-medium text-berry"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>

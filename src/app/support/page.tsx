@@ -34,12 +34,12 @@ export default async function SupportPage() {
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <a
             href="mailto:stefandirnberger@viawen.com"
-            className="press flex flex-col rounded-[24px] bg-petrol p-6 text-white"
+            className="press flex flex-col rounded-[24px] bg-ink p-6 text-night"
           >
             <span className="font-display text-lg font-medium">
               {de ? "Schreib uns" : "Email us"}
             </span>
-            <span className="mt-2 text-sm leading-relaxed text-white/80">
+            <span className="mt-2 text-sm leading-relaxed text-night/70">
               {de
                 ? "stefandirnberger@viawen.com — für alles: Konto, Postings, Abrechnung, Feedback."
                 : "stefandirnberger@viawen.com — for everything: account, postings, billing, feedback."}

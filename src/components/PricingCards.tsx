@@ -8,9 +8,10 @@ import Link from "next/link";
  * ein App-Icon, kein nacktes Zeichen), straffer Listen-Rhythmus.
  * Hierarchie (Feinschliff 9. Dez. 2026): Preis-Ziffer als großer Anker,
  * Stufenname ruhig darüber, Laufzeit-Notiz dezent in fog, Feature-Text
- * 15 px. Der Akzent läuft über das accent-Token — auf der Website ist
- * das seit der Korrektur (9. Dez. 2026, 20:31 Uhr) das moderne
- * Hauptgrün; das alte Salbei-Grün der Preise ist gestrichen.
+ * 15 px. Farb-Regel (Nutzer-Korrektur 9. Dez. 2026, 21:21 Uhr): KEIN
+ * Grün an den Preisen — die CTA läuft wie überall schwarz/weiß
+ * (ink/night), der Akzent ist das Burgund (berry): Haken-Chips,
+ * Ring und Tönung der empfohlenen Karte, Garantie-Schild.
  */
 
 export type PriceTier = {
@@ -28,7 +29,7 @@ export function PriceCheck({ className = "h-[22px] w-[22px]" }: { className?: st
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full bg-accent ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-berry ${className}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -59,7 +60,7 @@ export default function PricingCards({
           key={tier.name}
           className={
             tier.highlighted
-              ? "flex flex-col rounded-[28px] bg-accent/[0.05] p-7 shadow-[var(--shadow-lift)] ring-2 ring-accent sm:p-8 lg:-translate-y-2"
+              ? "flex flex-col rounded-[28px] bg-berry/[0.05] p-7 shadow-[var(--shadow-lift)] ring-2 ring-berry sm:p-8 lg:-translate-y-2"
               : "flex flex-col rounded-[28px] bg-panel p-7 ring-1 ring-ink/10 sm:p-8"
           }
         >
@@ -90,7 +91,7 @@ export default function PricingCards({
           </ul>
 
           {tier.guarantee && (
-            <p className="mt-6 flex items-start gap-2.5 rounded-2xl bg-accent/[0.07] p-4 text-[15px] leading-relaxed text-ink">
+            <p className="mt-6 flex items-start gap-2.5 rounded-2xl bg-ink/[0.04] p-4 text-[15px] leading-relaxed text-ink">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -98,7 +99,7 @@ export default function PricingCards({
                 strokeWidth={1.8}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent"
+                className="mt-0.5 h-[18px] w-[18px] shrink-0 text-berry"
                 aria-hidden="true"
               >
                 <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
@@ -118,7 +119,7 @@ export default function PricingCards({
               href="/#warteliste"
               className={
                 tier.highlighted
-                  ? "font-display flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-base font-medium text-white transition hover:bg-accent/90"
+                  ? "font-display flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-5 py-3 text-base font-medium text-night transition hover:bg-ink/85"
                   : "font-display flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-5 py-3 text-base font-medium text-night transition hover:bg-ink/85"
               }
             >

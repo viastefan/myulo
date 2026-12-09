@@ -71,8 +71,8 @@ export default async function FreelancerDocsPage() {
       <DocSection title={de ? "Direkt-Jobs auf Myulo" : "Direct jobs on Myulo"}>
         <p>
           {de
-            ? "Jobs, die Clients direkt auf Myulo posten, erscheinen in derselben Ansicht, markiert mit einem petrolfarbenen „Direkt auf Myulo“-Zeichen — Quick Jobs tragen eine Extra-Markierung. Ein Klick bewirbt dich mit deinem Profil; die Bewerbung landet im Postfach des Clients und in deiner eigenen Bewerbungsliste."
-            : "Jobs that clients post directly on Myulo appear in the same view, marked with a petrol “Direct on Myulo” badge — quick jobs carry an extra marker. One click applies with your profile; the application lands in the client’s inbox and in your own application list."}
+            ? "Jobs, die Clients direkt auf Myulo posten, erscheinen in derselben Ansicht, markiert mit einem dunklen „Direkt auf Myulo“-Zeichen — Quick Jobs tragen eine Extra-Markierung. Ein Klick bewirbt dich mit deinem Profil; die Bewerbung landet im Postfach des Clients und in deiner eigenen Bewerbungsliste."
+            : "Jobs that clients post directly on Myulo appear in the same view, marked with a dark “Direct on Myulo” badge — quick jobs carry an extra marker. One click applies with your profile; the application lands in the client’s inbox and in your own application list."}
         </p>
       </DocSection>
     </>

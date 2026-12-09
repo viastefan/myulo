@@ -30,14 +30,14 @@ function SuccessCheck() {
         cy="36"
         r="34"
         fill="none"
-        stroke="var(--color-accent)"
+        stroke="var(--color-berry)"
         strokeWidth="2.5"
       />
       <path
         className="sc-mark"
         d="M22 37.5 L32 47 L51 26"
         fill="none"
-        stroke="var(--color-accent)"
+        stroke="var(--color-berry)"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"

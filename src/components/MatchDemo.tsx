@@ -142,7 +142,7 @@ export default function MatchDemo() {
               <div className="flex flex-1 flex-col items-center justify-center rounded-[20px] bg-panel px-6 py-14 text-center ring-1 ring-ink/10">
                 <span
                   aria-hidden="true"
-                  className="h-10 w-10 animate-spin rounded-full border-2 border-ink/15 border-t-accent"
+                  className="h-10 w-10 animate-spin rounded-full border-2 border-ink/15 border-t-berry"
                 />
                 <p className="font-display mt-5 text-[15px] font-medium text-ink">
                   {de ? "Claude liest die Ausschreibung …" : "Claude is reading the job post …"}
