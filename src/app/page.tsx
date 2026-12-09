@@ -478,7 +478,7 @@ export default async function Home() {
           salbeigrüner Verlaufskante über diesen Abschnitt (ScrollFlow);
           der Folgeabschnitt (Preise) ist wieder hell. ---------- */}
       <ScrollFlow>
-        <div className="shell pt-20 pb-28 sm:pt-28 sm:pb-36">
+        <div className="shell pt-20 pb-40 sm:pt-28 sm:pb-48">
         <Reveal>
           <div className="max-w-4xl">
             <p className="font-display t-h2 t-statement text-ink">
