@@ -26,6 +26,13 @@ export type ApiTokenMeta = {
 type StoredToken = ApiTokenMeta & { hash: string };
 type TokenFile = { tokens: StoredToken[] };
 
+/** Index-Eintrag pro Token-Hash. Trägt auch lastUsedAt — bewusst
+ * NICHT in der Nutzer-Datei: verifyApiToken schreibt bei jedem
+ * Zugriff hierher, und ein Schreibzugriff auf die Nutzer-Datei aus
+ * dem Lese-Pfad konnte einen Widerruf durch einen veralteten Stand
+ * wieder überschreiben (Race, beim Stufe-D-Livecheck gefunden). */
+type TokenIndex = { email: string; id: string; lastUsedAt?: string | null };
+
 const MAX_TOKENS_PER_USER = 5;
 
 function hashToken(plaintext: string): string {
@@ -94,18 +101,33 @@ async function deleteKey(key: string): Promise<void> {
   }
 }
 
+/** Index-Eintrag ungültig machen (Tombstone). Sicherer als ein
+ * Delete über den Pfadnamen: Der Eintrag bleibt adressierbar und
+ * sagt eindeutig „widerrufen" — kein Cache-/Race-Fenster, in dem ein
+ * alter Stand das Token wieder gültig wirken lässt. */
+async function tombstoneIndex(hash: string, id: string): Promise<void> {
+  await writeJson(indexKey(hash), { email: "", id, revoked: true });
+}
+
 async function loadFile(email: string): Promise<TokenFile> {
   return (await readJson<TokenFile>(userKey(email))) ?? { tokens: [] };
 }
 
 export async function listApiTokens(email: string): Promise<ApiTokenMeta[]> {
   const file = await loadFile(email);
-  return file.tokens.map(({ id, name, createdAt, lastUsedAt }) => ({
-    id,
-    name,
-    createdAt,
-    lastUsedAt,
-  }));
+  // lastUsedAt steht im Index (siehe TokenIndex) — Nutzer-Datei ist
+  // nur der Fallback für Alt-Einträge aus der Stufe-B-Zeit.
+  return Promise.all(
+    file.tokens.map(async (t) => {
+      const index = await readJson<TokenIndex>(indexKey(t.hash));
+      return {
+        id: t.id,
+        name: t.name,
+        createdAt: t.createdAt,
+        lastUsedAt: index?.lastUsedAt ?? t.lastUsedAt,
+      };
+    }),
+  );
 }
 
 export async function createApiToken(
@@ -126,7 +148,11 @@ export async function createApiToken(
   const hash = hashToken(plaintext);
   file.tokens.push({ ...meta, hash });
   await writeJson(userKey(email), file);
-  await writeJson(indexKey(hash), { email: email.trim().toLowerCase(), id: meta.id });
+  await writeJson(indexKey(hash), {
+    email: email.trim().toLowerCase(),
+    id: meta.id,
+    lastUsedAt: null,
+  } satisfies TokenIndex);
   return { token: plaintext, meta };
 }
 
@@ -139,22 +165,31 @@ export async function revokeApiToken(
   if (!target) return false;
   file.tokens = file.tokens.filter((t) => t.id !== id);
   await writeJson(userKey(email), file);
+  await tombstoneIndex(target.hash, target.id);
   await deleteKey(indexKey(target.hash));
   return true;
 }
 
-/** Token prüfen → Besitzer. Aktualisiert lastUsedAt (best-effort). */
+/**
+ * Token prüfen → Besitzer. Die Nutzer-Datei ist die Sperr-Quelle:
+ * Steht das Token dort nicht (mehr), ist es ungültig — egal, was ein
+ * Index-Eintrag noch sagt. lastUsedAt wird NUR in den Index
+ * geschrieben (best-effort), nie in die Nutzer-Datei: Ein veralteter
+ * Schreibzugriff von hier hat sonst einen Widerruf überschrieben.
+ */
 export async function verifyApiToken(
   plaintext: string,
 ): Promise<{ email: string; id: string } | null> {
   if (!plaintext.startsWith("myulo_") || plaintext.length < 20) return null;
   const hash = hashToken(plaintext);
-  const index = await readJson<{ email: string; id: string }>(indexKey(hash));
-  if (!index) return null;
+  const index = await readJson<TokenIndex>(indexKey(hash));
+  if (!index || !index.email) return null;
   const file = await loadFile(index.email);
   const stored = file.tokens.find((t) => t.id === index.id);
   if (!stored || stored.hash !== hash) return null;
-  stored.lastUsedAt = new Date().toISOString();
-  void writeJson(userKey(index.email), file).catch(() => undefined);
-  return index;
+  void writeJson(indexKey(hash), {
+    ...index,
+    lastUsedAt: new Date().toISOString(),
+  }).catch(() => undefined);
+  return { email: index.email, id: index.id };
 }
