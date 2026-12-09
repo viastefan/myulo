@@ -85,7 +85,7 @@ export default async function RoadmapPage() {
           {phasesFor(lang).map((phase) => (
             <article
               key={phase.title}
-              className="rounded-[24px] bg-panel p-6 sm:p-7"
+              className="card p-6 sm:p-7"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="font-display text-lg font-medium text-ink">

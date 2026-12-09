@@ -75,7 +75,7 @@ export default function ApiTokens() {
       <h2 className="font-display text-lg font-semibold text-ink">
         Works with Claude
       </h2>
-      <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-ink/65">
+      <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-mist">
         {de
           ? "Verbinde deinen Assistenten (Claude / Muse) per persönlichem Token: Er liest deine Matches und den Status deiner Bewerbungen — nur lesend, nur deine Daten. Aktionen folgen später mit denselben Leitplanken wie in der App."
           : "Connect your assistant (Claude / Muse) with a personal token: it reads your matches and your application status — read-only, your data only. Actions come later with the same guardrails as in the app."}
@@ -89,7 +89,7 @@ export default function ApiTokens() {
               : "Your token — shown only this once:"}
           </p>
           <p className="mt-2 font-mono text-sm break-all text-ink">{fresh}</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink/60">
+          <p className="mt-2 text-sm leading-relaxed text-mist">
             {de
               ? "Kopiere es jetzt in deinen Assistenten. Gespeichert wird bei Myulo nur ein Hash — verloren heißt: widerrufen und neu erstellen."
               : "Copy it into your assistant now. Myulo stores only a hash — if you lose it: revoke and create a new one."}
@@ -139,7 +139,7 @@ export default function ApiTokens() {
                 <p className="font-display text-[15px] font-semibold text-ink">
                   {t.name}
                 </p>
-                <p className="text-sm text-ink/55">
+                <p className="text-sm text-fog">
                   {de ? "Erstellt" : "Created"}{" "}
                   {new Date(t.createdAt).toLocaleDateString(de ? "de-DE" : "en-GB")}
                   {t.lastUsedAt
@@ -159,7 +159,7 @@ export default function ApiTokens() {
           ))}
         </ul>
       )}
-      <p className="mt-4 text-sm leading-relaxed text-ink/55">
+      <p className="mt-4 text-sm leading-relaxed text-fog">
         {de
           ? "Endpunkte: GET /api/claude/matches und GET /api/claude/applications — mit „Authorization: Bearer <Token>“. Details in der Doku unter /docs/claude."
           : "Endpoints: GET /api/claude/matches and GET /api/claude/applications — with “Authorization: Bearer <token>”. Details in the docs at /docs/claude."}

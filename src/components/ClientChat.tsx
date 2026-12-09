@@ -310,7 +310,7 @@ export default function ClientChat() {
       <h2 className="font-display text-lg font-semibold text-ink">
         {de ? "Per Chat zum passenden Freelancer" : "Find your freelancer by chat"}
       </h2>
-      <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-ink/65">
+      <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-mist">
         {de
           ? "Beschreibe deinen Bedarf in einem Satz — Myulo fragt kurz nach, erstellt daraus ein strukturiertes Briefing und zeigt dir sofort verfügbare Freelancer mit Score. Das Briefing postest du als Projekt oder sendest es direkt an die Besten. Regelbasierte Auswertung, bis die volle KI-Auswertung mit der Beta startet."
           : "Describe your need in one sentence — Myulo asks a few short questions, turns it into a structured briefing and shows you immediately available freelancers with a score. Post the briefing as a project or send it straight to the best matches. Rule-based evaluation until the full AI evaluation starts with the beta."}
@@ -346,7 +346,7 @@ export default function ClientChat() {
               <dl className="mt-3 space-y-1.5">
                 {briefing.rows.map((row) => (
                   <div key={row.label} className="flex gap-3 text-sm">
-                    <dt className="w-28 shrink-0 font-medium text-ink/50">
+                    <dt className="w-28 shrink-0 font-medium text-fog">
                       {row.label}
                     </dt>
                     <dd className="min-w-0 flex-1 font-medium text-ink">
@@ -355,7 +355,7 @@ export default function ClientChat() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-[13px] leading-relaxed text-ink/50">
+              <p className="mt-3 text-[13px] leading-relaxed text-fog">
                 {de
                   ? "Aus deinen Angaben strukturiert — ehrlich: noch regelbasiert, bis die KI-Auswertung mit dem Schlüssel startet."
                   : "Structured from your answers — honestly: still rule-based until the AI evaluation starts with the key."}
@@ -385,7 +385,7 @@ export default function ClientChat() {
                 </button>
               </div>
               {posted && (
-                <p className="mt-3 text-sm text-ink/60">
+                <p className="mt-3 text-sm text-mist">
                   {de
                     ? "Dein Projekt ist live — alle Freelancer sehen es in ihren Matches. "
                     : "Your project is live — every freelancer sees it in their matches. "}
@@ -416,18 +416,18 @@ export default function ClientChat() {
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-[15px] font-semibold text-ink">
                       {f.name}
-                      <span className="ml-2 text-sm font-normal text-ink/55">
+                      <span className="ml-2 text-sm font-normal text-fog">
                         {de ? f.role.de : f.role.en}
                       </span>
                     </p>
-                    <p className="mt-0.5 text-sm text-ink/60">
+                    <p className="mt-0.5 text-sm text-mist">
                       {f.place} · €{f.rateDay}
                       {de ? " / Tag" : " / day"} ·{" "}
                       {f.availableFrom === "now"
                         ? de ? "sofort verfügbar" : "available now"
                         : de ? "ab nächster Woche" : "from next week"}
                     </p>
-                    <p className="mt-0.5 text-sm text-ink/60">
+                    <p className="mt-0.5 text-sm text-mist">
                       {f.verifiedProjects}{" "}
                       {de ? "verifizierte Projekte" : "verified projects"} ·{" "}
                       {Math.round(f.responseRate * 100)} %{" "}
@@ -450,7 +450,7 @@ export default function ClientChat() {
             {sendError && (
               <p className="text-sm text-error" role="alert">{sendError}</p>
             )}
-            <p className="text-[13px] leading-relaxed text-ink/50">
+            <p className="text-[13px] leading-relaxed text-fog">
               {de
                 ? "Reihenfolge: Score zuerst — unter Gleichauf-Liegenden verteilt der konstante Flow fair. Die Anfrage landet direkt im Postfach des Freelancers."
                 : "Order: score first — among equals, the constant flow shares fairly. The request lands directly in the freelancer's inbox."}

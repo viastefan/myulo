@@ -47,7 +47,7 @@ export default async function SupportPage() {
           </a>
           <Link
             href="/docs"
-            className="press flex flex-col rounded-[24px] bg-panel p-6"
+            className="press flex flex-col card p-6"
           >
             <span className="font-display text-lg font-medium text-ink">
               {de ? "Dokumentation" : "Documentation"}
@@ -60,7 +60,7 @@ export default async function SupportPage() {
           </Link>
           <Link
             href="/faq"
-            className="press flex flex-col rounded-[24px] bg-panel p-6"
+            className="press flex flex-col card p-6"
           >
             <span className="font-display text-lg font-medium text-ink">
               FAQ

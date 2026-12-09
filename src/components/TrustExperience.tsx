@@ -54,7 +54,7 @@ export default function TrustExperience({
 }) {
   if (projects.length === 0) {
     return (
-      <p className="text-[15px] leading-relaxed text-ink/60">
+      <p className="text-[15px] leading-relaxed text-mist">
         {de
           ? "Noch keine Projekte hinterlegt. Abgeschlossene Projekte erscheinen hier — verifiziert, sobald ein Nachweis vorliegt."
           : "No projects recorded yet. Completed projects appear here — verified as soon as proof is on file."}
@@ -74,18 +74,18 @@ export default function TrustExperience({
               <p className="font-display text-[15px] font-semibold text-ink">
                 {p.title}
               </p>
-              <p className="text-[13px] whitespace-nowrap text-ink/50">
+              <p className="text-[13px] whitespace-nowrap text-fog">
                 {p.period}
               </p>
             </div>
-            <p className="mt-0.5 text-sm text-ink/60">
+            <p className="mt-0.5 text-sm text-mist">
               {p.source}
               {p.skills.length > 0 ? ` · ${p.skills.join(" · ")}` : ""}
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2.5">
               <TrustStatusChip status={p.status} de={de} />
               {p.proof && (
-                <span className="text-[13px] text-ink/50">
+                <span className="text-[13px] text-fog">
                   {de ? p.proof.de : p.proof.en}
                 </span>
               )}

@@ -42,7 +42,7 @@ export default function AgbPage() {
           Allgemeine Geschäftsbedingungen
         </h1>
 
-        <p className="mt-6 rounded-[20px] bg-panel px-5 py-4 text-sm leading-relaxed text-mist">
+        <p className="mt-6 card px-5 py-4 text-sm leading-relaxed text-mist">
           <strong className="font-medium text-ink">Entwurf:</strong> Diese
           Bedingungen sind ein Arbeitsentwurf und werden vor dem
           kommerziellen Start anwaltlich geprüft. Es gilt die jeweils hier

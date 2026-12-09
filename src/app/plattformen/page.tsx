@@ -208,7 +208,7 @@ export default async function PlattformenPage() {
               {platformDetails.map((p) => (
                 <article
                   key={p.name}
-                  className="rounded-[24px] bg-panel p-5 sm:p-6"
+                  className="card p-5 sm:p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

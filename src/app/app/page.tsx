@@ -100,7 +100,7 @@ function MatchRow({ match, de }: { match: Match; de: boolean }) {
           <span className="block truncate text-[15px] font-medium text-ink">
             {match.title}
           </span>
-          <span className="mt-0.5 block truncate text-sm text-ink/55">
+          <span className="mt-0.5 block truncate text-sm text-fog">
             {match.company} · {match.platform}
             {match.origin === "alert" ? (de ? " · Aus deinem Alert" : " · From your alert") : ""}
           </span>
@@ -160,7 +160,7 @@ export default async function OverviewPage() {
             <BigNumber>{received.length}</BigNumber>
             <TileLabel>{de ? "Bewerbungen erhalten, von verifizierten Profilen" : "Applications received, from verified profiles"}</TileLabel>
           </Tile>
-          <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6">
+          <div className="col-span-2 card p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="font-display text-lg font-medium text-ink">{de ? "Deine Postings" : "Your postings"}</h2>
               <Link href="/app/postings" className="text-sm font-medium text-petrol">
@@ -366,7 +366,7 @@ export default async function OverviewPage() {
         </Tile>
 
         {/* Letzte Matches, breit */}
-        <div className="col-span-2 rounded-[28px] bg-panel p-5 sm:p-6 lg:col-span-4">
+        <div className="col-span-2 card p-5 sm:p-6 lg:col-span-4">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-display text-lg font-medium text-ink">
               {de ? "Neueste Matches" : "Latest matches"}
@@ -389,7 +389,7 @@ export default async function OverviewPage() {
       {/* Netzwerk-Reihe im NetworkMosaic-Stil der Website: runde
           Porträts + runde Logo-Blasen + Petrol-Zähler, eine ruhige
           Zeile als wiederkehrendes Marken-Element der Übersicht. */}
-      <section className="mt-4 rounded-[28px] bg-panel p-5 sm:p-6">
+      <section className="mt-4 card p-5 sm:p-6">
         <div
           className="flex items-center gap-3 overflow-hidden sm:gap-4"
           aria-hidden="true"

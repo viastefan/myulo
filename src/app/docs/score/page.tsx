@@ -28,7 +28,7 @@ export default async function ScoreDocsPage() {
       </DocLead>
 
       {/* Beispiel: großer Ring + alle Komponenten */}
-      <section className="mt-10 rounded-[24px] bg-panel p-6 sm:p-7">
+      <section className="mt-10 card p-6 sm:p-7">
         <div className="flex flex-wrap items-center gap-6">
           <ScoreRing score={example.score} size={112} />
           <div className="min-w-48 flex-1">

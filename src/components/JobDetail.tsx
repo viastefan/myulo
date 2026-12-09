@@ -150,7 +150,7 @@ export function JobDetail({
         </div>
 
         {/* Score: Ring + stärkste Seite + Sprung ins Score-Detail */}
-        <section className="mt-8 flex items-center gap-5 rounded-[24px] bg-panel p-5 sm:p-6">
+        <section className="mt-8 flex items-center gap-5 card p-5 sm:p-6">
           <ScoreRing score={match.score} size={76} />
           <div className="min-w-0 flex-1">
             <p className="font-display text-[15px] font-semibold text-ink">
@@ -196,7 +196,7 @@ export function JobDetail({
 
         {/* Qualifikationen mit Haken-Chips wie auf der Preise-Seite */}
         {match.skills && match.skills.length > 0 && (
-          <section className="mt-3 rounded-[24px] bg-panel p-5 sm:p-6">
+          <section className="mt-3 card p-5 sm:p-6">
             <h3 className="font-display text-[17px] font-semibold text-ink">
               {de ? "Qualifikationen" : "Qualifications"}
             </h3>
@@ -212,7 +212,7 @@ export function JobDetail({
         )}
 
         {/* Überblick */}
-        <section className="mt-3 rounded-[24px] bg-panel p-5 sm:p-6">
+        <section className="mt-3 card p-5 sm:p-6">
           <h3 className="font-display text-[17px] font-semibold text-ink">
             {de ? "Überblick" : "Job overview"}
           </h3>
@@ -233,7 +233,7 @@ export function JobDetail({
           </p>
         )}
         {draft && draftOpen && (
-          <div className="mt-4 rounded-[24px] bg-panel p-5 sm:p-6">
+          <div className="mt-4 card p-5 sm:p-6">
             <p className="text-xs font-medium tracking-wider text-fog uppercase">
               {de
                 ? "Entwurf von Claude — vor dem Senden immer prüfen"

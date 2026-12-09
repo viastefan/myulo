@@ -97,7 +97,7 @@ export default async function DocsIndexPage() {
           <Link
             key={card.href}
             href={card.href}
-            className="press flex flex-col rounded-[24px] bg-panel p-5 sm:p-6"
+            className="press flex flex-col card p-5 sm:p-6"
           >
             <span className="font-display text-lg font-medium text-ink">
               {card.title}

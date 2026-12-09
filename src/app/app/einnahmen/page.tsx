@@ -23,12 +23,12 @@ function KpiStat({
   sub: string;
 }) {
   return (
-    <div className="rounded-[24px] bg-panel p-5 sm:p-6">
+    <div className="card p-5 sm:p-6">
       <p className="font-display text-4xl font-medium tracking-tight text-ink">
         {value}
       </p>
       <p className="mt-2 text-sm font-medium text-ink">{label}</p>
-      <p className="mt-0.5 text-[13px] text-ink/50">{sub}</p>
+      <p className="mt-0.5 text-[13px] text-fog">{sub}</p>
     </div>
   );
 }
@@ -91,7 +91,7 @@ export default async function EinnahmenPage() {
                     className={`text-xs whitespace-nowrap ${
                       isCurrent
                         ? "font-medium text-ink"
-                        : "font-medium text-ink/50"
+                        : "font-medium text-fog"
                     }`}
                   >
                     {eur.format(m.amount)}
@@ -109,7 +109,7 @@ export default async function EinnahmenPage() {
                     className={`text-xs ${
                       isCurrent
                         ? "font-medium text-ink"
-                        : "font-medium text-ink/50"
+                        : "font-medium text-fog"
                     }`}
                   >
                     {m.label}
@@ -127,7 +127,7 @@ export default async function EinnahmenPage() {
           <h2 className="font-display text-lg font-medium text-ink">
             {de ? "Monat für Monat" : "Month by month"}
           </h2>
-          <span className="text-[13px] text-ink/50">
+          <span className="text-[13px] text-fog">
             {de ? "Veränderung zum Vormonat" : "Change vs. previous month"}
           </span>
         </div>
@@ -148,7 +148,7 @@ export default async function EinnahmenPage() {
                     className={`text-sm ${
                       delta !== null && delta > 0
                         ? "text-accent"
-                        : "text-ink/50"
+                        : "text-fog"
                     }`}
                   >
                     {delta === null
@@ -180,7 +180,7 @@ export default async function EinnahmenPage() {
                 <span className="block truncate text-[15px] font-medium text-ink">
                   {inv.label}
                 </span>
-                <span className="mt-0.5 block truncate text-sm text-ink/55">
+                <span className="mt-0.5 block truncate text-sm text-fog">
                   {inv.project} · {inv.due}
                 </span>
               </span>

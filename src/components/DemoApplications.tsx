@@ -53,7 +53,7 @@ export default function DemoApplications() {
           {demoApplications.map((a) => {
             const isOpen = openId === a.id;
             return (
-              <div key={a.id} className="rounded-[24px] bg-panel p-5 sm:p-6">
+              <div key={a.id} className="card p-5 sm:p-6">
                 <div className="grid gap-2 sm:grid-cols-[1fr_140px_150px_170px] sm:gap-4">
                   <p className="font-display font-medium text-ink">{a.project}</p>
                   <p className="text-sm text-mist">{a.platform}</p>
@@ -66,7 +66,7 @@ export default function DemoApplications() {
                     </span>
                   </p>
                 </div>
-                <p className="mt-2 text-sm text-ink/55">{a.note}</p>
+                <p className="mt-2 text-sm text-fog">{a.note}</p>
 
                 {a.draft && (
                   <>

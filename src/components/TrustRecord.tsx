@@ -35,7 +35,7 @@ export function TrustStatusChip({
     );
   }
   return (
-    <span className="inline-flex items-center rounded-full bg-ink/[0.07] px-2.5 py-1 text-xs font-semibold text-ink/60">
+    <span className="inline-flex items-center rounded-full bg-ink/[0.07] px-2.5 py-1 text-xs font-semibold text-mist">
       {de ? "Selbst angegeben" : "Self-reported"}
     </span>
   );
@@ -52,7 +52,7 @@ export default function TrustRecordList({
 }) {
   if (projects.length === 0) {
     return (
-      <p className="text-[15px] leading-relaxed text-ink/60">
+      <p className="text-[15px] leading-relaxed text-mist">
         {de
           ? "Noch keine Projekte hinterlegt. Abgeschlossene Projekte erscheinen hier — verifiziert, sobald ein Nachweis vorliegt."
           : "No projects recorded yet. Completed projects appear here — verified as soon as proof is on file."}
@@ -72,12 +72,12 @@ export default function TrustRecordList({
             </p>
             <TrustStatusChip status={p.status} de={de} />
           </div>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-mist">
             {p.source} · {p.period}
             {p.proof ? ` · ${de ? p.proof.de : p.proof.en}` : ""}
           </p>
           {!compact && p.skills.length > 0 && (
-            <p className="mt-1.5 text-sm text-ink/50">{p.skills.join(" · ")}</p>
+            <p className="mt-1.5 text-sm text-fog">{p.skills.join(" · ")}</p>
           )}
         </li>
       ))}

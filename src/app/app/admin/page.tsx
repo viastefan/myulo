@@ -43,7 +43,7 @@ export default async function AdminPage() {
       </p>
 
       {!data.storageConnected && (
-        <div className="mt-8 rounded-[24px] bg-panel p-5 sm:p-6">
+        <div className="mt-8 card p-5 sm:p-6">
           <h2 className="font-display text-lg font-medium text-ink">
             {de ? "Speicher noch nicht verbunden" : "Storage not connected yet"}
           </h2>
@@ -88,7 +88,7 @@ export default async function AdminPage() {
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-[24px] bg-panel p-5 sm:p-6"
+            className="card p-5 sm:p-6"
           >
             <p className="font-display text-4xl font-medium tracking-tight text-ink">
               {kpi.value}

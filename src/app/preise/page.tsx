@@ -208,7 +208,7 @@ export default async function PreisePage() {
           </div>
         </div>
 
-        <p className="mt-10 max-w-3xl text-[15px] leading-relaxed text-ink/55">
+        <p className="mt-10 max-w-3xl text-[15px] leading-relaxed text-fog">
           {de
             ? "Alle Preise zzgl. MwSt. Der Eintrag in die Warteliste ist kostenlos und begründet kein Abo; bezahlte Pläne starten zum Launch und sind monatlich kündbar."
             : "All prices exclude VAT. Joining the waitlist is free and creates no subscription; paid plans start at launch and can be cancelled monthly."}

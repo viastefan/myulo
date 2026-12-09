@@ -440,7 +440,7 @@ export default async function Home() {
                 <InstallButton />
                 <Link
                   href="#how-it-works"
-                  className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:text-ink/65"
+                  className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:text-mist"
                 >
                   {de ? "Mehr erfahren" : "Learn more"}
                 </Link>
@@ -598,7 +598,7 @@ export default async function Home() {
           </h2>
         </Reveal>
         <Reveal delay={120}>
-          <div className="mt-12 flex flex-wrap items-center gap-8 rounded-[24px] bg-panel p-6 ring-1 ring-ink/10 sm:p-8">
+          <div className="mt-12 flex flex-wrap items-center gap-8 card p-6 sm:p-8">
             <div className="flex flex-col items-center gap-2.5">
               <ScoreRing score={demoMatches[0].score} size={120} />
               <p className="text-[13px] text-fog">

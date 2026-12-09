@@ -413,7 +413,7 @@ export default function ProfilPage() {
       {/* Kopf-Karte nach dem Vorbild: großes Portrait, Name,
           Erfahrungs-Angabe, Verfügbarkeits-Status, zwei schwarze
           Pill-Buttons mit echten Aktionen, Bearbeiten-Knopf oben rechts. */}
-      <section className="relative mt-6 rounded-[28px] bg-panel p-6 sm:p-8">
+      <section className="relative mt-6 card p-6 sm:p-8">
         <button
           type="button"
           onClick={scrollToEdit}
@@ -507,7 +507,7 @@ export default function ProfilPage() {
       </section>
 
       {/* Über mich — aus dem Master-Profil zusammengesetzt. */}
-      <section className="mt-6 rounded-[24px] bg-panel p-5 sm:p-6">
+      <section className="mt-6 card p-5 sm:p-6">
         <h2 className="font-display text-lg font-semibold text-ink">
           {de ? "Über mich" : "About"}
         </h2>
@@ -530,13 +530,13 @@ export default function ProfilPage() {
 
       {/* Erfahrung: Trust-Record-Liste mit Plattform-Logo-Chips
           (Vorbild: Work-experience-Zeilen mit Firmen-Chips). */}
-      <section className="mt-6 rounded-[24px] bg-panel p-5 sm:p-6">
+      <section className="mt-6 card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-lg font-semibold text-ink">
               {de ? "Erfahrung — Trust Record" : "Experience — trust record"}
             </h2>
-            <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-ink/65">
+            <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-mist">
               {de
                 ? `${summary.verified} verifizierte Projekte aus ${summary.sources.length} Quellen — Auftraggeber sehen genau diese Historie bei deiner Bewerbung.`
                 : `${summary.verified} verified projects from ${summary.sources.length} sources — clients see exactly this history with your application.`}
@@ -549,7 +549,7 @@ export default function ProfilPage() {
         <div className="mt-5">
           <TrustExperience projects={demoTrustRecord.projects} de={de} />
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/55">
+        <p className="mt-4 text-sm leading-relaxed text-fog">
           {de
             ? "„Verifiziert“ steht nur, wo ein Nachweis hinterlegt ist — Nachweise entstehen aus abgeschlossenen Aufträgen über Myulo oder bestätigten Abschlüssen auf den Plattformen und lassen sich nicht kaufen."
             : "“Verified” only appears where proof is on file — proof comes from jobs completed through Myulo or confirmed completions on the platforms and cannot be bought."}
@@ -557,7 +557,7 @@ export default function ProfilPage() {
       </section>
 
       {/* Profil-Score: Wo stehe ich — und was hebt mich konkret? */}
-      <section className="mt-6 rounded-[24px] bg-panel p-5 sm:p-6">
+      <section className="mt-6 card p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-6">
           <ScoreRing score={profileScore.breakdown.total} size={104} />
           <div className="min-w-0 flex-1">
@@ -628,7 +628,7 @@ export default function ProfilPage() {
         <p className="font-display text-[15px] font-medium text-ink">
           {de ? "Lebenslauf hochladen — die KI baut dein Profil" : "Upload your CV — the AI builds your profile"}
         </p>
-        <p className="mt-1 text-sm leading-relaxed text-ink/60">
+        <p className="mt-1 text-sm leading-relaxed text-mist">
           {de
             ? "PDF oder Word — oder füge deinen Lebenslauf-Text unten ein und lass die KI die Felder ausfüllen."
             : "PDF or Word — or paste your CV text below and let the AI fill in the fields."}
@@ -676,7 +676,7 @@ export default function ProfilPage() {
         <p className="font-display text-[15px] font-medium text-ink">
           {de ? "Mit KI ausfüllen" : "Fill in with AI"}
         </p>
-        <p className="mt-1 text-sm leading-relaxed text-ink/60">
+        <p className="mt-1 text-sm leading-relaxed text-mist">
           {de
             ? "Füge deinen Lebenslauf oder dein Plattform-Profil ein — Claude liest Skills, Satz, Standort und Verfügbarkeit und füllt die Felder unten aus."
             : "Paste your CV or platform profile — Claude reads skills, rate, location and availability and fills in the fields below."}

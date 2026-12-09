@@ -69,7 +69,7 @@ export default function AssistantDrafts({
       <h1 className="font-display t-h2 font-medium text-ink">
         {de ? "Vom Assistenten vorbereitet" : "Prepared by your assistant"}
       </h1>
-      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/65">
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mist">
         {de
           ? "Entwürfe, die Claude über deine Works-with-Claude-Schnittstelle erstellt hat. Nichts geht ohne deine Freigabe raus — und jede gesendete Aktion steht hier mit Kanal-Vermerk."
           : "Drafts Claude created through your Works with Claude interface. Nothing goes out without your approval — and every sent action is listed here with its channel noted."}
@@ -80,12 +80,12 @@ export default function AssistantDrafts({
           {pending.map((d) => (
             <div
               key={d.id}
-              className="rounded-[24px] bg-panel p-5 sm:p-6"
+              className="card p-5 sm:p-6"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-display text-[15px] font-medium text-ink">
                   {d.jobTitle}
-                  <span className="ml-2 text-sm font-normal text-ink/55">
+                  <span className="ml-2 text-sm font-normal text-fog">
                     {d.company} · {d.platform} · {de ? "Score" : "score"}{" "}
                     {d.score}
                   </span>
@@ -122,7 +122,7 @@ export default function AssistantDrafts({
                         ? "Freigeben & senden"
                         : "Approve & send"}
                 </button>
-                <span className="text-sm text-ink/55">
+                <span className="text-sm text-fog">
                   {de ? "Entwurf vom" : "Draft from"} {formatDate(d.createdAt)}{" "}
                   · via Claude
                 </span>
@@ -140,13 +140,13 @@ export default function AssistantDrafts({
           {sent.map((d) => (
             <div
               key={d.id}
-              className="flex flex-wrap items-baseline justify-between gap-2 rounded-[24px] bg-panel p-5 sm:p-6"
+              className="flex flex-wrap items-baseline justify-between gap-2 card p-5 sm:p-6"
             >
               <div className="min-w-0">
                 <p className="font-display text-[15px] font-medium text-ink">
                   {d.jobTitle}
                 </p>
-                <p className="mt-0.5 text-sm text-ink/55">
+                <p className="mt-0.5 text-sm text-fog">
                   {d.company} · {d.platform} ·{" "}
                   {de ? "gesendet am" : "sent"}{" "}
                   {d.sentAt ? formatDate(d.sentAt) : "–"}

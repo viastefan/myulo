@@ -91,12 +91,12 @@ export default async function AgentPage() {
         <AgentSettings initial={settings} corePlatforms={corePlatforms} />
       </div>
 
-      <section className="mt-6 rounded-[28px] bg-panel p-5 sm:p-6">
+      <section className="mt-6 card p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-lg font-medium text-ink">
             {de ? "Match-Garantie" : "Match guarantee"}
           </h2>
-          <span className="text-[13px] text-ink/50">{de ? "Pro-Ziel" : "Pro target"}</span>
+          <span className="text-[13px] text-fog">{de ? "Pro-Ziel" : "Pro target"}</span>
         </div>
         <p className="mt-2 font-display text-xl font-medium text-ink">
           {de
@@ -120,7 +120,7 @@ export default async function AgentPage() {
         </p>
       </section>
 
-      <section className="mt-6 rounded-[28px] bg-panel p-5 sm:p-6">
+      <section className="mt-6 card p-5 sm:p-6">
         <h2 className="font-display text-lg font-medium text-ink">
           {de ? "Letzte Aktivität" : "Latest activity"}
         </h2>
@@ -149,7 +149,7 @@ export default async function AgentPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[13px] text-ink/50">
+        <p className="mt-3 text-[13px] text-fog">
           {de
             ? "Demo-Daten — deine echte Aktivität erscheint hier, sobald der Agent in deinen Sitzungen läuft."
             : "Demo data — your real activity appears here as soon as the agent runs in your sessions."}

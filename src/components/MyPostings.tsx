@@ -98,13 +98,13 @@ function PostingBlock({
   }
 
   return (
-    <article className="animate-row-in rounded-[24px] bg-panel p-5 sm:p-6">
+    <article className="animate-row-in card p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-display text-lg font-medium text-ink sm:text-xl">
             {job.title}
           </h2>
-          <p className="mt-1 text-sm text-ink/55">
+          <p className="mt-1 text-sm text-fog">
             {job.remote} · {job.duration} · €{job.budgetMin}–€{job.budgetMax} / day
             {job.category === "quick" ? " · Quick job" : ""}
           </p>

@@ -91,7 +91,7 @@ export function ScoreDetail({
           )}
         </div>
 
-        <section className="mt-10 rounded-[24px] bg-panel p-5 sm:p-6">
+        <section className="mt-10 card p-5 sm:p-6">
           <h3 className="font-display text-[17px] font-semibold text-ink">
             {lang === "de" ? "So setzt er sich zusammen" : "How it is built"}
           </h3>
@@ -101,7 +101,7 @@ export function ScoreDetail({
         </section>
 
         {breakdown.limiters.length > 0 && (
-          <section className="mt-3 rounded-[24px] bg-panel p-5 sm:p-6">
+          <section className="mt-3 card p-5 sm:p-6">
             <h3 className="font-display text-[17px] font-semibold text-ink">
               {lang === "de" ? "Warum nicht höher?" : "Why not higher?"}
             </h3>
@@ -139,7 +139,7 @@ export function ScoreDetail({
         )}
 
         {levers && levers.length > 0 && (
-          <section className="mt-3 rounded-[24px] bg-panel p-5 sm:p-6">
+          <section className="mt-3 card p-5 sm:p-6">
             <h3 className="font-display text-[17px] font-semibold text-ink">
               {lang === "de" ? "Deine nächsten Hebel" : "Your next levers"}
             </h3>

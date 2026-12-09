@@ -50,7 +50,7 @@ function PlatformRow({
   const isApiPlatform =
     platform.id === "freelancer-com" || platform.id === "remoteok";
   return (
-    <li className="flex flex-col rounded-[24px] bg-panel p-5 sm:p-6">
+    <li className="flex flex-col card p-5 sm:p-6">
       {/* Logo gross und frei stehend — kein Hintergrund, Originalfarben. */}
       <div className="flex min-h-[36px] items-center">
         {platform.logo ? (
@@ -74,7 +74,7 @@ function PlatformRow({
       <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
         {platform.description}
       </p>
-      <p className="mt-1.5 text-[13px] text-ink/50">
+      <p className="mt-1.5 text-[13px] text-fog">
         {platform.category} · {platform.volume}
       </p>
       <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5">
@@ -107,7 +107,7 @@ function PlatformRow({
           </>
         ) : (
           <>
-            <span className="rounded-full bg-ink/[0.06] px-3 py-1 text-xs font-medium text-ink/55">
+            <span className="rounded-full bg-ink/[0.06] px-3 py-1 text-xs font-medium text-fog">
               {de ? "Kommt bald" : "Coming soon"}
             </span>
             <button
@@ -165,7 +165,7 @@ export default async function PlattformenPage() {
               <h2 className="font-display text-xl font-medium tracking-tight text-ink">
                 {group.title}
               </h2>
-              <span className="text-[13px] text-ink/50">
+              <span className="text-[13px] text-fog">
                 {items.length}{" "}
                 {items.length === 1
                   ? "Plattform"

@@ -42,18 +42,18 @@ export default async function BewerbungenPage() {
           <h1 className="font-display t-h2 font-medium text-ink">
             {de ? "Direkt-Anfragen von Auftraggebern" : "Direct requests from clients"}
           </h1>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/65">
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mist">
             {de
               ? "Diese Auftraggeber haben dich über den Client-Chat direkt angefragt — ihre Anfrage ist die umgekehrte Bewerbung."
               : "These clients requested you directly through the client chat — their request is the reversed application."}
           </p>
           <div className="mt-6 flex flex-col gap-3">
             {requests.map((r) => (
-              <div key={r.id} className="rounded-[24px] bg-panel p-5 sm:p-6">
+              <div key={r.id} className="card p-5 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-display text-[15px] font-medium text-ink">
                     {r.clientName}
-                    <span className="ml-2 text-sm font-normal text-ink/55">
+                    <span className="ml-2 text-sm font-normal text-fog">
                       {de ? "gesendet am" : "sent"} {formatDate(r.createdAt)}
                     </span>
                   </p>
@@ -69,7 +69,7 @@ export default async function BewerbungenPage() {
                   </span>
                 </div>
                 <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-ink">{r.need}</p>
-                <p className="mt-1.5 text-sm text-ink/55">
+                <p className="mt-1.5 text-sm text-fog">
                   {de
                     ? categoryLabel(r.category as CategoryKey).de
                     : categoryLabel(r.category as CategoryKey).en}
@@ -89,12 +89,12 @@ export default async function BewerbungenPage() {
           </h1>
           <div className="mt-6 flex flex-col gap-3">
             {own.map((a) => (
-              <div key={a.id} className="flex flex-wrap items-baseline justify-between gap-2 rounded-[24px] bg-panel p-5 sm:p-6">
+              <div key={a.id} className="flex flex-wrap items-baseline justify-between gap-2 card p-5 sm:p-6">
                 <div className="min-w-0">
                   <p className="font-display text-[15px] font-medium text-ink">
                     {a.jobTitle}
                   </p>
-                  <p className="mt-0.5 text-sm text-ink/55">
+                  <p className="mt-0.5 text-sm text-fog">
                     {a.company} · {de ? "gesendet am" : "sent"} {formatDate(a.createdAt)}
                   </p>
                 </div>

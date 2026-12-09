@@ -118,7 +118,7 @@ export default function AlertsPanel({
       {/* So funktioniert das Modell */}
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         {steps.map((step) => (
-          <article key={step.n} className="rounded-[24px] bg-panel p-5 sm:p-6">
+          <article key={step.n} className="card p-5 sm:p-6">
             <span className="font-display text-xl font-medium text-ink/40">
               {step.n}
             </span>
@@ -220,7 +220,7 @@ export default function AlertsPanel({
           >
             {parsing ? (de ? "Wird ausgewertet …" : "Evaluating …") : de ? "Alert auswerten" : "Evaluate alert"}
           </button>
-          <span className="text-sm text-ink/55">
+          <span className="text-sm text-fog">
             {de ? "Das Ergebnis erscheint unten und in deinen Matches." : "The result appears below and in your matches."}
           </span>
         </div>
