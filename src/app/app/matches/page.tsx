@@ -30,9 +30,20 @@ export default async function MatchesPage() {
       .filter((a) => a.freelancerEmail === email)
       .map((a) => a.jobId),
   );
-  const directMatches = allJobs(market)
-    .filter((j) => j.status === "open" && j.clientEmail !== email)
+  // Feed-Politik wie im Dashboard: echte Direkt-Postings in die
+  // Hauptliste, Seed-Jobs nur in den Beispiel-Bereich unten.
+  const openJobs = allJobs(market).filter(
+    (j) => j.status === "open" && j.clientEmail !== email,
+  );
+  const directMatches = openJobs
+    .filter((j) => !j.seed)
     .map((j) => directJobToMatch(j, appliedJobIds));
+  const exampleMatches = [
+    ...openJobs
+      .filter((j) => j.seed)
+      .map((j) => directJobToMatch(j, appliedJobIds)),
+    ...demoMatches,
+  ];
 
   // Echte Bewerber je Direkt-Job — der Avatar-Stapel auf der Karte
   // (Design-Paket nach Vorbild) zeigt nur, was wirklich da ist.
@@ -41,7 +52,7 @@ export default async function MatchesPage() {
     (applicantsByJob[a.jobId] ??= []).push({ name: a.freelancerName });
   }
 
-  const allMatches = [...ownMatches, ...directMatches, ...demoMatches];
+  const allMatches = [...ownMatches, ...directMatches];
 
   return (
     <>
@@ -50,37 +61,37 @@ export default async function MatchesPage() {
           {de ? "Deine Matches heute" : "Your matches today"}
         </h1>
         <p className="text-sm text-fog">
-          {ownMatches.length > 0
+          {allMatches.length > 0
             ? de
-              ? `${ownMatches.length} aus deinen Alerts · plus Demo-Daten`
-              : `${ownMatches.length} from your alerts · plus demo data`
+              ? `${allMatches.length} echte Projekte passen zu dir`
+              : `${allMatches.length} real projects match you`
             : de
-              ? `${allMatches.length} von 128 Projekten passen zu dir`
-              : `${allMatches.length} of 128 projects match you`}
+              ? "Noch keine echten Projekte — Beispiele unten"
+              : "No real projects yet — examples below"}
         </p>
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        {ownMatches.length > 0 ? (
-          <>{de ? "Projekte aus deinen Alerts zuerst — jedes Projekt bewertet, mit Begründung." : "Projects from your alerts first — every project scored, with a reason."}</>
+        {allMatches.length > 0 ? (
+          <>{de ? "Projekte aus deinen Alerts und dem Marktplatz — jedes Projekt bewertet, mit Begründung." : "Projects from your alerts and the marketplace — every project scored, with a reason."}</>
         ) : de ? (
           <>
-            Jedes Projekt bewertet, mit Begründung. Demo-Daten —{" "}
+            Jedes Projekt bewertet, mit Begründung. Noch ist nichts Echtes da —{" "}
             <a
-              href="/app/alerts"
+              href="/app/plattformen"
               className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
             >
-              verbinde deine Alerts
+              verbinde deine erste Plattform
             </a>
             , um hier deine eigenen Projekte zu sehen.
           </>
         ) : (
           <>
-            Every project scored, with a reason. Demo data —{" "}
+            Every project scored, with a reason. Nothing real here yet —{" "}
             <a
-              href="/app/alerts"
+              href="/app/plattformen"
               className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
             >
-              connect your alerts
+              connect your first platform
             </a>{" "}
             to see your own projects here.
           </>
@@ -88,6 +99,33 @@ export default async function MatchesPage() {
       </p>
 
       <MatchList matches={allMatches} applicantsByJob={applicantsByJob} />
+
+      {/* Beispiele: Demo-Matches + Seed-Jobs, klar getrennt und
+          gekennzeichnet — keine echten Jobs. */}
+      {exampleMatches.length > 0 && (
+        <section
+          aria-label={de ? "Beispiele" : "Examples"}
+          className="mt-14"
+        >
+          <div className="flex items-center gap-2.5">
+            <h2 className="font-display text-xl font-medium tracking-tight text-ink">
+              {de ? "Beispiele" : "Examples"}
+            </h2>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-mist">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
+              {de ? "Keine echten Jobs" : "Not real jobs"}
+            </span>
+          </div>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mist">
+            {de
+              ? "So sehen Matches aus, sobald echte Projekte über deine Verbindungen eingehen."
+              : "This is what matches look like once real projects arrive through your connections."}
+          </p>
+          <div className="mt-5 opacity-75">
+            <MatchList matches={exampleMatches} applicantsByJob={{}} />
+          </div>
+        </section>
+      )}
     </>
   );
 }

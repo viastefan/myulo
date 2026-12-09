@@ -3,11 +3,7 @@ import { cookies } from "next/headers";
 import { SESSION_COOKIE, isAdminEmail, verifySessionToken } from "@/lib/auth";
 import { loadAlertStore } from "@/lib/alerts";
 import { loadAgentSettings } from "@/lib/agent";
-import {
-  demoApplications,
-  demoMatches,
-  type Match,
-} from "@/lib/data";
+import { demoMatches, type Match } from "@/lib/data";
 import { getLang } from "@/lib/i18n";
 import {
   allApplications,
@@ -15,7 +11,12 @@ import {
   directJobToMatch,
   loadMarketStore,
 } from "@/lib/market";
+import {
+  collaborationsForClient,
+  collaborationsForFreelancer,
+} from "@/lib/collaborations";
 import AppChat from "@/components/chat/AppChat";
+import CollaborationBar from "@/components/CollaborationBar";
 import { LogoGlyphAnimated } from "@/components/LogoMark";
 
 /**
@@ -87,8 +88,12 @@ export default async function OverviewPage() {
     const ownIds = new Set(ownJobs.map((j) => j.id));
     const received = allApplications(market).filter((a) => ownIds.has(a.jobId));
     const openCount = ownJobs.filter((j) => j.status === "open").length;
+    const clientCollabs = collaborationsForClient(market, email);
     return (
       <>
+        {/* Zusammenarbeits-Leiste: oben steht immer, wer mit wem
+            zusammenarbeitet — nur echte Marktplatz-Vorgänge. */}
+        <CollaborationBar items={clientCollabs} de={de} role="client" />
         {/* Ruhiger Einstieg wie beim Freelancer: zentrierter Hero, die
             Hauptaktion (Job posten) als eine große Pill — darunter Zahlen. */}
         <section className="mx-auto max-w-2xl pt-4 text-center sm:pt-10">
@@ -173,36 +178,76 @@ export default async function OverviewPage() {
     : { consent: { active: false, at: null }, matches: [] };
   const agentSettings = user ? await loadAgentSettings(user.email) : null;
 
-  // Dieselbe Match-Menge wie auf /app/matches: eigene Alerts +
-  // Direkt-Jobs des Marktplatzes + Demo-Daten.
+  // Feed-Politik (9. Dez. 2026): Der Haupt-Feed zeigt NUR echte Jobs —
+  // eigene Alert-Treffer (aus den eigenen Plattform-Sitzungen) und
+  // echte Direkt-Postings echter Client-Konten. Demo-Matches und
+  // Seed-Jobs erscheinen NICHT mehr als echte Inhalte, sondern nur
+  // noch unten in einem klar als „Beispiele" markierten Bereich.
   const market = await loadMarketStore();
   const email = user?.email.trim().toLowerCase() ?? "";
+  const ownRealApplications = allApplications(market).filter(
+    (a) => !a.seed && a.freelancerEmail === email,
+  );
   const appliedJobIds = new Set(
     allApplications(market)
       .filter((a) => a.freelancerEmail === email)
       .map((a) => a.jobId),
   );
-  const directMatches = allJobs(market)
-    .filter((j) => j.status === "open" && j.clientEmail !== email)
+  const openJobs = allJobs(market).filter(
+    (j) => j.status === "open" && j.clientEmail !== email,
+  );
+  const directMatches = openJobs
+    .filter((j) => !j.seed)
     .map((j) => directJobToMatch(j, appliedJobIds));
-  const allMatches = [...store.matches, ...directMatches, ...demoMatches];
+  const allMatches = [...store.matches, ...directMatches];
+  const exampleMatches: Match[] = [
+    ...openJobs
+      .filter((j) => j.seed)
+      .map((j) => directJobToMatch(j, appliedJobIds)),
+    ...demoMatches,
+  ];
 
   const newCount = allMatches.filter((m) => m.status === "New").length;
-  const openApplications = demoApplications.filter(
-    (a) => a.status === "Draft ready" || a.status === "Sent",
-  ).length;
-  const replies = demoApplications.filter(
-    (a) => a.status === "Reply received",
-  ).length;
+  const openApplications = ownRealApplications.length;
+  // Echte Antwort-Zustände gibt es im Marktplatz-Store noch nicht —
+  // ehrlich 0 statt Demo-Zahlen.
+  const replies = 0;
+  const collabs = collaborationsForFreelancer(market, email);
 
   return (
     <>
+      {/* Zusammenarbeits-Leiste: oben steht immer, wer mit wem
+          zusammenarbeitet (Vorbild Festag) — nur echte Vorgänge. */}
+      <div className="mx-auto w-full max-w-3xl">
+        <CollaborationBar items={collabs} de={de} role="freelancer" />
+      </div>
+
+      {/* Ehrlicher Leerzustand, solange noch keine echten Jobs da
+          sind: kein Fake-Feed, sondern der Weg zur ersten Verbindung. */}
+      {allMatches.length === 0 && (
+        <div className="card mx-auto mb-8 w-full max-w-3xl p-5 sm:p-6">
+          <h2 className="font-display text-lg font-medium text-ink">
+            {de
+              ? "Noch keine echten Projekte bei dir."
+              : "No real projects yet."}
+          </h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-mist">
+            {de
+              ? "Sobald du deine erste Plattform in deiner eigenen Sitzung verbindest, landen neue Projekte hier — bewertet, mit Begründung. Unten siehst du Beispiele, wie das aussieht."
+              : "As soon as you connect your first platform in your own session, new projects land here — scored, with a reason. Below you can see examples of how that looks."}
+          </p>
+          <Link
+            href="/app/plattformen"
+            className="press mt-4 inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-85"
+          >
+            {de ? "Verbinde deine erste Plattform" : "Connect your first platform"}
+          </Link>
+        </div>
+      )}
+
       {/* Die Chat-Startseite (Orchestration-Umbau): EIN Verlauf als
           Zentrale — Projekte als Reiter und Karten im Chat, Erklärungen
-          und Aktionen direkt darunter. Kein Bento-Raster mehr.
-          Die Demo-Kennzeichnung steht NICHT mehr auf der Startfläche
-          (Nutzer-Korrektur 9. Dez. 2026) — sie bleibt nur auf den
-          Seiten, die reine Beispiel-Zahlen zeigen (Einnahmen, Agent). */}
+          und Aktionen direkt darunter. Kein Bento-Raster mehr. */}
       <AppChat
         name={user?.name ?? ""}
         matches={allMatches}
@@ -215,6 +260,54 @@ export default async function OverviewPage() {
           agentDailyLimit: agentSettings?.dailyLimit ?? 5,
         }}
       />
+
+      {/* Beispiele — klar getrennt und gekennzeichnet, NICHT Teil des
+          echten Feeds: Demo-Matches + Seed-Direktjobs zeigen nur, wie
+          Karten mit echten Verbindungen aussehen. */}
+      {exampleMatches.length > 0 && (
+        <section
+          aria-label={de ? "Beispiele" : "Examples"}
+          className="mx-auto mt-12 w-full max-w-3xl"
+        >
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-[13px] font-semibold tracking-[0.08em] text-fog uppercase">
+              {de ? "Beispiele" : "Examples"}
+            </h2>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-mist">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
+              {de ? "Keine echten Jobs" : "Not real jobs"}
+            </span>
+          </div>
+          <p className="mt-2 text-sm text-mist">
+            {de
+              ? "So sehen deine Matches aus, sobald echte Projekte über deine Verbindungen eingehen."
+              : "This is what your matches look like once real projects arrive through your connections."}
+          </p>
+          <ul className="mt-4 flex flex-col gap-2.5">
+            {exampleMatches.slice(0, 4).map((m) => (
+              <li
+                key={m.id}
+                className="flex items-center gap-3 rounded-[18px] bg-ink/[0.03] px-4 py-3"
+              >
+                <span className="font-display text-lg font-semibold text-fog">
+                  {m.score}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-medium text-ink">
+                    {m.title}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[13px] text-mist">
+                    {m.company} · {m.platform}
+                  </span>
+                </span>
+                <span className="shrink-0 rounded-full bg-ink/8 px-2.5 py-1 text-xs font-medium text-mist">
+                  {de ? "Beispiel" : "Example"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

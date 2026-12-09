@@ -1,6 +1,16 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import platformsData from "@/data/platforms.json";
 import { getLang, type Lang } from "@/lib/i18n";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
+import { loadAlertStore } from "@/lib/alerts";
+import {
+  connectionGuide,
+  connectionState,
+  connectionSummary,
+  ingestedPlatformKeys,
+  type ConnectionState,
+} from "@/lib/connections";
 import AccountAssistant, {
   type AssistPlatform,
 } from "@/components/AccountAssistant";
@@ -42,14 +52,16 @@ const CORE_IDS = [
 function PlatformRow({
   platform,
   lang,
+  state,
 }: {
   platform: Platform;
   lang: Lang;
+  state: ConnectionState;
 }) {
   const de = lang === "de";
-  const isActive = platform.wave === 1 || platform.wave === 2;
   const isApiPlatform =
     platform.id === "freelancer-com" || platform.id === "remoteok";
+  const guide = connectionGuide(state, platform, de);
   return (
     <li className="flex flex-col card p-5 sm:p-6">
       {/* Logo gross und frei stehend — kein Hintergrund, Originalfarben. */}
@@ -78,17 +90,33 @@ function PlatformRow({
       <p className="mt-1.5 text-[13px] text-fog">
         {platform.category} · {platform.volume}
       </p>
+      {/* Ehrlicher Verbindungs-Flow (lib/connections.ts): was der
+          Nutzer in seiner eigenen Sitzung tut — und was Myulo dann
+          übernimmt. Kein Fake-„verbunden": „Verbunden" steht nur,
+          wenn von dieser Plattform schon echte Jobs eingegangen sind. */}
+      <p className="mt-3 text-[13px] leading-relaxed text-mist">
+        {guide.userStep}
+      </p>
+      <p className="mt-1 text-[13px] leading-relaxed text-fog">
+        {guide.agentStep}
+      </p>
       <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5">
-        {isActive ? (
+        {state === "connected" ? (
           <>
             <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
-              {isApiPlatform
-                ? de
-                  ? "API-Verbindung"
-                  : "API connection"
-                : de
-                  ? "Alert-Verbindung"
-                  : "Alert connection"}
+              {de ? "Verbunden" : "Connected"}
+            </span>
+            <Link
+              href="/app/matches"
+              className="glass-btn inline-flex min-h-[44px] items-center justify-center rounded-full px-4 py-2 text-sm font-medium"
+            >
+              {de ? "Jobs ansehen" : "View jobs"}
+            </Link>
+          </>
+        ) : state === "ready" ? (
+          <>
+            <span className="rounded-full bg-ink/[0.06] px-3 py-1 text-xs font-medium text-ink">
+              {de ? "Bereit zur Verbindung" : "Ready to connect"}
             </span>
             {isApiPlatform ? (
               <Link
@@ -109,7 +137,7 @@ function PlatformRow({
         ) : (
           <>
             <span className="rounded-full bg-ink/[0.06] px-3 py-1 text-xs font-medium text-fog">
-              {de ? "Kommt bald" : "Coming soon"}
+              {de ? "In Vorbereitung" : "In preparation"}
             </span>
             <button
               type="button"
@@ -129,9 +157,15 @@ export default async function PlattformenPage() {
   const lang = await getLang();
   const de = lang === "de";
   const groups = groupsFor(lang);
-  const activeCount = platforms.filter(
-    (p) => p.wave === 1 || p.wave === 2,
-  ).length;
+  // Echter Verbindungs-Stand dieses Nutzers: „verbunden" nur, wenn
+  // über seine Alerts/Verbindungen schon Jobs dieser Plattform da sind.
+  const cookieStore = await cookies();
+  const user = verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
+  const alertStore = user
+    ? await loadAlertStore(user.email)
+    : { consent: { active: false, at: null }, matches: [] };
+  const ingested = ingestedPlatformKeys(alertStore.matches);
+  const summary = connectionSummary(platforms, ingested);
   const corePlatforms: AssistPlatform[] = CORE_IDS.map((id) =>
     platforms.find((p) => p.id === id),
   )
@@ -153,8 +187,8 @@ export default async function PlattformenPage() {
       <p className="mt-8 flex items-center gap-2 text-sm font-medium text-ink">
         <span className="h-2 w-2 rounded-full bg-accent" />
         {de
-          ? `${activeCount} von ${platforms.length} Plattformen aktiv verbunden`
-          : `${activeCount} of ${platforms.length} platforms actively connected`}
+          ? `${summary.connected} verbunden · ${summary.ready} bereit zur Verbindung · ${summary.planned} in Vorbereitung — von ${platforms.length} Plattformen`
+          : `${summary.connected} connected · ${summary.ready} ready to connect · ${summary.planned} in preparation — of ${platforms.length} platforms`}
       </p>
 
       {/* Warum Myulo: die Positionierung „bessere Alternative" dezent
@@ -182,7 +216,12 @@ export default async function PlattformenPage() {
             </div>
             <ul className="mt-5 grid gap-4 sm:grid-cols-2">
               {items.map((platform) => (
-                <PlatformRow key={platform.id} platform={platform} lang={lang} />
+                <PlatformRow
+                  key={platform.id}
+                  platform={platform}
+                  lang={lang}
+                  state={connectionState(platform, ingested)}
+                />
               ))}
             </ul>
           </section>
