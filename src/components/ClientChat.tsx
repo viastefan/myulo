@@ -11,6 +11,8 @@ import {
 } from "@/lib/categories";
 import { freelancerPool, type PoolFreelancer } from "@/lib/freelancers";
 import { flowOrder, scoreFreelancerForJob } from "@/lib/score";
+import { computeAiEfficiency } from "@/lib/ai-efficiency";
+import { AiEfficiencyBadge } from "@/components/AiEfficiency";
 
 /**
  * Client-Chat-Einstieg (Phase-2-Kern, Ausbau-Stufe C) mit KI-Briefing
@@ -124,6 +126,7 @@ export default function ClientChat() {
     const scored = freelancerPool.map((f) => ({
       freelancer: f,
       breakdown: scoreFreelancerForJob(job, f),
+      efficiency: computeAiEfficiency(f.aiUsage),
       flowRequests: f.requestsLast7Days,
       score: 0,
     }));
@@ -409,10 +412,13 @@ export default function ClientChat() {
                   : "No profiles match this need well enough yet — post the briefing above as a project and every freelancer will see it."}
               </p>
             )}
-            {results.map(({ freelancer: f, breakdown }) => (
+            {results.map(({ freelancer: f, breakdown, efficiency }) => (
               <article key={f.id} className="rounded-2xl bg-night p-4">
                 <div className="flex items-start gap-4">
-                  <ScoreRing score={breakdown.total} />
+                  <div className="flex shrink-0 flex-col items-center gap-1.5">
+                    <ScoreRing score={breakdown.total} />
+                    <AiEfficiencyBadge total={efficiency.total} compact />
+                  </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-[15px] font-semibold text-ink">
                       {f.name}
@@ -432,6 +438,15 @@ export default function ClientChat() {
                       {de ? "verifizierte Projekte" : "verified projects"} ·{" "}
                       {Math.round(f.responseRate * 100)} %{" "}
                       {de ? "Antwortquote" : "response rate"}
+                    </p>
+                    <p className="mt-0.5 text-sm text-mist">
+                      {de ? "KI-Effizienz" : "AI efficiency"}:{" "}
+                      <span className="font-medium text-ink">
+                        {efficiency.total}
+                      </span>{" "}
+                      {de
+                        ? "— Ergebnis pro Token, wenige Schleifen (Schätzung v1)"
+                        : "— result per token, few loops (v1 estimate)"}
                     </p>
                   </div>
                 </div>

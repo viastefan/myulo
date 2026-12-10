@@ -21,6 +21,17 @@ import { softwareApplicationJsonLd } from "@/lib/seo";
 import { getLang, type Lang } from "@/lib/i18n";
 import { ScoreBars, ScoreRing } from "@/components/ScoreRing";
 import { demoMatches } from "@/lib/data";
+import {
+  aiEfficiencyLevel,
+  computeAiEfficiency,
+  demoAiUsage,
+  pickBi as pickAiBi,
+} from "@/lib/ai-efficiency";
+import { AiEfficiencyBars, BoltGlyph } from "@/components/AiEfficiency";
+
+/** Beispiel-Wert des AI Efficiency Score (Demo-Persona, live aus
+ *  ihrer Selbstauskunft gerechnet — Kap. 19 im Masterplan). */
+const demoEfficiency = computeAiEfficiency(demoAiUsage);
 
 const platforms = ["GULP", "freelancermap", "Malt", "freelance.de", "Upwork", "Fiverr"];
 
@@ -718,6 +729,56 @@ export default async function Home() {
               {demoMatches[0].breakdown && (
                 <ScoreBars breakdown={demoMatches[0].breakdown} shown showWeights />
               )}
+            </div>
+          </div>
+        </Reveal>
+        {/* Der zweite Wert: AI Efficiency Score (Kap. 19) — eigenständig
+            neben dem Match-Score, für Clients bei jedem Match sichtbar. */}
+        <Reveal delay={160}>
+          <div className="mt-6 card p-6 sm:p-8">
+            <div className="flex flex-wrap items-start gap-8">
+              <div className="flex flex-col items-center gap-2.5">
+                <span className="flex items-center gap-2 text-brand-bright">
+                  <BoltGlyph className="h-7 w-7" />
+                  <span className="font-display text-6xl font-semibold text-ink tabular-nums">
+                    {demoEfficiency.total}
+                  </span>
+                </span>
+                <p className="text-center text-[13px] leading-snug text-fog">
+                  AI Efficiency Score ·{" "}
+                  {pickAiBi(lang, aiEfficiencyLevel(demoEfficiency.total).label)}
+                  <br />
+                  {de
+                    ? "Beispiel-Wert, live gerechnet"
+                    : "Example value, computed live"}
+                </p>
+              </div>
+              <div className="min-w-56 flex-1">
+                <h3 className="font-display text-xl font-medium text-ink">
+                  {de
+                    ? "Skills kann jeder behaupten. Effizienz sieht man."
+                    : "Anyone can claim skills. Efficiency shows."}
+                </h3>
+                <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-mist">
+                  {de
+                    ? "Der AI Efficiency Score misst, wie effizient ein Freelancer mit KI liefert: Ergebnis pro Token, erster Prompt sitzt, wenige Schleifen, kaum Nacharbeit. Clients sehen ihn bei jedem Match — und wissen vorher, wer das Ziel mit weniger Tokenverbrauch erreicht."
+                    : "The AI Efficiency Score measures how efficiently a freelancer delivers with AI: result per token, first prompt lands, few loops, barely any rework. Clients see it on every match — and know in advance who reaches the goal with less token spend."}
+                </p>
+                <div className="mt-5">
+                  <AiEfficiencyBars breakdown={demoEfficiency} shown showWeights />
+                </div>
+                <p className="mt-4 text-[13px] leading-relaxed text-fog">
+                  {de
+                    ? "Heute eine berechnete Schätzung aus Selbstauskunft und Profildaten — die echte Messung aus echten Sessions folgt über Works with Claude."
+                    : "Today a computed estimate from self-report and profile data — true measurement from real sessions follows via Works with Claude."}{" "}
+                  <Link
+                    href="/docs/score"
+                    className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+                  >
+                    {de ? "So rechnet Myulo" : "How Myulo computes it"}
+                  </Link>
+                </p>
+              </div>
             </div>
           </div>
         </Reveal>

@@ -16,6 +16,14 @@ import {
   scoreFreelancerForJob,
   type ScoreBreakdown,
 } from "@/lib/score";
+import {
+  computeAiEfficiency,
+  type AiEfficiencyBreakdown,
+} from "@/lib/ai-efficiency";
+import {
+  AiEfficiencyBadge,
+  AiEfficiencySheet,
+} from "@/components/AiEfficiency";
 
 /** Datensatz zu einer Bewerbung: Demo-Freelancer mit Historie, sonst neutraler Neueinstieg. */
 function recordFor(email: string) {
@@ -29,6 +37,9 @@ type ScoredApplication = {
   breakdown: ScoreBreakdown;
   score: number;
   flowRequests: number;
+  /** AI Efficiency Score des Freelancers (Kap. 19) — eigenständiger
+   *  Wert neben der Passung, für Clients bei jeder Bewerbung sichtbar. */
+  efficiency: AiEfficiencyBreakdown;
 };
 
 function formatDate(iso: string): string {
@@ -53,6 +64,7 @@ function PostingBlock({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sheetApp, setSheetApp] = useState<ScoredApplication | null>(null);
+  const [effApp, setEffApp] = useState<ScoredApplication | null>(null);
   const [trustOpen, setTrustOpen] = useState<string | null>(null);
   const [detailApp, setDetailApp] = useState<ScoredApplication | null>(null);
 
@@ -68,6 +80,7 @@ function PostingBlock({
         breakdown,
         score: breakdown.total,
         flowRequests: record.requestsLast7Days,
+        efficiency: computeAiEfficiency(record.aiUsage),
       };
     }),
   );
@@ -152,7 +165,7 @@ function PostingBlock({
               {lang === "de" ? "Noch keine Bewerbungen." : "No applications yet."}
             </p>
           )}
-          {scored.map(({ application: a, breakdown }) => (
+          {scored.map(({ application: a, breakdown, efficiency }) => (
             <div key={a.id} className="flex items-start gap-4 py-4">
               <div className="min-w-0 flex-1">
                 <p className="font-display text-[15px] font-medium text-ink">
@@ -197,11 +210,31 @@ function PostingBlock({
                       breakdown,
                       score: breakdown.total,
                       flowRequests: recordFor(a.freelancerEmail).requestsLast7Days,
+                      efficiency,
                     })
                   }
                 />
                 <span className="text-[11px] font-medium tracking-wide text-fog uppercase">
                   {lang === "de" ? "Passung" : "Fit"}
+                </span>
+                <span className="mt-1.5">
+                  <AiEfficiencyBadge
+                    total={efficiency.total}
+                    compact
+                    onTap={() =>
+                      setEffApp({
+                        application: a,
+                        breakdown,
+                        score: breakdown.total,
+                        flowRequests: recordFor(a.freelancerEmail)
+                          .requestsLast7Days,
+                        efficiency,
+                      })
+                    }
+                  />
+                </span>
+                <span className="text-[11px] font-medium tracking-wide text-fog uppercase">
+                  {lang === "de" ? "KI-Effizienz" : "AI efficiency"}
                 </span>
               </span>
             </div>
@@ -235,6 +268,13 @@ function PostingBlock({
           breakdown={detailApp.breakdown}
           flowRequests={detailApp.flowRequests}
           onClose={() => setDetailApp(null)}
+        />
+      )}
+      {effApp && (
+        <AiEfficiencySheet
+          title={effApp.application.freelancerName}
+          breakdown={effApp.efficiency}
+          onClose={() => setEffApp(null)}
         />
       )}
     </article>

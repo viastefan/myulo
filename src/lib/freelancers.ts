@@ -6,6 +6,8 @@
  * Demo-Postfach des Freelancers landet.
  */
 
+import { demoAiUsage, type AiUsage } from "./ai-efficiency";
+
 export type PoolFreelancer = {
   id: string;
   name: string;
@@ -20,6 +22,9 @@ export type PoolFreelancer = {
   requestsLast7Days: number;
   availableFrom: "now" | "week";
   place: string;
+  /** Selbstauskunft zur KI-Arbeitsweise — Basis des AI Efficiency
+   *  Score, den Clients bei jedem Vorschlag sehen (Kap. 19). */
+  aiUsage: AiUsage;
 };
 
 export const freelancerPool: PoolFreelancer[] = [
@@ -37,6 +42,7 @@ export const freelancerPool: PoolFreelancer[] = [
     requestsLast7Days: 2,
     availableFrom: "now",
     place: "Remote · Bayern",
+    aiUsage: demoAiUsage,
   },
   {
     id: "pool-design",
@@ -52,6 +58,14 @@ export const freelancerPool: PoolFreelancer[] = [
     requestsLast7Days: 5,
     availableFrom: "now",
     place: "Remote · Berlin",
+    aiUsage: {
+      aiShare: "most",
+      firstShotRate: 72,
+      avgIterations: 2,
+      tools: ["claude", "chatgpt", "mcp"],
+      contextStyle: "structured",
+      reworkRate: 10,
+    },
   },
   {
     id: "pool-backend",
@@ -67,6 +81,14 @@ export const freelancerPool: PoolFreelancer[] = [
     requestsLast7Days: 1,
     availableFrom: "week",
     place: "Remote · Hamburg",
+    aiUsage: {
+      aiShare: "most",
+      firstShotRate: 68,
+      avgIterations: 3,
+      tools: ["claude-code", "cursor", "copilot", "mcp", "agents"],
+      contextStyle: "structured",
+      reworkRate: 12,
+    },
   },
   {
     id: "pool-umzug",
@@ -82,6 +104,14 @@ export const freelancerPool: PoolFreelancer[] = [
     requestsLast7Days: 6,
     availableFrom: "now",
     place: "München",
+    aiUsage: {
+      aiShare: "some",
+      firstShotRate: 55,
+      avgIterations: 3,
+      tools: ["chatgpt"],
+      contextStyle: "ad-hoc",
+      reworkRate: 15,
+    },
   },
   {
     id: "pool-text",
@@ -97,6 +127,14 @@ export const freelancerPool: PoolFreelancer[] = [
     requestsLast7Days: 0,
     availableFrom: "now",
     place: "Remote · Wien",
+    aiUsage: {
+      aiShare: "half",
+      firstShotRate: 74,
+      avgIterations: 2,
+      tools: ["claude", "chatgpt"],
+      contextStyle: "mixed",
+      reworkRate: 6,
+    },
   },
   {
     id: "pool-reinigung",
@@ -112,5 +150,13 @@ export const freelancerPool: PoolFreelancer[] = [
     requestsLast7Days: 3,
     availableFrom: "week",
     place: "Landshut",
+    aiUsage: {
+      aiShare: "some",
+      firstShotRate: 48,
+      avgIterations: 4,
+      tools: ["chatgpt"],
+      contextStyle: "ad-hoc",
+      reworkRate: 20,
+    },
   },
 ];

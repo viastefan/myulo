@@ -5,6 +5,11 @@ import Link from "next/link";
 import { useLang } from "@/components/Lang";
 import { ScoreRing } from "@/components/ScoreRing";
 import { computeProfileScore } from "@/lib/score";
+import {
+  emptyAiUsage,
+  type AiShare,
+  type AiUsage,
+} from "@/lib/ai-efficiency";
 import type { AiProfile } from "@/lib/ai";
 
 export type ChatProfile = {
@@ -25,6 +30,9 @@ type Answers = {
   start: string;
   remote: string;
   place: string;
+  /** Erste Angabe zum AI Efficiency Score (Kap. 19) — die Details
+   *  (First-Shot-Rate, Tools, Kontext) ergänzt das Profil-Formular. */
+  aiShare: AiShare;
 };
 
 /** Was die Auswertung aus einer Freitext-Antwort herausliest. */
@@ -72,6 +80,7 @@ export default function ChatOnboarding({
     start: "",
     remote: "Remote only",
     place: "",
+    aiShare: "half",
   });
   const scrollRef = useRef<HTMLDivElement>(null);
   const startedRef = useRef(false);
@@ -107,6 +116,14 @@ export default function ChatOnboarding({
         chips: de
           ? ["Nur remote", "Remote, hybrid möglich", "Auch vor Ort möglich"]
           : ["Remote only", "Remote, hybrid possible", "On-site also possible"],
+      },
+      {
+        text: de
+          ? "Letzte Frage: Wie viel deiner Arbeit entsteht mit KI? Das fließt in deinen AI Efficiency Score — Clients sehen daran, wie effizient du mit KI lieferst: Ergebnis pro Token, wenige Schleifen."
+          : "Last question: how much of your work is built with AI? It feeds your AI Efficiency Score — clients see from it how efficiently you deliver with AI: result per token, few loops.",
+        chips: de
+          ? ["Wenig", "Etwa die Hälfte", "Das meiste", "Fast alles"]
+          : ["A little", "About half", "Most of it", "Nearly everything"],
       },
     ],
     [de],
@@ -200,34 +217,34 @@ export default function ChatOnboarding({
   }
 
   /** Nächste Frage ab `from`, deren Antwort noch nicht vorliegt —
-   *  erkannte Felder werden übersprungen (5 = keine Frage mehr). */
+   *  erkannte Felder werden übersprungen (questions.length = fertig). */
   function nextQuestion(from: number, a: Answers): number {
-    for (let i = from; i < 5; i++) {
+    for (let i = from; i < questions.length; i++) {
       if (i === 1 && a.skills.length > 0) continue;
       if (i === 2 && a.rate.trim() !== "") continue;
       if (i === 3 && a.start.trim() !== "") continue;
       return i;
     }
-    return 5;
+    return questions.length;
   }
 
   function finish() {
-    setStep(5);
+    setStep(questions.length);
     setDone(true);
     setMessages((m) => [
       ...m,
       {
         from: "myulo",
         text: de
-          ? "Fertig — dein Profil steht. Oben siehst du deine erste Score-Schätzung; echte Signale (bestätigte Projekte, Antwortverhalten) ersetzen sie Schritt für Schritt."
-          : "Done — your profile is ready. At the top you see your first score estimate; real signals (confirmed projects, reply behaviour) replace it step by step.",
+          ? "Fertig — dein Profil steht. Oben siehst du deine erste Score-Schätzung; echte Signale (bestätigte Projekte, Antwortverhalten) ersetzen sie Schritt für Schritt. Deine KI-Arbeitsweise ist als erste Angabe im AI Efficiency Score — First-Shot-Rate, Tools und Kontext ergänzt du im Profil."
+          : "Done — your profile is ready. At the top you see your first score estimate; real signals (confirmed projects, reply behaviour) replace it step by step. Your AI working style is the first input to your AI Efficiency Score — first-shot rate, tools and context are completed in your profile.",
       },
     ]);
   }
 
   function advance(next: Answers, from: number, note: string) {
     const idx = nextQuestion(from, next);
-    if (idx >= 5) {
+    if (idx >= questions.length) {
       finish();
       return;
     }
@@ -289,8 +306,21 @@ export default function ChatOnboarding({
         : lower.includes("hybrid")
           ? "Remote preferred, hybrid possible"
           : "Remote only";
-      setAnswers((a) => ({ ...a, remote, place: text }));
+      const next: Answers = { ...answers, remote, place: text };
+      setAnswers(next);
       setRemoteAnswered(true);
+      advance(next, 5, "");
+    } else if (current === 5) {
+      const lower = text.toLowerCase();
+      const aiShare: AiShare =
+        lower.includes("fast alles") || lower.includes("nearly")
+          ? "nearly-all"
+          : lower.includes("meiste") || lower.includes("most")
+            ? "most"
+            : lower.includes("hälfte") || lower.includes("half")
+              ? "half"
+              : "some";
+      setAnswers((a) => ({ ...a, aiShare }));
       finish();
     }
   }
@@ -306,6 +336,19 @@ export default function ChatOnboarding({
     };
     try {
       localStorage.setItem("myulo-profile", JSON.stringify(profile));
+    } catch {
+      // Speichern ist optional.
+    }
+    try {
+      // KI-Arbeitsweise in denselben Storage wie das Profil-Formular —
+      // vorhandene Detail-Angaben bleiben erhalten, nur der Anteil
+      // wird aus dem Onboarding übernommen.
+      const raw = localStorage.getItem("myulo-ai-usage");
+      const prev = raw ? (JSON.parse(raw) as Partial<AiUsage>) : {};
+      localStorage.setItem(
+        "myulo-ai-usage",
+        JSON.stringify({ ...emptyAiUsage, ...prev, aiShare: answers.aiShare }),
+      );
     } catch {
       // Speichern ist optional.
     }

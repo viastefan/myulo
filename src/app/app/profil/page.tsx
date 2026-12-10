@@ -13,6 +13,20 @@ import {
   demoMarketFreelancer,
   pickBi,
 } from "@/lib/score";
+import {
+  AI_TOOL_OPTIONS,
+  aiEfficiencyLevers,
+  aiEfficiencyLevel,
+  computeAiEfficiency,
+  demoAiUsage,
+  emptyAiUsage,
+  type AiUsage,
+} from "@/lib/ai-efficiency";
+import {
+  AiEfficiencyBars,
+  AiEfficiencyBasisNote,
+  BoltGlyph,
+} from "@/components/AiEfficiency";
 
 type Profile = {
   skills: string;
@@ -47,8 +61,16 @@ const demoViewProfile: Profile = {
 const DEMO_PORTRAIT =
   "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&h=256&fit=crop&crop=faces";
 
+/** Antwort-Körbe der Selbstauskunft (First-Shot / Nacharbeit):
+ *  gespeichert wird der Korb-Mittelwert, angezeigt der nächste Korb. */
+const FIRST_SHOT_BUCKETS = [15, 37, 62, 85];
+const REWORK_BUCKETS = [3, 10, 22, 40];
+const nearestBucket = (v: number, buckets: number[]) =>
+  buckets.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a), buckets[0]);
+
 const STORAGE_KEY = "myulo-profile";
 const AVAIL_KEY = "myulo-availability";
+const AI_USAGE_KEY = "myulo-ai-usage";
 
 type Availability = "now" | "date" | "full";
 
@@ -78,6 +100,8 @@ export default function ProfilPage() {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState("");
   const [aiNote, setAiNote] = useState("");
+  const [aiUsage, setAiUsage] = useState<AiUsage>(emptyAiUsage);
+  const [hasAiUsage, setHasAiUsage] = useState(false);
 
   useEffect(() => {
     try {
@@ -89,6 +113,11 @@ export default function ProfilPage() {
       const av = localStorage.getItem(AVAIL_KEY);
       if (av === "now" || av === "date" || av === "full") {
         setAvailability(av);
+      }
+      const usageRaw = localStorage.getItem(AI_USAGE_KEY);
+      if (usageRaw) {
+        setAiUsage({ ...emptyAiUsage, ...JSON.parse(usageRaw) });
+        setHasAiUsage(true);
       }
     } catch {
       // leer starten
@@ -260,11 +289,35 @@ export default function ProfilPage() {
 
   const summary = trustSummary(demoTrustRecord);
 
+  // AI Efficiency Score (Kap. 19): eigene Selbstauskunft, eigener
+  // Storage — die Demo-Ansicht zeigt die Demo-Persona, ein echtes
+  // Profil ohne Auskunft startet ehrlich neutral (basis „none").
+  const usageView: AiUsage | null = hasAiUsage
+    ? aiUsage
+    : !hasStored
+      ? demoAiUsage
+      : null;
+  const efficiency = useMemo(
+    () => computeAiEfficiency(usageView),
+    [usageView],
+  );
+  const effLevers = useMemo(
+    () => aiEfficiencyLevers(usageView, efficiency),
+    [usageView, efficiency],
+  );
+
+  function setUsage(patch: Partial<AiUsage>) {
+    setAiUsage((u) => ({ ...u, ...patch }));
+    setSaved(false);
+  }
+
   function save(e: React.FormEvent) {
     e.preventDefault();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
       setHasStored(true);
+      localStorage.setItem(AI_USAGE_KEY, JSON.stringify(aiUsage));
+      setHasAiUsage(true);
     } catch {
       // Speichern ist im MVP lokal – Fehler ignorieren
     }
@@ -589,6 +642,52 @@ export default function ProfilPage() {
         </div>
       </section>
 
+      {/* AI Efficiency Score: Wie effizient arbeitest du mit KI?
+          Eigenständiger Wert neben dem Myulo-Score — Clients sehen
+          ihn bei jeder Bewerbung (Kap. 19 im Masterplan). */}
+      <section className="mt-8 card p-5 sm:p-6">
+        <div className="flex flex-wrap items-center gap-6">
+          <div className="flex shrink-0 flex-col items-center gap-1.5">
+            <span className="flex items-center gap-2 text-brand-bright">
+              <BoltGlyph className="h-6 w-6" />
+              <span className="font-display text-5xl font-semibold text-ink tabular-nums">
+                {efficiency.total}
+              </span>
+            </span>
+            <span className="text-[11px] font-medium tracking-wide text-fog uppercase">
+              {de ? "AI Efficiency Score" : "AI Efficiency Score"}
+            </span>
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-lg font-semibold text-ink">
+              {de ? "Deine KI-Effizienz" : "Your AI efficiency"} ·{" "}
+              {pickBi(lang, aiEfficiencyLevel(efficiency.total).label)}
+            </p>
+            <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-mist">
+              {de
+                ? "Skills kann heute jeder behaupten — Clients fragen: Wer erreicht das Ziel mit weniger Tokens und weniger Schleifen? Diesen Wert sehen sie bei jeder deiner Bewerbungen, direkt neben deiner Passung."
+                : "Anyone can claim skills today — clients ask: who reaches the goal with fewer tokens and fewer loops? They see this value on every application you send, right next to your fit."}
+            </p>
+            {effLevers.length > 0 && (
+              <ul className="mt-3.5 flex flex-col gap-2">
+                {effLevers.map((lever) => (
+                  <li key={lever.label.en} className="flex items-center gap-2.5 text-sm">
+                    <span className="font-display shrink-0 rounded-full bg-petrol/10 px-2 py-0.5 text-[12px] font-semibold text-petrol tabular-nums">
+                      +{lever.gain}
+                    </span>
+                    <span className="text-ink">{pickBi(lang, lever.label)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+        <div className="mt-6">
+          <AiEfficiencyBars breakdown={efficiency} shown />
+        </div>
+        <AiEfficiencyBasisNote basis={efficiency.basis} className="mt-5" />
+      </section>
+
       {/* Works with Claude (Stufe B): API-Tokens verwalten */}
       <ApiTokens />
 
@@ -799,6 +898,138 @@ export default function ProfilPage() {
             {de ? "Was hier steht, beendet ein Projekt sofort — kein Score kann es retten." : "Whatever is written here kills a project instantly — no score can save it."}
           </p>
         </div>
+
+        {/* Selbstauskunft KI-Arbeitsweise → AI Efficiency Score (Kap. 19).
+            Ehrlich beschriftet: v1 rechnet aus dieser Auskunft, die
+            gemessene Stufe folgt über Works with Claude. */}
+        <fieldset className="rounded-2xl border border-ink/10 p-5 sm:p-6">
+          <legend className={`${labelClass} px-1`}>
+            {de ? "Wie du mit KI arbeitest" : "How you work with AI"}
+          </legend>
+          <p className="text-sm leading-relaxed text-mist">
+            {de
+              ? "Sechs kurze Angaben — daraus entsteht dein AI Efficiency Score, den Clients bei jeder Bewerbung sehen. Ehrlich antworten lohnt sich: Sobald echte Sessions gemessen werden, wird die Auskunft dagegen gespiegelt."
+              : "Six short answers — they build your AI Efficiency Score, which clients see on every application. Answer honestly: once real sessions are measured, the self-report is mirrored against them."}
+          </p>
+
+          <div className="mt-5 grid gap-6 sm:grid-cols-2">
+            <div>
+              <label htmlFor="ai-share" className={labelClass}>
+                {de ? "Anteil KI an deiner Arbeit" : "AI share of your work"}
+              </label>
+              <select
+                id="ai-share"
+                value={aiUsage.aiShare}
+                onChange={(e) => setUsage({ aiShare: e.target.value as AiUsage["aiShare"] })}
+                className={`mt-2 ${inputClass} appearance-none [&>option]:bg-panel`}
+              >
+                <option value="some">{de ? "Ein Teil — KI unterstützt mich" : "Some — AI assists me"}</option>
+                <option value="half">{de ? "Etwa die Hälfte" : "About half"}</option>
+                <option value="most">{de ? "Das meiste entsteht mit KI" : "Most of it is built with AI"}</option>
+                <option value="nearly-all">{de ? "Fast alles" : "Nearly everything"}</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="ai-firstshot" className={labelClass}>
+                {de ? "First-Shot-Rate" : "First-shot rate"}
+              </label>
+              <select
+                id="ai-firstshot"
+                value={nearestBucket(aiUsage.firstShotRate, FIRST_SHOT_BUCKETS)}
+                onChange={(e) => setUsage({ firstShotRate: Number(e.target.value) })}
+                className={`mt-2 ${inputClass} appearance-none [&>option]:bg-panel`}
+              >
+                <option value={15}>{de ? "Unter 25 % sitzen sofort" : "Under 25% land first try"}</option>
+                <option value={37}>{de ? "25–50 % sitzen sofort" : "25–50% land first try"}</option>
+                <option value={62}>{de ? "50–75 % sitzen sofort" : "50–75% land first try"}</option>
+                <option value={85}>{de ? "Über 75 % sitzen sofort" : "Over 75% land first try"}</option>
+              </select>
+              <p className="mt-2 text-sm text-fog">
+                {de ? "Wie viele KI-Ergebnisse akzeptierst du ohne Nachprompten?" : "How many AI results do you accept without re-prompting?"}
+              </p>
+            </div>
+            <div>
+              <label htmlFor="ai-iterations" className={labelClass}>
+                {de ? "Prompt-Runden bis zum Ergebnis" : "Prompt rounds to a result"}
+              </label>
+              <select
+                id="ai-iterations"
+                value={aiUsage.avgIterations}
+                onChange={(e) => setUsage({ avgIterations: Number(e.target.value) })}
+                className={`mt-2 ${inputClass} appearance-none [&>option]:bg-panel`}
+              >
+                <option value={1}>1</option>
+                <option value={2}>2</option>
+                <option value={3}>3</option>
+                <option value={4}>4</option>
+                <option value={5}>{de ? "5 oder mehr" : "5 or more"}</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="ai-context" className={labelClass}>
+                {de ? "So pflegst du Kontext" : "How you keep context"}
+              </label>
+              <select
+                id="ai-context"
+                value={aiUsage.contextStyle}
+                onChange={(e) => setUsage({ contextStyle: e.target.value as AiUsage["contextStyle"] })}
+                className={`mt-2 ${inputClass} appearance-none [&>option]:bg-panel`}
+              >
+                <option value="structured">{de ? "Strukturiert — Anweisungen, Kontext-Dateien, Templates" : "Structured — instructions, context files, templates"}</option>
+                <option value="mixed">{de ? "Mal so, mal so" : "A bit of both"}</option>
+                <option value="ad-hoc">{de ? "Ad hoc — jeder Chat startet bei null" : "Ad hoc — every chat starts from zero"}</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="ai-rework" className={labelClass}>
+                {de ? "Nacharbeit beim Client" : "Rework with clients"}
+              </label>
+              <select
+                id="ai-rework"
+                value={nearestBucket(aiUsage.reworkRate, REWORK_BUCKETS)}
+                onChange={(e) => setUsage({ reworkRate: Number(e.target.value) })}
+                className={`mt-2 ${inputClass} appearance-none [&>option]:bg-panel`}
+              >
+                <option value={3}>{de ? "Fast nie (unter 5 % der Lieferungen)" : "Almost never (under 5% of deliveries)"}</option>
+                <option value={10}>{de ? "Selten (5–15 %)" : "Rarely (5–15%)"}</option>
+                <option value={22}>{de ? "Manchmal (15–30 %)" : "Sometimes (15–30%)"}</option>
+                <option value={40}>{de ? "Oft (über 30 %)" : "Often (over 30%)"}</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <span className={labelClass}>
+              {de ? "Werkzeuge, die du regelmäßig nutzt" : "Tools you use regularly"}
+            </span>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {AI_TOOL_OPTIONS.map((tool) => {
+                const active = aiUsage.tools.includes(tool.key);
+                return (
+                  <button
+                    key={tool.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() =>
+                      setUsage({
+                        tools: active
+                          ? aiUsage.tools.filter((t) => t !== tool.key)
+                          : [...aiUsage.tools, tool.key],
+                      })
+                    }
+                    className={`press rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
+                      active
+                        ? "bg-ink text-night"
+                        : "bg-ink/[0.05] text-ink hover:bg-ink/[0.09]"
+                    }`}
+                  >
+                    {tool.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </fieldset>
 
         <div className="flex flex-wrap items-center gap-4">
           <button

@@ -21,6 +21,7 @@
  */
 
 import type { Lang } from "./i18n";
+import { demoAiUsage, type AiUsage } from "./ai-efficiency";
 
 export type Bi = { de: string; en: string };
 export const bi = (de: string, en: string): Bi => ({ de, en });
@@ -230,6 +231,9 @@ export const demoMarketFreelancer = {
   medianResponseHours: 3,
   requestsLast7Days: 2,
   availableFrom: "now",
+  /** Selbstauskunft zur KI-Arbeitsweise — Basis des AI Efficiency
+   *  Score (lib/ai-efficiency.ts, Kap. 19 im Masterplan). */
+  aiUsage: demoAiUsage as AiUsage | null,
 };
 
 /** Neutraler Datensatz für Profile ohne Historie (fairer Einstieg). */
@@ -242,6 +246,9 @@ export const newFreelancerRecord = {
   medianResponseHours: 0,
   requestsLast7Days: 0,
   availableFrom: "now",
+  /** Keine Selbstauskunft — der AI Efficiency Score zeigt neutrale
+   *  Startwerte und kennzeichnet sie als solche. */
+  aiUsage: null as AiUsage | null,
 };
 
 /**
