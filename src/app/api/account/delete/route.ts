@@ -13,6 +13,7 @@ import { deleteAllApiTokens } from "@/lib/api-tokens";
 import { deleteAlertStore } from "@/lib/alerts";
 import { deleteAgentSettings } from "@/lib/agent";
 import { deleteMarketDataForUser } from "@/lib/market";
+import { deleteMasterProfile } from "@/lib/profiles";
 
 export const runtime = "nodejs";
 
@@ -63,6 +64,7 @@ export async function POST(req: Request) {
     deleteAllApiTokens(email),
     deleteAlertStore(email),
     deleteAgentSettings(email),
+    deleteMasterProfile(email),
   ]);
   await deleteUserRecord(email);
   const res = NextResponse.json({ ok: true });

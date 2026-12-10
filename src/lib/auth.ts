@@ -1,4 +1,10 @@
-import { createHmac, createHash, randomBytes, timingSafeEqual } from "crypto";
+import {
+  createHmac,
+  createHash,
+  randomBytes,
+  scryptSync,
+  timingSafeEqual,
+} from "crypto";
 import { promises as fs } from "fs";
 import os from "os";
 import path from "path";
@@ -112,6 +118,39 @@ const ADMIN_EMAILS = new Set([
 
 export function isAdminEmail(email: string): boolean {
   return ADMIN_EMAILS.has(email.trim().toLowerCase());
+}
+
+/* ---------- Passwort (nur Inhaber-Konto, 10. Dez. 2026) ----------
+ * Der Passwort-Login existiert AUSSCHLIESSLICH für die Admin-Konten
+ * (Stefan): Solange der Mailversand (RESEND_API_KEY) fehlt, kann er
+ * sich sonst gar nicht anmelden. Aktiviert wird das Passwort über
+ * /api/auth/activate mit einem Schlüssel, den nur Stefan kennt
+ * (Env-Var OWNER_SETUP_KEY, von ihm selbst in Vercel gesetzt — er
+ * steht in keinem Code und in keinem Chat). Für alle anderen Konten
+ * bleibt der Login passwortlos per Code. Hash: scrypt + Salt. */
+
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16);
+  const hash = scryptSync(password, salt, 64);
+  return `scrypt:${salt.toString("hex")}:${hash.toString("hex")}`;
+}
+
+export function verifyPassword(
+  password: string,
+  stored: string | undefined,
+): boolean {
+  if (!stored || !stored.startsWith("scrypt:")) return false;
+  const parts = stored.split(":");
+  if (parts.length !== 3) return false;
+  try {
+    const salt = Buffer.from(parts[1], "hex");
+    const expected = Buffer.from(parts[2], "hex");
+    if (expected.length !== 64) return false;
+    const actual = scryptSync(password, salt, 64);
+    return timingSafeEqual(actual, expected);
+  } catch {
+    return false;
+  }
 }
 
 /* ---------- Session-Token (HMAC-signiert, kein Fremd-Paket nötig) ---------- */

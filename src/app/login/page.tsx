@@ -30,6 +30,12 @@ export default function LoginPage() {
   const [mailPending, setMailPending] = useState(false);
   const [resendIn, setResendIn] = useState(0);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+  // Inhaber-Zugang (nur Stefan): Passwort-Login für die Admin-Konten,
+  // solange der Mailversand für Codes noch nicht aktiv ist.
+  const [pwOpen, setPwOpen] = useState(false);
+  const [pwEmail, setPwEmail] = useState("");
+  const [pwPassword, setPwPassword] = useState("");
+  const [pwError, setPwError] = useState("");
 
   const code = digits.join("");
 
@@ -85,6 +91,29 @@ export default function LoginPage() {
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "That didn't work.");
+    }
+  }
+
+  async function passwordLogin(e: React.FormEvent) {
+    e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setPwError("");
+    try {
+      const res = await fetch("/api/auth/password", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: pwEmail, password: pwPassword }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "That didn't work.");
+      }
+      router.push("/app");
+      router.refresh();
+    } catch (err) {
+      setStatus("error");
+      setPwError(err instanceof Error ? err.message : "That didn't work.");
     }
   }
 
@@ -289,6 +318,73 @@ export default function LoginPage() {
               </p>
             </>
           )}
+
+          <p className="mt-8 text-sm text-mist">
+            {de ? "Neu bei Myulo? " : "New to Myulo? "}
+            <Link
+              href="/registrieren"
+              className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"
+            >
+              {de ? "Konto erstellen" : "Create your account"}
+            </Link>
+            {de
+              ? " — Name, vier Sätze, fertig ist dein Profil."
+              : " — your name, four sentences, and your profile is ready."}
+          </p>
+
+          <div className="mt-6">
+            <button
+              type="button"
+              onClick={() => setPwOpen((o) => !o)}
+              aria-expanded={pwOpen}
+              className="text-sm font-medium text-mist underline decoration-ink/20 underline-offset-4 transition hover:text-ink"
+            >
+              {de ? "Inhaber-Zugang mit Passwort" : "Owner access with password"}
+            </button>
+            {pwOpen && (
+              <form onSubmit={passwordLogin} className="mt-4 flex flex-col gap-2.5">
+                <input
+                  type="email"
+                  required
+                  value={pwEmail}
+                  onChange={(e) => setPwEmail(e.target.value)}
+                  placeholder={de ? "E-Mail-Adresse" : "Email address"}
+                  autoComplete="email"
+                  className={inputClass}
+                />
+                <input
+                  type="password"
+                  required
+                  value={pwPassword}
+                  onChange={(e) => setPwPassword(e.target.value)}
+                  placeholder={de ? "Passwort" : "Password"}
+                  autoComplete="current-password"
+                  className={inputClass}
+                />
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="btn mt-1 h-[46px] w-full px-5 text-[15px]"
+                >
+                  {de ? "Mit Passwort anmelden" : "Sign in with password"}
+                </button>
+                {pwError && (
+                  <p className="pt-1 text-sm text-error" role="alert">
+                    {pwError}
+                  </p>
+                )}
+                <p className="text-[13px] text-fog">
+                  {de ? "Noch nicht aktiviert? " : "Not activated yet? "}
+                  <Link
+                    href="/konto-aktivieren"
+                    className="font-medium text-ink underline decoration-ink/30 underline-offset-4"
+                  >
+                    {de ? "Zugang aktivieren" : "Activate access"}
+                  </Link>
+                </p>
+              </form>
+            )}
+          </div>
 
           <div className="mt-12">
             <p className="text-xs font-medium tracking-wider text-fog uppercase">
