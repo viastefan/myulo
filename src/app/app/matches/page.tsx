@@ -70,10 +70,12 @@ export default async function MatchesPage() {
               : "No real projects yet — examples below"}
         </p>
       </div>
+      {/* Ein Gedanke pro Bereich (Referenz-System): Gibt es echte
+          Matches, sagen Überschrift + Zähler alles — der Erklär-Absatz
+          entfällt. Nur im Leerzustand führt er zur ersten Verbindung. */}
+      {allMatches.length === 0 && (
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
-        {allMatches.length > 0 ? (
-          <>{de ? "Projekte aus deinen Alerts und dem Marktplatz — jedes Projekt bewertet, mit Begründung." : "Projects from your alerts and the marketplace — every project scored, with a reason."}</>
-        ) : de ? (
+        {de ? (
           <>
             Jedes Projekt bewertet, mit Begründung. Noch ist nichts Echtes da —{" "}
             <a
@@ -97,6 +99,7 @@ export default async function MatchesPage() {
           </>
         )}
       </p>
+      )}
 
       <MatchList matches={allMatches} applicantsByJob={applicantsByJob} />
 

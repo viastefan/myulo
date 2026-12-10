@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 import { AppMobileTopBar } from "@/components/AppNav";
 import AppSidebar from "@/components/AppSidebar";
+import AppWelcome from "@/components/AppWelcome";
 import AiCommandBar from "@/components/AiCommandBar";
 import ChatProvider from "@/components/chat/ChatProvider";
 import PageTransition from "@/components/PageTransition";
@@ -30,6 +31,9 @@ export default async function AppLayout({
 
   return (
     <div className="app-scope flex min-h-screen">
+      {/* Welcome Screen (Referenz-System): nur die Marke, zentriert,
+          einmal pro Sitzung — blendet von selbst aus. */}
+      <AppWelcome />
       <ChatProvider>
         {/* Sidebar (Desktop): einklappbar, Schriftzug + Glocke/Avatar oben */}
         <AppSidebar
@@ -48,7 +52,7 @@ export default async function AppLayout({
           <header className="sticky top-0 z-40 bg-panel/80 backdrop-blur-xl md:hidden">
             <AppMobileTopBar name={user.name} role={role} admin={admin} />
           </header>
-          <main className="app-main mx-auto w-full max-w-[60rem] px-5 pt-8 pb-32 sm:px-8 md:pt-12 md:pb-28">
+          <main className="app-main mx-auto w-full max-w-[60rem] px-5 pt-10 pb-32 sm:px-8 md:pt-14 md:pb-28">
             <PageTransition>{children}</PageTransition>
           </main>
           <AiCommandBar />

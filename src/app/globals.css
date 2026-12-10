@@ -117,6 +117,35 @@
   --color-berry: #3c3d41;
   --color-berry-light: #717278;
 }
+/* Dark Mode der App: KOMPLETT NEUTRAL (Nutzer-Korrektur 10. Dez. 2026,
+   00:47 Uhr — das Blau-Schwarz der harmonisierten Familie wirkte auf
+   ihn „komisch blau"). In der App gilt dunkel jetzt: echtes Schwarz
+   als Grund, Panels in neutralen Graustufen ohne jeden Blaustich,
+   Text Weiß/Grau. Die EINZIGE blaue Stelle bleibt die Logo-Glyphe —
+   sie trägt auf dunklen App-Flächen das Kern-Blau #2451E6 (statt der
+   Dark-Stufe #6F8DF1), Fokus-Ring und Textauswahl laufen neutral über
+   ink/night. Gilt für Menü, Karten, Chat und Composer (alles hängt an
+   denselben Tokens) sowie für die Login-Seite (.neutral-dark). Die
+   Website außerhalb der App behält ihr Blau-Schwarz-System
+   (docs/farbsystem.md). */
+[data-theme="dark"] .app-scope,
+[data-theme="dark"] .neutral-dark {
+  --color-night: #000000;
+  --color-panel: #0b0b0d;
+  --color-panel-2: #151517;
+  --color-panel-3: #202023;
+}
+[data-theme="dark"] .app-scope .glyph-brand,
+[data-theme="dark"] .neutral-dark .glyph-brand {
+  color: var(--color-brand);
+}
+[data-theme="dark"] .app-scope :focus-visible {
+  outline-color: var(--color-ink);
+}
+[data-theme="dark"] .app-scope ::selection {
+  background: var(--color-ink);
+  color: var(--color-night);
+}
 /* Volle Akzent-Flächen (bg-petrol: Buttons, Nutzer-Blase, Avatar- und
    M-Kacheln, Badges) tragen ihren Inhalt in der Grundfläche-Farbe
    (night): Darkmode schwarze Schrift auf Weiß, Lightmode helle

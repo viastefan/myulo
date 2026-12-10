@@ -365,7 +365,7 @@ export default function ProfilPage() {
       {/* Verifizierungs-Banner: nur, wenn /api/me ausdrücklich
           emailVerified === false meldet (true/undefined: kein Banner). */}
       {me?.emailVerified === false && (
-        <section className="card mt-6 flex flex-wrap items-center gap-4 p-5 sm:p-6">
+        <section className="card mt-8 flex flex-wrap items-center gap-4 p-5 sm:p-6">
           <span
             className="h-2.5 w-2.5 shrink-0 rounded-full bg-petrol"
             aria-hidden="true"
@@ -413,7 +413,7 @@ export default function ProfilPage() {
       {/* Kopf-Karte nach dem Vorbild: großes Portrait, Name,
           Erfahrungs-Angabe, Verfügbarkeits-Status, zwei schwarze
           Pill-Buttons mit echten Aktionen, Bearbeiten-Knopf oben rechts. */}
-      <section className="relative mt-6 card p-6 sm:p-8">
+      <section className="relative mt-8 card p-6 sm:p-8">
         <button
           type="button"
           onClick={scrollToEdit}
@@ -507,7 +507,7 @@ export default function ProfilPage() {
       </section>
 
       {/* Über mich — aus dem Master-Profil zusammengesetzt. */}
-      <section className="mt-6 card p-5 sm:p-6">
+      <section className="mt-8 card p-5 sm:p-6">
         <h2 className="font-display text-lg font-semibold text-ink">
           {de ? "Über mich" : "About"}
         </h2>
@@ -530,7 +530,7 @@ export default function ProfilPage() {
 
       {/* Erfahrung: Trust-Record-Liste mit Plattform-Logo-Chips
           (Vorbild: Work-experience-Zeilen mit Firmen-Chips). */}
-      <section className="mt-6 card p-5 sm:p-6">
+      <section className="mt-8 card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-lg font-semibold text-ink">
@@ -557,9 +557,9 @@ export default function ProfilPage() {
       </section>
 
       {/* Profil-Score: Wo stehe ich — und was hebt mich konkret? */}
-      <section className="mt-6 card p-5 sm:p-6">
+      <section className="mt-8 card p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-6">
-          <ScoreRing score={profileScore.breakdown.total} size={104} />
+          <ScoreRing score={profileScore.breakdown.total} size={120} />
           <div className="min-w-0 flex-1">
             <p className="font-display text-lg font-semibold text-ink">
               {de ? "Dein Myulo-Score" : "Your Myulo score"} ·{" "}

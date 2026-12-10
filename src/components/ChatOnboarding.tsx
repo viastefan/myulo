@@ -18,16 +18,38 @@ export type ChatProfile = {
 
 type Msg = { from: "myulo" | "user"; text: string };
 
+type Answers = {
+  about: string;
+  skills: string[];
+  rate: string;
+  start: string;
+  remote: string;
+  place: string;
+};
+
+/** Was die Auswertung aus einer Freitext-Antwort herausliest. */
+type Extraction = {
+  skills: string[];
+  rate?: string;
+  start?: string;
+  remote?: string;
+  place?: string;
+};
+
 /**
- * Onboarding wie ein AI-Chat (Masterplan Kap. 17): Die Profil-Erstellung
- * ist ein geführter Chat statt einer Formular-Batterie — eine Frage pro
- * Blase, Antworten in Freitext oder per Schnell-Chip. Aus den Antworten
- * entsteht sofort das Master-Profil (gleicher Storage wie das klassische
- * Formular) plus eine erste Score-SCHÄTZUNG, sichtbar als Ring mit
- * „Geschätzt“-Kennzeichnung, bis echte Signale (Projekte, Antworten)
- * vorliegen. Die Freitext-Antwort wird über /api/profile-parse
- * ausgewertet (regelbasiert, bis der ANTHROPIC_API_KEY gesetzt ist —
- * ehrlich als smarte Auswertung gelabelt, nicht als KI).
+ * Onboarding wie ein AI-Chat (Masterplan Kap. 17) — nach dem
+ * Referenz-System (@uiadrian, „6 UI screens", Slide 04) so kurz wie
+ * möglich: Die erste Freitext-Antwort wird ausgewertet, und jede
+ * Frage, deren Antwort darin schon steht, wird ÜBERSPRUNGEN — aus
+ * fünf Fragen werden im Regelfall zwei bis drei. Ein Gedanke pro
+ * Frage, der Fortschritt steht ruhig als Segment-Leiste über dem
+ * Verlauf. Aus den Antworten entsteht sofort das Master-Profil
+ * (gleicher Storage wie das klassische Formular) plus eine erste
+ * Score-SCHÄTZUNG, sichtbar als Ring mit „Geschätzt“-Kennzeichnung,
+ * bis echte Signale (Projekte, Antworten) vorliegen. Die Auswertung
+ * läuft über /api/profile-parse (regelbasiert, bis der
+ * ANTHROPIC_API_KEY gesetzt ist — ehrlich als smarte Auswertung
+ * gelabelt, nicht als KI).
  */
 export default function ChatOnboarding({
   onSaved,
@@ -42,9 +64,10 @@ export default function ChatOnboarding({
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
-  const [answers, setAnswers] = useState({
+  const [remoteAnswered, setRemoteAnswered] = useState(false);
+  const [answers, setAnswers] = useState<Answers>({
     about: "",
-    skills: [] as string[],
+    skills: [],
     rate: "",
     start: "",
     remote: "Remote only",
@@ -57,8 +80,8 @@ export default function ChatOnboarding({
     () => [
       {
         text: de
-          ? "Hi! Wir bauen dein Profil — wie in einem Chat, unter einer Minute. Zuerst: Was machst du beruflich? Ein, zwei Sätze genügen."
-          : "Hi! Let's build your profile — like a chat, under a minute. First: what do you do? A sentence or two is enough.",
+          ? "Hi! Wir bauen dein Profil — wie in einem Chat, unter einer Minute. Was machst du beruflich? Ein, zwei Sätze genügen."
+          : "Hi! Let's build your profile — like a chat, under a minute. What do you do? A sentence or two is enough.",
       },
       {
         text: de
@@ -119,7 +142,18 @@ export default function ChatOnboarding({
     [answers],
   );
 
-  async function parseAbout(text: string) {
+  // Fortschritt: fünf Segmente, eines pro Profilfeld — gefüllt ist,
+  // was beantwortet oder aus der Freitext-Antwort erkannt wurde.
+  const filledCount = [
+    answers.about !== "",
+    answers.skills.length > 0,
+    answers.rate.trim() !== "",
+    answers.start.trim() !== "",
+    remoteAnswered,
+  ].filter(Boolean).length;
+  const progress = done ? 5 : filledCount;
+
+  async function parseAbout(text: string): Promise<Extraction> {
     // Freitext über die vorhandene Auswertung laufen lassen, wenn er
     // lang genug ist; kurze Antworten werten wir lokal aus.
     if (text.trim().length >= 40) {
@@ -132,20 +166,18 @@ export default function ChatOnboarding({
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok && data.profile) {
           const p = data.profile as AiProfile;
-          setAnswers((a) => ({
-            ...a,
+          return {
             skills: p.skills.map((s) => s.name),
-            rate: p.rateDay ? String(p.rateDay) : a.rate,
-            start: p.availability || a.start,
+            rate: p.rateDay ? String(p.rateDay) : undefined,
+            start: p.availability || undefined,
             remote:
               p.remote === "hybrid"
                 ? "Remote preferred, hybrid possible"
                 : p.remote === "onsite"
                   ? "On-site also possible"
-                  : a.remote,
-            place: p.location || a.place,
-          }));
-          return p.skills.map((s) => s.name);
+                  : undefined,
+            place: p.location || undefined,
+          };
         }
       } catch {
         // Lokale Auswertung unten greift trotzdem.
@@ -160,14 +192,47 @@ export default function ChatOnboarding({
     const found = known.filter((k) =>
       text.toLowerCase().includes(k.toLowerCase()),
     );
-    if (found.length > 0) {
-      setAnswers((a) => ({ ...a, skills: found }));
-    }
     const rateMatch = text.match(/(\d{3,4})\s*(?:€|eur)/i);
-    if (rateMatch) {
-      setAnswers((a) => ({ ...a, rate: rateMatch[1] }));
+    return {
+      skills: found,
+      rate: rateMatch ? rateMatch[1] : undefined,
+    };
+  }
+
+  /** Nächste Frage ab `from`, deren Antwort noch nicht vorliegt —
+   *  erkannte Felder werden übersprungen (5 = keine Frage mehr). */
+  function nextQuestion(from: number, a: Answers): number {
+    for (let i = from; i < 5; i++) {
+      if (i === 1 && a.skills.length > 0) continue;
+      if (i === 2 && a.rate.trim() !== "") continue;
+      if (i === 3 && a.start.trim() !== "") continue;
+      return i;
     }
-    return found;
+    return 5;
+  }
+
+  function finish() {
+    setStep(5);
+    setDone(true);
+    setMessages((m) => [
+      ...m,
+      {
+        from: "myulo",
+        text: de
+          ? "Fertig — dein Profil steht. Oben siehst du deine erste Score-Schätzung; echte Signale (bestätigte Projekte, Antwortverhalten) ersetzen sie Schritt für Schritt."
+          : "Done — your profile is ready. At the top you see your first score estimate; real signals (confirmed projects, reply behaviour) replace it step by step.",
+      },
+    ]);
+  }
+
+  function advance(next: Answers, from: number, note: string) {
+    const idx = nextQuestion(from, next);
+    if (idx >= 5) {
+      finish();
+      return;
+    }
+    setStep(idx);
+    setMessages((m) => [...m, { from: "myulo", text: note + questions[idx].text }]);
   }
 
   async function answer(value: string) {
@@ -178,30 +243,45 @@ export default function ChatOnboarding({
     const current = step;
     if (current === 0) {
       setBusy(true);
-      setAnswers((a) => ({ ...a, about: text }));
-      const found = await parseAbout(text);
+      const ex = await parseAbout(text);
       setBusy(false);
+      const next: Answers = {
+        ...answers,
+        about: text,
+        skills: ex.skills.length > 0 ? ex.skills : answers.skills,
+        rate: ex.rate ?? answers.rate,
+        start: ex.start ?? answers.start,
+        remote: ex.remote ?? answers.remote,
+        place: ex.place ?? answers.place,
+      };
+      setAnswers(next);
       const note =
-        found.length > 0
+        ex.skills.length > 0
           ? de
-            ? `Erkannt: ${found.join(", ")}. `
-            : `Detected: ${found.join(", ")}. `
+            ? `Erkannt: ${ex.skills.join(", ")}. `
+            : `Detected: ${ex.skills.join(", ")}. `
           : "";
-      pushNext(1, note + questions[1].text);
+      advance(next, 1, note);
     } else if (current === 1) {
       const skills = text
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
-      setAnswers((a) => ({ ...a, skills: skills.length ? skills : a.skills }));
-      pushNext(2, questions[2].text);
+      const next: Answers = {
+        ...answers,
+        skills: skills.length ? skills : answers.skills,
+      };
+      setAnswers(next);
+      advance(next, 2, "");
     } else if (current === 2) {
       const num = text.replace(/[^0-9]/g, "");
-      setAnswers((a) => ({ ...a, rate: num || text }));
-      pushNext(3, questions[3].text);
+      const next: Answers = { ...answers, rate: num || text };
+      setAnswers(next);
+      advance(next, 3, "");
     } else if (current === 3) {
-      setAnswers((a) => ({ ...a, start: text }));
-      pushNext(4, questions[4].text);
+      const next: Answers = { ...answers, start: text };
+      setAnswers(next);
+      advance(next, 4, "");
     } else if (current === 4) {
       const lower = text.toLowerCase();
       const remote = lower.includes("vor ort") || lower.includes("on-site") || lower.includes("onsite")
@@ -210,23 +290,9 @@ export default function ChatOnboarding({
           ? "Remote preferred, hybrid possible"
           : "Remote only";
       setAnswers((a) => ({ ...a, remote, place: text }));
-      setStep(5);
-      setDone(true);
-      setMessages((m) => [
-        ...m,
-        {
-          from: "myulo",
-          text: de
-            ? "Fertig — dein Profil steht. Rechts siehst du deine erste Score-Schätzung; echte Signale (bestätigte Projekte, Antwortverhalten) ersetzen sie Schritt für Schritt."
-            : "Done — your profile is ready. On the side you see your first score estimate; real signals (confirmed projects, reply behaviour) replace it step by step.",
-        },
-      ]);
+      setRemoteAnswered(true);
+      finish();
     }
-  }
-
-  function pushNext(nextStep: number, text: string) {
-    setStep(nextStep);
-    setMessages((m) => [...m, { from: "myulo", text }]);
   }
 
   function save() {
@@ -247,10 +313,7 @@ export default function ChatOnboarding({
     onSaved?.(profile);
   }
 
-  const chips =
-    step === 1 && answers.skills.length > 0
-      ? [answers.skills.join(", ")]
-      : (questions[step]?.chips ?? []);
+  const chips = questions[step]?.chips ?? [];
 
   return (
     <section className="mt-8 card p-5 sm:p-7">
@@ -261,8 +324,8 @@ export default function ChatOnboarding({
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-mist">
             {de
-              ? "Antworte wie in einer Nachricht — daraus entsteht sofort dein Master-Profil. Smarte Auswertung deiner Antworten (regelbasiert, bis die volle KI-Auswertung mit der Beta startet)."
-              : "Answer like in a message — your master profile appears right away. Smart evaluation of your answers (rule-based until the full AI evaluation starts with the beta)."}
+              ? "Antworte wie in einer Nachricht — daraus entsteht sofort dein Master-Profil. Die Auswertung läuft regelbasiert, bis die volle KI-Auswertung mit der Beta startet."
+              : "Answer like in a message — your master profile appears right away. Evaluation is rule-based until the full AI evaluation starts with the beta."}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -276,6 +339,26 @@ export default function ChatOnboarding({
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Fortschritt: ruhige Segment-Leiste — gefüllt ist, was das
+          Profil schon weiß (beantwortet oder erkannt). */}
+      <div
+        className="mt-5 flex gap-1.5"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={5}
+        aria-valuenow={progress}
+        aria-label={de ? "Profil-Fortschritt" : "Profile progress"}
+      >
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span
+            key={i}
+            className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${
+              i < progress ? "bg-ink" : "bg-ink/10"
+            }`}
+          />
+        ))}
       </div>
 
       <div

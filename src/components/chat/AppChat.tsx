@@ -29,10 +29,15 @@ export default function AppChat({
   name,
   matches,
   summary,
+  hideHeader = false,
 }: {
   name: string;
   matches: Match[];
   summary: ChatSummary;
+  /** Steht das Heute-Dashboard über dem Chat, trägt es Begrüßung und
+   *  Tageszahlen — der Chat beginnt dann direkt mit einer ruhigen
+   *  Bereichs-Zeile statt einer zweiten großen Überschrift. */
+  hideHeader?: boolean;
 }) {
   const { lang } = useLang();
   const de = lang === "de";
@@ -76,21 +81,29 @@ export default function AppChat({
       {/* Ruhiger Kopf (Korrektur 9. Dez. 2026): EINE große Zeile,
           linksbündig, darunter höchstens eine kurze Zeile — kein Logo
           neben der Überschrift, keine Status-/Meta-Texte. Man sieht
-          sofort, wo man ist: Chat-Start, darunter die Projekte. */}
-      <header>
-        <h1 className="font-display text-[30px] leading-[1.12] font-semibold tracking-[-0.02em] text-ink sm:text-[34px]">
-          {de
-            ? `Hallo${first ? `, ${first}` : ""}.`
-            : `Hi${first ? `, ${first}` : ""}.`}
-        </h1>
-        {summary.newCount > 0 && (
-          <p className="mt-2.5 text-[15px] text-mist">
+          sofort, wo man ist: Chat-Start, darunter die Projekte.
+          Mit Heute-Dashboard darüber (hideHeader) übernimmt das
+          Dashboard die Begrüßung; hier bleibt nur die Bereichs-Zeile. */}
+      {hideHeader ? (
+        <h2 className="text-[13px] font-semibold tracking-[0.08em] text-fog uppercase">
+          {de ? "Dein Chat" : "Your chat"}
+        </h2>
+      ) : (
+        <header>
+          <h1 className="font-display text-[30px] leading-[1.12] font-semibold tracking-[-0.02em] text-ink sm:text-[34px]">
             {de
-              ? `${summary.newCount} neue Matches für dich.`
-              : `${summary.newCount} new matches for you.`}
-          </p>
-        )}
-      </header>
+              ? `Hallo${first ? `, ${first}` : ""}.`
+              : `Hi${first ? `, ${first}` : ""}.`}
+          </h1>
+          {summary.newCount > 0 && (
+            <p className="mt-2.5 text-[15px] text-mist">
+              {de
+                ? `${summary.newCount} neue Matches für dich.`
+                : `${summary.newCount} new matches for you.`}
+            </p>
+          )}
+        </header>
+      )}
 
       {/* Projekt-Reiter: wie Tabs über dem Verlauf. */}
       {sorted.length > 0 && (
@@ -134,7 +147,7 @@ export default function AppChat({
           davor — antippen erklärt das Projekt hier im Verlauf. */}
       <div className="mt-8 flex flex-col gap-6">
         {sorted.length > 0 && (
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {sorted.slice(0, 4).map((m) => (
               <ProjectCard key={m.id} match={m} />
             ))}
@@ -194,7 +207,7 @@ export default function AppChat({
                 )}
               </AssistantBlock>
               {embedded.length > 0 && (
-                <div className="flex flex-col gap-3 pl-0 sm:pl-11">
+                <div className="flex flex-col gap-4 pl-0 sm:pl-11">
                   {embedded.map((m) => (
                     <ProjectCard key={m.id} match={m} />
                   ))}

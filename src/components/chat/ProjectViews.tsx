@@ -71,7 +71,7 @@ export function ProjectCard({ match }: { match: Match }) {
     <button
       type="button"
       onClick={() => explainProject(match.id)}
-      className={`press card flex w-full items-center gap-4 px-5 py-[18px] text-left ${done ? "opacity-55" : ""}`}
+      className={`press card flex w-full items-center gap-4 px-5 py-5 text-left ${done ? "opacity-55" : ""}`}
       aria-label={`${match.title} — ${de ? "im Chat erklären" : "explain in chat"}`}
     >
       <PlatformLogo match={match} size={44} />

@@ -5,7 +5,7 @@ export default function AppLoading() {
     <div aria-busy="true" aria-label="Loading">
       <div className="h-9 w-52 animate-pulse rounded-full bg-ink/8" />
       <div className="mt-3 h-5 w-80 max-w-full animate-pulse rounded-full bg-ink/6" />
-      <div className="mt-8 flex flex-col gap-3">
+      <div className="mt-8 flex flex-col gap-4">
         {[0, 1, 2].map((i) => (
           <div
             key={i}

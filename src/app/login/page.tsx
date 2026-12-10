@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import LazySupportChat from "@/components/LazySupportChat";
+import AppWelcome from "@/components/AppWelcome";
 import { LogoLockup, LogoGlyph } from "@/components/LogoMark";
 import { LangToggle, useLang } from "@/components/Lang";
 
@@ -142,7 +143,11 @@ export default function LoginPage() {
   const inputClass = "field h-[46px] text-base";
 
   return (
-    <main className="flex min-h-screen flex-col bg-night">
+    <main className="neutral-dark flex min-h-screen flex-col bg-night">
+      {/* Welcome Screen vor dem Login (Referenz-Reihenfolge 02 → 03);
+          dieselbe Sitzungs-Logik wie in der App — er erscheint nur
+          beim ersten Kontaktpunkt der Sitzung. */}
+      <AppWelcome />
       <header className="shell flex h-[52px] items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Myulo – back to the homepage">
           <LogoLockup />

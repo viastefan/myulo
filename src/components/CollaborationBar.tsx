@@ -73,7 +73,7 @@ export default function CollaborationBar({
           </p>
           <Link
             href={role === "client" ? "/app/posten" : "/app/matches"}
-            className="press inline-flex min-h-[36px] items-center rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-white transition hover:opacity-85"
+            className="press inline-flex min-h-[36px] items-center rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-night transition hover:opacity-85"
           >
             {role === "client"
               ? de
@@ -94,7 +94,7 @@ export default function CollaborationBar({
             >
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[12px] font-semibold text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[12px] font-semibold text-night"
               >
                 {initials(item.partnerName)}
               </span>

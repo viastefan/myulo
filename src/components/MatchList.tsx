@@ -9,7 +9,7 @@ import { ScoreDetail } from "@/components/ScoreDetail";
 import { JobDetail } from "@/components/JobDetail";
 import { EmptyState } from "@/components/ui";
 import { useLang } from "@/components/Lang";
-import { componentLabel, pickBi, topPart } from "@/lib/score";
+import { pickBi } from "@/lib/score";
 import {
   CATEGORIES,
   categoryForSkills,
@@ -201,7 +201,7 @@ function MatchCard({
 
   return (
     <article
-      className="animate-row-in card p-5"
+      className="animate-row-in card p-5 sm:p-6"
       style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
     >
       <div className="flex items-center gap-3">
@@ -260,13 +260,10 @@ function MatchCard({
                   {pickBi(lang, categoryLabel(match.category))}
                 </span>
               )}
-              {match.breakdown && (
-                <span className="chip-petrol px-3 py-1.5 text-xs">
-                  {de ? "Stärkste Seite" : "Strongest"}:{" "}
-                  {pickBi(lang, componentLabel(topPart(match.breakdown).key))} ·{" "}
-                  {topPart(match.breakdown).value}
-                </span>
-              )}
+              {/* Die „stärkste Seite" steht nicht mehr als Chip auf der
+                  Karte (Referenz-System: weniger Kleinteiliges) — sie
+                  steht weiter in Score-Sheet und Detailansicht, einen
+                  Tipp auf den Ring entfernt. */}
               {isDirect && (
                 <span className="chip-petrol px-3 py-1.5 text-xs">
                   Direct on Myulo
@@ -519,7 +516,7 @@ export default function MatchList({
       <p className="mt-3 text-sm text-fog" aria-live="polite">
         {visible.length} of {matches.length} matches
       </p>
-      <div className="mt-3 flex flex-col gap-3">
+      <div className="mt-4 flex flex-col gap-4">
         {visible.map((m, i) => (
           <MatchCard
             key={m.id}

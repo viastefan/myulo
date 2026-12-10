@@ -18,6 +18,7 @@ import {
 import AppChat from "@/components/chat/AppChat";
 import CollaborationBar from "@/components/CollaborationBar";
 import { LogoGlyphAnimated } from "@/components/LogoMark";
+import { ScoreRing } from "@/components/ScoreRing";
 
 /**
  * Übersicht als Bento-Raster (Design-Neustart 9. Dez. 2026):
@@ -30,22 +31,53 @@ function Tile({
   className = "",
   children,
   petrol = false,
+  style,
 }: {
   href: string;
   className?: string;
   children: React.ReactNode;
   petrol?: boolean;
+  style?: React.CSSProperties;
 }) {
   return (
     <Link
       href={href}
-      className={`press flex flex-col p-5 sm:p-6 ${
+      style={style}
+      className={`press animate-row-in flex flex-col p-5 sm:p-6 ${
         petrol
           ? "rounded-[24px] bg-petrol text-white shadow-[var(--shadow-lift)]"
           : "card"
       } ${className}`}
     >
       {children}
+    </Link>
+  );
+}
+
+/** Tageszahl-Kachel des Heute-Dashboards: EINE große, ruhige Zahl,
+ *  darunter ein kurzes Label — nichts weiter (Referenz-System:
+ *  ein Gedanke pro Kachel, viel Luft). */
+function StatTile({
+  href,
+  value,
+  label,
+  delay = 0,
+}: {
+  href: string;
+  value: React.ReactNode;
+  label: string;
+  delay?: number;
+}) {
+  return (
+    <Link
+      href={href}
+      className="press card animate-row-in p-5"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <p className="font-display text-[34px] leading-none font-semibold tracking-tight text-ink">
+        {value}
+      </p>
+      <p className="mt-2.5 text-[13px] leading-snug text-mist">{label}</p>
     </Link>
   );
 }
@@ -117,16 +149,22 @@ export default async function OverviewPage() {
           </p>
         </section>
 
-        <div className="mt-14 grid grid-cols-2 gap-4">
-          <Tile href="/app/postings" className="min-h-[168px]">
+        {/* Heute-Dashboard (Client): dieselbe Systematik wie beim
+            Freelancer — erst die Tageszahlen als modulare Kacheln,
+            darunter die Inhalte. */}
+        <h2 className="mt-14 text-[13px] font-semibold tracking-[0.08em] text-fog uppercase">
+          {de ? "Was heute ansteht" : "What's on today"}
+        </h2>
+        <div className="mt-5 grid grid-cols-2 gap-4">
+          <Tile href="/app/postings" className="min-h-[168px]" style={{ animationDelay: "0ms" }}>
             <BigNumber>{openCount}</BigNumber>
             <TileLabel>{de ? `Offene Postings · ${ownJobs.length} insgesamt` : `Open postings · ${ownJobs.length} in total`}</TileLabel>
           </Tile>
-          <Tile href="/app/postings" className="min-h-[168px]">
+          <Tile href="/app/postings" className="min-h-[168px]" style={{ animationDelay: "70ms" }}>
             <BigNumber>{received.length}</BigNumber>
             <TileLabel>{de ? "Bewerbungen erhalten, von verifizierten Profilen" : "Applications received, from verified profiles"}</TileLabel>
           </Tile>
-          <div className="col-span-2 card p-5 sm:p-6">
+          <div className="animate-row-in col-span-2 card p-5 sm:p-6" style={{ animationDelay: "140ms" }}>
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="font-display text-lg font-medium text-ink">{de ? "Deine Postings" : "Your postings"}</h2>
               <Link href="/app/postings" className="text-sm font-medium text-petrol">
@@ -211,8 +249,57 @@ export default async function OverviewPage() {
   const openApplications = ownRealApplications.length;
   // Echte Antwort-Zustände gibt es im Marktplatz-Store noch nicht —
   // ehrlich 0 statt Demo-Zahlen.
-  const replies = 0;
+  const replies: number = 0;
   const collabs = collaborationsForFreelancer(market, email);
+
+  // Heute-Dashboard (Leitbild @joisoftware + Referenz-System von
+  // @uiadrian/@qclaydesign): Es erscheint nur, wenn es heute etwas
+  // Echtes zu zeigen gibt — sonst führt der ehrliche Leerzustand
+  // unten. Der Top-Match ist die Hero-Karte (großer ruhiger Score-
+  // Ring), die Tageszahlen laufen als modulare Kacheln darunter.
+  const firstName =
+    (user?.name ?? "").trim().split(/\s+/).filter(Boolean)[0] ?? "";
+  const topMatch = [...allMatches].sort((a, b) => b.score - a.score)[0];
+  const showDashboard = allMatches.length > 0 || openApplications > 0;
+  const todayParts: string[] = [];
+  if (newCount > 0)
+    todayParts.push(
+      de
+        ? newCount === 1
+          ? "1 neues Match"
+          : `${newCount} neue Matches`
+        : newCount === 1
+          ? "1 new match"
+          : `${newCount} new matches`,
+    );
+  if (openApplications > 0)
+    todayParts.push(
+      de
+        ? openApplications === 1
+          ? "1 offene Bewerbung"
+          : `${openApplications} offene Bewerbungen`
+        : openApplications === 1
+          ? "1 open application"
+          : `${openApplications} open applications`,
+    );
+  if (replies > 0)
+    todayParts.push(
+      de
+        ? replies === 1
+          ? "1 Antwort"
+          : `${replies} Antworten`
+        : replies === 1
+          ? "1 reply"
+          : `${replies} replies`,
+    );
+  const todaySentence =
+    todayParts.length > 0
+      ? de
+        ? `Heute: ${todayParts.join(" · ")}.`
+        : `Today: ${todayParts.join(" · ")}.`
+      : de
+        ? "Heute steht nichts Dringendes an."
+        : "Nothing urgent on today.";
 
   return (
     <>
@@ -221,6 +308,90 @@ export default async function OverviewPage() {
       <div className="mx-auto w-full max-w-3xl">
         <CollaborationBar items={collabs} de={de} role="freelancer" />
       </div>
+
+      {/* Heute-Dashboard: Begrüßung + ein Satz, was heute ansteht,
+          darunter die modularen Kacheln. Der Chat darunter bleibt die
+          Arbeitsfläche — das Dashboard ist die ruhige Übersicht
+          davor (Runterwisch-Gefühl der Referenz: erst der Tag auf
+          einen Blick, dann die Inhalte). */}
+      {showDashboard && (
+        <section
+          aria-label={de ? "Heute" : "Today"}
+          className="mx-auto mb-12 w-full max-w-3xl"
+        >
+          <h1 className="font-display text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink sm:text-[34px]">
+            {de
+              ? `Hallo${firstName ? `, ${firstName}` : ""}.`
+              : `Hi${firstName ? `, ${firstName}` : ""}.`}
+          </h1>
+          <p className="mt-2.5 text-[15px] text-mist">{todaySentence}</p>
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4">
+            {topMatch && (
+              <Link
+                href="/app/matches"
+                className="press card animate-row-in col-span-2 flex items-center gap-5 p-5 sm:p-6"
+                style={{ animationDelay: "0ms" }}
+              >
+                <ScoreRing score={topMatch.score} size={72} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[12px] font-semibold tracking-[0.08em] text-fog uppercase">
+                    {de ? "Top-Match heute" : "Top match today"}
+                  </span>
+                  <span className="font-display mt-1.5 block truncate text-lg leading-snug font-semibold text-ink">
+                    {topMatch.title}
+                  </span>
+                  <span className="mt-0.5 block truncate text-sm text-mist">
+                    {topMatch.company} ·{" "}
+                    {topMatch.origin === "direct"
+                      ? "Myulo"
+                      : topMatch.platform}
+                  </span>
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0 text-fog" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M9 7h8v8" />
+                </svg>
+              </Link>
+            )}
+            <StatTile
+              href="/app/matches"
+              value={newCount}
+              label={de ? "Neue Matches heute" : "New matches today"}
+              delay={60}
+            />
+            <StatTile
+              href="/app/bewerbungen"
+              value={openApplications}
+              label={de ? "Offene Bewerbungen" : "Open applications"}
+              delay={120}
+            />
+            <StatTile
+              href="/app/bewerbungen"
+              value={replies}
+              label={de ? "Antworten erhalten" : "Replies received"}
+              delay={180}
+            />
+            <StatTile
+              href="/app/agent"
+              value={
+                agentSettings?.enabled
+                  ? de
+                    ? "Aktiv"
+                    : "On"
+                  : de
+                    ? "Aus"
+                    : "Off"
+              }
+              label={
+                de
+                  ? `Dein Agent · ab Score ${agentSettings?.minScore ?? 85} · max. ${agentSettings?.dailyLimit ?? 5} pro Tag`
+                  : `Your agent · from score ${agentSettings?.minScore ?? 85} · max. ${agentSettings?.dailyLimit ?? 5} a day`
+              }
+              delay={240}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Ehrlicher Leerzustand, solange noch keine echten Jobs da
           sind: kein Fake-Feed, sondern der Weg zur ersten Verbindung. */}
@@ -238,7 +409,7 @@ export default async function OverviewPage() {
           </p>
           <Link
             href="/app/plattformen"
-            className="press mt-4 inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-85"
+            className="press mt-4 inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-night transition hover:opacity-85"
           >
             {de ? "Verbinde deine erste Plattform" : "Connect your first platform"}
           </Link>
@@ -251,6 +422,7 @@ export default async function OverviewPage() {
       <AppChat
         name={user?.name ?? ""}
         matches={allMatches}
+        hideHeader={showDashboard}
         summary={{
           newCount,
           openApplications,
