@@ -24,7 +24,7 @@ export default async function AppShowcase() {
   const de = lang === "de";
   return (
     <section>
-      <div className="shell py-20 sm:py-24">
+      <div className="shell py-24 sm:py-28">
         <Reveal>
           <div className="max-w-3xl">
             <h2 className="font-display t-h2 font-medium text-ink">
@@ -52,10 +52,10 @@ export default async function AppShowcase() {
 
         {/* Geräte-Bühne: MacBook mit der echten App, iPhone daneben */}
         <Reveal delay={140}>
-          <div className="relative mt-14 sm:mt-16">
+          <div className="relative mt-12 sm:mt-14">
             <AppPreview de={de} />
             {/* iPhone mit Glas-Homescreen — steht rechts vor dem MacBook */}
-            <div className="absolute right-0 -bottom-8 hidden w-[21%] max-w-[190px] min-w-[130px] lg:block xl:right-[3%]">
+            <div className="absolute right-0 -bottom-6 hidden w-[21%] max-w-[160px] min-w-[120px] lg:block xl:right-[3%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/myulo-homescreen.webp"
@@ -72,7 +72,7 @@ export default async function AppShowcase() {
             </div>
           </div>
           {/* Mobil: das iPhone-Visual unter dem MacBook statt daneben */}
-          <div className="mt-10 flex justify-center lg:hidden">
+          <div className="mt-8 flex justify-center lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/myulo-homescreen.webp"
@@ -84,7 +84,7 @@ export default async function AppShowcase() {
               width={1120}
               height={2240}
               loading="lazy"
-              className="card-shadow h-[380px] w-auto rounded-[30px] ring-1 ring-ink/10 sm:h-[440px]"
+              className="card-shadow h-[320px] w-auto rounded-[30px] ring-1 ring-ink/10 sm:h-[360px]"
             />
           </div>
         </Reveal>

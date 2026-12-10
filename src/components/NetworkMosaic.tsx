@@ -311,10 +311,14 @@ function MosaicField({ nodes, className }: { nodes: Node[]; className: string })
 }
 
 export default function NetworkMosaic() {
+  /* Website-Update 10. Dez. 2026: Feldhöhe reduziert (Desktop 410→340,
+     Mobil 370→315) — das Mosaik steht ruhiger und kompakter unter der
+     Produkt-Ansicht; die Knoten-Positionen (zur Mitte verdichtet)
+     bleiben unverändert und passen in die neue Höhe. */
   return (
     <>
-      <MosaicField nodes={condense(mobileNodes)} className="h-[370px] sm:hidden" />
-      <MosaicField nodes={condense(desktopNodes)} className="hidden h-[410px] sm:block" />
+      <MosaicField nodes={condense(mobileNodes)} className="h-[315px] sm:hidden" />
+      <MosaicField nodes={condense(desktopNodes)} className="hidden h-[340px] sm:block" />
     </>
   );
 }

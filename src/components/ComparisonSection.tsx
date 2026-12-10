@@ -32,7 +32,7 @@ export default async function ComparisonSection() {
   const de = lang === "de";
 
   return (
-    <section className="shell py-20 sm:py-24">
+    <section className="shell py-24 sm:py-28">
       <Reveal>
         <h2 className="font-display t-h2 tx-inset max-w-3xl text-ink">
           {de

@@ -81,10 +81,10 @@ function VideoCard({
             />
             {/* Ruhiger Play-Knopf: Glas-Pille, wird bei Hover minimal größer */}
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="glass flex h-14 w-14 items-center justify-center rounded-full text-ink transition duration-500 group-hover:scale-110">
+              <span className="glass flex h-11 w-11 items-center justify-center rounded-full text-ink transition duration-500 group-hover:scale-110">
                 <svg
                   viewBox="0 0 24 24"
-                  className="ml-0.5 h-5 w-5"
+                  className="ml-0.5 h-4 w-4"
                   fill="currentColor"
                   aria-hidden="true"
                 >
@@ -98,8 +98,8 @@ function VideoCard({
           </button>
         )}
       </div>
-      <figcaption className="mt-4 px-1">
-        <span className="font-display block text-[15.5px] font-medium text-ink">
+      <figcaption className="mt-3.5 px-1">
+        <span className="font-display block text-[15px] font-medium text-ink">
           {video.title[lang]}
         </span>
         <span className="mt-1 block text-sm leading-relaxed text-fog">
@@ -114,7 +114,12 @@ export default function TutorialVideos() {
   const { lang } = useLang();
   const de = lang === "de";
   return (
-    <div className="grid gap-8 sm:grid-cols-3 sm:gap-6">
+    /* Website-Update 10. Dez. 2026: Die Video-Reihe läuft jetzt in
+       einer schmaleren Bühne (max-w-5xl statt voller Shell-Breite) —
+       die Container sind deutlich kleiner und die Sektion liest sich
+       als ruhige Zwischenstation statt als zweite Produkt-Bühne.
+       Click-to-Play und alle Funktionen unverändert. */
+    <div className="mx-auto grid max-w-5xl gap-7 sm:grid-cols-3 sm:gap-6">
       {videos.map((v) => (
         <VideoCard
           key={v.src}

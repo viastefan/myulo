@@ -51,7 +51,7 @@ export default function MatchDemo() {
 
   return (
     <section>
-      <div className="shell py-20 sm:py-24">
+      <div className="shell py-24 sm:py-28">
         <h2 className="font-display t-h2 tx-inset max-w-2xl font-medium text-ink">
           {de
             ? "Bewertet, nicht nur gelistet — Claude bewertet eine echte Ausschreibung gegen ein Beispiel-Profil und zeigt seine Begründung."

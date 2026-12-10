@@ -491,7 +491,15 @@ export default async function Home() {
           Gradient-Reveal-Sprache (Nutzer-Vorgabe 9. Dez. 2026): kein
           Haarlinien-Raster mehr — nur ein weicher Salbei-Schimmer über
           dem Hero; extrem ruhige Typo, viel Luft, die Produkt-Ansicht
-          als einzige, präzise Produkt-Andeutung. ---------- */}
+          als einzige, präzise Produkt-Andeutung.
+          Website-Update 10. Dez. 2026 (Stefan: „Light Mode neu, Dark
+          Mode neu, Videos kleiner, alles besser darstellen"): Die
+          ganze Startseite läuft jetzt in EINEM ruhigeren Rhythmus —
+          mehr Luft über dem Hero (pt 124/176 → 140/200), einheitliche
+          Sektions-Abstände (py-24/sm:py-28, Aussagen py-16/sm:py-20),
+          engere Headline-Zeilenhöhen (globals.css), kleinere Tutorial-
+          Videos und Geräte-Bühne, ruhigerer Score-Bereich (Panels auf
+          max-w-6xl begrenzt). Inhalte und Farbwelt unverändert. ---------- */}
       <section className="relative -mt-10 overflow-hidden sm:-mt-12">
         {/* Dunkle Startzone: Die Seite beginnt oben dunkel und läuft
             weich ins Creme aus (Verlauf in globals.css, .hero-dark-bg)
@@ -503,7 +511,7 @@ export default async function Home() {
             damit der Inhalt exakt an seiner Position bleibt. */}
         <div aria-hidden="true" className="hero-dark-bg" />
         <div aria-hidden="true" className="hero-glow" />
-        <div className="shell relative pt-[124px] sm:pt-[176px]">
+        <div className="shell relative pt-[140px] sm:pt-[200px]">
           <Reveal>
             {/* Paket 2: Der erste Container (Hero-Text) ist etwas
                 SCHMALER als bisher (max-w-3xl statt 4xl). */}
@@ -535,7 +543,7 @@ export default async function Home() {
               auf Desktop läuft die Ansicht fast bis an die
               Viewport-Kanten. Die Sektion clippt per overflow-hidden,
               es entsteht kein horizontaler Scrollbalken. */}
-          <Reveal delay={150} className="relative mt-14 sm:mt-16 sm:-mx-2 lg:-mx-10 xl:-mx-12">
+          <Reveal delay={150} className="relative mt-16 sm:mt-20 sm:-mx-2 lg:-mx-10 xl:-mx-12">
             <Link
               href="/app"
               className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
@@ -548,7 +556,7 @@ export default async function Home() {
           {/* Netzwerk-Mosaik: Portraits + Plattform-Blasen, fein
               verbunden — die Bildsprache des Netzwerks unter der
               Produkt-Ansicht (Nutzer-Vorbild, in Myulo-Farben). */}
-          <Reveal delay={220} className="relative mt-8 sm:mt-10">
+          <Reveal delay={220} className="relative mt-10 sm:mt-12">
             <NetworkMosaic />
           </Reveal>
         </div>
@@ -561,7 +569,7 @@ export default async function Home() {
       {/* ---------- Tutorials: drei kleine Video-Container direkt unter
           dem Hero (Paket 2, Nutzer-Vorgabe 9. Dez. 2026) — echte
           Menschen als Poster, Klick spielt im Container. ---------- */}
-      <section className="shell pt-20 sm:pt-24">
+      <section className="shell pt-24 sm:pt-28">
         <Reveal>
           <h2 className={headingClass}>
             {de
@@ -570,7 +578,7 @@ export default async function Home() {
           </h2>
         </Reveal>
         <Reveal delay={120}>
-          <div className="mt-10 sm:mt-12">
+          <div className="mt-10 sm:mt-14">
             <TutorialVideos />
           </div>
         </Reveal>
@@ -619,7 +627,7 @@ export default async function Home() {
       <ComparisonSection />
 
       {/* ---------- Pricing: section 3 — three quiet cards, Basic in liquid glass ---------- */}
-      <section className="shell pb-20 sm:pb-24">
+      <section className="shell pb-24 sm:pb-28">
         <Reveal>
           <h2 className={headingClass}>
             {de
@@ -633,7 +641,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- Thesis: building is cheap — what gets scarce is overview, finding and trust ---------- */}
-      <section className="shell py-12 sm:py-14">
+      <section className="shell py-16 sm:py-20">
         <Reveal>
           <h2 className={headingClass}>
             {de
@@ -646,7 +654,7 @@ export default async function Home() {
       {/* ---------- What the app does: EIN Fließtext links neben dem
           Container (Nutzer-Vorgabe 9. Dez. 2026 — keine gestapelten
           Einzel-Headlines mehr), darunter Job-Detail und Entwurf. ---------- */}
-      <section className="shell py-20 sm:py-24">
+      <section className="shell py-24 sm:py-28">
         <Reveal>
           <h2 className={headingClass}>
             {de ? "Was unsere App macht." : "What our app does."}
@@ -709,7 +717,7 @@ export default async function Home() {
       </Reveal>
 
       {/* ---------- Score & Flow: die Kernbotschaft — aus Zufall wird ein konstanter Flow ---------- */}
-      <section className="shell py-20 sm:py-24">
+      <section className="shell py-24 sm:py-28">
         <Reveal>
           <h2 className={headingClass}>
             {de
@@ -718,7 +726,7 @@ export default async function Home() {
           </h2>
         </Reveal>
         <Reveal delay={120}>
-          <div className="mt-12 flex flex-wrap items-center gap-8 card p-6 sm:p-8">
+          <div className="mt-12 flex max-w-6xl flex-wrap items-center gap-8 card p-7 sm:p-10">
             <div className="flex flex-col items-center gap-2.5">
               <ScoreRing score={demoMatches[0].score} size={120} />
               <p className="text-[13px] text-fog">
@@ -735,7 +743,7 @@ export default async function Home() {
         {/* Der zweite Wert: AI Efficiency Score (Kap. 19) — eigenständig
             neben dem Match-Score, für Clients bei jedem Match sichtbar. */}
         <Reveal delay={160}>
-          <div className="mt-6 card p-6 sm:p-8">
+          <div className="mt-8 max-w-6xl card p-7 sm:p-10">
             <div className="flex flex-wrap items-start gap-8">
               <div className="flex flex-col items-center gap-2.5">
                 <span className="flex items-center gap-2 text-brand-bright">
@@ -784,7 +792,7 @@ export default async function Home() {
         </Reveal>
         {/* So läuft das Matching: drei ruhige Schritte unter dem Panel */}
         <Reveal delay={160}>
-          <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+          <div className="mt-12 grid max-w-6xl gap-8 sm:grid-cols-3 sm:gap-6">
             {[
               {
                 n: "01",
@@ -835,7 +843,7 @@ export default async function Home() {
 
       {/* ---------- Who it's for (sits flush under the demo surface) ---------- */}
       <section>
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-24 sm:py-28">
           <Reveal>
             <h2 className={headingClass}>
             {de ? "Gefunden werden, statt zu suchen." : "Be found, don't search."}
@@ -878,7 +886,7 @@ export default async function Home() {
       {/* ---------- Profile creation with AI: eigener Erklär-Abschnitt
           mit Ablauf in Schritten, ehrlicher Daten-Notiz und App-CTA
           (Feinschliff 9. Dez. 2026) ---------- */}
-      <section className="shell grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:gap-16">
+      <section className="shell grid gap-12 py-24 sm:py-28 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <h2 className={headingClass}>
             {de
@@ -1009,7 +1017,7 @@ export default async function Home() {
 
       {/* ---------- One profile. Every platform. ---------- */}
       <section>
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-24 sm:py-28">
           <Reveal>
             <h2 className={headingClass}>
               {de
@@ -1031,7 +1039,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- How it works: 4 steps ---------- */}
-      <section id="how-it-works" className="shell scroll-mt-20 py-20 sm:py-24">
+      <section id="how-it-works" className="shell scroll-mt-20 py-24 sm:py-28">
         <Reveal>
           <h2 className={headingClass}>
             {de ? "So funktioniert es" : "How it works"}
@@ -1060,7 +1068,7 @@ export default async function Home() {
                   </div>
                 </div>
               </div>
-              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">01</p>
+              <p className="font-display mt-6 text-sm font-medium tracking-[0.02em] text-fog">01</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Profil einmal erstellen" : "Create your profile once"}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "60 Sekunden, von der KI ausgewertet." : "60 seconds, parsed by AI."}</p>
             </div>
@@ -1079,7 +1087,7 @@ export default async function Home() {
                 </svg>
                 <span className="font-display rounded-full bg-ink px-3 py-1.5 text-[11px] font-medium text-night">One view</span>
               </div>
-              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">02</p>
+              <p className="font-display mt-6 text-sm font-medium tracking-[0.02em] text-fog">02</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Plattformen verbinden" : "Connect your platforms"}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "Der Agent arbeitet in deiner eigenen Sitzung." : "The agent works in your own session."}</p>
             </div>
@@ -1090,7 +1098,7 @@ export default async function Home() {
               <div className="flex h-28 items-center justify-center sm:h-32" aria-hidden="true">
                 <ScoreRing score={89} size={72} />
               </div>
-              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">03</p>
+              <p className="font-display mt-6 text-sm font-medium tracking-[0.02em] text-fog">03</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Bewertete Matches erhalten" : "Get scored matches"}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "Jedes Projekt, mit einer Begründung zum Nachlesen." : "Every project, with a reason you can read."}</p>
             </div>
@@ -1109,7 +1117,7 @@ export default async function Home() {
                   </span>
                 </div>
               </div>
-              <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">04</p>
+              <p className="font-display mt-6 text-sm font-medium tracking-[0.02em] text-fog">04</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Der Agent bewirbt sich" : "The agent applies"}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "Innerhalb deiner Leitplanken: Mindest-Score, Tageslimit." : "Inside your guardrails: minimum score, daily limit."}</p>
             </div>
@@ -1151,7 +1159,7 @@ export default async function Home() {
       {/* ---------- Quality: ruhiges Statement — engerer Rhythmus
           wie die Thesis-Sektion (Abschnitts-Feinschliff 10. Dez. 2026) ---------- */}
       <section>
-        <div className="shell py-14 sm:py-16">
+        <div className="shell py-16 sm:py-20">
           <Reveal>
             <h2 className={headingClass}>
               {de
@@ -1165,7 +1173,7 @@ export default async function Home() {
 
       {/* ---------- FAQ ---------- */}
       <section>
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-24 sm:py-28">
           <Reveal>
             <h2 className={headingClass}>
               {de ? "Fragen, ehrlich beantwortet" : "Questions, honestly answered"}
@@ -1197,7 +1205,7 @@ export default async function Home() {
           Nutzer-Vorgabe 9. Dez. 2026): die Aussage „Every platform. One
           view." trägt direkt die Wartelisten-Anmeldung — kein doppelter
           Abschnitt mehr. Anker #warteliste bleibt für alle CTAs. ---------- */}
-      <section id="warteliste" className="shell scroll-mt-24 py-20 text-center sm:py-28">
+      <section id="warteliste" className="shell scroll-mt-24 py-24 text-center sm:py-32">
         <Reveal>
           <h2 className="font-display t-hero mx-auto max-w-3xl font-medium text-ink">
             {de ? "Jede Plattform." : "Every platform."}

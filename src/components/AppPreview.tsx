@@ -10,6 +10,9 @@ import Link from "next/link";
  * Hover (Desktop) oder Antippen der Auswahl-Pills (Touch) mit ruhigem
  * Crossfade. Der Screen selbst ist ein Link in die App (/app).
  * Kein Autoplay, keine Fake-UI — nur die vorhandenen Screenshots.
+ * Website-Update 10. Dez. 2026: Bühne kompakter (max-w 880→760) —
+ * das Gerät ist jetzt eine ruhige Station im Seitenfluss statt
+ * zweiter Hero; Hover/Pills/Klick-Verhalten unverändert.
  */
 
 const VIEWS = [
@@ -26,7 +29,7 @@ export default function AppPreview({ de }: { de: boolean }) {
   const viewLabels = [labels.matches, labels.job];
 
   return (
-    <div className="relative mx-auto w-full max-w-[880px]">
+    <div className="relative mx-auto w-full max-w-[760px]">
       {/* Deckel: Aluminium-Rahmen mit schwarzer Blende (wie bisher) */}
       <div className="relative rounded-[20px] bg-gradient-to-b from-[#3a3a3e] via-[#232326] to-[#131315] p-[11px] shadow-[0_50px_100px_-32px_rgba(0,0,0,0.55)] ring-1 ring-black/50 sm:p-[13px]">
         {/* Kamera-Punkt in der Blende */}

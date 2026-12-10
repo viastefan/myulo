@@ -95,7 +95,7 @@ export default async function SiteFooter() {
             Apple — seit Paket 2 (9. Dez. 2026) über die VOLLE Shell-
             Breite bis an den rechten Rand (Nutzer-Foto: der Block
             endete vorher zu früh links). */}
-        <div className="pt-10">
+        <div className="pt-12">
           {notes.map((note, i) => (
             <p
               key={i}
@@ -111,7 +111,7 @@ export default async function SiteFooter() {
 
         {/* Link-Spalten */}
         <nav
-          className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-4"
+          className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:grid-cols-4"
           aria-label="Footer"
         >
           {columns.map((col) => (
@@ -147,7 +147,7 @@ export default async function SiteFooter() {
         <div aria-hidden="true" className="h-px w-full bg-ink/10" />
 
         {/* Abschlusszeile */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-6 pb-9">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-7 pb-11">
           <p className="text-[12.5px] text-fog">
             © 2026 Myulo. {de ? "Alle Rechte vorbehalten." : "All rights reserved."}
           </p>
