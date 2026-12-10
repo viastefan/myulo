@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Match } from "@/lib/data";
-import { sampleProfile } from "@/lib/ai";
+import { sampleProfile, type AiProfile } from "@/lib/ai";
 import { LogoGlyph } from "@/components/LogoMark";
 import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
 import { ScoreDetail } from "@/components/ScoreDetail";
@@ -123,12 +123,14 @@ function MatchCard({
   match,
   index,
   applicants,
+  draftProfile,
   onScoreTap,
   onScoreDetail,
 }: {
   match: Match;
   index: number;
   applicants: { name: string }[];
+  draftProfile: AiProfile | null;
   onScoreTap: (m: Match) => void;
   onScoreDetail: (m: Match) => void;
 }) {
@@ -177,7 +179,12 @@ function MatchCard({
       const res = await fetch("/api/draft", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ profile: sampleProfile, jobText: match.jobText }),
+        body: JSON.stringify({
+          // Das echte Master-Profil des Nutzers (Registrierung);
+          // das Beispiel-Profil nur als Rückfall ohne eigenes Profil.
+          profile: draftProfile ?? sampleProfile,
+          jobText: match.jobText,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
@@ -214,6 +221,7 @@ function MatchCard({
             {isDirect ? "Direct on Myulo" : match.platform}
             {match.quick ? (de ? " · Quick Job" : " · Quick job") : ""}
             {match.origin === "alert" ? (de ? " · aus deinem Alert" : " · from your alert") : ""}
+            {match.origin === "live" ? (de ? " · Live-Feed" : " · live feed") : ""}
           </p>
         </div>
         {match.breakdown ? (
@@ -342,6 +350,17 @@ export default function MatchList({
   const [query, setQuery] = useState("");
   const [sheetMatch, setSheetMatch] = useState<Match | null>(null);
   const [detailMatch, setDetailMatch] = useState<Match | null>(null);
+  // Master-Profil für die Bewerbungs-Entwürfe (serverseitig aus der
+  // Registrierung) — einmal laden, an alle Karten weitergeben.
+  const [draftProfile, setDraftProfile] = useState<AiProfile | null>(null);
+  useEffect(() => {
+    fetch("/api/profile")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok && d.profile?.profile) setDraftProfile(d.profile.profile);
+      })
+      .catch(() => {});
+  }, []);
 
   // Filterprofil aus dem gespeicherten Profil: Die Kategorien des
   // Nutzers werden aus seinen Skills abgeleitet (Mapping wie bei den
@@ -525,6 +544,7 @@ export default function MatchList({
             applicants={
               m.directJobId ? (applicantsByJob[m.directJobId] ?? []) : []
             }
+            draftProfile={draftProfile}
             onScoreTap={setSheetMatch}
             onScoreDetail={setDetailMatch}
           />

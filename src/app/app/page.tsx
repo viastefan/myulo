@@ -15,6 +15,10 @@ import {
   collaborationsForClient,
   collaborationsForFreelancer,
 } from "@/lib/collaborations";
+import { loadMasterProfile } from "@/lib/profiles";
+import { sampleProfile } from "@/lib/ai";
+import { ensureOwnerProfile } from "@/lib/owner";
+import { ensureLiveJobsFresh, liveMatchesFor } from "@/lib/live-jobs";
 import AppChat from "@/components/chat/AppChat";
 import CollaborationBar from "@/components/CollaborationBar";
 import { LogoGlyphAnimated } from "@/components/LogoMark";
@@ -216,11 +220,12 @@ export default async function OverviewPage() {
     : { consent: { active: false, at: null }, matches: [] };
   const agentSettings = user ? await loadAgentSettings(user.email) : null;
 
-  // Feed-Politik (9. Dez. 2026): Der Haupt-Feed zeigt NUR echte Jobs —
-  // eigene Alert-Treffer (aus den eigenen Plattform-Sitzungen) und
-  // echte Direkt-Postings echter Client-Konten. Demo-Matches und
-  // Seed-Jobs erscheinen NICHT mehr als echte Inhalte, sondern nur
-  // noch unten in einem klar als „Beispiele" markierten Bereich.
+  // Feed-Politik (9. Dez. 2026, erweitert 10. Dez. 2026): Der
+  // Haupt-Feed zeigt NUR echte Jobs — eigene Alert-Treffer (aus den
+  // eigenen Plattform-Sitzungen), echte Direkt-Postings echter
+  // Client-Konten und Live-Jobs aus den öffentlichen Feeds
+  // (lib/live-jobs.ts). Demo-Matches und Seed-Jobs erscheinen NICHT
+  // als echte Inhalte, sondern nur unten im „Beispiele"-Bereich.
   const market = await loadMarketStore();
   const email = user?.email.trim().toLowerCase() ?? "";
   const ownRealApplications = allApplications(market).filter(
@@ -237,7 +242,18 @@ export default async function OverviewPage() {
   const directMatches = openJobs
     .filter((j) => !j.seed)
     .map((j) => directJobToMatch(j, appliedJobIds));
-  const allMatches = [...store.matches, ...directMatches];
+  // Live-Jobs aus den öffentlichen Feeds — echte aktuelle Projekte,
+  // gegen das Master-Profil bewertet (Inhaber-Profil wird beim ersten
+  // Aufruf angelegt, damit Stefan sofort seine Jobs sieht).
+  if (user) await ensureOwnerProfile(user);
+  const master = user ? await loadMasterProfile(user.email) : null;
+  const liveStore = await ensureLiveJobsFresh();
+  const liveMatches = liveMatchesFor(
+    liveStore.jobs,
+    master?.profile ?? sampleProfile,
+    60,
+  );
+  const allMatches = [...store.matches, ...directMatches, ...liveMatches];
   const exampleMatches: Match[] = [
     ...openJobs
       .filter((j) => j.seed)

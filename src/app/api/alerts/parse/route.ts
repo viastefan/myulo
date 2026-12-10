@@ -12,6 +12,7 @@ import {
 import { sampleProfile, type MatchResult } from "@/lib/ai";
 import type { Match } from "@/lib/data";
 import { categoryForSkills } from "@/lib/categories";
+import { loadMasterProfile } from "@/lib/profiles";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -83,15 +84,21 @@ export async function POST(req: Request) {
     );
   }
 
-  const parsed = parseAlertEmail(text, sampleProfile);
+  // Das echte Master-Profil des Nutzers (Registrierung) — das
+  // Beispiel-Profil gilt nur noch als Rückfall für Konten ohne
+  // eigenes Profil (Demo-Zustand, wie bisher dokumentiert).
+  const master = await loadMasterProfile(user.email);
+  const profile = master?.profile ?? sampleProfile;
+
+  const parsed = parseAlertEmail(text, profile);
 
   // Score: KI-Strecke versuchen, sonst regelbasiert.
-  let scored: ScoredAlert = scoreAlertRuleBased(parsed, text, sampleProfile);
+  let scored: ScoredAlert = scoreAlertRuleBased(parsed, text, profile);
   try {
     const matchRes = await fetch(new URL("/api/match", req.url), {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ profile: sampleProfile, jobText: text }),
+      body: JSON.stringify({ profile, jobText: text }),
       signal: AbortSignal.timeout(20_000),
     });
     if (matchRes.ok) {

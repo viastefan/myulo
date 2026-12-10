@@ -10,6 +10,10 @@ import {
 } from "@/lib/market";
 import MatchList from "@/components/MatchList";
 import { getLang } from "@/lib/i18n";
+import { loadMasterProfile } from "@/lib/profiles";
+import { sampleProfile } from "@/lib/ai";
+import { ensureOwnerProfile } from "@/lib/owner";
+import { ensureLiveJobsFresh, liveMatchesFor } from "@/lib/live-jobs";
 
 export default async function MatchesPage() {
   const lang = await getLang();
@@ -52,7 +56,17 @@ export default async function MatchesPage() {
     (applicantsByJob[a.jobId] ??= []).push({ name: a.freelancerName });
   }
 
-  const allMatches = [...ownMatches, ...directMatches];
+  // Live-Jobs aus den öffentlichen Feeds (Freelancer.com, RemoteOK,
+  // We Work Remotely) — echte aktuelle Projekte, gegen das echte
+  // Master-Profil des Nutzers bewertet (Beispiel-Profil nur als
+  // Rückfall für Konten ohne eigenes Profil).
+  if (user) await ensureOwnerProfile(user);
+  const master = user ? await loadMasterProfile(user.email) : null;
+  const profile = master?.profile ?? sampleProfile;
+  const liveStore = await ensureLiveJobsFresh();
+  const liveMatches = liveMatchesFor(liveStore.jobs, profile, 120);
+
+  const allMatches = [...ownMatches, ...directMatches, ...liveMatches];
 
   return (
     <>

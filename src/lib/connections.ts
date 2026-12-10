@@ -2,7 +2,7 @@
  * Verbindungs-Schicht (9. Dez. 2026): ehrlicher Zustand je Plattform.
  *
  * Es gibt KEINE serverseitige Plattform-Anmeldung und kein Scraping.
- * Jobs erreichen Myulo auf genau drei echten Wegen:
+ * Jobs erreichen Myulo auf genau vier echten Wegen:
  *  1. Alerts des Nutzers: Der Freelancer legt in seiner EIGENEN,
  *     eingeloggten Plattform-Sitzung einen Alert an; die Alert-Mails
  *     werden über /api/alerts/parse ausgewertet und landen als Matches
@@ -12,6 +12,11 @@
  *     führt freigegebene Aktionen aus.
  *  3. Direkt-Marktplatz: Clients posten Jobs direkt auf Myulo
  *     (lib/market.ts) — echte Postings echter Konten.
+ *  4. Öffentliche Live-Feeds (10. Dez. 2026): Plattformen mit
+ *     öffentlichem Feed ohne Login/Key (Freelancer.com, RemoteOK,
+ *     We Work Remotely) liefern ihre aktuellen Projekte automatisch
+ *     an alle Nutzer (lib/live-jobs.ts) — sie gelten hier als
+ *     „connected", sobald Jobs von ihnen im Feed stehen.
  *
  * Der Verbindungs-Zustand wird deshalb NICHT behauptet, sondern aus
  * echten Signalen abgeleitet:

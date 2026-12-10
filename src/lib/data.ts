@@ -18,8 +18,8 @@ export type Match = {
   status: "Draft ready" | "Sent" | "Reply received" | "New";
   /** Job post text (short version) — input for the AI draft generation. */
   jobText: string;
-  /** Origin: "alert" = from the user's own platform alert; "direct" = posted directly on Myulo (Phase 2 marketplace). */
-  origin?: "alert" | "direct";
+  /** Origin: "alert" = from the user's own platform alert; "direct" = posted directly on Myulo (Phase 2 marketplace); "live" = public platform feed (lib/live-jobs.ts). */
+  origin?: "alert" | "direct" | "live";
   /** For direct jobs: the marketplace job id (one-click apply target). */
   directJobId?: string;
   /** For direct jobs: small, fast task ("Quick Job"). */

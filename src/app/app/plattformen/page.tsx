@@ -9,8 +9,10 @@ import {
   connectionState,
   connectionSummary,
   ingestedPlatformKeys,
+  platformKeys,
   type ConnectionState,
 } from "@/lib/connections";
+import { loadLiveJobsStore } from "@/lib/live-jobs";
 import AccountAssistant, {
   type AssistPlatform,
 } from "@/components/AccountAssistant";
@@ -165,6 +167,15 @@ export default async function PlattformenPage() {
     ? await loadAlertStore(user.email)
     : { consent: { active: false, at: null }, matches: [] };
   const ingested = ingestedPlatformKeys(alertStore.matches);
+  // Öffentliche Live-Feeds (Weg 4, lib/connections.ts): Stehen Jobs
+  // einer Plattform im Live-Feed, gilt sie als verbunden — sie kommen
+  // automatisch, ganz ohne eigene Sitzung des Nutzers.
+  const liveStore = await loadLiveJobsStore();
+  for (const p of platforms) {
+    if (liveStore.jobs.some((j) => j.platformId === p.id)) {
+      for (const k of platformKeys(p)) ingested.add(k);
+    }
+  }
   const summary = connectionSummary(platforms, ingested);
   const corePlatforms: AssistPlatform[] = CORE_IDS.map((id) =>
     platforms.find((p) => p.id === id),
@@ -178,8 +189,8 @@ export default async function PlattformenPage() {
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-mist">
         {de
-          ? "Einmal verbinden — neue Projekte kommen über deine eigenen Alerts. Kein Scraping, keine Passwörter."
-          : "Connect once — new projects arrive via your own alerts. No scraping, no passwords."}
+          ? "Einmal verbinden — neue Projekte kommen über deine eigenen Alerts und die öffentlichen Live-Feeds. Kein Scraping, keine Passwörter."
+          : "Connect once — new projects arrive via your own alerts and the public live feeds. No scraping, no passwords."}
       </p>
 
       <AccountAssistant platforms={corePlatforms} />
