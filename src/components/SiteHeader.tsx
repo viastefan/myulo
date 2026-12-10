@@ -246,7 +246,7 @@ export default function SiteHeader({
         onDark ? "header-on-dark" : ""
       } ${mounted ? "header-menu-open" : ""}`}
     >
-      <div className="relative z-40 flex h-11 w-full items-center justify-between px-4 sm:h-12 sm:px-6 lg:px-8">
+      <div className="relative z-40 flex h-10 w-full items-center justify-between px-4 sm:h-12 sm:px-6 lg:px-8">
         {/* Logo OHNE Container: nur Glyphe (Marken-Blau) + Schriftzug.
             Kopfzeile schlanker und weiter außen (Nutzer-Korrektur
             9. Dez. 2026): keine 1440er-Klammer mehr — Logo und
@@ -282,15 +282,23 @@ export default function SiteHeader({
             {de ? "Auf die Warteliste" : "Join the waitlist"}
           </Link>
 
-          {/* Menü-Knopf: feine, dünne Striche, kleines Ziel — immer sichtbar */}
+          {/* Menü-Knopf: Mobil eine ruhige Text-Pill („Menü"/„Schließen")
+              — KEIN loses Symbol oben rechts (Nutzer-Korrektur
+              10. Dez. 2026, 01:03 Uhr); ab sm die feinen Striche wie bisher. */}
           <button
             type="button"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-ink transition hover:bg-ink/5"
+            className="flex h-8 items-center justify-center rounded-full px-3 text-ink transition hover:bg-ink/5 sm:w-8 sm:px-0"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={toggleMenu}
           >
-            <span className="relative block h-[8px] w-4" aria-hidden="true">
+            <span className="text-[13px] leading-none font-medium sm:hidden">
+              {open ? (de ? "Schließen" : "Close") : de ? "Menü" : "Menu"}
+            </span>
+            <span
+              className="relative hidden h-[8px] w-4 sm:block"
+              aria-hidden="true"
+            >
               <span
                 className={`absolute left-0 block h-px w-full rounded bg-current transition-all duration-300 ease-out ${
                   open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
@@ -343,7 +351,7 @@ export default function SiteHeader({
                         {item.icon}
                       </span>
                       <span className="min-w-0">
-                        <span className="font-display block text-[24px] leading-tight font-medium text-ink sm:text-[27px]">
+                        <span className="font-display block text-[21px] leading-tight font-medium text-ink sm:text-[27px]">
                           {item.title[lang]}
                         </span>
                         <span className="mt-1 block max-w-md text-[14.5px] leading-relaxed text-fog">

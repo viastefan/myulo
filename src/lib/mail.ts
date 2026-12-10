@@ -4,8 +4,8 @@
  * Aufbau wie das Festag Email Design System: eine ruhige Seite, Wortmarke
  * als Text, große Headline, Lead in gedämpftem Ton, Meta-Zeilen ohne
  * Linien, eine helle Taste als einzige Aktion, ein leiser Footer.
- * Farben aus dem Farbsystem (docs/farbsystem.md): Blau-Schwarz
- * #06080F als Grund, Panels #0B0F1C–#1C2745, Weiß als einzige
+ * Farben aus dem Farbsystem (docs/farbsystem.md): neutrales
+ * Schwarz #050505 als Grund, Panels #0E0E10–#26262B, Weiß als einzige
  * Aktionsfarbe, dazu die Dark-Mode-Stufe des Marken-Blaus
  * (#6F8DF1) als einzige Linkfarbe — dieselbe Familie wie Logo,
  * Website-Darkmode und App.
@@ -75,20 +75,20 @@ export async function sendMail(opts: {
 }
 
 const C = {
-  /* Blau-Schwarz-Familie des Farbsystems (docs/farbsystem.md):
-     Grund und Panels sind die dunklen Stufen des Marken-Blaus,
-     Textstufen kühl-neutral statt warm — Mail, Website-Darkmode
-     und App teilen damit denselben Schwarz-Ton. */
-  canvas: "#06080F",
-  panel: "#0B0F1C",
+  /* Neutrale Schwarz-Familie des Farbsystems (docs/farbsystem.md,
+     Neutral-Korrektur 10. Dez. 2026): Grund und Panels sind reine
+     Graustufen ohne Blaustich, Textstufen neutral — Mail, Website-
+     Darkmode und App teilen damit denselben Schwarz-Ton. */
+  canvas: "#050505",
+  panel: "#0E0E10",
   text: "#FFFFFF",
-  body: "#D9DBE4",
-  muted: "#A3A8BC",
-  soft: "#7C8299",
-  chip: "#101830",
-  hairline: "#1C2745",
+  body: "#DBDBDE",
+  muted: "#A6A6AC",
+  soft: "#82828A",
+  chip: "#16161A",
+  hairline: "#26262B",
   btnBg: "#FFFFFF",
-  btnFg: "#05070D",
+  btnFg: "#000000",
   /** Das einzige Blau der Mail: die Dark-Mode-Stufe des System-Blaus
    *  (brand-bright, #6F8DF1, 6.4:1 auf dem Mail-Grund) als dezente
    *  Linkfarbe im Footer — nie eine Fläche. */

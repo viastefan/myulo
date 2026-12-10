@@ -481,7 +481,7 @@ export default async function Home() {
           Haarlinien-Raster mehr — nur ein weicher Salbei-Schimmer über
           dem Hero; extrem ruhige Typo, viel Luft, die Produkt-Ansicht
           als einzige, präzise Produkt-Andeutung. ---------- */}
-      <section className="relative -mt-11 overflow-hidden sm:-mt-12">
+      <section className="relative -mt-10 overflow-hidden sm:-mt-12">
         {/* Dunkle Startzone: Die Seite beginnt oben dunkel und läuft
             weich ins Creme aus (Verlauf in globals.css, .hero-dark-bg)
             — Header und Hero-Text stehen anfangs weiß darauf. Die
@@ -566,7 +566,7 @@ export default async function Home() {
       </section>
 
       <ScrollFlow>
-        <div className="shell pt-20 pb-40 sm:pt-28 sm:pb-48">
+        <div className="shell pt-14 pb-40 sm:pt-20 sm:pb-48">
         <Reveal>
           <div className="tx-inset max-w-6xl">
             <p className="font-display t-h2 t-statement text-ink">
@@ -1001,7 +1001,7 @@ export default async function Home() {
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">01</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Profil einmal erstellen" : "Create your profile once"}</h3>
-              <p className="mt-2 leading-relaxed text-mist">{de ? "60 Sekunden, von der KI ausgewertet." : "60 seconds, parsed by AI."}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "60 Sekunden, von der KI ausgewertet." : "60 seconds, parsed by AI."}</p>
             </div>
           </Reveal>
           {/* Step 2: connect */}
@@ -1020,7 +1020,7 @@ export default async function Home() {
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">02</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Plattformen verbinden" : "Connect your platforms"}</h3>
-              <p className="mt-2 leading-relaxed text-mist">{de ? "Der Agent arbeitet in deiner eigenen Sitzung." : "The agent works in your own session."}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "Der Agent arbeitet in deiner eigenen Sitzung." : "The agent works in your own session."}</p>
             </div>
           </Reveal>
           {/* Step 3: scored matches */}
@@ -1031,7 +1031,7 @@ export default async function Home() {
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">03</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Bewertete Matches erhalten" : "Get scored matches"}</h3>
-              <p className="mt-2 leading-relaxed text-mist">{de ? "Jedes Projekt, mit einer Begründung zum Nachlesen." : "Every project, with a reason you can read."}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "Jedes Projekt, mit einer Begründung zum Nachlesen." : "Every project, with a reason you can read."}</p>
             </div>
           </Reveal>
           {/* Step 4: the agent applies */}
@@ -1050,7 +1050,7 @@ export default async function Home() {
               </div>
               <p className="font-display mt-6 text-sm font-medium tracking-widest text-fog">04</p>
               <h3 className="font-display mt-2 text-[15px] font-medium text-ink">{de ? "Der Agent bewirbt sich" : "The agent applies"}</h3>
-              <p className="mt-2 leading-relaxed text-mist">{de ? "Innerhalb deiner Leitplanken: Mindest-Score, Tageslimit." : "Inside your guardrails: minimum score, daily limit."}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mist">{de ? "Innerhalb deiner Leitplanken: Mindest-Score, Tageslimit." : "Inside your guardrails: minimum score, daily limit."}</p>
             </div>
           </Reveal>
         </div>
@@ -1087,9 +1087,10 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      {/* ---------- Quality ---------- */}
+      {/* ---------- Quality: ruhiges Statement — engerer Rhythmus
+          wie die Thesis-Sektion (Abschnitts-Feinschliff 10. Dez. 2026) ---------- */}
       <section>
-        <div className="shell py-20 sm:py-24">
+        <div className="shell py-14 sm:py-16">
           <Reveal>
             <h2 className={headingClass}>
               {de

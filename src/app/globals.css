@@ -1,25 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Monochrom: Darkmode = Blau-Schwarz (seit dem Farbsystem-Ausbau
-     9. Dez. 2026, 22:40 Uhr minimal in Richtung des Marken-Blaus
-     getönt, siehe docs/farbsystem.md), Lightmode = Weiss. */
-  --color-night: #05070d;
-  --color-panel: #0a0e1b;
-  --color-panel-2: #0d1324;
-  --color-panel-3: #16203a;
+  /* Monochrom: Darkmode = NEUTRALES Schwarz/Grau (Nutzer-Korrektur
+     10. Dez. 2026, 00:47 + 01:01 Uhr: „Mach den ganz dark" — der
+     frühere Blaustich in allen dunklen Flächen ist gestrichen; das
+     Blau #2451E6 existiert im Darkmode nur noch als Logo-Glyphe und
+     Text-Akzent, nie als Fläche), Lightmode = Weiss. */
+  --color-night: #000000;
+  --color-panel: #101012;
+  --color-panel-2: #17171a;
+  --color-panel-3: #212126;
   /* ---------- Marken-Blau-System (docs/farbsystem.md) ----------
      Eine Familie, abgeleitet aus dem Logo-Blau #2451E6 (Hue 226°):
      brand        = Kern-Blau der Glyphe (auf Weiß/Creme, AA-Text 6.2/5.6),
-     brand-bright = Dark-Mode-Stufe (auf Blau-Schwarz lesbar, AA-Text 6.5),
+     brand-bright = Dark-Mode-Akzentstufe (auf neutralem Schwarz
+     lesbar, AA-Text) — NUR Akzent/Text, niemals Fläche,
      brand-deep   = tiefes Blau für Verläufe/Hover in Blau-Kontexten,
-     brand-black  = das Blau-Schwarz der dunklen Flächen (= night dunkel).
+     brand-black  = das neutrale Schwarz der dunklen Flächen (= night).
      Auf hellen Flächen fällt brand-bright auf das Kern-Blau zurück
      (Überschreibung im Lightmode-Block unten). */
   --color-brand: #2451e6;
   --color-brand-bright: #6f8df1;
   --color-brand-deep: #13245c;
-  --color-brand-black: #05070d;
+  --color-brand-black: #000000;
   /* Hauptfarbe der Website (Nutzer-Korrekturen 9. Dez. 2026, 20:58 +
      21:21 Uhr): Das Salbei ist als Akzent gestrichen — KEIN Button
      trägt jemals Grün (Buttons laufen über ink/night: schwarz/weiß),
@@ -183,23 +186,26 @@ body {
 }
 
 /* ---------- Layout: ein Container-System für alle Seiten ----------
-   Desktop-Umbau (Cursor-Maßstab): breiterer Container (1200 px), damit die
+   Desktop-Umbau (Cursor-Maßstab): breiterer Container (1440 px), damit die
    Seiten auf großen Bildschirmen nicht als schmale Spalte in leerem Raum
-   stehen; großzügige, ruhige Seitenränder. */
+   stehen. Seiten-Polsterung einen Schritt REDUZIERT (Nutzer-Korrektur
+   10. Dez. 2026, 01:01 Uhr: „Die Abstände nach links und rechts sind
+   ein bisschen zu weit") — weniger toter Rand, der Inhalt sitzt näher
+   und ruhiger an den Seiten. */
 .shell {
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 }
 @media (min-width: 640px) {
   .shell {
-    padding-inline: 2rem;
+    padding-inline: 1.5rem;
   }
 }
 @media (min-width: 1024px) {
   .shell {
-    padding-inline: 3rem;
+    padding-inline: 2.25rem;
   }
 }
 
@@ -752,7 +758,7 @@ body {
 /* Herz-M als Marke auf der Seitenfläche („brand"): Logo-Regel des
    Farbsystems (docs/farbsystem.md) — auf hellen Flächen das Kern-Blau
    (#2451E6), auf dunklen Flächen die definierte Dark-Mode-Stufe
-   (brand-bright, #6F8DF1, gleiche Familie, AA-lesbar auf Blau-Schwarz).
+   (brand-bright, #6F8DF1, gleiche Familie, AA-lesbar auf neutralem Schwarz).
    Auf weißen Kacheln/Chips gilt weiterhin tone="blue" (LogoMark) mit
    dem Kern-Blau — nie eine undefinierte Stufe. */
 .glyph-brand {
@@ -1599,34 +1605,25 @@ body {
   transform: scale(1.07);
 }
 
-/* ---------- Menü: Liquid Glass für Header + Panel als eine Fläche ----------
-   Geschlossen ist der Header nur Glas (bg-night/75 + Blur im Markup).
-   Ist das Menü offen, verdichtet sich der Header (mehr Hintergrund,
-   stärkerer Blur) und das Panel trägt dieselbe Glas-Mischung — Header
-   und Panel lesen sich als eine zusammenhängende Glasfläche. */
+/* ---------- Menü: deckende Fläche für Header + Panel (KEIN Glas) ----------
+   Nutzer-Korrektur 10. Dez. 2026, 01:02 Uhr: Das große Slide-down-Menü
+   ist NICHT mehr Liquid Glass — keine Transparenz, kein Blur-Durch-
+   scheinen. Header (offener Zustand) und Panel tragen dieselbe ruhige,
+   deckende Theme-Fläche (night) und lesen sich als eine Fläche; nur
+   ein weicher Schatten trennt das Panel von der abgedunkelten Seite. */
 .header-menu-open {
-  background: color-mix(in srgb, var(--color-night) 86%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
+  background: var(--color-night);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .menu-glass {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-ink) 6%, transparent),
-      color-mix(in srgb, var(--color-ink) 1.5%, transparent) 55%
-    ),
-    color-mix(in srgb, var(--color-night) 86%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 40px 64px -24px rgba(0, 0, 0, 0.5);
+  background: var(--color-night);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 40px 64px -24px rgba(0, 0, 0, 0.5);
 }
 [data-theme="light"] .menu-glass {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 40px 64px -28px rgba(20, 23, 17, 0.28);
+  box-shadow: 0 40px 64px -28px rgba(20, 23, 17, 0.28);
 }
 
 /* ---------- Gradient LIGHTMODE: helle, weiche Variante ----------
@@ -1743,5 +1740,35 @@ body {
   .view-lift:hover,
   .mosaic-node:hover .mosaic-hover {
     transform: none;
+  }
+}
+
+/* ---------- Mobile Typo-Skala: einen Schritt kleiner ----------
+   Nutzer-Korrektur 10. Dez. 2026, 01:02 Uhr: Die Schriften sind mobil
+   insgesamt einen Schritt zu groß. Nur die mobilen Untergrenzen der
+   Skala sinken (Desktop-clamp unverändert), die engen Zeilenhöhen
+   bleiben. Die längste Hero-Zeile („You set the rules.") passt so
+   weiterhin ab ~360 px in die Shell. */
+@media (max-width: 639px) {
+  .t-hero {
+    font-size: 1.8rem;
+  }
+  .t-page,
+  .t-h2 {
+    font-size: 1.5rem;
+  }
+  .t-sub {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Mobile Aktionsleiste (nur Website-Seiten mit SiteEnd) ----------
+   Die feste Leiste unten (MobileActionBar) darf keine Inhalte
+   verdecken: Die Komponente setzt diese Klasse am body, solange sie
+   gemountet ist — der Abstand gilt nur mobil und enthält die
+   Safe-Area. Die Web-App (/app, ohne SiteEnd) ist unberührt. */
+@media (max-width: 767px) {
+  body.mobile-bar-pad {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
   }
 }

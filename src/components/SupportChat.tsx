@@ -131,7 +131,7 @@ export default function SupportChat() {
   }
 
   return (
-    <div className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    <div className="fixed right-5 bottom-5 z-50 hidden flex-col items-end gap-3 sm:right-6 sm:bottom-6 sm:flex">
       {open && (
         <div className="animate-pop-in flex max-h-[min(660px,84vh)] w-[min(94vw,384px)] flex-col overflow-hidden rounded-[24px] bg-panel-2 shadow-[0_28px_56px_-20px_rgba(0,0,0,0.4)] ring-1 ring-ink/10">
           {/* Kopf: Marke, Name und Verfügbarkeits-Status */}
