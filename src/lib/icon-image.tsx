@@ -13,19 +13,25 @@ import { BRAND_BLUE, M_PATH } from "@/components/LogoMark";
 
 const GLYPH_RATIO = 724 / 574; // Breite/Höhe des Herz-M-ViewBox-Ausschnitts
 
-export function glyphDataUri(color: string): string {
+export function glyphDataUri(color: string, width: number, height: number): string {
+  // Explizite width/height-Attribute sind Pflicht: Ohne sie rastert der
+  // OG-Renderer (resvg) die Glyphe in einer kleinen Standardgröße und
+  // skaliert sie danach hoch — die Kanten werden weich/unscharf
+  // (Icon-Schärfe-Fix, 10. Dez. 2026). Mit Zielgröße im SVG rendert sie
+  // in exakt der Auflösung, in der sie im Bild steht.
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 724 574">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="-2 -2 724 574">` +
     `<path d="${M_PATH}" fill="${color}" fill-rule="evenodd"/></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg, "utf8").toString("base64")}`;
 }
 
 function glyphImg(color: string, height: number) {
+  const width = Math.round(height * GLYPH_RATIO);
   return (
     // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
     <img
-      src={glyphDataUri(color)}
-      width={Math.round(height * GLYPH_RATIO)}
+      src={glyphDataUri(color, width, height)}
+      width={width}
       height={height}
     />
   );
