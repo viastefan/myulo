@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, verifySessionToken, isAdminEmail } from "@/lib/auth";
 import { loadAdminData } from "@/lib/admin";
+import { formatSourceLine } from "@/lib/source";
 import { getLang } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
@@ -114,6 +115,11 @@ export default async function AdminPage() {
                 <span className="min-w-0">
                   <span className="font-medium text-ink">{e.name}</span>{" "}
                   <span className="text-mist">{e.email}</span>
+                  {e.source && (
+                    <span className="block text-sm text-fog">
+                      {formatSourceLine(e.source)}
+                    </span>
+                  )}
                 </span>
                 <span className="text-sm text-fog">{fmtDate(e.ts)}</span>
               </li>

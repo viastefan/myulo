@@ -3,11 +3,38 @@ import { clientIp, rateLimit } from "@/lib/anthropic";
 import { promises as fs } from "fs";
 import path from "path";
 import os from "os";
-import { MAIL_FROM, waitlistMail } from "@/lib/mail";
+import { MAIL_FROM, sendMail, waitlistMail, waitlistNotifyMail } from "@/lib/mail";
+import {
+  formatSourceLine,
+  sanitizeSource,
+  type LeadSource,
+} from "@/lib/source";
 
 export const runtime = "nodejs";
 
-type Signup = { name: string; email: string; ts: string };
+type Signup = { name: string; email: string; ts: string; source: LeadSource };
+
+/** Inhaber-Postfach für Lead-Benachrichtigungen (per Env überschreibbar). */
+const OWNER_INBOX =
+  process.env.OWNER_INBOX || "stefandirnberger@viawen.com";
+
+/**
+ * Benachrichtigung an den Inhaber mit der Herkunfts-Zeile. Darf nie die
+ * Anmeldung gefährden: Fehler werden nur geloggt, der Mail-Status bleibt
+ * ehrlich („pending" ohne gültigen Resend-Key = nicht zugestellt).
+ */
+async function notifyOwner(signup: Signup): Promise<void> {
+  try {
+    const mail = waitlistNotifyMail(
+      signup.name,
+      signup.email,
+      formatSourceLine(signup.source),
+    );
+    await sendMail({ to: OWNER_INBOX, ...mail });
+  } catch (err) {
+    console.error("[waitlist] owner notification failed:", err);
+  }
+}
 
 const RESEND_BASE = "https://api.resend.com";
 const AUDIENCE_NAME = "Myulo Waitlist";
@@ -39,12 +66,35 @@ async function storeInResend(signup: Signup): Promise<void> {
   if (!audience?.id) throw new Error("Resend audience unavailable");
 
   const firstName = signup.name.split(" ")[0];
-  await resend("/contacts", "POST", {
+  const contact = {
     audience_id: audience.id,
     email: signup.email,
     first_name: firstName,
     unsubscribed: false,
-  });
+  };
+  // Herkunft als Kontakt-Eigenschaft mitspeichern; falls die API die
+  // Eigenschaften ablehnt, ohne sie erneut versuchen (bewährtes Muster).
+  try {
+    await resend("/contacts", "POST", {
+      ...contact,
+      properties: {
+        source: formatSourceLine(signup.source),
+        ...(signup.source.utm_source
+          ? { utm_source: signup.source.utm_source }
+          : {}),
+        ...(signup.source.utm_medium
+          ? { utm_medium: signup.source.utm_medium }
+          : {}),
+        ...(signup.source.utm_campaign
+          ? { utm_campaign: signup.source.utm_campaign }
+          : {}),
+        ...(signup.source.referrer ? { referrer: signup.source.referrer } : {}),
+        ...(signup.source.landing ? { landing: signup.source.landing } : {}),
+      },
+    });
+  } catch {
+    await resend("/contacts", "POST", contact);
+  }
 
   const mail = waitlistMail(firstName);
   await resend("/emails", "POST", {
@@ -85,7 +135,7 @@ export async function POST(req: Request) {
       { status: 429 },
     );
   }
-  let payload: { name?: string; email?: string };
+  let payload: { name?: string; email?: string; source?: unknown };
   try {
     payload = await req.json();
   } catch {
@@ -98,12 +148,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid input" }, { status: 400 });
   }
 
-  const signup: Signup = { name, email, ts: new Date().toISOString() };
+  const signup: Signup = {
+    name,
+    email,
+    ts: new Date().toISOString(),
+    source: sanitizeSource(payload.source),
+  };
   const errors: string[] = [];
 
   if (process.env.RESEND_API_KEY) {
     try {
       await storeInResend(signup);
+      await notifyOwner(signup);
       return NextResponse.json({ ok: true, stored: "resend" });
     } catch (err) {
       errors.push(String(err));
@@ -114,6 +170,7 @@ export async function POST(req: Request) {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
       await storeInBlob(signup);
+      await notifyOwner(signup);
       return NextResponse.json({ ok: true, stored: "blob" });
     } catch (err) {
       errors.push(String(err));
@@ -123,6 +180,7 @@ export async function POST(req: Request) {
 
   try {
     await storeInTmpFile(signup);
+    await notifyOwner(signup);
     console.log("[waitlist] stored (tmp fallback):", signup.email);
     return NextResponse.json({ ok: true, stored: "tmp" });
   } catch (err) {

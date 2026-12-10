@@ -6,7 +6,14 @@
  * the admin page can say honestly that storage is not connected yet.
  */
 
-export type AdminWaitlistEntry = { name: string; email: string; ts: string };
+import type { LeadSource } from "@/lib/source";
+
+export type AdminWaitlistEntry = {
+  name: string;
+  email: string;
+  ts: string;
+  source?: LeadSource;
+};
 export type AdminUser = { name: string; email: string; createdAt: string };
 export type AdminAlertUser = {
   email: string;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLang } from "@/components/Lang";
+import { captureSource } from "@/lib/source";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -72,7 +73,11 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: effectiveName, email: trimmedEmail }),
+        body: JSON.stringify({
+          name: effectiveName,
+          email: trimmedEmail,
+          source: captureSource(),
+        }),
       });
       if (!res.ok) throw new Error("request failed");
       setStatus("done");

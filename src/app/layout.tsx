@@ -7,6 +7,7 @@ import {
   organizationJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 import SwRegister from "@/components/SwRegister";
 import CookieBanner from "@/components/CookieBanner";
 import { LangProvider } from "@/components/Lang";
@@ -129,6 +130,9 @@ export default async function RootLayout({
           <CookieBanner />
         </LangProvider>
         <SwRegister />
+        {/* Vercel Web Analytics: cookieless, keine personenbezogenen Daten —
+            Aktivierung zusätzlich im Vercel-Dashboard (Projekt → Analytics). */}
+        <Analytics />
       </body>
     </html>
   );

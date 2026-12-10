@@ -258,6 +258,41 @@ Myulo · A forma.si project`;
   return { html, text };
 }
 
+/**
+ * Benachrichtigung an den Inhaber über einen neuen Wartelisten-Eintrag —
+ * mit der Herkunfts-Zeile (Quelle/Kampagne/Einstieg), damit bei jedem
+ * Lead sofort sichtbar ist, woher er kam. Kein Reply-To (Nutzer-Regel
+ * 9. Dez. 2026); die Adresse des Leads steht in der Mail selbst.
+ */
+export function waitlistNotifyMail(
+  name: string,
+  email: string,
+  sourceLine: string,
+): { subject: string; html: string; text: string } {
+  const body = `
+    ${p(`New waitlist signup: ${esc(name)} (${esc(email)})`)}
+    ${p(esc(sourceLine), "0")}
+  `;
+  const html = layout({
+    preheader: `New waitlist signup: ${name} — ${sourceLine}`,
+    chip: "Waitlist",
+    title: "New waitlist signup",
+    subtitle: sourceLine,
+    body,
+  });
+  const text = `New waitlist signup: ${name} (${email})
+
+${sourceLine}
+
+Please do not reply to this email — it was sent automatically.
+Myulo · A forma.si project`;
+  return {
+    subject: `Myulo waitlist: ${name}`,
+    html,
+    text,
+  };
+}
+
 /** Bestätigungs-Mail nach der Registrierung (Verifizierungs-Link). */
 export function verifyMail(
   firstName: string,
