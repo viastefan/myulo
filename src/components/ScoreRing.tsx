@@ -33,7 +33,7 @@ export function ScoreRing({
   size?: number;
 }) {
   const ref = useRef<HTMLButtonElement | HTMLSpanElement | null>(null);
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(score);
   const started = useRef(false);
   const gradientId = useId();
 
@@ -44,6 +44,7 @@ export function ScoreRing({
       (entries) => {
         if (entries[0].isIntersecting && !started.current) {
           started.current = true;
+          setDisplay(0);
           const t0 = performance.now();
           const dur = 600;
           const tick = (t: number) => {
