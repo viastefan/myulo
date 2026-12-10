@@ -62,6 +62,40 @@ const people = [
   },
 ];
 
+/* Beispiel-Team der Team-Aufträge-Vorschau (Masterplan Kap. 20):
+   Beispiel-Werte in einer als „Vorschau" gekennzeichneten Fläche —
+   die Funktion ist in Entwicklung, nichts davon ist ein Live-Team. */
+const teamExample = [
+  {
+    role: { en: "Frontend development", de: "Frontend-Entwicklung" },
+    score: 94,
+    ai: 88,
+    note: { en: "Available now", de: "Ab sofort verfügbar" },
+    confirmed: true,
+  },
+  {
+    role: { en: "Backend development", de: "Backend-Entwicklung" },
+    score: 91,
+    ai: 84,
+    note: { en: "Available from January", de: "Ab Januar verfügbar" },
+    confirmed: true,
+  },
+  {
+    role: { en: "UX design", de: "UX-Design" },
+    score: 89,
+    ai: 79,
+    note: { en: "Available now", de: "Ab sofort verfügbar" },
+    confirmed: true,
+  },
+  {
+    role: { en: "DevOps", de: "DevOps" },
+    score: 87,
+    ai: 82,
+    note: { en: "Available from February", de: "Ab Februar verfügbar" },
+    confirmed: false,
+  },
+];
+
 /* Paket 2 (9. Dez. 2026): Abschnitts-Überschriften laufen BREITER
    (max-w-5xl statt 3xl) — Abschnitte, deren Inhalt nicht weiter nach
    rechts kann, nutzen die Shell-Breite aus, statt links zu enden. */
@@ -1170,6 +1204,100 @@ export default async function Home() {
         </div>
       </section>
 
+
+      {/* ---------- Team-Aufträge: Ausblick nach dem Marktplatz
+          (Masterplan Kap. 20, Nutzer-Auftrag 10. Dez. 2026) — ehrlich
+          als kommende Funktion vorgestellt, keine Live-Behauptung;
+          Einstieg über die bestehende Warteliste, Anmeldungen aus
+          dieser Sektion tragen die Kampagnen-Quelle „team-auftraege". ---------- */}
+      <section
+        id="team-auftraege"
+        className="shell grid scroll-mt-24 gap-12 py-24 sm:py-28 lg:grid-cols-2 lg:gap-16"
+      >
+        <Reveal>
+          <h2 className={headingClass}>
+            {de
+              ? "Ein Auftrag. Myulo stellt dein Team zusammen."
+              : "One job. Myulo assembles your team."}
+          </h2>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-mist">
+            {de
+              ? "Manche Vorhaben brauchen keine Einzelperson, sondern ein Team — Frontend, Backend, Design, dazu DevOps. Mit Team-Aufträgen beschreibst du als Client nur, was entstehen soll: Myulo leitet die Rollen aus deinem Bedarf ab, stellt dir ein Team aus geprüften Freelancern zusammen — bewertet nach Match-Score, AI Efficiency Score und Trust Record — und sobald alle bestätigt haben, startet ihr gemeinsam in einem Projekt. Ein Auftrag und ein Team, statt vier einzelner Suchen, Gespräche und Verträge."
+              : "Some projects don't need one person — they need a team: frontend, backend, design, plus DevOps. With team jobs, you as the client simply describe what needs to be built: Myulo derives the roles from your brief, assembles a team of vetted freelancers for you — scored by match score, AI Efficiency Score and trust record — and once everyone has confirmed, you start together in one project. One job and one team, instead of four separate searches, interviews and contracts."}
+          </p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-mist">
+            {de
+              ? "Team-Aufträge sind in Entwicklung und folgen auf den direkten Marktplatz — noch kannst du kein Team beauftragen. Trag dich auf die Warteliste ein, und wir schreiben dir, sobald die ersten Teams zusammengestellt werden."
+              : "Team jobs are in development and follow the direct marketplace — you can't commission a team yet. Join the waitlist and we'll email you as soon as the first teams are being assembled."}
+          </p>
+          <div className="mt-8 max-w-xl">
+            <WaitlistForm variant="hero" campaign="team-auftraege" />
+          </div>
+        </Reveal>
+        <Reveal delay={120} className="h-full">
+          {/* Vorschau-Fläche im selben ruhigen Karten-System wie der
+              Profil-Import: So wird ein Team-Vorschlag aussehen —
+              Beispiel-Werte, per Chip als Vorschau gekennzeichnet. */}
+          <div
+            aria-hidden="true"
+            className="card-shadow flex h-full flex-col overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
+          >
+            <div className="flex items-center justify-between bg-panel-2 px-5 py-3.5">
+              <span className="text-sm font-medium text-ink">
+                {de ? "Team-Vorschlag" : "Team proposal"}
+              </span>
+              <span className="rounded-full bg-ink/10 px-2.5 py-1 text-xs font-medium text-mist">
+                {de ? "Vorschau" : "Preview"}
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col justify-center px-5 py-2">
+              {teamExample.map((member, i) => (
+                <div
+                  key={member.role.en}
+                  className={`flex items-center gap-4 py-4 ${
+                    i > 0 ? "border-t border-ink/10" : ""
+                  }`}
+                >
+                  <ScoreRing score={member.score} size={48} />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[15px] font-medium text-ink">
+                      {member.role[lang]}
+                    </p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-fog">
+                      <BoltGlyph className="h-3.5 w-3.5 shrink-0 text-brand-bright" />
+                      <span>
+                        AI Efficiency {member.ai} · {member.note[lang]}
+                      </span>
+                    </p>
+                  </div>
+                  <span
+                    className={
+                      member.confirmed
+                        ? "rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-night"
+                        : "rounded-full bg-ink/10 px-2.5 py-1 text-xs font-medium text-mist"
+                    }
+                  >
+                    {member.confirmed
+                      ? de
+                        ? "Bestätigt"
+                        : "Confirmed"
+                      : de
+                        ? "Wartet"
+                        : "Pending"}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="bg-panel-2 px-5 py-3.5">
+              <p className="text-[13px] text-mist">
+                {de
+                  ? "Sobald alle bestätigt haben, startet das gemeinsame Projekt."
+                  : "Once everyone has confirmed, the shared project starts."}
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
 
       {/* ---------- FAQ ---------- */}
       <section>

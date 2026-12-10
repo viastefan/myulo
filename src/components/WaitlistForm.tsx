@@ -12,6 +12,13 @@ type WaitlistFormProps = {
    * "full" = name + email (default).
    */
   variant?: "hero" | "full";
+  /**
+   * Optional section attribution: stored as utm_campaign on the lead
+   * source when the visit itself carries no campaign parameter — so
+   * signups from a specific section (e.g. "team-auftraege") stay
+   * recognisable in the source line without faking a real UTM value.
+   */
+  campaign?: string;
 };
 
 /** Sich selbst zeichnender Erfolgs-Haken im Kreis — Akzentfarbe, ruhig,
@@ -47,7 +54,7 @@ function SuccessCheck() {
   );
 }
 
-export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
+export default function WaitlistForm({ variant = "full", campaign }: WaitlistFormProps) {
   const { lang } = useLang();
   const de = lang === "de";
   const [name, setName] = useState("");
@@ -70,13 +77,18 @@ export default function WaitlistForm({ variant = "full" }: WaitlistFormProps) {
               .trim() ||
             "Interested"
           : name.trim();
+      const captured = captureSource();
+      const source =
+        campaign && !captured.utm_campaign
+          ? { ...captured, utm_campaign: campaign }
+          : captured;
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           name: effectiveName,
           email: trimmedEmail,
-          source: captureSource(),
+          source,
         }),
       });
       if (!res.ok) throw new Error("request failed");
