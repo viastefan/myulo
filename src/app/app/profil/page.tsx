@@ -391,7 +391,7 @@ export default function ProfilPage() {
   const inputClass =
     "w-full rounded-xl border border-ink/12 bg-ink/5 px-4 py-3 text-base text-ink placeholder:text-ink focus:border-ink/40 focus:outline-none";
   const labelClass =
-    "font-display text-sm font-medium tracking-wide text-ink uppercase";
+    "t-kicker text-ink";
 
   const initials = displayName
     .split(" ")
@@ -595,7 +595,7 @@ export default function ProfilPage() {
                 : `${summary.verified} verified projects from ${summary.sources.length} sources — clients see exactly this history with your application.`}
             </p>
           </div>
-          <span className="rounded-full bg-petrol px-3.5 py-1.5 text-[13px] font-semibold text-white">
+          <span className="rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-semibold text-night">
             {de ? `${summary.verified} verifiziert` : `${summary.verified} verified`}
           </span>
         </div>
@@ -654,7 +654,7 @@ export default function ProfilPage() {
                 {efficiency.total}
               </span>
             </span>
-            <span className="text-[11px] font-medium tracking-wide text-fog uppercase">
+            <span className="t-kicker text-fog">
               {de ? "AI Efficiency Score" : "AI Efficiency Score"}
             </span>
           </div>

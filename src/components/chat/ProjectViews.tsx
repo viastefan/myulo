@@ -227,7 +227,7 @@ export function ProjectExplain({ match }: { match: Match }) {
       {/* Was gefragt ist */}
       {match.skills && match.skills.length > 0 && (
         <div className="mt-5">
-          <p className="text-[13px] font-semibold tracking-wide text-fog uppercase">
+          <p className="t-kicker text-fog">
             {de ? "Was gefragt ist" : "What is asked for"}
           </p>
           <ul className="mt-2.5 flex flex-wrap gap-2">
@@ -344,7 +344,7 @@ export function ProjectExplain({ match }: { match: Match }) {
 
       {draft && (
         <div className="mt-4 rounded-[16px] bg-ink/[0.03] p-4">
-          <p className="text-[13px] font-semibold tracking-wide text-fog uppercase">
+          <p className="t-kicker text-fog">
             {de ? "Dein Entwurf — nichts wird ohne dich gesendet" : "Your draft — nothing is sent without you"}
           </p>
           <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink">

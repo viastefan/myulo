@@ -83,11 +83,11 @@ export default function AppSidebar({
             <Link
               href="/app/alerts"
               aria-label={newMatches > 0 ? `Alerts — ${newMatches} new matches` : "Alerts"}
-              className="press relative flex h-9 w-9 items-center justify-center rounded-full text-mist transition hover:bg-ink/5 hover:text-ink"
+              className="press relative flex h-9 w-9 items-center justify-center rounded-full text-mist transition hover:bg-panel-2 hover:text-ink"
             >
               <BellIcon className="h-[19px] w-[19px]" />
               {newMatches > 0 && (
-                <span className="absolute top-0.5 right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-petrol px-0.5 text-[9.5px] font-semibold text-white">
+                <span className="absolute top-0.5 right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-berry px-0.5 text-[9.5px] font-semibold text-white">
                   {newMatches}
                 </span>
               )}
@@ -97,7 +97,7 @@ export default function AppSidebar({
             href="/app/profil"
             aria-label="Your profile"
             title={name}
-            className="press flex h-9 w-9 items-center justify-center rounded-full bg-petrol text-[12.5px] font-semibold text-white"
+            className="press flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[12.5px] font-semibold text-night"
           >
             {initialsOf(name)}
           </Link>
@@ -123,7 +123,7 @@ export default function AppSidebar({
                 } ${
                   active
                     ? "bg-ink text-night"
-                    : "text-mist hover:bg-ink/5 hover:text-ink"
+                    : "text-mist hover:bg-panel-2 hover:text-ink"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -155,7 +155,7 @@ export default function AppSidebar({
                   {collapsed ? (
                     <div className="mx-auto my-2 h-px w-8 bg-ink/10" aria-hidden="true" />
                   ) : (
-                    <p className="px-3.5 pt-5 pb-1 text-[11px] font-semibold tracking-[0.08em] text-fog uppercase">
+                    <p className="t-kicker px-3.5 pt-5 pb-1 text-fog">
                       {lang === "de" ? "Mehr" : "More"}
                     </p>
                   )}
@@ -183,7 +183,7 @@ export default function AppSidebar({
             onClick={toggle}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-expanded={!collapsed}
-            className="press flex h-9 w-9 items-center justify-center rounded-full text-mist transition hover:bg-ink/5 hover:text-ink"
+            className="press flex h-9 w-9 items-center justify-center rounded-full text-mist transition hover:bg-panel-2 hover:text-ink"
           >
             <svg
               viewBox="0 0 24 24"
@@ -203,7 +203,7 @@ export default function AppSidebar({
           <button
             type="submit"
             title={collapsed ? (lang === "de" ? "Abmelden" : "Sign out") : undefined}
-            className={`press flex w-full items-center rounded-full py-2 text-sm font-medium text-mist transition hover:bg-ink/5 hover:text-ink ${
+            className={`press flex w-full items-center rounded-full py-2 text-sm font-medium text-mist transition hover:bg-panel-2 hover:text-ink ${
               collapsed ? "justify-center px-0" : "px-3"
             }`}
           >

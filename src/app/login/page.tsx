@@ -172,7 +172,7 @@ export default function LoginPage() {
   const inputClass = "field h-[46px] text-base";
 
   return (
-    <main className="neutral-dark flex min-h-screen flex-col bg-night">
+    <main className="flex min-h-screen flex-col bg-night">
       {/* Welcome Screen vor dem Login (Referenz-Reihenfolge 02 → 03);
           dieselbe Sitzungs-Logik wie in der App — er erscheint nur
           beim ersten Kontaktpunkt der Sitzung. */}
@@ -190,9 +190,11 @@ export default function LoginPage() {
       </header>
 
       <section className="flex flex-1 items-center justify-center px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
-        <div className="w-full max-w-[400px]">
-          <p className="flex items-center" aria-hidden="true">
-            <LogoGlyph tone="brand" className="h-[38px] w-auto" />
+        <div className="card w-full max-w-[400px] p-6 sm:p-8">
+          <p aria-hidden="true">
+            <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-white ring-1 ring-ink/10">
+              <LogoGlyph tone="brand" className="h-7 w-auto" />
+            </span>
           </p>
           <h1 className="font-display mt-5 text-[29px] leading-[36px] font-medium tracking-[-0.01em] text-ink">
             {de ? "Willkommen bei Myulo." : "Welcome to Myulo."}
@@ -364,7 +366,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="btn mt-1 h-[46px] w-full px-5 text-[15px]"
+                  className="btn btn-primary mt-1 h-[46px] w-full px-5 text-[15px]"
                 >
                   {de ? "Mit Passwort anmelden" : "Sign in with password"}
                 </button>
@@ -387,7 +389,7 @@ export default function LoginPage() {
           </div>
 
           <div className="mt-12">
-            <p className="text-xs font-medium tracking-wider text-fog uppercase">
+            <p className="t-kicker text-fog">
               {de ? "Demo-Zugang" : "Demo access"}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">

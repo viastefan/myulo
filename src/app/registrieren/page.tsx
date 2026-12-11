@@ -198,7 +198,7 @@ export default function RegisterPage() {
   );
 
   return (
-    <main className="neutral-dark flex min-h-screen flex-col bg-night">
+    <main className="flex min-h-screen flex-col bg-night">
       <AppWelcome />
       <header className="shell flex h-[52px] items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Myulo – back to the homepage">
@@ -213,9 +213,11 @@ export default function RegisterPage() {
       </header>
 
       <section className="flex flex-1 justify-center px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
-        <div className="w-full max-w-[520px]">
-          <p className="flex items-center" aria-hidden="true">
-            <LogoGlyph tone="brand" className="h-[38px] w-auto" />
+        <div className="card w-full max-w-[520px] p-6 sm:p-8">
+          <p aria-hidden="true">
+            <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-white ring-1 ring-ink/10">
+              <LogoGlyph tone="brand" className="h-7 w-auto" />
+            </span>
           </p>
           <h1 className="font-display mt-5 text-[29px] leading-[36px] font-medium tracking-[-0.01em] text-ink">
             {de ? "Konto erstellen." : "Create your account."}

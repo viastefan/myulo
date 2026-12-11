@@ -94,7 +94,7 @@ export function AppSidebarNav({
         className={`flex items-center justify-between rounded-full px-3.5 py-2.5 text-sm font-medium transition ${
           active
             ? "bg-ink font-medium text-night"
-            : "text-mist hover:bg-ink/5 hover:text-ink"
+            : "text-mist hover:bg-panel-2 hover:text-ink"
         }`}
       >
         {item.label[lang]}
@@ -119,7 +119,7 @@ export function AppSidebarNav({
       {primary.map(renderItem)}
       {secondary.length > 0 && (
         <>
-          <p className="px-3.5 pt-5 pb-1 text-[11px] font-semibold tracking-[0.08em] text-fog uppercase">
+          <p className="t-kicker px-3.5 pt-5 pb-1 text-fog">
             {lang === "de" ? "Mehr" : "More"}
           </p>
           {secondary.map(renderItem)}
@@ -319,7 +319,7 @@ export function AppMobileTopBar({
         className={`press flex items-center justify-between rounded-full px-4 py-3 text-base font-medium transition ${
           active
             ? "bg-ink text-night"
-            : "text-mist hover:bg-ink/5 hover:text-ink"
+            : "text-mist hover:bg-panel-2 hover:text-ink"
         }`}
       >
         <span className="flex items-center gap-3">
@@ -372,7 +372,7 @@ export function AppMobileTopBar({
           >
             <BellIcon />
             {newMatches > 0 && (
-              <span className="absolute top-1 right-1 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-petrol px-1 text-[10px] font-semibold text-white">
+              <span className="absolute top-1 right-1 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-berry px-1 text-[10px] font-semibold text-white">
                 {newMatches}
               </span>
             )}
@@ -381,7 +381,7 @@ export function AppMobileTopBar({
         <Link
           href="/app/profil"
           aria-label="Your profile"
-          className="press flex h-9 w-9 items-center justify-center rounded-full bg-petrol text-[13px] font-semibold text-white transition"
+          className="press flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-night transition"
         >
           {initialsOf(name)}
         </Link>
@@ -425,7 +425,7 @@ export function AppMobileTopBar({
             {groupedItemsFor(admin, role).primary.map(renderMenuItem)}
             {groupedItemsFor(admin, role).secondary.length > 0 && (
               <>
-                <p className="px-4 pt-4 pb-1 text-[11px] font-semibold tracking-[0.08em] text-fog uppercase">
+                <p className="t-kicker px-4 pt-4 pb-1 text-fog">
                   {de ? "Mehr" : "More"}
                 </p>
                 {groupedItemsFor(admin, role).secondary.map(renderMenuItem)}

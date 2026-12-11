@@ -71,7 +71,7 @@ export default async function BewerbungenPage() {
                         {de ? "Strukturiertes Briefing" : "Structured briefing"}
                       </span>
                     )}
-                    <span className="rounded-full bg-petrol px-3 py-1.5 text-xs font-semibold text-white">
+                    <span className="rounded-full bg-berry px-3 py-1.5 text-xs font-semibold text-white">
                       {de ? "Neue Anfrage" : "New request"}
                     </span>
                   </span>
@@ -108,7 +108,7 @@ export default async function BewerbungenPage() {
                 </div>
                 <span className="flex items-center gap-2">
                   {a.via === "claude" && (
-                    <span className="rounded-full bg-petrol px-3 py-1.5 text-xs font-semibold text-white">
+                    <span className="rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-night">
                       via Claude
                     </span>
                   )}

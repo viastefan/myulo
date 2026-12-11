@@ -49,7 +49,7 @@ function Tile({
       style={style}
       className={`press animate-row-in flex flex-col p-5 sm:p-6 ${
         petrol
-          ? "rounded-[24px] bg-petrol text-white shadow-[var(--shadow-lift)]"
+          ? "card-accent"
           : "card"
       } ${className}`}
     >
@@ -78,9 +78,7 @@ function StatTile({
       className="press card animate-row-in p-5"
       style={{ animationDelay: `${delay}ms` }}
     >
-      <p className="font-display text-[34px] leading-none font-semibold tracking-tight text-ink">
-        {value}
-      </p>
+      <p className="stat-num">{value}</p>
       <p className="mt-2.5 text-[13px] leading-snug text-mist">{label}</p>
     </Link>
   );
@@ -104,9 +102,7 @@ function TileLabel({
 
 function BigNumber({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-display text-[38px] leading-none font-semibold tracking-tight text-ink">
-      {children}
-    </p>
+    <p className="stat-num">{children}</p>
   );
 }
 
@@ -141,7 +137,7 @@ export default async function OverviewPage() {
           </h1>
           <Link
             href="/app/posten"
-            className="press mt-9 inline-flex items-center gap-2.5 rounded-full bg-petrol px-7 py-3.5 text-base font-medium text-white shadow-[var(--shadow-lift)] transition hover:opacity-90"
+            className="press mt-9 inline-flex items-center gap-2.5 rounded-full bg-ink px-7 py-3.5 text-base font-medium text-night shadow-[var(--shadow-lift)] transition hover:opacity-90"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
@@ -156,7 +152,7 @@ export default async function OverviewPage() {
         {/* Heute-Dashboard (Client): dieselbe Systematik wie beim
             Freelancer — erst die Tageszahlen als modulare Kacheln,
             darunter die Inhalte. */}
-        <h2 className="mt-14 text-[13px] font-semibold tracking-[0.08em] text-fog uppercase">
+        <h2 className="t-kicker mt-14 text-fog">
           {de ? "Was heute ansteht" : "What's on today"}
         </h2>
         <div className="mt-5 grid grid-cols-2 gap-4">
@@ -308,6 +304,29 @@ export default async function OverviewPage() {
           ? "1 reply"
           : `${replies} replies`,
     );
+  // Profil-Status (Design-Update 11. Dez. 2026): ehrlicher Anteil
+  // ausgefuellter Kernfelder des serverseitigen Master-Profils —
+  // die vier Saetze (who/whatIDo/whatICan/whatIWant) plus die aus
+  // ihnen abgeleiteten Werte Tagessatz (profile.rateDay) und
+  // Verfuegbarkeit (profile.availability). Kein Profil = kein Wert.
+  const profileCoreChecks = master
+    ? [
+        master.whoAmI.trim() !== "",
+        master.whatIDo.trim() !== "",
+        master.whatICan.trim() !== "",
+        master.whatIWant.trim() !== "",
+        master.profile.rateDay != null,
+        master.profile.availability.trim() !== "",
+      ]
+    : null;
+  const profileStatusPct = profileCoreChecks
+    ? Math.round(
+        (profileCoreChecks.filter(Boolean).length /
+          profileCoreChecks.length) *
+          100,
+      )
+    : null;
+
   const todaySentence =
     todayParts.length > 0
       ? de
@@ -335,7 +354,8 @@ export default async function OverviewPage() {
           aria-label={de ? "Heute" : "Today"}
           className="mx-auto mb-12 w-full max-w-3xl"
         >
-          <h1 className="font-display text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink sm:text-[34px]">
+          <p className="t-kicker text-fog">{de ? "Was heute ansteht" : "What's on today"}</p>
+          <h1 className="font-display mt-3 text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink sm:text-[34px]">
             {de
               ? `Hallo${firstName ? `, ${firstName}` : ""}.`
               : `Hi${firstName ? `, ${firstName}` : ""}.`}
@@ -350,7 +370,7 @@ export default async function OverviewPage() {
               >
                 <ScoreRing score={topMatch.score} size={72} />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[12px] font-semibold tracking-[0.08em] text-fog uppercase">
+                  <span className="t-kicker block text-fog">
                     {de ? "Top-Match heute" : "Top match today"}
                   </span>
                   <span className="font-display mt-1.5 block truncate text-lg leading-snug font-semibold text-ink">
@@ -382,9 +402,17 @@ export default async function OverviewPage() {
               delay={120}
             />
             <StatTile
-              href="/app/bewerbungen"
-              value={replies}
-              label={de ? "Antworten erhalten" : "Replies received"}
+              href="/app/profil"
+              value={profileStatusPct != null ? `${profileStatusPct} %` : "—"}
+              label={
+                profileStatusPct != null
+                  ? de
+                    ? "Profil-Status"
+                    : "Profile status"
+                  : de
+                    ? "Profil-Status — noch kein Profil"
+                    : "Profile status — no profile yet"
+              }
               delay={180}
             />
             <StatTile
@@ -458,7 +486,7 @@ export default async function OverviewPage() {
           className="mx-auto mt-12 w-full max-w-3xl"
         >
           <div className="flex items-center gap-2.5">
-            <h2 className="text-[13px] font-semibold tracking-[0.08em] text-fog uppercase">
+            <h2 className="t-kicker text-fog">
               {de ? "Beispiele" : "Examples"}
             </h2>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/8 px-3 py-1 text-xs font-medium text-mist">

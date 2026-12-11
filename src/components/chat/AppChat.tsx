@@ -85,7 +85,7 @@ export default function AppChat({
           Mit Heute-Dashboard darüber (hideHeader) übernimmt das
           Dashboard die Begrüßung; hier bleibt nur die Bereichs-Zeile. */}
       {hideHeader ? (
-        <h2 className="text-[13px] font-semibold tracking-[0.08em] text-fog uppercase">
+        <h2 className="t-kicker text-fog">
           {de ? "Dein Chat" : "Your chat"}
         </h2>
       ) : (

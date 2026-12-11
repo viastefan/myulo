@@ -8,6 +8,12 @@ import { ScoreRing, ScoreSheet } from "@/components/ScoreRing";
 import { ScoreDetail } from "@/components/ScoreDetail";
 import { JobDetail } from "@/components/JobDetail";
 import { EmptyState } from "@/components/ui";
+import { AiEfficiencyBadge } from "@/components/AiEfficiency";
+import {
+  computeAiEfficiency,
+  demoAiUsage,
+  type AiUsage,
+} from "@/lib/ai-efficiency";
 import { useLang } from "@/components/Lang";
 import { pickBi } from "@/lib/score";
 import {
@@ -31,7 +37,7 @@ const statusClass: Record<string, string> = {
   "Draft ready": "bg-ink text-night",
   Sent: "bg-ink/12 text-ink",
   "Reply received": "bg-accent/15 text-accent",
-  New: "bg-ink/8 text-mist",
+  New: "bg-berry/12 text-berry",
 };
 
 const platformLogos: Record<string, string> = {
@@ -124,6 +130,7 @@ function MatchCard({
   index,
   applicants,
   draftProfile,
+  aiEfficiencyTotal,
   onScoreTap,
   onScoreDetail,
 }: {
@@ -131,6 +138,9 @@ function MatchCard({
   index: number;
   applicants: { name: string }[];
   draftProfile: AiProfile | null;
+  /** Eigener AI-Efficiency-Wert (0-100) oder null = kein ehrlicher
+   *  Wert vorhanden, dann kein Badge (keine Demo-/Fake-Werte). */
+  aiEfficiencyTotal?: number | null;
   onScoreTap: (m: Match) => void;
   onScoreDetail: (m: Match) => void;
 }) {
@@ -284,6 +294,9 @@ function MatchCard({
               {de ? "Beworben ✓" : "Applied ✓"}
             </span>
           )}
+          {aiEfficiencyTotal != null && (
+            <AiEfficiencyBadge total={aiEfficiencyTotal} compact />
+          )}
         </div>
         <button
           type="button"
@@ -335,10 +348,37 @@ function MatchCard({
 export default function MatchList({
   matches,
   applicantsByJob = {},
+  aiEfficiencyTotal: aiEfficiencyProp,
 }: {
   matches: Match[];
   applicantsByJob?: Record<string, { name: string }[]>;
+  /** Optional von aussen gesetzt; sonst clientseitig exakt wie auf
+   *  der Profil-Seite aus der echten Selbstauskunft berechnet
+   *  (localStorage "myulo-ai-usage"). Demo-Persona (kein eigenes
+   *  Profil gespeichert) nutzt demoAiUsage wie die Profil-Seite;
+   *  echte Nutzer ohne Selbstauskunft bekommen KEIN Badge. */
+  aiEfficiencyTotal?: number | null;
 }) {
+  const [localAiEffTotal, setLocalAiEffTotal] = useState<number | null>(null);
+  useEffect(() => {
+    if (aiEfficiencyProp !== undefined) return;
+    try {
+      const usageRaw = localStorage.getItem("myulo-ai-usage");
+      if (usageRaw) {
+        const usage = JSON.parse(usageRaw) as AiUsage;
+        setLocalAiEffTotal(computeAiEfficiency(usage).total);
+        return;
+      }
+      // Kein eigenes Profil gespeichert = Demo-Ansicht (wie Profil-Seite).
+      if (!localStorage.getItem("myulo-profile")) {
+        setLocalAiEffTotal(computeAiEfficiency(demoAiUsage).total);
+      }
+    } catch {
+      // kein ehrlicher Wert ableitbar — kein Badge
+    }
+  }, [aiEfficiencyProp]);
+  const aiEfficiencyTotal =
+    aiEfficiencyProp !== undefined ? aiEfficiencyProp : localAiEffTotal;
   const { lang } = useLang();
   const de = lang === "de";
   const [status, setStatus] = useState("All");
@@ -545,6 +585,7 @@ export default function MatchList({
               m.directJobId ? (applicantsByJob[m.directJobId] ?? []) : []
             }
             draftProfile={draftProfile}
+            aiEfficiencyTotal={aiEfficiencyTotal}
             onScoreTap={setSheetMatch}
             onScoreDetail={setDetailMatch}
           />
