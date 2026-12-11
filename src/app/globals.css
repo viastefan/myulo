@@ -96,47 +96,26 @@
   --color-brand-deep: #1b41be;
 }
 
-/* Web-App-Scope (/app): NUR Schwarz, Weiß und Graustufen (Nutzer-
-   Korrektur 9. Dez. 2026, 20:22 Uhr — „dieses Blau endlich wegmachen").
-   Das Petrol/Teal fliegt aus der gesamten App-Oberfläche: Die Akzent-
-   Token zeigen hier auf die Monochrom-Werte, damit Score-Ringe,
-   Buttons, Chips, Avatare und Zahlen in der App farblos laufen —
-   Darkmode: Weiß auf dunklem Grund, Lightmode: Fast-Schwarz auf
-   hellem Grund. Die Website außerhalb von .app-scope bleibt davon
-   unberührt (dort gelten weiter die Salbei-Token oben). */
-.app-scope {
-  --color-petrol: #ffffff;
-  --color-petrol-light: #a6a6a6;
-  --color-accent: #d8d8d8;
-  --color-accent-light: #ffffff;
-  --color-berry: #d8d8d8;
-  --color-berry-light: #ffffff;
-}
-[data-theme="light"] .app-scope {
-  --color-petrol: #16171a;
-  --color-petrol-light: #717278;
-  --color-accent: #3c3d41;
-  --color-accent-light: #717278;
-  --color-berry: #3c3d41;
-  --color-berry-light: #717278;
-}
-/* Dark Mode der App: KOMPLETT NEUTRAL (Nutzer-Korrektur 10. Dez. 2026,
-   00:47 Uhr — das Blau-Schwarz der harmonisierten Familie wirkte auf
-   ihn „komisch blau"). In der App gilt dunkel jetzt: echtes Schwarz
-   als Grund, Panels in neutralen Graustufen ohne jeden Blaustich,
-   Text Weiß/Grau. Die EINZIGE blaue Stelle bleibt die Logo-Glyphe —
-   sie trägt auf dunklen App-Flächen das Kern-Blau #2451E6 (statt der
-   Dark-Stufe #6F8DF1), Fokus-Ring und Textauswahl laufen neutral über
-   ink/night. Gilt für Menü, Karten, Chat und Composer (alles hängt an
-   denselben Tokens) sowie für die Login-Seite (.neutral-dark). Die
-   Website außerhalb der App behält ihr Blau-Schwarz-System
-   (docs/farbsystem.md). */
+/* Web-App-Scope (/app): Design-Update 11. Dez. 2026 — die App läuft
+   jetzt in DERSELBEN Farbwelt wie die Website (Stefans Auftrag:
+   „komplettes Design Update Website und App"). Die frühere
+   Monochrom-Sonderwelt der App (alle Akzent-Token auf Graustufen
+   umgebogen, 9./10. Dez. 2026) ist aufgehoben: .app-scope setzt
+   KEINE Farb-Tokens mehr um — Score-Ringe, Chips, Badges und
+   Akzente tragen in der App dieselben Werte wie auf der Website
+   (Salbei als Akzent, Burgund sparsam, Marken-Blau nur als Glyphe
+   und Text-Akzent). Es gelten unverändert die Button-Regeln:
+   Primär-Buttons laufen über ink/night, KEIN Button trägt Grün —
+   bg-petrol-Flächen in der App sind Karten-/Blasen-Flächen, keine
+   Primär-Buttons. Im Darkmode teilt sich die App die neutralen
+   Panel-Werte der Website; einziger App-Zusatz bleibt die
+   Logo-Glyphe in Kern-Blau auf dunklen Flächen (unten). */
 [data-theme="dark"] .app-scope,
 [data-theme="dark"] .neutral-dark {
   --color-night: #000000;
-  --color-panel: #0b0b0d;
-  --color-panel-2: #151517;
-  --color-panel-3: #202023;
+  --color-panel: #101012;
+  --color-panel-2: #17171a;
+  --color-panel-3: #212126;
 }
 [data-theme="dark"] .app-scope .glyph-brand,
 [data-theme="dark"] .neutral-dark .glyph-brand {
@@ -344,11 +323,9 @@ body {
   letter-spacing: -0.025em;
   font-weight: 500;
 }
-/* Die App (/app, .app-scope) bleibt vom Website-Update unberührt:
-   Ihre Seiten-Überschriften behalten die bisherige Zeilenhöhe. */
-.app-scope .t-h2 {
-  line-height: 1.14;
-}
+/* Design-Update 11. Dez. 2026: Die frühere App-Ausnahme (Zeilenhöhe
+   1,14 in der App) ist aufgehoben — das enge Headline-Band 0,95–1,05
+   gilt jetzt in Website UND App einheitlich. */
 
 /* Hero-H1: große, ruhige Desktop-Typo — weiterhin exakt 2 Zeilen (die
    Rotations-Zeilen sind nowrap; die Untergrenze der Skala ist so gewählt,
@@ -377,6 +354,52 @@ body {
   line-height: 1.5;
   letter-spacing: -0.01em;
   font-weight: 400;
+}
+
+/* ---------- Design-Update 11. Dez. 2026: gemeinsame Bausteine für
+   Website und App (ein System, beide Oberflächen) ----------
+   Kicker: kleine Abschnitts-Marke — Laufweite bewusst ENG (max. +2 %,
+   Stefans Regel), nie als lautes Tracking über der Headline. */
+.t-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Große, ruhige Kennzahl (Heute-Dashboard, Score- und Preis-Flächen):
+   eine Zahl als Hauptelement der Kachel, nichts daneben. */
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Akzent-Karte: EINE hervorgehobene Karte je Ansicht (Burgund als
+   sparsame Vollfläche, Inhalt in Creme) — für den Top-Match im
+   Heute-Dashboard und die Abschluss-CTA der Website. */
+.card-accent {
+  background: var(--color-berry);
+  color: #f2f3ee;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+}
+.card-accent .text-mist,
+.card-accent .text-fog {
+  color: rgba(242, 243, 238, 0.72);
+}
+
+/* Salbei-Fläche: ruhige Sekundär-Karte (Panel-Tiefe + Salbei-Tönung)
+   für Score-/Status-Flächen, die nicht schreien sollen. */
+.card-sage {
+  background: color-mix(in srgb, var(--color-petrol) 12%, var(--color-panel));
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 /* ---------- Hero-Glow (Gradient-Reveal-Sprache, Nutzer-Vorgabe
