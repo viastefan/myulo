@@ -4,9 +4,13 @@ import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
 import WaitlistSection from "@/components/WaitlistSection";
 import { PlatformFlowScene } from "@/components/CardScenes";
+import {
+  PlatformSummary,
+  PlatformTile,
+  allPlatforms,
+} from "@/components/PlatformCoverage";
 import { pageMeta } from "@/lib/seo";
 import { getLang, type Bi, type Lang } from "@/lib/i18n";
-import platformsData from "@/data/platforms.json";
 
 export const metadata: Metadata = pageMeta({
   title: "Platforms",
@@ -128,17 +132,6 @@ const platformDetails: {
   },
 ];
 
-type PlatformEntry = {
-  name: string;
-  group: string;
-  region: string;
-  focus: string;
-  wave: number;
-  apiStatus: string;
-};
-
-const allPlatforms = (platformsData.platforms as PlatformEntry[]) ?? [];
-
 function groupsFor(lang: Lang): { key: string; title: string; note: string }[] {
   const de = lang === "de";
   return [
@@ -166,19 +159,6 @@ function groupsFor(lang: Lang): { key: string; title: string; note: string }[] {
   ];
 }
 
-function statusOf(p: PlatformEntry, lang: Lang): string {
-  const de = lang === "de";
-  if (p.wave <= 2)
-    return p.apiStatus === "yes"
-      ? de
-        ? "Verbunden · API"
-        : "Connected · API"
-      : de
-        ? "Verbunden · Alerts"
-        : "Connected · Alerts";
-  return de ? "Geplant" : "Planned";
-}
-
 export default async function PlattformenPage() {
   const lang = await getLang();
   const de = lang === "de";
@@ -202,6 +182,20 @@ export default async function PlattformenPage() {
             {coreLogos.map((p) => (
               <CoreLogo key={p.name} p={p} />
             ))}
+          </div>
+        </Reveal>
+
+        {/* Summen-Zeile (Design-Update 11. Dez. 2026): dieselben
+            gezählten Status-Zahlen wie auf der Startseite —
+            .stat-num, Status ehrlich aus den Daten abgeleitet. */}
+        <Reveal delay={110}>
+          <div className="mt-14">
+            <p className="t-kicker text-petrol">
+              {de ? "Plattform-Abdeckung" : "Platform coverage"}
+            </p>
+            <div className="mt-5">
+              <PlatformSummary lang={lang} />
+            </div>
           </div>
         </Reveal>
 
@@ -287,30 +281,12 @@ export default async function PlattformenPage() {
                         {entries.length} {de ? "Plattformen" : "platforms"} — {g.note}
                       </span>
                     </h3>
-                    <ul className="mt-4 flex flex-col gap-2">
+                    {/* Kachel-Raster wie auf der Startseite
+                        (Design-Update 11. Dez. 2026): Logo + Name +
+                        Status-Punkt, Status aus den Daten abgeleitet. */}
+                    <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                       {entries.map((p) => (
-                        <li
-                          key={p.name}
-                          className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3"
-                        >
-                          <span className="font-display text-sm font-medium text-ink">
-                            {p.name}
-                          </span>
-                          <span className="flex items-center gap-3 text-sm text-fog">
-                            <span>
-                              {p.region} · {de && p.focus === "All" ? "Alle" : p.focus}
-                            </span>
-                            {p.wave <= 2 ? (
-                              <span className="chip-petrol px-2.5 py-1 text-xs">
-                                {statusOf(p, lang)}
-                              </span>
-                            ) : (
-                              <span className="rounded-full bg-ink/[0.05] px-2.5 py-1 text-xs font-medium text-fog">
-                                {statusOf(p, lang)}
-                              </span>
-                            )}
-                          </span>
-                        </li>
+                        <PlatformTile key={p.id} p={p} lang={lang} />
                       ))}
                     </ul>
                   </div>

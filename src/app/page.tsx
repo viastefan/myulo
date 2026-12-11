@@ -10,6 +10,10 @@ import AppShowcase from "@/components/AppShowcase";
 import AppDoesText from "@/components/AppDoesText";
 import ComparisonSection from "@/components/ComparisonSection";
 import TutorialVideos from "@/components/TutorialVideos";
+import {
+  PlatformGroups,
+  PlatformSummary,
+} from "@/components/PlatformCoverage";
 import SiteHeader from "@/components/SiteHeader";
 import SiteEnd from "@/components/SiteEnd";
 import Reveal from "@/components/Reveal";
@@ -578,19 +582,28 @@ export default async function Home() {
               Viewport-Kanten. Die Sektion clippt per overflow-hidden,
               es entsteht kein horizontaler Scrollbalken. */}
           <Reveal delay={150} className="relative mt-16 sm:mt-20 sm:-mx-2 lg:-mx-10 xl:-mx-12">
-            <Link
-              href="/app"
-              className="group relative block rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
-              aria-label="See the demo: open the Myulo dashboard"
-            >
-              <DashboardPreview />
-            </Link>
+            {/* App-Bühne (Design-Update 11. Dez. 2026): Die echte
+                App-Ansicht steht als ruhiges Produkt-Fenster auf einer
+                Salbei-Fläche — Panel-Rahmen (Radius 24, feiner Ring,
+                Lift-Schatten), damit die Vorschau als das EINE
+                Hauptelement des Hero steht statt als Deko. */}
+            <div className="card-sage p-2 shadow-[var(--shadow-lift)] ring-1 ring-ink/10 sm:p-3">
+              <Link
+                href="/app"
+                className="group relative block rounded-[18px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
+                aria-label="See the demo: open the Myulo dashboard"
+              >
+                <DashboardPreview />
+              </Link>
+            </div>
           </Reveal>
 
           {/* Netzwerk-Mosaik: Portraits + Plattform-Blasen, fein
               verbunden — die Bildsprache des Netzwerks unter der
-              Produkt-Ansicht (Nutzer-Vorbild, in Myulo-Farben). */}
-          <Reveal delay={220} className="relative mt-10 sm:mt-12">
+              Produkt-Ansicht (Nutzer-Vorbild, in Myulo-Farben).
+              Design-Update 11. Dez. 2026: ruhiger eingebettet — gleiche
+              Shell-Breite wie der Rest, deutlich mehr Luft zur Bühne. */}
+          <Reveal delay={220} className="relative mt-16 sm:mt-20">
             <NetworkMosaic />
           </Reveal>
         </div>
@@ -675,7 +688,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- Thesis: building is cheap — what gets scarce is overview, finding and trust ---------- */}
-      <section className="shell py-16 sm:py-20">
+      <section className="shell py-24 sm:py-28">
         <Reveal>
           <h2 className={headingClass}>
             {de
@@ -777,7 +790,10 @@ export default async function Home() {
         {/* Der zweite Wert: AI Efficiency Score (Kap. 19) — eigenständig
             neben dem Match-Score, für Clients bei jedem Match sichtbar. */}
         <Reveal delay={160}>
-          <div className="mt-8 max-w-6xl card p-7 sm:p-10">
+          {/* AI Efficiency Score auf der Salbei-Fläche (Design-Update
+              11. Dez. 2026): die Score-Fläche als .card-sage inszeniert —
+              ruhig getönt statt einer weiteren neutralen Karte. */}
+          <div className="card-sage mt-8 max-w-6xl p-7 ring-1 ring-ink/10 sm:p-10">
             <div className="flex flex-wrap items-start gap-8">
               <div className="flex flex-col items-center gap-2.5">
                 <span className="flex items-center gap-2 text-brand-bright">
@@ -1000,7 +1016,7 @@ export default async function Home() {
           {/* Mini UI: profile import, built as a product surface — same height as its column */}
           <div
             aria-hidden="true"
-            className="card-shadow flex h-full flex-col overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
+            className="card-shadow flex h-full flex-col overflow-hidden rounded-[24px] bg-panel ring-1 ring-ink/10"
           >
             <div className="flex items-center justify-between bg-panel-2 px-5 py-3.5">
               <span className="text-sm font-medium text-ink">
@@ -1070,6 +1086,41 @@ export default async function Home() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* ---------- Plattform-Abdeckung: alle Plattformen aus
+          src/data/platforms.json, gruppiert als ruhige Kacheln mit
+          ehrlichem Status-Punkt (Live / Teilweise / Geplant, aus
+          apiStatus/alerts abgeleitet — Zahlen werden gezählt, nie
+          hartkodiert). Design-Update 11. Dez. 2026. ---------- */}
+      <section className="shell py-24 sm:py-28">
+        <Reveal>
+          <p className="t-kicker text-petrol">
+            {de ? "Plattform-Abdeckung" : "Platform coverage"}
+          </p>
+          <h2 className={`${headingClass} mt-4`}>
+            {de ? "Jede Plattform. Eine Ansicht." : "Every platform. One view."}
+          </h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="mt-10 sm:mt-12">
+            <PlatformSummary lang={lang} />
+          </div>
+        </Reveal>
+        <Reveal delay={140}>
+          <div className="mt-12 sm:mt-14">
+            <PlatformGroups lang={lang} />
+          </div>
+        </Reveal>
+        <Reveal delay={180}>
+          <Link
+            href="/plattformen"
+            className="mt-10 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+          >
+            {de ? "Alle Plattformen ansehen" : "See all platforms"}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </Reveal>
       </section>
 
       {/* ---------- How it works: 4 steps ---------- */}
@@ -1193,7 +1244,7 @@ export default async function Home() {
       {/* ---------- Quality: ruhiges Statement — engerer Rhythmus
           wie die Thesis-Sektion (Abschnitts-Feinschliff 10. Dez. 2026) ---------- */}
       <section>
-        <div className="shell py-16 sm:py-20">
+        <div className="shell py-24 sm:py-28">
           <Reveal>
             <h2 className={headingClass}>
               {de
@@ -1240,7 +1291,7 @@ export default async function Home() {
               Beispiel-Werte, per Chip als Vorschau gekennzeichnet. */}
           <div
             aria-hidden="true"
-            className="card-shadow flex h-full flex-col overflow-hidden rounded-2xl bg-panel ring-1 ring-ink/10"
+            className="card-shadow flex h-full flex-col overflow-hidden rounded-[24px] bg-panel ring-1 ring-ink/10"
           >
             <div className="flex items-center justify-between bg-panel-2 px-5 py-3.5">
               <span className="text-sm font-medium text-ink">
@@ -1333,20 +1384,26 @@ export default async function Home() {
           Nutzer-Vorgabe 9. Dez. 2026): die Aussage „Every platform. One
           view." trägt direkt die Wartelisten-Anmeldung — kein doppelter
           Abschnitt mehr. Anker #warteliste bleibt für alle CTAs. ---------- */}
-      <section id="warteliste" className="shell scroll-mt-24 py-24 text-center sm:py-32">
+      <section id="warteliste" className="shell scroll-mt-24 py-24 sm:py-28">
         <Reveal>
-          <h2 className="font-display t-hero mx-auto max-w-3xl font-medium text-ink">
-            {de ? "Jede Plattform." : "Every platform."}
-            <br />
-            {de ? "Eine Ansicht." : "One view."}
-          </h2>
-          <p className="t-sub mx-auto mt-6 max-w-xl text-mist">
-            {de
-              ? "Auf die Warteliste — wir schreiben dir, wenn die Beta startet. Kostenlos und unverbindlich."
-              : "Join the waitlist — we email you when the beta starts. Free and non-binding."}
-          </p>
-          <div className="mx-auto mt-9 max-w-xl text-left">
-            <WaitlistForm variant="hero" />
+          {/* Abschluss-CTA (Design-Update 11. Dez. 2026): die EINZIGE
+              Burgund-Vollfläche der Seite (.card-accent) — Aussage und
+              Warteliste auf einer Fläche; das Formular sitzt in einer
+              ruhigen Creme-Insel, damit es exakt wie bisher liest. */}
+          <div className="card-accent px-6 py-14 text-center sm:px-10 sm:py-16">
+            <h2 className="font-display t-hero mx-auto max-w-3xl font-medium">
+              {de ? "Jede Plattform." : "Every platform."}
+              <br />
+              {de ? "Eine Ansicht." : "One view."}
+            </h2>
+            <p className="t-sub mx-auto mt-6 max-w-xl text-mist">
+              {de
+                ? "Auf die Warteliste — wir schreiben dir, wenn die Beta startet. Kostenlos und unverbindlich."
+                : "Join the waitlist — we email you when the beta starts. Free and non-binding."}
+            </p>
+            <div className="mx-auto mt-9 max-w-xl rounded-[24px] bg-night p-4 text-left sm:p-5">
+              <WaitlistForm variant="hero" />
+            </div>
           </div>
         </Reveal>
       </section>
