@@ -125,14 +125,14 @@ export default async function SiteFooter() {
                     {link.external ? (
                       <a
                         href={link.href}
-                        className="link-sweep text-[13px] text-fog transition hover:text-ink"
+                        className="link-sweep hit-44 text-[13px] text-fog transition hover:text-ink"
                       >
                         {link.label[lang]}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="link-sweep text-[13px] text-fog transition hover:text-ink"
+                        className="link-sweep hit-44 text-[13px] text-fog transition hover:text-ink"
                       >
                         {link.label[lang]}
                       </Link>
@@ -156,7 +156,7 @@ export default async function SiteFooter() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="link-sweep text-[12.5px] text-fog transition hover:text-ink"
+                className="link-sweep hit-44 text-[12.5px] text-fog transition hover:text-ink"
               >
                 {link.label[lang]}
               </Link>

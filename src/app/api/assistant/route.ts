@@ -268,7 +268,7 @@ export async function POST(req: Request) {
     `Real applications: ${ownApplications.length > 0 ? ownApplications.map((a) => `${a.jobTitle} (${a.status})`).join("; ") : "none yet"}.`,
     `Sample applications (demo data, examples only — not the user's): ${demoApplications.map((a) => `${a.project} (${a.status})`).join("; ")}`,
     `Earnings: no real earnings recorded. Example figures (demo data): this month ${eur.format(demoEarnings.currentMonth)}, outstanding ${eur.format(demoEarnings.outstanding)}.`,
-    `Platforms: 48 platforms can be connected via the user's own alerts or official APIs; the actual connection status lives under Platforms.`,
+    `Platforms: 49 platforms can be connected via the user's own alerts or official APIs; the actual connection status lives under Platforms.`,
   ].join("\n");
 
   try {

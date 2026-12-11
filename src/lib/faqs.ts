@@ -10,7 +10,7 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What is Myulo?",
-    a: "Myulo is a web app for experienced IT and design freelancers — DACH focus, with projects across the whole EU. It collects new projects from 48 platforms into one view, scores every project against your master profile with a written reason, and writes the application drafts. Inside guardrails you set — a personal minimum score and at most 5 applications a day — its agent can also apply directly in your own signed-in sessions. Myulo is not a job board and not a recruitment agency.",
+    a: "Myulo is a web app for experienced IT and design freelancers — DACH focus, with projects across the whole EU. It collects new projects from 49 platforms into one view, scores every project against your master profile with a written reason, and writes the application drafts. Inside guardrails you set — a personal minimum score and at most 5 applications a day — its agent can also apply directly in your own signed-in sessions. Myulo is not a job board and not a recruitment agency.",
   },
   {
     q: "Is this spam?",
@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which platforms are included?",
-    a: "The directory lists 48 platforms — project platforms, marketplaces and job boards, DACH and international. 19 are connected first, including freelancermap, GULP, Malt, freelance.de, Upwork and Fiverr, each in your own session. The rest follow in waves — the full list is on the platforms page.",
+    a: "The directory lists 49 platforms — project platforms, marketplaces and job boards, DACH and international. 19 are connected first, including freelancermap, GULP, Malt, freelance.de, Upwork and Fiverr, each in your own session. The rest follow in waves — the full list is on the platforms page.",
   },
   {
     q: "Is this allowed?",
@@ -85,7 +85,7 @@ export const faqs: Faq[] = [
 export const faqsDe: Faq[] = [
   {
     q: "Was ist Myulo?",
-    a: "Myulo ist eine Web-App für erfahrene IT- und Design-Freelancer — DACH-Fokus, mit Projekten in der ganzen EU. Sie sammelt neue Projekte von 48 Plattformen in einer Ansicht, bewertet jedes Projekt gegen dein Master-Profil mit ausgeschriebener Begründung und schreibt die Bewerbungsentwürfe. Innerhalb deiner Leitplanken — persönlicher Mindest-Score und höchstens 5 Bewerbungen pro Tag — kann der Agent sich auch direkt in deinen eigenen eingeloggten Sitzungen bewerben. Myulo ist keine Jobbörse und keine Personalvermittlung.",
+    a: "Myulo ist eine Web-App für erfahrene IT- und Design-Freelancer — DACH-Fokus, mit Projekten in der ganzen EU. Sie sammelt neue Projekte von 49 Plattformen in einer Ansicht, bewertet jedes Projekt gegen dein Master-Profil mit ausgeschriebener Begründung und schreibt die Bewerbungsentwürfe. Innerhalb deiner Leitplanken — persönlicher Mindest-Score und höchstens 5 Bewerbungen pro Tag — kann der Agent sich auch direkt in deinen eigenen eingeloggten Sitzungen bewerben. Myulo ist keine Jobbörse und keine Personalvermittlung.",
   },
   {
     q: "Ist das Spam?",
@@ -97,7 +97,7 @@ export const faqsDe: Faq[] = [
   },
   {
     q: "Welche Plattformen sind dabei?",
-    a: "Das Verzeichnis listet 48 Plattformen — Projektplattformen, Marktplätze und Jobbörsen, DACH und international. 19 werden zuerst angebunden, darunter freelancermap, GULP, Malt, freelance.de, Upwork und Fiverr, jede in deiner eigenen Sitzung. Die übrigen folgen in Wellen — die volle Liste steht auf der Plattformen-Seite.",
+    a: "Das Verzeichnis listet 49 Plattformen — Projektplattformen, Marktplätze und Jobbörsen, DACH und international. 19 werden zuerst angebunden, darunter freelancermap, GULP, Malt, freelance.de, Upwork und Fiverr, jede in deiner eigenen Sitzung. Die übrigen folgen in Wellen — die volle Liste steht auf der Plattformen-Seite.",
   },
   {
     q: "Ist das erlaubt?",

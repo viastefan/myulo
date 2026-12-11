@@ -76,7 +76,7 @@ export default function InstallButton({ className = "" }: { className?: string }
         type="button"
         onClick={onClick}
         aria-expanded={showHelp}
-        className={`inline-flex min-h-9 items-center gap-2 rounded-full bg-ink/5 px-4 py-2 text-sm font-medium text-mist transition hover:bg-ink/10 hover:text-ink ${className}`}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-ink/5 px-4 py-2 text-sm font-medium text-mist transition hover:bg-ink/10 hover:text-ink ${className}`}
       >
         <AppleGlyph className="h-[14px] w-[14px] shrink-0" />
         {de ? "Web-App installieren" : "Install web app"}

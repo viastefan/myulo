@@ -8,7 +8,7 @@ export const SITE_URL = "https://myulo-r48e.vercel.app";
 export const SITE_NAME = "Myulo";
 export const SITE_TITLE = "Myulo – Every platform. One view.";
 export const SITE_DESCRIPTION =
-  "Myulo collects freelance projects from 48 platforms, scores each one against your profile with a reason you can read, and its agent applies for you inside guardrails you set — minimum score, daily limit, guaranteed matches.";
+  "Myulo collects freelance projects from 49 platforms, scores each one against your profile with a reason you can read, and its agent applies for you inside guardrails you set — minimum score, daily limit, guaranteed matches.";
 export const OG_IMAGE_ALT = "Myulo – We match freelancers with projects.";
 
 /** Vollständiges Metadaten-Set für eine öffentliche Seite (Titel läuft über
@@ -83,7 +83,7 @@ export const softwareApplicationJsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "Myulo is a web app for experienced IT and design freelancers in the DACH region. It collects projects from 48 freelancer platforms into one view, scores every project against the freelancer's profile with a readable reason, and its agent applies directly in the freelancer's own session, inside guardrails the freelancer sets (minimum score, daily limit). Paid plans carry a match guarantee: a minimum number of matches above the personal threshold per month, or the month is free.",
+    "Myulo is a web app for experienced IT and design freelancers in the DACH region. It collects projects from 49 freelancer platforms into one view, scores every project against the freelancer's profile with a readable reason, and its agent applies directly in the freelancer's own session, inside guardrails the freelancer sets (minimum score, daily limit). Paid plans carry a match guarantee: a minimum number of matches above the personal threshold per month, or the month is free.",
   offers: [
     {
       "@type": "Offer",
@@ -97,7 +97,7 @@ export const softwareApplicationJsonLd = {
       name: "Basic",
       price: "29",
       priceCurrency: "EUR",
-      description: "€29 per month: all 48 platforms in one view, scored matches and application drafts.",
+      description: "€29 per month: all 49 platforms in one view, scored matches and application drafts.",
     },
     {
       "@type": "Offer",

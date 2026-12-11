@@ -7,7 +7,7 @@ import { DocTitle, DocLead, DocSection } from "@/components/DocBlocks";
 export const metadata: Metadata = pageMeta({
   title: "Platform connections",
   description:
-    "How Myulo connects to 48 platforms: your own alerts first, official APIs where they exist, assist mode everywhere else — in waves.",
+    "How Myulo connects to 49 platforms: your own alerts first, official APIs where they exist, assist mode everywhere else — in waves.",
   path: "/docs/plattformen",
 });
 
@@ -53,7 +53,7 @@ export default async function PlattformenDocsPage() {
             <>
               19 der{" "}
               <Link href="/plattformen" className="font-medium text-ink underline decoration-ink/30 underline-offset-4">
-                48 Plattformen
+                49 Plattformen
               </Link>{" "}
               speisen deine Ansicht ab Launch; der Rest folgt in Wellen, DACH
               zuerst. Auf der Plattformen-Seite in der App siehst du den
@@ -63,7 +63,7 @@ export default async function PlattformenDocsPage() {
             <>
               19 of the{" "}
               <Link href="/plattformen" className="font-medium text-ink underline decoration-ink/30 underline-offset-4">
-                48 platforms
+                49 platforms
               </Link>{" "}
               feed your view from launch; the rest follow in waves, DACH
               first. On the platforms page inside the app you see the live

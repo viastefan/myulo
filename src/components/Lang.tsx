@@ -93,7 +93,7 @@ export function LangFooterSwitch({ className = "" }: { className?: string }) {
       type="button"
       onClick={() => setLang(value)}
       aria-pressed={lang === value}
-      className={`transition ${
+      className={`hit-44 transition ${
         lang === value ? "font-medium text-ink" : "text-fog hover:text-ink"
       }`}
     >

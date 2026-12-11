@@ -44,8 +44,8 @@ const mainItems: MainItem[] = [
     href: "/plattformen",
     title: { de: "Plattformen", en: "Platforms" },
     sentence: {
-      de: "48 Plattformen in einer Ansicht — GULP, freelancermap, Malt und mehr.",
-      en: "48 platforms in one view — GULP, freelancermap, Malt and more.",
+      de: "49 Plattformen in einer Ansicht — GULP, freelancermap, Malt und mehr.",
+      en: "49 platforms in one view — GULP, freelancermap, Malt and more.",
     },
     icon: (
       <svg {...iconProps}>
@@ -246,14 +246,14 @@ export default function SiteHeader({
         onDark ? "header-on-dark" : ""
       } ${mounted ? "header-menu-open" : ""}`}
     >
-      <div className="relative z-40 flex h-10 w-full items-center justify-between px-4 sm:h-12 sm:px-6 lg:px-8">
+      <div className="relative z-40 flex h-12 w-full items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo OHNE Container: nur Glyphe (Marken-Blau) + Schriftzug.
             Kopfzeile schlanker und weiter außen (Nutzer-Korrektur
             9. Dez. 2026): keine 1440er-Klammer mehr — Logo und
             Aktionen sitzen an den Viewport-Rändern. */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 text-ink"
+          className="flex min-h-[44px] shrink-0 items-center gap-2 text-ink"
           aria-label="Myulo – back to the homepage"
           onClick={() => {
             if (mounted) closeMenu();
@@ -271,7 +271,7 @@ export default function SiteHeader({
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             href="/login"
-            className="px-1.5 py-1.5 text-[13px] font-medium text-ink transition hover:opacity-60"
+            className="inline-flex min-h-[44px] items-center px-1.5 py-1.5 text-[13px] font-medium text-ink transition hover:opacity-60"
           >
             {de ? "Anmelden" : "Sign in"}
           </Link>
@@ -287,7 +287,7 @@ export default function SiteHeader({
               10. Dez. 2026, 01:03 Uhr); ab sm die feinen Striche wie bisher. */}
           <button
             type="button"
-            className="flex h-8 items-center justify-center rounded-full px-3 text-ink transition hover:bg-ink/5 sm:w-8 sm:px-0"
+            className="flex h-11 items-center justify-center rounded-full px-3 text-ink transition hover:bg-ink/5 sm:w-11 sm:px-0"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={toggleMenu}
@@ -377,7 +377,7 @@ export default function SiteHeader({
                               <a
                                 href={link.href}
                                 onClick={closeMenu}
-                                className="link-sweep inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
+                                className="link-sweep hit-44 inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
                               >
                                 {link.label[lang]}
                               </a>
@@ -385,7 +385,7 @@ export default function SiteHeader({
                               <Link
                                 href={link.href}
                                 onClick={closeMenu}
-                                className="link-sweep inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
+                                className="link-sweep hit-44 inline-block py-[5px] text-[13px] font-medium text-mist transition hover:text-ink"
                               >
                                 {link.label[lang]}
                               </Link>

@@ -203,7 +203,7 @@ export default async function PlattformenPage() {
       </p>
 
       {/* Warum Myulo: die Positionierung „bessere Alternative" dezent
-          im Produkt — eine Ansicht statt 48 Feeds, Score statt
+          im Produkt — eine Ansicht statt 49 Feeds, Score statt
           Werbung, Entwürfe statt Massenbewerbungen. */}
       <WhyMyuloCard de={de} />
 

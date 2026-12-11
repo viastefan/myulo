@@ -131,8 +131,8 @@ export default function AccountAssistant({
       </div>
       <p className="mt-2 max-w-2xl leading-relaxed text-mist">
         {de
-          ? "Ein Durchlauf statt 48 Registrierungen: Dein Master-Profil füllt alles vor, du bestätigst je Plattform mit einem Klick — in deiner eigenen Sitzung. Zugangsdaten gibst du je Plattform selbst ein; Myulo speichert keine Plattform-Passwörter."
-          : "One pass instead of 48 sign-ups: your master profile pre-fills everything, you confirm each platform with one click — in your own session. You enter credentials per platform yourself; Myulo stores no platform passwords."}
+          ? "Ein Durchlauf statt 49 Registrierungen: Dein Master-Profil füllt alles vor, du bestätigst je Plattform mit einem Klick — in deiner eigenen Sitzung. Zugangsdaten gibst du je Plattform selbst ein; Myulo speichert keine Plattform-Passwörter."
+          : "One pass instead of 49 sign-ups: your master profile pre-fills everything, you confirm each platform with one click — in your own session. You enter credentials per platform yourself; Myulo stores no platform passwords."}
       </p>
 
       {/* Fortschritt */}

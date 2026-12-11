@@ -19,8 +19,8 @@ export default async function FreelancerDocsPage() {
       <DocTitle>{de ? "Für Freelancer" : "For freelancers"}</DocTitle>
       <DocLead>
         {de
-          ? "Jede Plattform. Eine Ansicht. Myulo sammelt die Projekte von 48 Plattformen, bewertet sie gegen dein Profil und bereitet deine Bewerbungen vor — Qualität vor Masse, immer."
-          : "Every platform. One view. Myulo collects the projects of 48 platforms, scores them against your profile and prepares your applications — quality over volume, always."}
+          ? "Jede Plattform. Eine Ansicht. Myulo sammelt die Projekte von 49 Plattformen, bewertet sie gegen dein Profil und bereitet deine Bewerbungen vor — Qualität vor Masse, immer."
+          : "Every platform. One view. Myulo collects the projects of 49 platforms, scores them against your profile and prepares your applications — quality over volume, always."}
       </DocLead>
 
       <DocSection title={de ? "Wie Matches ankommen" : "How matches arrive"}>

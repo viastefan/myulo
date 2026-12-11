@@ -169,8 +169,8 @@ export default async function ScoreDocsPage() {
       >
         <p>
           {lang === "de"
-            ? "Weil Account-Netz und Verteilung zusammenwirken, können wir die Garantie halten: Basic garantiert mindestens 3, Pro mindestens 5 Matches über deiner persönlichen Schwelle pro Monat — sonst ist der Monat frei. Nicht durch gesammelte Leads, sondern durch echte, passende Projekte aus 48 Plattformen plus Direkt-Jobs, fair verteilt."
-            : "Because the account network and the distribution work together, we can keep the guarantee: Basic guarantees at least 3, Pro at least 5 matches above your personal threshold per month — or the month is free. Not through collected leads, but through real, fitting projects from 48 platforms plus direct jobs, shared fairly."}{" "}
+            ? "Weil Account-Netz und Verteilung zusammenwirken, können wir die Garantie halten: Basic garantiert mindestens 3, Pro mindestens 5 Matches über deiner persönlichen Schwelle pro Monat — sonst ist der Monat frei. Nicht durch gesammelte Leads, sondern durch echte, passende Projekte aus 49 Plattformen plus Direkt-Jobs, fair verteilt."
+            : "Because the account network and the distribution work together, we can keep the guarantee: Basic guarantees at least 3, Pro at least 5 matches above your personal threshold per month — or the month is free. Not through collected leads, but through real, fitting projects from 49 platforms plus direct jobs, shared fairly."}{" "}
           <Link
             href="/preise"
             className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition hover:decoration-ink"

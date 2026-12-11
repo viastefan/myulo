@@ -9,7 +9,7 @@
 export default function WhyMyuloCard({ de }: { de: boolean }) {
   const points: { title: string; text: string; icon: React.ReactNode }[] = [
     {
-      title: de ? "Eine Ansicht statt 48 Feeds" : "One view instead of 48 feeds",
+      title: de ? "Eine Ansicht statt 49 Feeds" : "One view instead of 49 feeds",
       text: de
         ? "Alle Plattformen gesammelt an einem Ort — statt dich durch überladene Feeds zu klicken."
         : "Every platform collected in one place — instead of clicking through crowded feeds.",

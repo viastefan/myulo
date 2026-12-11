@@ -1626,6 +1626,24 @@ body {
   transform: scaleX(1);
 }
 
+/* Trefferfläche 44 px (Feinschliff 11. Dez. 2026): kleine Text-Links
+   und Icon-Knöpfe bekommen eine unsichtbare, vertikal zentrierte
+   Trefferfläche von 44 px Höhe — Optik und Zeilenabstände bleiben
+   unverändert. Läuft über ::before, weil ::after beim Link-Sweep
+   schon die Hover-Linie trägt. */
+.hit-44 {
+  position: relative;
+}
+.hit-44::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
 /* Mosaik-Knoten: bei Hover minimal größer (das Schweben läuft weiter
    auf dem inneren Element — getrennte Transform-Quelle). */
 .mosaic-node .mosaic-hover {

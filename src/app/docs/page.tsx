@@ -74,8 +74,8 @@ function cardsFor(lang: Lang): { href: string; title: string; text: string }[] {
       href: "/docs/plattformen",
       title: L({ de: "Plattform-Verbindungen", en: "Platform connections" }),
       text: L({
-        de: "Wie Myulo sich mit 48 Plattformen verbindet: deine eigenen Alerts, offizielle APIs und der Assist-Modus — nie Scraping, nie Passwörter.",
-        en: "How Myulo connects to 48 platforms: your own alerts, official APIs and the assist mode — never scraping, never passwords.",
+        de: "Wie Myulo sich mit 49 Plattformen verbindet: deine eigenen Alerts, offizielle APIs und der Assist-Modus — nie Scraping, nie Passwörter.",
+        en: "How Myulo connects to 49 platforms: your own alerts, official APIs and the assist mode — never scraping, never passwords.",
       }),
     },
   ];

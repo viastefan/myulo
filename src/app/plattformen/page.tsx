@@ -15,7 +15,7 @@ import { getLang, type Bi, type Lang } from "@/lib/i18n";
 export const metadata: Metadata = pageMeta({
   title: "Platforms",
   description:
-    "Myulo brings 48 freelancer platforms together in one view — GULP, freelancermap, Malt, freelance.de, Upwork, Fiverr and 42 more.",
+    "Myulo brings 49 freelancer platforms together in one view — GULP, freelancermap, Malt, freelance.de, Upwork, Fiverr and 43 more.",
   path: "/plattformen",
 });
 
@@ -172,8 +172,8 @@ export default async function PlattformenPage() {
         <Reveal>
           <h1 className="font-display t-hero max-w-4xl text-ink">
             {de
-              ? "48 Plattformen. Eine Ansicht — jedes Projekt gegen dein Profil bewertet."
-              : "48 platforms. One view — every project scored against your profile."}
+              ? "49 Plattformen. Eine Ansicht — jedes Projekt gegen dein Profil bewertet."
+              : "49 platforms. One view — every project scored against your profile."}
           </h1>
         </Reveal>
 
@@ -265,8 +265,8 @@ export default async function PlattformenPage() {
 
             <h2 className="font-display t-h2 mt-16 text-ink">
               {de
-                ? "Alle 48 Plattformen — „Verbunden“ speist deine Ansicht ab Launch, „Geplant“ folgt in der dritten Welle."
-                : "All 48 platforms — “Connected” feeds your view from launch, “Planned” follows in the third wave."}
+                ? "Alle 49 Plattformen — „Verbunden“ speist deine Ansicht ab Launch, „Geplant“ folgt in der dritten Welle."
+                : "All 49 platforms — “Connected” feeds your view from launch, “Planned” follows in the third wave."}
             </h2>
 
             <div className="mt-10 flex flex-col gap-12">

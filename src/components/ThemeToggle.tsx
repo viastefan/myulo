@@ -42,7 +42,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
       }
       title={theme === "dark" ? "Light mode" : "Dark mode"}
-      className={`flex h-9 w-9 items-center justify-center rounded-full text-mist transition hover:bg-ink/5 hover:text-ink ${className}`}
+      className={`hit-44 flex h-9 w-9 items-center justify-center rounded-full text-mist transition hover:bg-ink/5 hover:text-ink ${className}`}
     >
       {theme === "dark" ? (
         /* Sonne (im Darkmode: Wechsel zu hell) */

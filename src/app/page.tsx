@@ -558,7 +558,7 @@ export default async function Home() {
               <div className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-3">
                 <Link
                   href="/#warteliste"
-                  className="glass-cta inline-flex min-h-9 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
+                  className="glass-cta inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm font-medium"
                 >
                   {de ? "Auf die Warteliste" : "Join the waitlist"}
                   <span aria-hidden="true">→</span>
@@ -566,7 +566,7 @@ export default async function Home() {
                 <InstallButton />
                 <Link
                   href="#how-it-works"
-                  className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:text-mist"
+                  className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-medium text-ink transition hover:text-mist"
                 >
                   {de ? "Mehr erfahren" : "Learn more"}
                 </Link>
@@ -883,7 +883,7 @@ export default async function Home() {
         <Reveal delay={200}>
           <Link
             href="/docs/score"
-            className="mt-8 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
           >
             {de ? "So entsteht dein Score" : "How your score is built"}
             <span aria-hidden="true">→</span>
@@ -1115,7 +1115,7 @@ export default async function Home() {
         <Reveal delay={180}>
           <Link
             href="/plattformen"
-            className="mt-10 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+            className="mt-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
           >
             {de ? "Alle Plattformen ansehen" : "See all platforms"}
             <span aria-hidden="true">→</span>
@@ -1368,7 +1368,7 @@ export default async function Home() {
           <Reveal delay={140}>
             <Link
               href="/faq"
-              className="mt-9 inline-flex min-h-9 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
+              className="mt-9 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-medium text-night transition hover:bg-ink/85"
             >
               {de ? "Alle Fragen ansehen" : "See all questions"}
               <span aria-hidden="true">→</span>
