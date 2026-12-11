@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     "DACH",
     "Myulo",
   ],
-  authors: [{ name: "Stefan Dirnberger", url: "https://forma-si.de" }],
-  creator: "forma.si",
+  authors: [{ name: "Stefan Dirnberger" }],
+  creator: "Myulo",
   publisher: "Myulo",
   category: "business",
   robots: {

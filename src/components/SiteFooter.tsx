@@ -48,7 +48,6 @@ const columns: {
       { href: "/ueber-myulo", label: { de: "Über Myulo", en: "About Myulo" } },
       { href: "/support", label: { de: "Support", en: "Support" } },
       { href: "https://www.instagram.com/myuloai", label: { de: "Instagram", en: "Instagram" }, external: true },
-      { href: "https://forma-si.de", label: { de: "forma-si.de", en: "forma-si.de" }, external: true },
     ],
   },
   {

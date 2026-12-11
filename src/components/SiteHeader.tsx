@@ -143,7 +143,6 @@ const groups: {
     links: [
       { href: "https://www.instagram.com/myuloai", label: { de: "Instagram @myuloai", en: "Instagram @myuloai" }, external: true },
       { href: "https://www.instagram.com/howclaudeai/", label: { de: "Instagram @howclaudeai", en: "Instagram @howclaudeai" }, external: true },
-      { href: "https://forma-si.de", label: { de: "forma-si.de", en: "forma-si.de" }, external: true },
     ],
   },
 ];
