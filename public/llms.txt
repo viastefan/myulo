@@ -16,6 +16,11 @@
 - Clients can check a freelancer's record before hiring: a Verified Check costs €79; agencies that check regularly use the €299 agency plan. Posting jobs is free, and there is no fee on the work itself — Myulo earns on verification, not on volume.
 - Status (December 2026): the Trust Record is in preparation; the first verified records are planned for Q1 2027. Details: https://myulo-r48e.vercel.app/docs/trust-record
 
+## AI Efficiency Score
+
+- The AI Efficiency Score is a second, standalone score next to the match score (0–100): it shows how efficiently a freelancer delivers with AI. Components with fixed weights: token efficiency 30%, first-shot rate 25%, iteration efficiency 20%, tool and connector use 15%, low rework 10%. Levels: Getting started <55, Solid ≥55, Efficient ≥70, Highly efficient ≥85.
+- Clients see the value on every match and every application. In v1 it is a computed estimate — labelled "Computed estimate (v1)" — from the freelancer's self-report and profile data; true measurement from real sessions follows via Works with Claude. Details: https://myulo-r48e.vercel.app/docs/score
+
 ## Roadmap
 
 - Phase 1 (launch core, in beta): platform aggregation and applications with guardrails.
@@ -50,6 +55,8 @@ Details: https://myulo-r48e.vercel.app/preise
 - FAQ: https://myulo-r48e.vercel.app/faq
 - Blog (German articles on matching, the score and the agent's guardrails): https://myulo-r48e.vercel.app/blog
 - Documentation: https://myulo-r48e.vercel.app/docs
+- Score documentation (match score + AI Efficiency Score): https://myulo-r48e.vercel.app/docs/score
+- Trust Record documentation: https://myulo-r48e.vercel.app/docs/trust-record
 - Roadmap: https://myulo-r48e.vercel.app/roadmap
 - About Myulo: https://myulo-r48e.vercel.app/ueber-myulo
 - Support: https://myulo-r48e.vercel.app/support
@@ -60,6 +67,8 @@ Details: https://myulo-r48e.vercel.app/preise
 - Tagline: "Every platform. One view."
 - Claim: "We match freelancers with projects."
 - Status: waitlist open, beta in preparation (as of December 2026).
+- Area served: EU-wide, with a focus on the DACH region (Germany, Austria, Switzerland).
+- Contact: stefandirnberger@viawen.com — support page: https://myulo-r48e.vercel.app/support
 - Operator: Myulo is a project by Stefan Dirnberger (forma.si), Kumhausen, Germany. Imprint: https://myulo-r48e.vercel.app/impressum
 - Instagram: https://www.instagram.com/myuloai/
 - YouTube: https://www.youtube.com/@myuloapp

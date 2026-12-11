@@ -54,6 +54,13 @@ export const organizationJsonLd = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/icons/icon-512.png`,
   description: SITE_DESCRIPTION,
+  areaServed: "European Union",
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "stefandirnberger@viawen.com",
+    contactType: "customer support",
+    url: `${SITE_URL}/support`,
+  },
   sameAs: [
     "https://www.instagram.com/myuloai/",
     "https://www.youtube.com/@myuloapp",

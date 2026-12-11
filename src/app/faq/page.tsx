@@ -11,7 +11,7 @@ import { getLang } from "@/lib/i18n";
 export const metadata: Metadata = pageMeta({
   title: "FAQ",
   description:
-    "Direct answers: Is Myulo spam? Where do the projects come from? Is it allowed, what does it cost, and how is your data handled?",
+    "Direct answers: What is Myulo? How does the matching work? What the AI Efficiency Score and the Trust Record are, what it costs, and how your data is handled.",
   path: "/faq",
 });
 
@@ -89,6 +89,18 @@ export default async function FaqPage() {
               className="btn btn-soft min-h-[44px] px-5 text-[15px]"
             >
               {de ? "Zur Doku" : "Read the docs"}
+            </Link>
+            <Link
+              href="/docs/score"
+              className="btn btn-soft min-h-[44px] px-5 text-[15px]"
+            >
+              {de ? "Score-Doku" : "Score docs"}
+            </Link>
+            <Link
+              href="/docs/trust-record"
+              className="btn btn-soft min-h-[44px] px-5 text-[15px]"
+            >
+              Trust Record
             </Link>
             <Link
               href="/support"

@@ -9,6 +9,10 @@ export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
   {
+    q: "What is Myulo?",
+    a: "Myulo is a web app for experienced IT and design freelancers — DACH focus, with projects across the whole EU. It collects new projects from 48 platforms into one view, scores every project against your master profile with a written reason, and writes the application drafts. Inside guardrails you set — a personal minimum score and at most 5 applications a day — its agent can also apply directly in your own signed-in sessions. Myulo is not a job board and not a recruitment agency.",
+  },
+  {
     q: "Is this spam?",
     a: "No. Myulo applies you only to concrete, publicly posted projects, and only when the score is above your threshold. At most 5 applications a day — your daily limit. There are no mass applications unrelated to a job post.",
   },
@@ -25,8 +29,16 @@ export const faqs: Faq[] = [
     a: "Yes — Myulo works through the front door: the agent runs in your own signed-in session, only after you switch it on, and you can pause or revoke it any time. It never asks for platform passwords, your guardrails always apply, and where official interfaces exist, we use them.",
   },
   {
+    q: "How does the matching work?",
+    a: "In three steps: the agent collects new projects live in your own signed-in platform sessions, with alert emails and official platform interfaces as further channels. Every project is then compared with your master profile and receives a match score with the reasoning written out — strengths, gaps and hard exclusions. Below your minimum score there is no application; above it, Myulo writes the draft from your stored profile. Nothing is invented.",
+  },
+  {
     q: "How does the scoring work?",
     a: "Every project receives a score against your profile, with the reasoning written out: strengths, gaps, and hard exclusions — like mandatory on-site presence when you work remotely — that cap the score. You set the minimum; below it, no application.",
+  },
+  {
+    q: "What is the AI Efficiency Score?",
+    a: "A second score next to the match score, from 0 to 100: it shows how efficiently a freelancer delivers with AI — token efficiency (30%), first-shot rate (25%), iteration efficiency (20%), tool and connector use (15%) and low rework (10%). Clients see it on every match and every application. In v1 it is a computed estimate — labelled “Computed estimate (v1)” — from the freelancer's self-report and profile data; true measurement from real sessions follows via Works with Claude. The full breakdown is in the score documentation (/docs/score).",
   },
   {
     q: "Does the agent apply on its own?",
@@ -61,12 +73,20 @@ export const faqs: Faq[] = [
     a: "For experienced freelancers in IT and design in the DACH region, active on several platforms, who want their limited applications spent on the right projects. Not for mass applications — minimum score and daily cap are deliberate, and approval mode is there if you want to review every draft first.",
   },
   {
+    q: "What is the Trust Record?",
+    a: "Myulo's verified, portable project history for freelancers: proof of real projects, durations and industries instead of promises — “Verified work history for freelancers. Proof, not promises.” Clients check a freelancer's record before hiring with a Verified Check (€79); agencies that check regularly use the €299 agency plan. The Trust Record is in preparation — the first verified records are planned for Q1 2027. Details: /docs/trust-record.",
+  },
+  {
     q: "What happens when every freelancer uses Myulo?",
     a: "Then the best fit wins, not the loudest application. Hard exclusions, a minimum score and the daily cap keep applications per project low and relevant — freelancers get read, and clients receive applications that match.",
   },
 ];
 
 export const faqsDe: Faq[] = [
+  {
+    q: "Was ist Myulo?",
+    a: "Myulo ist eine Web-App für erfahrene IT- und Design-Freelancer — DACH-Fokus, mit Projekten in der ganzen EU. Sie sammelt neue Projekte von 48 Plattformen in einer Ansicht, bewertet jedes Projekt gegen dein Master-Profil mit ausgeschriebener Begründung und schreibt die Bewerbungsentwürfe. Innerhalb deiner Leitplanken — persönlicher Mindest-Score und höchstens 5 Bewerbungen pro Tag — kann der Agent sich auch direkt in deinen eigenen eingeloggten Sitzungen bewerben. Myulo ist keine Jobbörse und keine Personalvermittlung.",
+  },
   {
     q: "Ist das Spam?",
     a: "Nein. Myulo bewirbt dich nur auf konkrete, öffentlich ausgeschriebene Projekte — und nur, wenn der Score über deiner Schwelle liegt. Höchstens 5 Bewerbungen pro Tag, dein Tageslimit. Es gibt keine Massenbewerbungen ohne Bezug zur Ausschreibung.",
@@ -84,8 +104,16 @@ export const faqsDe: Faq[] = [
     a: "Ja — Myulo arbeitet durch die Vordertür: Der Agent läuft in deiner eigenen eingeloggten Sitzung, erst nachdem du ihn eingeschaltet hast, und du kannst ihn jederzeit pausieren oder widerrufen. Er fragt nie nach Plattform-Passwörtern, deine Leitplanken gelten immer, und wo offizielle Schnittstellen existieren, nutzen wir sie.",
   },
   {
+    q: "Wie funktioniert das Matching?",
+    a: "In drei Schritten: Der Agent sammelt neue Projekte live in deinen eigenen eingeloggten Plattform-Sitzungen, dazu kommen Alert-Mails und offizielle Plattform-Schnittstellen als weitere Kanäle. Jedes Projekt wird dann mit deinem Master-Profil verglichen und bekommt einen Match-Score mit ausgeschriebener Begründung — Stärken, Lücken und harte Ausschlüsse. Unter deinem Mindest-Score gibt es keine Bewerbung; darüber schreibt Myulo den Entwurf aus deinem hinterlegten Profil. Nichts wird erfunden.",
+  },
+  {
     q: "Wie funktioniert der Score?",
     a: "Jedes Projekt bekommt einen Score gegen dein Profil, mit ausgeschriebener Begründung: Stärken, Lücken und harte Ausschlüsse — etwa Präsenzpflicht, wenn du remote arbeitest — die den Score deckeln. Du setzt das Minimum; darunter wird nicht beworben.",
+  },
+  {
+    q: "Was ist der AI Efficiency Score?",
+    a: "Ein zweiter Score neben dem Match-Score, von 0 bis 100: Er zeigt, wie effizient ein Freelancer mit KI liefert — Token-Effizienz (30 %), First-Shot-Rate (25 %), Iterations-Effizienz (20 %), Tool- und Connector-Nutzung (15 %) und wenig Nacharbeit (10 %). Clients sehen ihn bei jedem Match und jeder Bewerbung. In v1 ist er eine berechnete Schätzung — gekennzeichnet als „Berechnete Schätzung (v1)“ — aus der Selbstauskunft des Freelancers und seinen Profildaten; die echte Messung aus echten Sessions folgt über Works with Claude. Die volle Aufschlüsselung steht in der Score-Doku (/docs/score).",
   },
   {
     q: "Bewirbt sich der Agent von allein?",
@@ -118,6 +146,10 @@ export const faqsDe: Faq[] = [
   {
     q: "Für wen ist Myulo — und für wen nicht?",
     a: "Für erfahrene Freelancer in IT und Design in der DACH-Region, die auf mehreren Plattformen aktiv sind und ihre begrenzten Bewerbungen auf die richtigen Projekte verwenden wollen. Nicht für Massenbewerbungen — Mindest-Score und Tagesobergrenze sind Absicht, und der Freigabe-Modus ist da, wenn du jeden Entwurf vorher sehen willst.",
+  },
+  {
+    q: "Was ist der Trust Record?",
+    a: "Myulos verifizierte, tragbare Projekt-Historie für Freelancer: Beleg für echte Projekte, Dauern und Branchen statt Versprechen — „Verified work history for freelancers. Proof, not promises.“ Clients prüfen die Historie eines Freelancers vor der Beauftragung mit einem Verified Check (79 €); Agenturen, die regelmäßig prüfen, nutzen den Agentur-Plan für 299 €. Der Trust Record ist in Vorbereitung — die ersten verifizierten Einträge sind für Q1 2027 geplant. Details: /docs/trust-record.",
   },
   {
     q: "Was passiert, wenn jeder Freelancer Myulo nutzt?",
