@@ -37,6 +37,7 @@ const freelancerItems: NavItem[] = [
     primary: false,
   },
   { href: "/app/bewerbungen", label: { de: "Bewerbungen", en: "Applications" }, badge: null, primary: false },
+  { href: "/app/team", label: { de: "Teams", en: "Teams" }, badge: null, primary: false },
   { href: "/app/agent", label: { de: "Agent", en: "Agent" }, badge: null, primary: false },
   { href: "/app/einnahmen", label: { de: "Einnahmen", en: "Earnings" }, badge: null, primary: false },
   { href: "/app/alerts", label: { de: "Alerts", en: "Alerts" }, badge: null, primary: false },
@@ -46,6 +47,7 @@ const clientItems: NavItem[] = [
   { href: "/app", label: { de: "Übersicht", en: "Overview" }, badge: null, primary: true },
   { href: "/app/posten", label: { de: "Job posten", en: "Post a job" }, badge: null, primary: true },
   { href: "/app/postings", label: { de: "Deine Postings", en: "Your postings" }, badge: null, primary: true },
+  { href: "/app/team", label: { de: "Team anfragen", en: "Request a team" }, badge: null, primary: true },
   { href: "/app/profil", label: { de: "Einstellungen", en: "Settings" }, badge: null, primary: false },
 ];
 
@@ -247,8 +249,20 @@ export function AdminIcon({ filled, className = "h-[22px] w-[22px]" }: IconProps
   );
 }
 
+function TeamIcon({ filled, className = "h-[22px] w-[22px]" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" className={className} aria-hidden="true">
+      <circle cx="9" cy="8.2" r="3.4" />
+      <path d="M2.8 20c1.1-3 3.4-4.4 6.2-4.4s5.1 1.4 6.2 4.4" />
+      <path d="M15.8 5.4a3.4 3.4 0 0 1 0 6" />
+      <path d="M17.6 15.9c1.9.5 3.1 1.8 3.7 4.1" />
+    </svg>
+  );
+}
+
 export const navIcons: Record<string, (p: IconProps) => React.ReactNode> = {
   "/app": ChatIcon,
+  "/app/team": TeamIcon,
   "/app/agent": AgentIcon,
   "/app/matches": TargetIcon,
   "/app/bewerbungen": PlaneIcon,
@@ -274,6 +288,7 @@ const titleByPath: { prefix: string; title: Bi }[] = [
   { prefix: "/app/plattformen", title: { de: "Plattformen", en: "Platforms" } },
   { prefix: "/app/posten", title: { de: "Job posten", en: "Post a job" } },
   { prefix: "/app/postings", title: { de: "Deine Postings", en: "Your postings" } },
+  { prefix: "/app/team", title: { de: "Team", en: "Team" } },
   { prefix: "/app/profil", title: { de: "Profil", en: "Profile" } },
   { prefix: "/app/admin", title: { de: "Admin", en: "Admin" } },
   { prefix: "/app", title: { de: "Chat", en: "Chat" } },

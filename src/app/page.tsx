@@ -100,6 +100,46 @@ const teamExample = [
   },
 ];
 
+/* Ablauf der Team-Aufträge in fünf Schritten (Masterplan Kap. 20.2/20.8):
+   kurz nach Apple-Maßstab — ein Gedanke pro Schritt, keine Fließtexte. */
+const teamSteps = [
+  {
+    title: { en: "Describe the project", de: "Vorhaben beschreiben" },
+    text: {
+      en: "You describe what needs to be built — in the chat, one sentence to start.",
+      de: "Du beschreibst, was entstehen soll — im Chat, ein Satz zum Start.",
+    },
+  },
+  {
+    title: { en: "Role plan", de: "Rollen-Plan" },
+    text: {
+      en: "Myulo derives the roles. You approve the plan before anyone is asked.",
+      de: "Myulo leitet die Rollen ab. Du gibst den Plan frei, bevor jemand angefragt wird.",
+    },
+  },
+  {
+    title: { en: "One team proposal", de: "Ein Team-Vorschlag" },
+    text: {
+      en: "One team instead of forty applications — match score, AI efficiency and trust record for every member.",
+      de: "Ein Team statt vierzig Bewerbungen — Match-Score, AI Efficiency und Trust Record je Mitglied.",
+    },
+  },
+  {
+    title: { en: "Everyone confirms", de: "Alle bestätigen" },
+    text: {
+      en: "You and every member actively say yes. Only then is the team complete.",
+      de: "Du und jedes Mitglied sagen aktiv zu. Erst dann steht das Team.",
+    },
+  },
+  {
+    title: { en: "One project starts", de: "Ein Projekt startet" },
+    text: {
+      en: "Everyone starts together in one project. You coordinate — the team delivers.",
+      de: "Alle starten gemeinsam in einem Projekt. Du koordinierst — das Team liefert.",
+    },
+  },
+];
+
 /* Paket 2 (9. Dez. 2026): Abschnitts-Überschriften laufen BREITER
    (max-w-5xl statt 3xl) — Abschnitte, deren Inhalt nicht weiter nach
    rechts kann, nutzen die Shell-Breite aus, statt links zu enden. */
@@ -1256,36 +1296,73 @@ export default async function Home() {
       </section>
 
 
-      {/* ---------- Team-Aufträge: Ausblick nach dem Marktplatz
-          (Masterplan Kap. 20, Nutzer-Auftrag 10. Dez. 2026) — ehrlich
-          als kommende Funktion vorgestellt, keine Live-Behauptung;
-          Einstieg über die bestehende Warteliste, Anmeldungen aus
-          dieser Sektion tragen die Kampagnen-Quelle „team-auftraege". ---------- */}
-      <section
-        id="team-auftraege"
-        className="shell grid scroll-mt-24 gap-12 py-24 sm:py-28 lg:grid-cols-2 lg:gap-16"
-      >
+      {/* ---------- Team-Aufträge: volles Konzept (Masterplan Kap. 20.8,
+          Masterbrand 12. Dez. 2026) — Ablauf in fünf Schritten, Rollen
+          Client (koordiniert) / Freelancer (wirken mit), ehrlicher
+          Entwicklungs-Stand ohne Live-Behauptung; Einstieg über die
+          Warteliste, Anmeldungen aus dieser Sektion tragen die
+          Kampagnen-Quelle „team-auftraege". ---------- */}
+      <section id="team-auftraege" className="shell scroll-mt-24 py-24 sm:py-28">
         <Reveal>
           <h2 className={headingClass}>
             {de
               ? "Ein Auftrag. Myulo stellt dein Team zusammen."
               : "One job. Myulo assembles your team."}
           </h2>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-mist">
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-mist">
             {de
-              ? "Manche Vorhaben brauchen keine Einzelperson, sondern ein Team — Frontend, Backend, Design, dazu DevOps. Mit Team-Aufträgen beschreibst du als Client nur, was entstehen soll: Myulo leitet die Rollen aus deinem Bedarf ab, stellt dir ein Team aus geprüften Freelancern zusammen — bewertet nach Match-Score, AI Efficiency Score und Trust Record — und sobald alle bestätigt haben, startet ihr gemeinsam in einem Projekt. Ein Auftrag und ein Team, statt vier einzelner Suchen, Gespräche und Verträge."
-              : "Some projects don't need one person — they need a team: frontend, backend, design, plus DevOps. With team jobs, you as the client simply describe what needs to be built: Myulo derives the roles from your brief, assembles a team of vetted freelancers for you — scored by match score, AI Efficiency Score and trust record — and once everyone has confirmed, you start together in one project. One job and one team, instead of four separate searches, interviews and contracts."}
+              ? "Andere Plattformen geben dir einzelne Leute — du suchst, prüfst und koordinierst jeden selbst. Myulo gibt dir das Team: Du beschreibst nur dein Vorhaben, die Zusammenstellung übernimmt Myulo."
+              : "Other platforms give you individual people — you search, vet and coordinate each one yourself. Myulo gives you the team: you simply describe your project, and Myulo handles the assembly."}
           </p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-mist">
-            {de
-              ? "Team-Aufträge sind in Entwicklung und folgen auf den direkten Marktplatz — noch kannst du kein Team beauftragen. Trag dich auf die Warteliste ein, und wir schreiben dir, sobald die ersten Teams zusammengestellt werden."
-              : "Team jobs are in development and follow the direct marketplace — you can't commission a team yet. Join the waitlist and we'll email you as soon as the first teams are being assembled."}
-          </p>
-          <div className="mt-8 max-w-xl">
-            <WaitlistForm variant="hero" campaign="team-auftraege" />
-          </div>
         </Reveal>
-        <Reveal delay={120} className="h-full">
+        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            {/* Ablauf in fünf Schritten — ein Gedanke pro Schritt */}
+            <ol>
+              {teamSteps.map((step, i) => (
+                <li
+                  key={step.title.en}
+                  className={`flex gap-5 py-5 ${i > 0 ? "border-t border-ink/10" : "pt-0"}`}
+                >
+                  <span className="font-display text-lg font-semibold text-berry">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-display text-[17px] font-medium text-ink">
+                      {step.title[lang]}
+                    </p>
+                    <p className="mt-1 max-w-md text-[15px] leading-relaxed text-mist">
+                      {step.text[lang]}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {/* Rollen: Der Client koordiniert, die Freelancer wirken mit */}
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-[20px] bg-panel px-5 py-5 ring-1 ring-ink/10">
+                <p className="font-display text-[15px] font-semibold text-ink">
+                  {de ? "Du koordinierst" : "You coordinate"}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-mist">
+                  {de
+                    ? "Als Client planst du, entscheidest und nimmst ab — du arbeitest nicht mit und wirst nicht als Mitglied gezählt."
+                    : "As the client you plan, decide and sign off — you don't work along, and you're not counted as a member."}
+                </p>
+              </div>
+              <div className="rounded-[20px] bg-panel px-5 py-5 ring-1 ring-ink/10">
+                <p className="font-display text-[15px] font-semibold text-ink">
+                  {de ? "Sie wirken mit" : "They contribute"}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-mist">
+                  {de
+                    ? "Jeder Freelancer mit eigenem Konto, eigener Rolle und aktiver Zusage — niemand wird still in ein Team gebucht."
+                    : "Every freelancer with their own account, their own role and an active confirmation — nobody is booked into a team silently."}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={120} className="h-full">
           {/* Vorschau-Fläche im selben ruhigen Karten-System wie der
               Profil-Import: So wird ein Team-Vorschlag aussehen —
               Beispiel-Werte, per Chip als Vorschau gekennzeichnet. */}
@@ -1346,6 +1423,17 @@ export default async function Home() {
                   : "Once everyone has confirmed, the shared project starts."}
               </p>
             </div>
+          </div>
+          </Reveal>
+        </div>
+        <Reveal>
+          <p className="mt-14 max-w-2xl text-base leading-relaxed text-mist">
+            {de
+              ? "Team-Aufträge sind in Entwicklung und folgen auf den direkten Marktplatz — noch kannst du kein Team beauftragen. In der App kannst du eine Team-Anfrage schon vormerken; hier trägst du dich auf die Warteliste ein, und wir schreiben dir, sobald die ersten Teams zusammengestellt werden."
+              : "Team jobs are in development and follow the direct marketplace — you can't commission a team yet. In the app you can already save a team request; here, join the waitlist and we'll email you as soon as the first teams are being assembled."}
+          </p>
+          <div className="mt-8 max-w-xl">
+            <WaitlistForm variant="hero" campaign="team-auftraege" />
           </div>
         </Reveal>
       </section>

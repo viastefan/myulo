@@ -61,10 +61,36 @@ export type DirectApplication = {
   draftId?: string;
 };
 
+/**
+ * Team-Anfrage (Masterplan Kap. 20.8, Phase 1): die ehrliche Grundlage
+ * der Team-Aufträge, solange es noch keine automatische Zusammenstellung
+ * gibt. Clients merken ein Vorhaben vor (kind „client"), Freelancer
+ * hinterlegen ihr Interesse als Mitwirkende (kind „freelancer"). Status
+ * ist immer „Vorgemerkt" — kein Team-Vorschlag, kein Projekt-Raum,
+ * keine erfundene Besetzung.
+ */
+export type TeamRequest = {
+  id: string;
+  kind: "client" | "freelancer";
+  email: string;
+  name: string;
+  /** Das Vorhaben in den Worten des Clients (nur kind „client"). */
+  project: string;
+  /** Gewünschte Team-Größe (nur kind „client"; 0 bei Freelancern). */
+  teamSize: number;
+  /** Gewünschte Rollen (Client) bzw. eigene Rollen/Skills (Freelancer), Freitext. */
+  roles: string;
+  /** Startfenster als Freitext („ab Januar", „in 4 Wochen" …). */
+  start: string;
+  status: "Vorgemerkt";
+  createdAt: string;
+};
+
 export type MarketStore = {
   jobs: DirectJob[];
   applications: DirectApplication[];
   requests: ClientRequest[];
+  teamRequests: TeamRequest[];
 };
 
 /**
@@ -409,9 +435,11 @@ export function directJobToMatch(
 const JOBS_PREFIX = "market/jobs/";
 const APPS_PREFIX = "market/applications/";
 const REQUESTS_PREFIX = "market/requests/";
+const TEAM_REQUESTS_PREFIX = "market/team-requests/";
 const jobKey = (id: string) => `${JOBS_PREFIX}${id}.json`;
 const appKey = (id: string) => `${APPS_PREFIX}${id}.json`;
 const requestKey = (id: string) => `${REQUESTS_PREFIX}${id}.json`;
+const teamRequestKey = (id: string) => `${TEAM_REQUESTS_PREFIX}${id}.json`;
 
 function tmpFile(): string {
   return path.join(os.tmpdir(), "myulo-market-store.json");
@@ -422,7 +450,7 @@ function blobAvailable(): boolean {
 }
 
 function emptyStore(): MarketStore {
-  return { jobs: [], applications: [], requests: [] };
+  return { jobs: [], applications: [], requests: [], teamRequests: [] };
 }
 
 async function readBlobJson<T>(key: string): Promise<T | null> {
@@ -457,6 +485,7 @@ async function loadTmpStore(): Promise<MarketStore> {
       jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
       applications: Array.isArray(parsed.applications) ? parsed.applications : [],
       requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+      teamRequests: Array.isArray(parsed.teamRequests) ? parsed.teamRequests : [],
     };
   } catch {
     return emptyStore();
@@ -488,10 +517,11 @@ export async function loadMarketStore(): Promise<MarketStore> {
   }
   try {
     const { list } = await import("@vercel/blob");
-    const [jobList, appList, requestList] = await Promise.all([
+    const [jobList, appList, requestList, teamRequestList] = await Promise.all([
       list({ prefix: JOBS_PREFIX, limit: 1000 }),
       list({ prefix: APPS_PREFIX, limit: 1000 }),
       list({ prefix: REQUESTS_PREFIX, limit: 1000 }),
+      list({ prefix: TEAM_REQUESTS_PREFIX, limit: 1000 }),
     ]);
     const jobs = (
       await Promise.all(
@@ -508,7 +538,12 @@ export async function loadMarketStore(): Promise<MarketStore> {
         requestList.blobs.map((b) => readBlobJson<ClientRequest>(b.pathname)),
       )
     ).filter((r): r is ClientRequest => r !== null);
-    const store = { jobs, applications, requests };
+    const teamRequests = (
+      await Promise.all(
+        teamRequestList.blobs.map((b) => readBlobJson<TeamRequest>(b.pathname)),
+      )
+    ).filter((t): t is TeamRequest => t !== null);
+    const store = { jobs, applications, requests, teamRequests };
     marketCache = { at: Date.now(), store };
     return store;
   } catch {
@@ -527,6 +562,7 @@ export async function deleteMarketDataForUser(email: string): Promise<void> {
   const ownsApp = (a: DirectApplication) => a.freelancerEmail === normalized;
   const ownsReq = (r: ClientRequest) =>
     r.clientEmail === normalized || r.freelancerEmail === normalized;
+  const ownsTeamReq = (t: TeamRequest) => t.email === normalized;
   if (blobAvailable()) {
     const store = await loadMarketStore();
     const { del } = await import("@vercel/blob");
@@ -534,6 +570,7 @@ export async function deleteMarketDataForUser(email: string): Promise<void> {
       ...store.jobs.filter(ownsJob).map((j) => jobKey(j.id)),
       ...store.applications.filter(ownsApp).map((a) => appKey(a.id)),
       ...store.requests.filter(ownsReq).map((r) => requestKey(r.id)),
+      ...(store.teamRequests ?? []).filter(ownsTeamReq).map((t) => teamRequestKey(t.id)),
     ];
     await Promise.all(keys.map((k) => del(k).catch(() => undefined)));
     invalidateMarketCache();
@@ -543,6 +580,7 @@ export async function deleteMarketDataForUser(email: string): Promise<void> {
   store.jobs = store.jobs.filter((j) => !ownsJob(j));
   store.applications = store.applications.filter((a) => !ownsApp(a));
   store.requests = (store.requests ?? []).filter((r) => !ownsReq(r));
+  store.teamRequests = (store.teamRequests ?? []).filter((t) => !ownsTeamReq(t));
   await saveTmpStore(store);
 }
 
@@ -663,6 +701,34 @@ export async function createClientRequest(
   }
   const store = await loadTmpStore();
   store.requests = [...(store.requests ?? []), request];
+  await saveTmpStore(store);
+  return request;
+}
+
+/** Alle Team-Anfragen (Kap. 20.8), neueste zuerst. */
+export function allTeamRequests(store: MarketStore): TeamRequest[] {
+  return [...(store.teamRequests ?? [])].sort((a, b) =>
+    b.createdAt.localeCompare(a.createdAt),
+  );
+}
+
+export async function createTeamRequest(
+  input: Omit<TeamRequest, "id" | "createdAt" | "status">,
+): Promise<TeamRequest> {
+  const request: TeamRequest = {
+    ...input,
+    email: input.email.trim().toLowerCase(),
+    id: randomUUID(),
+    status: "Vorgemerkt",
+    createdAt: new Date().toISOString(),
+  };
+  if (blobAvailable()) {
+    await writeBlobJson(teamRequestKey(request.id), request);
+    invalidateMarketCache();
+    return request;
+  }
+  const store = await loadTmpStore();
+  store.teamRequests = [...(store.teamRequests ?? []), request];
   await saveTmpStore(store);
   return request;
 }
