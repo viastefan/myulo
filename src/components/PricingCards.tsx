@@ -65,7 +65,7 @@ export default function PricingCards({
           key={tier.name}
           className={
             tier.highlighted
-              ? "flex flex-col rounded-[28px] bg-berry/[0.05] p-7 shadow-[var(--shadow-lift)] ring-2 ring-berry sm:p-8 lg:-translate-y-2"
+              ? "flex flex-col rounded-[28px] bg-berry/[0.03] p-7 shadow-[var(--shadow-lift)] ring-1 ring-berry sm:p-8 lg:-translate-y-2"
               : "flex flex-col rounded-[28px] bg-panel p-7 ring-1 ring-ink/10 sm:p-8"
           }
         >

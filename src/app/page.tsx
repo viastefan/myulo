@@ -672,7 +672,7 @@ export default async function Home() {
       </section>
 
       <ScrollFlow>
-        <div className="shell pt-14 pb-40 sm:pt-20 sm:pb-48">
+        <div className="shell pt-14 pb-24 sm:pt-20 sm:pb-28">
         <Reveal>
           <div className="tx-inset max-w-6xl">
             <p className="font-display t-h2 t-statement text-ink">
@@ -833,7 +833,7 @@ export default async function Home() {
           {/* AI Efficiency Score auf der Salbei-Fläche (Design-Update
               11. Dez. 2026): die Score-Fläche als .card-sage inszeniert —
               ruhig getönt statt einer weiteren neutralen Karte. */}
-          <div className="card-sage mt-8 max-w-6xl p-7 ring-1 ring-ink/10 sm:p-10">
+          <div className="card-sage mt-8 max-w-6xl p-7 sm:p-10">
             <div className="flex flex-wrap items-start gap-8">
               <div className="flex flex-col items-center gap-2.5">
                 <span className="flex items-center gap-2 text-brand-bright">
@@ -1107,7 +1107,7 @@ export default async function Home() {
 
       {/* ---------- One profile. Every platform. ---------- */}
       <section>
-        <div className="shell py-24 sm:py-28">
+        <div className="shell pt-24 sm:pt-28">
           <Reveal>
             <h2 className={headingClass}>
               {de
@@ -1133,9 +1133,9 @@ export default async function Home() {
           ehrlichem Status-Punkt (Live / Teilweise / Geplant, aus
           apiStatus/alerts abgeleitet — Zahlen werden gezählt, nie
           hartkodiert). Design-Update 11. Dez. 2026. ---------- */}
-      <section className="shell py-24 sm:py-28">
+      <section className="shell pt-14 pb-24 sm:pt-16 sm:pb-28">
         <Reveal>
-          <p className="t-kicker text-petrol">
+          <p className="t-kicker tx-inset text-petrol">
             {de ? "Plattform-Abdeckung" : "Platform coverage"}
           </p>
           <h2 className={`${headingClass} mt-4`}>

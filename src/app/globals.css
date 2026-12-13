@@ -88,7 +88,7 @@
   --shadow-lift: 0 2px 4px rgba(20, 23, 17, 0.06), 0 28px 48px -22px rgba(20, 23, 17, 0.22);
   --color-ink: #141711;
   --color-mist: #40453b;
-  --color-fog: #707464;
+  --color-fog: #666a5c;
   /* Marken-Blau auf hellen Flächen: Die helle Dark-Mode-Stufe wäre auf
      Creme zu blass — bright fällt hier auf das Kern-Blau zurück, deep
      ist die Hover-/Tiefenstufe auf Hell. */
@@ -397,7 +397,7 @@ body {
 /* Salbei-Fläche: ruhige Sekundär-Karte (Panel-Tiefe + Salbei-Tönung)
    für Score-/Status-Flächen, die nicht schreien sollen. */
 .card-sage {
-  background: color-mix(in srgb, var(--color-petrol) 12%, var(--color-panel));
+  background: color-mix(in srgb, var(--color-petrol) 9%, var(--color-panel));
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
@@ -422,8 +422,9 @@ body {
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse 62% 100% at 50% 0%,
-    color-mix(in srgb, var(--color-berry-light) 26%, transparent),
-    transparent 70%
+    color-mix(in srgb, var(--color-petrol) 20%, transparent),
+    color-mix(in srgb, var(--color-berry-light) 7%, transparent) 55%,
+    transparent 72%
   );
   filter: blur(12px);
   animation: hero-glow-drift 16s ease-in-out infinite alternate;
@@ -1698,7 +1699,7 @@ body {
 [data-theme="light"] .on-dark-zone {
   --color-ink: #141711;
   --color-mist: #40453b;
-  --color-fog: #707464;
+  --color-fog: #666a5c;
   --color-night: #f2f3ee;
   --color-panel: #eaece3;
   --color-panel-2: #e1e4d7;
@@ -1713,7 +1714,7 @@ body {
 [data-theme="light"] .header-on-dark {
   --color-ink: #141711;
   --color-mist: #40453b;
-  --color-fog: #707464;
+  --color-fog: #666a5c;
   --color-night: #f2f3ee;
   --color-panel: #eaece3;
   --color-panel-2: #e1e4d7;
@@ -1726,22 +1727,24 @@ body {
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
 }
-/* Scroll-Flow-Fläche hell: weiche Burgund-Tönung mit asymptotischem
-   Auslauf — dieselbe Kurvenform wie dunkel, nur als helle Wäsche.
+/* Scroll-Flow-Fläche hell: sehr ruhige Tönung — oben ein Hauch Salbei,
+   darunter abgeschwächtes Burgund (Website-Feinschliff 13. Dez. 2026:
+   Alphas ~40 % gesenkt, damit die Fläche nicht mehr rosa schreit),
+   mit asymptotischem Auslauf — dieselbe Kurvenform wie dunkel.
    Die Wrap-Maske (Schlieren nach unten, Gradient-Strang Runde 3)
    sitzt auf der Hülle und wirkt in beiden Modi gleich. */
 [data-theme="light"] .scroll-flow .flow-dark-layer {
   background: linear-gradient(
     180deg,
-    rgba(184, 95, 120, 0.13) 0%,
-    rgba(184, 95, 120, 0.19) 26%,
-    rgba(138, 42, 68, 0.17) 52%,
-    rgba(138, 42, 68, 0.13) 66%,
-    rgba(138, 42, 68, 0.095) 76%,
-    rgba(138, 42, 68, 0.06) 84%,
-    rgba(138, 42, 68, 0.033) 90%,
-    rgba(138, 42, 68, 0.015) 95%,
-    rgba(138, 42, 68, 0.005) 98%,
+    rgba(120, 138, 110, 0.1) 0%,
+    rgba(164, 116, 122, 0.1) 26%,
+    rgba(138, 42, 68, 0.1) 52%,
+    rgba(138, 42, 68, 0.078) 66%,
+    rgba(138, 42, 68, 0.057) 76%,
+    rgba(138, 42, 68, 0.036) 84%,
+    rgba(138, 42, 68, 0.02) 90%,
+    rgba(138, 42, 68, 0.009) 95%,
+    rgba(138, 42, 68, 0.003) 98%,
     rgba(138, 42, 68, 0) 100%
   );
 }
@@ -1759,7 +1762,7 @@ body {
 [data-theme="light"] .scroll-flow .flow-content {
   --color-ink: #141711;
   --color-mist: #40453b;
-  --color-fog: #707464;
+  --color-fog: #666a5c;
   --color-petrol: #43553d;
   --color-petrol-light: #73806c;
   --color-panel: #eaece3;
