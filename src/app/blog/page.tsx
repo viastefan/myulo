@@ -52,7 +52,7 @@ export default async function BlogPage() {
   };
 
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -799,6 +799,40 @@ body {
   color: var(--color-brand-bright);
 }
 
+/* Sichtbarer Tastatur-Fokus auf der GESAMTEN Seite (Feinschliff
+   15.12.2026): Bisher hatte nur die App (.app-scope) einen definierten
+   :focus-visible-Ring — auf der Website war der Tastatur-Fokus bei den
+   meisten Links/Knöpfen gar nicht oder nur per Browser-Standard sichtbar.
+   Gleiche Regel wie in der App, gleiches Blau-System (brand-bright fällt
+   im Lightmode per Token auf das Kern-Blau zurück). Elemente mit eigener
+   focus-visible-Behandlung (z. B. Ringe per Utility-Klasse) bleiben davon
+   unberührt, Maus/Touch sehen keine Änderung. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-bright);
+  outline-offset: 2px;
+}
+
+/* Sprung-Link (Feinschliff 15.12.2026): erstes Element im Body, nur bei
+   Tastatur-Fokus sichtbar — überspringt Kopfzeile/Navigation direkt zum
+   Hauptinhalt (#main-content). Ruhige System-Farben (ink auf night),
+   keine neue Farbe, keine Fläche im Normalzustand. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-300%);
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-night);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 /* Fokus + Auswahl in der App laufen über das Blau-System (Funktions-
    akzent, keine Fläche): Ring in der jeweils lesbaren Stufe —
    Hellmodus Kern-Blau, Darkmode brand-bright (per Token gelöst). */

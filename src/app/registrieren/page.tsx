@@ -198,7 +198,7 @@ export default function RegisterPage() {
   );
 
   return (
-    <main className="flex min-h-screen flex-col bg-night">
+    <main id="main-content" className="flex min-h-screen flex-col bg-night">
       <AppWelcome />
       <header className="shell flex h-[52px] items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Myulo – back to the homepage">

@@ -172,7 +172,7 @@ export default function LoginPage() {
   const inputClass = "field h-[46px] text-base";
 
   return (
-    <main className="flex min-h-screen flex-col bg-night">
+    <main id="main-content" className="flex min-h-screen flex-col bg-night">
       {/* Welcome Screen vor dem Login (Referenz-Reihenfolge 02 → 03);
           dieselbe Sitzungs-Logik wie in der App — er erscheint nur
           beim ersten Kontaktpunkt der Sitzung. */}

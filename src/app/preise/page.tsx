@@ -125,7 +125,7 @@ export default async function PreisePage() {
   const tiers = tiersFor(lang);
   const comparison = comparisonFor(lang);
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       <SiteHeader />
 
       <section className="shell pt-20 pb-20 sm:pt-32 sm:pb-24">

@@ -52,7 +52,7 @@ export default async function AppLayout({
           <header className="sticky top-0 z-40 bg-panel/80 backdrop-blur-xl md:hidden">
             <AppMobileTopBar name={user.name} role={role} admin={admin} />
           </header>
-          <main className="app-main mx-auto w-full max-w-[60rem] px-5 pt-10 pb-32 sm:px-8 md:pt-14 md:pb-28">
+          <main id="main-content" className="app-main mx-auto w-full max-w-[60rem] px-5 pt-10 pb-32 sm:px-8 md:pt-14 md:pb-28">
             <PageTransition>{children}</PageTransition>
           </main>
           <AiCommandBar />

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 /** Offline-Shell der PWA: ruhig, ein Satz, ein Weg zurück. */
 export default function OfflinePage() {
   return (
-    <main className="flex min-h-screen flex-col bg-night">
+    <main id="main-content" className="flex min-h-screen flex-col bg-night">
       <header className="shell flex h-[52px] items-center">
         <LogoLockup />
       </header>

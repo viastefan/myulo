@@ -555,7 +555,7 @@ export default async function Home() {
   const de = lang === "de";
   const pricingTiers = pricingTiersFor(lang);
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       {/* Strukturdaten: SoftwareApplication mit den echten Preisen (GEO/SEO) */}
       <script
         type="application/ld+json"

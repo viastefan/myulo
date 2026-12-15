@@ -19,7 +19,7 @@ export default function LegalShell({
   children: ReactNode;
 }) {
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       <SiteHeader />
       <section className="shell pt-20 pb-24 sm:pt-28">
         <div className="max-w-3xl">

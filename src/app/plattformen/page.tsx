@@ -164,7 +164,7 @@ export default async function PlattformenPage() {
   const de = lang === "de";
   const groups = groupsFor(lang);
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       <SiteHeader />
 
       <section className="shell pt-20 pb-20 sm:pt-32 sm:pb-24">

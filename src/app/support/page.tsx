@@ -17,7 +17,7 @@ export default async function SupportPage() {
   const lang = await getLang();
   const de = lang === "de";
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       <SiteHeader />
 
       <section className="shell pt-20 pb-24 sm:pt-32">

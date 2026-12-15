@@ -10,7 +10,7 @@ export default function DocsLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       <SiteHeader />
       <div className="shell pt-16 pb-24 sm:pt-24">
         <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-16">

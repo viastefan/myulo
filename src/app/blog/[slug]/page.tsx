@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   ];
 
   return (
-    <main className="min-h-screen bg-night">
+    <main id="main-content" className="min-h-screen bg-night">
       {jsonLd.map((ld, i) => (
         <script
           key={i}

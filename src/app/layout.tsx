@@ -125,6 +125,10 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        {/* Sprung-Link: nur per Tastatur sichtbar, erstes fokussierbares Element */}
+        <a href="#main-content" className="skip-link">
+          {lang === "de" ? "Zum Inhalt springen" : "Skip to content"}
+        </a>
         <LangProvider initial={lang}>
           {children}
           <CookieBanner />

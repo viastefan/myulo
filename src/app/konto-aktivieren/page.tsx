@@ -62,7 +62,7 @@ export default function ActivatePage() {
   const labelClass = "mb-1.5 block text-[13px] font-medium text-mist";
 
   return (
-    <main className="neutral-dark flex min-h-screen flex-col bg-night">
+    <main id="main-content" className="neutral-dark flex min-h-screen flex-col bg-night">
       <header className="shell flex h-[52px] items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Myulo – back to the homepage">
           <LogoLockup />
